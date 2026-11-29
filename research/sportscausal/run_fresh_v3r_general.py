@@ -2,6 +2,7 @@
 
 Reuse 11.20 enrich, production rule-only strip, V1 adapter + Goal Recovery,
 and stable score extractor. Keep R1/R2a.4/R2bc/R3 algorithms unchanged.
+Compose validated long restart narratives before final R3 output selection.
 No paid API, no historical artifacts, no old Phase5 or Story Agent execution.
 """
 from __future__ import annotations
@@ -19,6 +20,8 @@ from episode_semantics import normalize_for_episodes
 import r2a4_patterns
 import r2bc_patterns
 import r3_story_pipeline
+import relation_narrative_discovery
+import r3_long_relation_preview
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -105,6 +108,49 @@ def make_score_doc(events_doc, video_id, mapping, provenance, build_score_path):
             "score_mapping_provenance": provenance, "score_path": rows,
             "source": "11.20 story_chain.score_path.build_score_path on enriched native events",
             "teams_from_evidence": events_doc["teams"]}
+
+
+def integrate_long_relation(evidence, graph, bc, pack):
+    """Promote composed restart stories; preserve unconsumed local candidates.
+
+    The local R2bc prediction pack is immutable and remains the provenance
+    record for each core. Do not count its consumed cores again as separate
+    long-story predictions. No policy changes for other templates.
+    """
+    tid = "set_piece_breakthrough"
+    result = bc["results"][tid]
+    discovery = relation_narrative_discovery.discover(evidence, graph, result)
+    local_ids = {c["candidate_id"] for c in result["candidates"]}
+    check(len(local_ids) == len(result["candidates"]), "duplicate local candidate")
+    check(all(sid in pack["stories"] and
+              pack["stories"][sid]["story_graph"]["template_id"] == tid
+              for sid in local_ids), "local R3 bundle missing")
+    promoted = {}
+    consumed = set()
+    for candidate in discovery["candidates"]:
+        sid = candidate["candidate_id"]
+        cores = {c["core_id"] for c in candidate["cores"]}
+        check(len(cores) == len(candidate["cores"]) and len(cores) >= 2
+              and cores <= local_ids and not cores & consumed,
+              "invalid or multiply consumed long relation cores")
+        check(sid not in pack["stories"] and sid not in promoted,
+              "duplicate long story ID")
+        promoted[sid] = r3_long_relation_preview.compile_preview(
+            discovery, graph, evidence, bc["observation_tasks"], sid)
+        consumed.update(cores)
+    # Only update the final prediction pack after all compositions compile.
+    for sid in consumed:
+        del pack["stories"][sid]
+    pack["stories"].update(promoted)
+    pack["template_counts"][tid] = len(local_ids - consumed) + len(promoted)
+    return discovery, {
+        "policy": "promote_composed_long_story_preserve_unconsumed_local",
+        "local_candidate_ids": sorted(local_ids),
+        "consumed_local_ids": sorted(consumed),
+        "retained_local_ids": sorted(local_ids - consumed),
+        "long_candidate_ids": sorted(promoted),
+        "http_calls": 0,
+    }
 
 
 def run(args):
@@ -243,13 +289,24 @@ def run(args):
         # Compile the unchanged complete pack, then restrict materialized outputs
         # only if requested. Keep mixed score-context strictly separate from the 8 types.
         pack = r3_story_pipeline.compile_pack(evidence, aresults, bc, legacy=legacy)
+        long_relation = None
+        if not selected or "set_piece_breakthrough" in selected:
+            discovery, long_relation = integrate_long_relation(
+                evidence, read(a4dir / "relation_graph.json"), bc, pack)
+            write(bcdir / "long_relation_discovery.json", discovery)
+            write(bcdir / "long_relation_promotion.json", long_relation)
         if selected:
             pack["stories"] = {sid: b for sid,b in pack["stories"].items()
                                if b["story_graph"]["template_id"] in selected}
             pack["template_counts"] = {k:v for k,v in pack["template_counts"].items() if k in selected}
         r3dir = out / "08_r3"
         r3_story_pipeline.write_pack(r3dir, pack, legacy)
-        completed("08_r3", n_stories=len(pack["stories"]), template_counts=pack["template_counts"])
+        if long_relation is not None:
+            for sid in long_relation["long_candidate_ids"]:
+                write(r3dir / sid.replace(":", "__") / "selection_report.json",
+                      pack["stories"][sid]["selection_report"])
+        completed("08_r3", n_stories=len(pack["stories"]), template_counts=pack["template_counts"],
+                  **({"long_relation": long_relation} if long_relation is not None else {}))
         audit["status"] = "COMPLETE"
         audit["artifacts"] = {str(p.relative_to(out)): sha256(p) for p in sorted(out.rglob("*.json"))
                               if p.name != "run_manifest.json"}
