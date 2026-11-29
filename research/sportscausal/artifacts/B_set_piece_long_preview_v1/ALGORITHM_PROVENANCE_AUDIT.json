@@ -1,0 +1,576 @@
+{
+  "schema": "sportscausal_algorithm_provenance_audit_v1",
+  "match": "B_osasuna_celta",
+  "scope": "latest_B_set_piece_V3R_arc_plus_long_preview_V0",
+  "created_at": "2026-11-29T09:58:09.810031+00:00",
+  "audit_mode": "read_only",
+  "constraints_honored": {
+    "no_code_modification_during_audit": true,
+    "no_paid_rerun": true,
+    "no_algorithm_or_sampling_replacement_during_audit": true
+  },
+  "git": {
+    "worktree_head": "c68f18732eb39ce844ccda8eac57dded8b52f3a6",
+    "code_head_at_preview_run": "fed7389e6ea71ac8d4da8e3bdda4678699d0103e",
+    "recovery_results": "695b1ec",
+    "discovery_results": "f891cc0",
+    "preview_results_text_only": "c68f187",
+    "note": "RUN_SUMMARY.git_head=fed7389 at preview generation; results later committed as c68f187 without media"
+  },
+  "pipeline_phases": [
+    {
+      "phase_id": "P0_frozen_inputs_not_rerun",
+      "executed": false,
+      "reason": "Evidence/R2a.4/score/semantics reused by sha256; no 8.31/Evidence/R2a rebuild",
+      "inputs": {
+        "evidence": {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/stage1_2_evidence_preflight_20261125/B_osasuna_celta/keeper_rescue/evidence.json",
+          "sha256": "a673769fe1b81f93a34f9c987302af49f8988cbf02c429ad97b1317bf7b33292",
+          "bytes": 908903
+        },
+        "graph": {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_r2a4_preflight/B/relation_graph.json",
+          "sha256": "71baf210706ea081002f6c27b61592e964daa61df1f5fd1aeec53bd75c3e56c8",
+          "bytes": 1169430
+        },
+        "discovery": {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_discovery_v1/long_relation_discovery.json",
+          "sha256": "0b4cac4f89fe56db985e7ee847f6a42347862c7ec172b67c4359337f85c23c2b",
+          "bytes": 30773
+        },
+        "tasks": {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_recovery_v1/07_r2bc/observation_tasks.json",
+          "sha256": "291c2e519110c7e8edba94c9bd9568a2db829ca75df08e4154a4688c3c76e23d",
+          "bytes": 24552
+        },
+        "meta": {
+          "discovery_frozen_from": "f891cc0",
+          "tasks_from": "695b1ec recovery R2bc"
+        }
+      }
+    },
+    {
+      "phase_id": "P1_unit_tests_recovery",
+      "executed": true,
+      "git_head": "461dbf7",
+      "command": "python -m unittest test_v3r_general test_evidence_representation test_causal_episodes test_event_relation_graph test_r2a4_roles test_r2bc_patterns test_r3_story_pipeline test_r3_legacy_agent_adapter test_r3_critic_adapter test_general_story_agent -v",
+      "cwd": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal",
+      "result": "132/132 OK",
+      "classification": "regression_harness"
+    },
+    {
+      "phase_id": "P2_r2bc_set_piece_only",
+      "executed": true,
+      "git_head": "461dbf7→695b1ec",
+      "entry": "research/sportscausal/r2bc_patterns.py",
+      "module_sha256": "09ad73e7e7552ab60dcc0e53df33f3e3f5261a0960522c9ccb8743146b444a28",
+      "command": "python r2bc_patterns.py --evidence $EV --r2a4-dir $R2A4 --score-path $SCORE --template-id set_piece_breakthrough --out-dir artifacts/B_set_piece_recovery_v1/07_r2bc --allow-dev",
+      "classification": "story_discovery_algorithm",
+      "outputs": [
+        {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_recovery_v1/07_r2bc/set_piece_breakthrough.json",
+          "exists": true,
+          "sha256": "f6eadcb7618090ddf73bd954c4bf377947c892ca27db79465a397f63f8055e56",
+          "bytes": 14603
+        },
+        {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_recovery_v1/07_r2bc/observation_tasks.json",
+          "exists": true,
+          "sha256": "291c2e519110c7e8edba94c9bd9568a2db829ca75df08e4154a4688c3c76e23d",
+          "bytes": 24552
+        }
+      ]
+    },
+    {
+      "phase_id": "P3_r3_story_pipeline",
+      "executed": true,
+      "entry": "research/sportscausal/r3_story_pipeline.py",
+      "module_sha256": "a043cfc11fdbde88fdb900473cd540fd0146cc37f6d06be7f24093c58e06d98a",
+      "command_failed_then_ok": [
+        "python r3_story_pipeline.py --evidence $EV --r2a4-dir $R2A4 --r2bc-dir .../07_r2bc --legacy-seed-manifest $LEGACY --out-dir .../08_r3 --allow-dev  # FAILED unmatched legacy seed",
+        "python r3_story_pipeline.py --evidence $EV --r2a4-dir $R2A4 --r2bc-dir .../07_r2bc --out-dir .../08_r3 --allow-dev  # OK; legacy omitted"
+      ],
+      "classification": "story_discovery_algorithm",
+      "note": "CLI arg change only (omit unmatched comeback legacy seed); pipeline module itself committed"
+    },
+    {
+      "phase_id": "P4_long_relation_discovery",
+      "executed": true,
+      "git_head": "281efeb→f891cc0",
+      "entry": "research/sportscausal/relation_narrative_discovery.py",
+      "module_sha256": "2a09763861445d1fccc2511c65bf86122b8fb9c9d8885f55fc6f95cd282de507",
+      "depends_on": [
+        "research/sportscausal/relation_story_patterns.py"
+      ],
+      "command": "python relation_narrative_discovery.py --evidence $EV --graph $GRAPH --local-result .../set_piece_breakthrough.json --out .../long_relation_discovery.json",
+      "unit_tests": "python -m unittest test_relation_narrative_discovery test_r2bc_patterns test_r3_story_pipeline test_r3_legacy_agent_adapter test_r2a4_roles test_v3r_general -v",
+      "classification": "story_discovery_algorithm",
+      "outputs": [
+        {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_discovery_v1/long_relation_discovery.json",
+          "exists": true,
+          "sha256": "0b4cac4f89fe56db985e7ee847f6a42347862c7ec172b67c4359337f85c23c2b",
+          "bytes": 30773
+        }
+      ]
+    },
+    {
+      "phase_id": "P5_long_relation_preview",
+      "executed": true,
+      "git_head": "fed7389",
+      "entry": "research/sportscausal/r3_long_relation_preview.py",
+      "module_sha256": "e153e0c65944026407a858998a5900c44d8563e2140d8134d80800979cad75d2",
+      "command": "python r3_long_relation_preview.py --discovery $DISC --graph $GRAPH --evidence $EV --tasks $TASKS --candidate-id set_piece_breakthrough:long:1 --out-dir .../08_r3_long_preview",
+      "unit_tests": "python -m unittest test_r3_long_relation_preview test_relation_narrative_discovery test_r2bc_patterns test_r3_story_pipeline test_r3_legacy_agent_adapter test_r3_critic_adapter -v",
+      "classification": "story_discovery_algorithm",
+      "outputs_dir": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/08_r3_long_preview"
+    },
+    {
+      "phase_id": "P6_adapter_zero_http",
+      "executed": true,
+      "entry": "research/sportscausal/r3_legacy_agent_adapter.py",
+      "module_sha256": "0f5ddccc58a9a18b5e39f729aa4483786da6911d42e1e28f38b1afab2c078e50",
+      "command": "python r3_legacy_agent_adapter.py --story-dir .../08_r3_long_preview --evidence $EV --events $EVENTS --algo-dir artifacts/e2e_five_template_prep_v1/overlay/algo --out-dir .../09_adapter --allow-dev",
+      "algo_dir": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo",
+      "status": "ADAPTER_PREPARED_ZERO_HTTP",
+      "http_calls": 0,
+      "invokes": [
+        "prepare native plan/EDL",
+        "original P1 prepare with api=None"
+      ],
+      "does_not_invoke": [
+        "run_story_e2e",
+        "FrameStore",
+        "story_observe",
+        "_render_edl",
+        "Verifier"
+      ],
+      "classification": "frozen_adapter_path",
+      "input_hashes": {
+        "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/stage1_2_evidence_preflight_20261125/B_osasuna_celta/keeper_rescue/evidence.json": "a673769fe1b81f93a34f9c987302af49f8988cbf02c429ad97b1317bf7b33292",
+        "/data2/lpy1/_story_va_outputs/v3/plan2/full_e2e_B_strict_lin_20261108_095704/01_to_04_fresh_v3r/01_enrich/events_enriched.json": "c47015ccc7009c1a5869174709ce76e73454a6c6fa4b34bc3a34cd8812e19b6e",
+        "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/08_r3_long_preview/story_graph.json": "8ab96bcff704cb7c806c2bd85f9b285cf31e41180a21fb0b67f4d77fd6c5957a",
+        "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/08_r3_long_preview/initial_edl.json": "a1cdbb854e0a0999c0267e1b5295e79bd41573744eb4ed9dd43c227c7bd3a24c",
+        "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/08_r3_long_preview/observation_tasks.json": "fc40800a708de62d463a3ea74115f4124dacb2385e1c02fcc4d3fbc89d3c6ca4",
+        "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/08_r3_long_preview/context_pool.json": "4f0b523f5ef56e1b45d6523dba2bc5da2775a38a52d01bc1750e834bc5a7f0cb"
+      }
+    },
+    {
+      "phase_id": "P7_critic_preflight_zero_http",
+      "executed": true,
+      "entry": "research/sportscausal/r3_critic_preflight.py",
+      "module_sha256": "4b9062ab6a1860502d8157311a761d3244e5ddf57b019cef1efbd416bf033d6d",
+      "command": "python r3_critic_preflight.py --story-dir .../08_r3_long_preview --evidence $EV --events $EVENTS --algo-dir artifacts/e2e_five_template_prep_v1/overlay/algo --out-dir .../10_critic_preflight --allow-dev",
+      "imports_from_staged_algo": [
+        "story_video_agent_v3.global_story_critic.structural_diagnosis",
+        "story_video_agent_v3.story_evidence_search.search_window_for_issue",
+        "story_video_agent_v3.story_first_hypotheses.prepare_story_input/model_messages",
+        "story_video_agent_v3.story_revision_planner._protect_filter",
+        "story_video_agent_v3.fresh_e2e_cli.validate_render_rows"
+      ],
+      "video_decoded": false,
+      "http_calls": 0,
+      "quality_verified": false,
+      "does_not_invoke": [
+        "FrameStore",
+        "story_observe",
+        "dual_video_vision_verifier",
+        "run_story_e2e",
+        "render_dual_delivery"
+      ],
+      "classification": "frozen_critic_planner_path_offline"
+    },
+    {
+      "phase_id": "P8_v0_render_temp_script",
+      "executed": true,
+      "entry": "Cursor ephemeral inline python (not a committed module)",
+      "committed_to_repo": false,
+      "classification": "temporary_experiment_script_video_io",
+      "attempt_1_aborted": {
+        "seek": "-i then -ss (decode-from-start / frame-accurate intent)",
+        "renderer_label": "ffmpeg_segment_cut_concat",
+        "elapsed_approx_sec": 350.3,
+        "status": "aborted_hung",
+        "terminal": "589968"
+      },
+      "attempt_2_success": {
+        "seek": "-ss before -i only (keyframe-approx)",
+        "renderer_label": "ffmpeg_fastseek_segment_cut_concat",
+        "seek_mode": "-ss_before_input_keyframe_approx",
+        "elapsed_ms": 30837,
+        "terminal": "589969",
+        "ffmpeg_cut_pattern": "ffmpeg -y -ss {media_in} -i SOURCE -t {dur} -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 128k -movflags +faststart CLIP",
+        "ffmpeg_concat": "ffmpeg -y -f concat -safe 0 -i concat_list.txt -c copy story_clean_v0.mp4",
+        "output": {
+          "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/11_v0_render/story_clean_v0.mp4",
+          "exists": true,
+          "sha256": "992dcf8e1864aefa8e7031a5da218e7d607ae50e4f0315b50effbd9e5e020214",
+          "bytes": 44611325,
+          "sha256_manifest": "992dcf8e1864aefa8e7031a5da218e7d607ae50e4f0315b50effbd9e5e020214",
+          "duration_sec": 39.561
+        },
+        "source_video": {
+          "path": "/mnt/data4/migu/10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语.mp4",
+          "exists": true,
+          "sha256": "0d422f60e2999cc200d52fa145b1e10439cf89541cb6b627c2df117bf9e3bfaa",
+          "bytes": 5418520942,
+          "sha256_manifest": "0d422f60e2999cc200d52fa145b1e10439cf89541cb6b627c2df117bf9e3bfaa",
+          "bytes_manifest": 5418520942
+        }
+      },
+      "original_renderer_not_used": {
+        "path": "story_video_agent.phase5_delivery.render_dual_delivery → video_renderer._cut_segment",
+        "via": "story_e2e_agent._render_edl",
+        "accurate_seek_default": true,
+        "seek_behavior": "hybrid: coarse -ss before -i (pad≤20s) + fine -ss after -i",
+        "module_sha256": "5c3998469a4728ae378ddb5195337d4ac4a44c1f9d34db19af67a66f0ff8285f"
+      }
+    }
+  ],
+  "module_hashes": {
+    "research/sportscausal/r2bc_patterns.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r2bc_patterns.py",
+      "exists": true,
+      "sha256": "09ad73e7e7552ab60dcc0e53df33f3e3f5261a0960522c9ccb8743146b444a28",
+      "bytes": 8834,
+      "role": "repo_module"
+    },
+    "research/sportscausal/r3_story_pipeline.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r3_story_pipeline.py",
+      "exists": true,
+      "sha256": "a043cfc11fdbde88fdb900473cd540fd0146cc37f6d06be7f24093c58e06d98a",
+      "bytes": 8646,
+      "role": "repo_module"
+    },
+    "research/sportscausal/relation_narrative_discovery.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/relation_narrative_discovery.py",
+      "exists": true,
+      "sha256": "2a09763861445d1fccc2511c65bf86122b8fb9c9d8885f55fc6f95cd282de507",
+      "bytes": 12206,
+      "role": "repo_module"
+    },
+    "research/sportscausal/r3_long_relation_preview.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r3_long_relation_preview.py",
+      "exists": true,
+      "sha256": "e153e0c65944026407a858998a5900c44d8563e2140d8134d80800979cad75d2",
+      "bytes": 10057,
+      "role": "repo_module"
+    },
+    "research/sportscausal/relation_story_patterns.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/relation_story_patterns.py",
+      "exists": true,
+      "sha256": "65dfe4dc0d78092213a5b98d1d7e50b66b7bbf8c9d073b02ec3040c02f1a0d9a",
+      "bytes": 12083,
+      "role": "repo_module"
+    },
+    "research/sportscausal/r3_legacy_agent_adapter.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r3_legacy_agent_adapter.py",
+      "exists": true,
+      "sha256": "0f5ddccc58a9a18b5e39f729aa4483786da6911d42e1e28f38b1afab2c078e50",
+      "bytes": 20909,
+      "role": "repo_module"
+    },
+    "research/sportscausal/r3_critic_preflight.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r3_critic_preflight.py",
+      "exists": true,
+      "sha256": "4b9062ab6a1860502d8157311a761d3244e5ddf57b019cef1efbd416bf033d6d",
+      "bytes": 4927,
+      "role": "repo_module"
+    },
+    "research/sportscausal/r3_critic_adapter.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r3_critic_adapter.py",
+      "exists": true,
+      "sha256": "10156e8b552302a5c3faec5cb78972d243c806ce696dad98012ea500575da4b8",
+      "bytes": 5383,
+      "role": "repo_module"
+    },
+    "research/sportscausal/template_graph.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/template_graph.py",
+      "exists": true,
+      "sha256": "fd8b4246884ee597f3859551451ac08fea52290d665094d003321e3dcd7fbbf0",
+      "bytes": 12456,
+      "role": "repo_module"
+    },
+    "11.20sstory_chain/algo/story_video_agent/video_renderer.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/11.20sstory_chain/algo/story_video_agent/video_renderer.py",
+      "exists": true,
+      "sha256": "5c3998469a4728ae378ddb5195337d4ac4a44c1f9d34db19af67a66f0ff8285f",
+      "bytes": 19982,
+      "role": "repo_module"
+    },
+    "11.20sstory_chain/algo/story_video_agent/phase5_delivery.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/11.20sstory_chain/algo/story_video_agent/phase5_delivery.py",
+      "exists": true,
+      "sha256": "df9e51e7d276dc680df6bfe59fbb814eaa483db3592d2ddfb8bf148540a331ef",
+      "bytes": 66240,
+      "role": "repo_module"
+    },
+    "11.20sstory_chain/algo/story_video_agent/frames.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/11.20sstory_chain/algo/story_video_agent/frames.py",
+      "exists": true,
+      "sha256": "3afbfbd0d17741b7e5d257796f11736fd46feae3b3f1418fd0c5342e53f38acf",
+      "bytes": 13754,
+      "role": "repo_module"
+    },
+    "staged_algo/story_video_agent_v3/global_story_critic.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/global_story_critic.py",
+      "exists": true,
+      "sha256": "2b1f5c67189b3eb2361ce5435f729466eff495a36c1cb9159b2a9e9c92f7f24f",
+      "bytes": 32578,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent_v3/story_evidence_search.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/story_evidence_search.py",
+      "exists": true,
+      "sha256": "66604b3036e72b44f01cadf8a21c9e55d7e867f5c014bc55ae3123df912b11b1",
+      "bytes": 40703,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent_v3/story_first_hypotheses.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/story_first_hypotheses.py",
+      "exists": true,
+      "sha256": "88e26c50528a18c87272579035eac53fb53eae401060084fad33a2c569081457",
+      "bytes": 28257,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent_v3/story_revision_planner.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/story_revision_planner.py",
+      "exists": true,
+      "sha256": "9ef46edf45985b472350fade0a028a577e18245ac021bb7b19cf20b0d5fa7f57",
+      "bytes": 40894,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent_v3/fresh_e2e_cli.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/fresh_e2e_cli.py",
+      "exists": true,
+      "sha256": "9322db0153dd688c3eaba9094b264a72c8e13c771b3d65b1fc3c8cc09adaf0fd",
+      "bytes": 22794,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent_v3/story_observe.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/story_observe.py",
+      "exists": true,
+      "sha256": "614425bfd4a35be0a0ad807c606264a0f2bbff97d808f901112ef02e5ddea5ca",
+      "bytes": 13574,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent_v3/story_e2e_agent.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent_v3/story_e2e_agent.py",
+      "exists": true,
+      "sha256": "14c99eb4a76c3a6192b1c59a54f210a417e014984ee4c1224a43cbfd0cb0dabf",
+      "bytes": 178489,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo"
+    },
+    "staged_algo/story_video_agent/frames.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent/frames.py",
+      "exists": true,
+      "sha256": "3afbfbd0d17741b7e5d257796f11736fd46feae3b3f1418fd0c5342e53f38acf",
+      "bytes": 13754,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo",
+      "matches_canonical_11_20": true
+    },
+    "staged_algo/story_video_agent/video_renderer.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent/video_renderer.py",
+      "exists": true,
+      "sha256": "5c3998469a4728ae378ddb5195337d4ac4a44c1f9d34db19af67a66f0ff8285f",
+      "bytes": 19982,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo",
+      "matches_canonical_11_20": true
+    },
+    "staged_algo/story_video_agent/phase5_delivery.py": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo/story_video_agent/phase5_delivery.py",
+      "exists": true,
+      "sha256": "df9e51e7d276dc680df6bfe59fbb814eaa483db3592d2ddfb8bf148540a331ef",
+      "bytes": 66240,
+      "role": "staged_overlay_algo",
+      "staging_root": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/e2e_five_template_prep_v1/overlay/algo",
+      "matches_canonical_11_20": true
+    }
+  },
+  "subsystem_consistency": {
+    "FrameStore": {
+      "invoked_this_round": false,
+      "canonical_module": "11.20sstory_chain/algo/story_video_agent/frames.py",
+      "staged_overlay_match": true,
+      "note": "Present in staged algo but unused by adapter/critic/V0 path"
+    },
+    "story_observe": {
+      "invoked_this_round": false,
+      "staged_module_present": true,
+      "note": "Requires FrameStore; not called by r3_critic_preflight"
+    },
+    "Story_First": {
+      "invoked_this_round": "partial_offline_only",
+      "functions_called": [
+        "adjacent_story_anchor_pairs",
+        "prepare_story_input",
+        "model_messages"
+      ],
+      "full_story_first_loop": false,
+      "http": 0,
+      "module_sha256": "88e26c50528a18c87272579035eac53fb53eae401060084fad33a2c569081457"
+    },
+    "Critic": {
+      "invoked_this_round": true,
+      "function": "structural_diagnosis",
+      "module_sha256": "2b1f5c67189b3eb2361ce5435f729466eff495a36c1cb9159b2a9e9c92f7f24f",
+      "matches_frozen_staged_overlay": true,
+      "video_decoded": false
+    },
+    "Planner": {
+      "invoked_this_round": "protection_fixture_only",
+      "function": "_protect_filter via protect_planner_intents",
+      "module_sha256": "9ef46edf45985b472350fade0a028a577e18245ac021bb7b19cf20b0d5fa7f57",
+      "full_revision_planner_loop": false
+    },
+    "Verifier": {
+      "invoked_this_round": false,
+      "candidates_not_run": [
+        "dual_video_vision_verifier",
+        "remote_vlm_verify",
+        "verify_story_revision"
+      ],
+      "validate_render_rows_only": true
+    },
+    "original_video_renderer": {
+      "invoked_this_round": false,
+      "code_unchanged_in_arc": true,
+      "staged_equals_canonical": true
+    }
+  },
+  "change_classification": {
+    "story_discovery_algorithm_modifications": [
+      {
+        "commit_range": "90cf5b9..461dbf7",
+        "files": [
+          "r2bc_patterns.py",
+          "relation_story_patterns.py",
+          "r3_legacy_agent_adapter.py"
+        ],
+        "summary": "CONDITIONAL_UNVERIFIED corner restart hypotheses"
+      },
+      {
+        "commit_range": "c0127ac..f891cc0",
+        "files": [
+          "relation_narrative_discovery.py",
+          "test_relation_narrative_discovery.py"
+        ],
+        "summary": "long-range recurring motif discovery"
+      },
+      {
+        "commit_range": "3f1d931..fed7389",
+        "files": [
+          "r3_long_relation_preview.py",
+          "r3_legacy_agent_adapter.py",
+          "test_r3_long_relation_preview.py"
+        ],
+        "summary": "long preview compile + native goal role binding"
+      }
+    ],
+    "video_io_implementation_modifications": [
+      {
+        "kind": "ephemeral_not_committed",
+        "description": "V0 cut used Cursor inline ffmpeg wrapper instead of phase5_delivery/video_renderer._cut_segment",
+        "affects_repo_algo": false,
+        "timestamp_precision_impact": "YES — keyframe-approx seek vs original hybrid accurate_seek; EDL media_in/out unchanged, actual decoded frames may start at prior keyframe"
+      }
+    ],
+    "temporary_experiment_scripts": [
+      "inline python hash recorders for FROZEN_INPUT_SHA256*.json",
+      "inline python preview/adapter/critic assertion dumps",
+      "inline python REPLAY_CONFLICT_AUDIT generation",
+      "inline python V0 ffmpeg cut/concat (attempt1 aborted, attempt2 success)",
+      "shell cp to CasualStoryAgent mirror"
+    ]
+  },
+  "ffmpeg_operations_detail": [
+    {
+      "stage": "V0 attempt1 (aborted)",
+      "original_implementation": "phase5_delivery.render_dual_delivery → _cut_segment(accurate_seek=True) hybrid seek",
+      "actual_implementation": "ffmpeg -i SRC -ss T -t D reencode",
+      "change_reason": "Cursor ad-hoc human-viewable preview; mistakenly chose decode-from-start for accuracy",
+      "timestamp_precision": "would be high if completed; hung ~5.8min on deep seek into ~5.4GB source",
+      "affects_story_algorithm": false
+    },
+    {
+      "stage": "V0 attempt2 (delivered story_clean_v0.mp4)",
+      "original_implementation": "hybrid accurate_seek (_cut_segment default)",
+      "actual_implementation": "ffmpeg -ss T -i SRC -t D reencode + concat -c copy",
+      "change_reason": "reduce wall time after attempt1 hang; human preview only",
+      "timestamp_precision": "REDUCED vs original hybrid — input seek snaps to prior keyframe; not FIRST_LIVE_VERIFIED",
+      "affects_story_algorithm": false,
+      "affects_edl_pts_fields": false
+    },
+    {
+      "stage": "adapter/critic preflight",
+      "frame_extract": false,
+      "video_decode": false,
+      "ffmpeg": false
+    },
+    {
+      "stage": "R2bc/R3/discovery/preview compile",
+      "frame_extract": false,
+      "video_decode": false,
+      "ffmpeg": false
+    }
+  ],
+  "ffmpeg_fastseek_vs_original_renderer": {
+    "original": {
+      "name": "phase5_delivery.render_dual_delivery",
+      "cut": "video_renderer._cut_segment",
+      "seek": "hybrid coarse -ss before -i + fine -ss after -i when accurate_seek=True",
+      "normalize": "scale/pad/fps/overlay via -vf; dual clean+qc outputs",
+      "audio": "aresample + optional loudnorm path",
+      "invoked_this_round": false
+    },
+    "this_round_v0": {
+      "name": "ffmpeg_fastseek_segment_cut_concat",
+      "seek": "-ss before -i only",
+      "normalize": "none (raw reencode libx264 veryfast crf20)",
+      "dual_qc": false,
+      "overlay": false,
+      "committed": false
+    },
+    "diff_summary": [
+      "seek precision: hybrid accurate vs keyframe-approx",
+      "pipeline: dual delivery+overlays vs single clean concat",
+      "entry: committed _render_edl vs ephemeral inline script",
+      "EDL timestamps unchanged; pixels may shift by keyframe interval"
+    ]
+  },
+  "cursor_temp_or_uncommitted_code": {
+    "used": true,
+    "items": [
+      {
+        "item": "V0 ffmpeg inline python",
+        "committed": false,
+        "impact": "video_io_only"
+      },
+      {
+        "item": "REPLAY_CONFLICT_AUDIT / RUN_SUMMARY writers",
+        "committed": "artifacts only",
+        "impact": "documentation"
+      }
+    ],
+    "uncommitted_algorithm_modules_at_run_time": false,
+    "note": "Story modules matched fed7389 blobs; workdir sha256 still equals fed7389 for core entries"
+  },
+  "verdict": {
+    "story_algorithms_from_committed_fed7389_path": true,
+    "evidence_r2a4_not_rerun": true,
+    "FrameStore_story_observe_verifier_not_run": true,
+    "critic_planner_offline_from_frozen_staged_algo": true,
+    "v0_renderer_diverged_from_original_for_speed": true,
+    "v0_divergence_is_video_io_not_story_discovery": true,
+    "first_live_verified_claimed": false
+  }
+}
