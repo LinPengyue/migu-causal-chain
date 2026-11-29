@@ -1,0 +1,55 @@
+{
+  "fanedit_offline_ref": {
+    "story_id": "ST-089-723B1912",
+    "reference_segments": 10,
+    "policy": "OFFLINE_DIAGNOSIS_ONLY_NOT_USED_IN_DISCOVERY_OR_EDL",
+    "available_detail": "segment count only in fanedit_v1_1_reference_case_plan.json; no gold timestamps loaded"
+  },
+  "discovered": {
+    "candidate_id": "set_piece_breakthrough:long:1",
+    "status": "LONG_NARRATIVE_HYPOTHESIS_UNVERIFIED",
+    "n_cores": 2,
+    "subjects": [
+      "team_1",
+      "team_2"
+    ],
+    "n_context_pool": 19,
+    "regions": {
+      "before_first_core": 10,
+      "between_or_near_cores": 5,
+      "after_last_core": 4
+    },
+    "kinds": {
+      "recurring_restart_attempt": 2,
+      "support_chain_context": 17
+    },
+    "context_selection_status": "NOT_SELECTED"
+  },
+  "coverage_vs_requested_checks": {
+    "early_set_piece_attempts": "FOUND (2 recurring_restart_attempt before first core: ~618s annotated corner sequence; ~2240s fill corner→shot→save)",
+    "organization_before_first_goal": "FOUND (8 support_chain_context units on pred_0030, ~3042–3102s build-up/co-members)",
+    "organization_before_second_goal": "FOUND (5 between_or_near support units on pred_0053, ~5585–5622s)",
+    "response_after_last_goal": "FOUND (4 after_last_core units: defensive clearance, team_2 shot blocked, follow-up corner, aerial duel ~5712–5761s)",
+    "response_after_first_goal": "MISSING in pool (pred_0030 has no available members after Goal_3133968; no dedicated after_first_core region)",
+    "mid_gap_between_goals_3134_to_5585": "EMPTY in pool (no context units in ~40+ minute score-lead interval)"
+  },
+  "likely_missing_vs_ST089_10seg_editorial": [
+    "Unified 10-segment editorial packaging / title / scoreboard / replay inserts (discovery emits unselected evidence units, not EDL)",
+    "Aftermath / celebration / restart after first corner goal (core1)",
+    "Narrative connective tissue across the long 1:1→2:1 lead-holding period before Celta equalizer",
+    "Explicit tactical theme narration spanning both teams as one editorial arc (current composition is recurring Corner_kick motif + consecutive score transitions only)",
+    "Any FanEdit-only clips not present as LIVE predicted-chain members"
+  ],
+  "possible_redundant_or_noisy_vs_editorial_focus": [
+    "context:11 Free_kick by team_1 (~5585s) co-member of pred_0053 leading to team_2 corner goal — opposing-team restart in same predicted chain; co_membership_only, not selected",
+    "context:2 unresolved fill corner attempt (~2240s) may be weakly annotated / uncertain subject",
+    "Fragmented support_chain_context windows (same-window groups) may over-split continuous build-up relative to FanEdit multi-second segments",
+    "Early attempt context:1 includes keeper rescue / defensive clearance path — valid recurrent restart attempt but may be broader than ST-089 editorial focus if ST-089 centers only scoring set pieces"
+  ],
+  "explicit_non_claims": [
+    "Does not select context_pool into story EDL",
+    "Does not stitch FanEdit gold",
+    "Does not certify causality or first-live",
+    "Long hypothesis unverified; local cores remain CONDITIONAL_UNVERIFIED on corner actors"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "sportscausal_b_set_piece_long_discovery_v1",
+  "git_head": "281efebeab7db1190a54ebf10a9f6d8aaded4420",
+  "base_recovery_commit": "695b1ec8220167306803aad13283b526e05fb028",
+  "created_at": "2026-11-29T03:36:38.127594+00:00",
+  "scope": {
+    "match": "B_osasuna_celta",
+    "template": "set_piece_breakthrough",
+    "http_calls": 0,
+    "paid_usd": 0,
+    "no_algo_change": true,
+    "no_context_selection": true,
+    "no_edl_stitch": true,
+    "no_paid_agent": true,
+    "other_matches": false
+  },
+  "unit_tests": {
+    "primary": "test_relation_narrative_discovery",
+    "bundled_regressions": [
+      "test_r2bc_patterns",
+      "test_r3_story_pipeline",
+      "test_r3_legacy_agent_adapter",
+      "test_r2a4_roles",
+      "test_v3r_general"
+    ],
+    "ran": 86,
+    "ok": true,
+    "log": "/tmp/long_discovery_tests.log"
+  },
+  "frozen_inputs": {
+    "evidence": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/stage1_2_evidence_preflight_20261125/B_osasuna_celta/keeper_rescue/evidence.json",
+      "sha256": "a673769fe1b81f93a34f9c987302af49f8988cbf02c429ad97b1317bf7b33292",
+      "bytes": 908903
+    },
+    "relation_graph": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_r2a4_preflight/B/relation_graph.json",
+      "sha256": "71baf210706ea081002f6c27b61592e964daa61df1f5fd1aeec53bd75c3e56c8",
+      "bytes": 1169430
+    },
+    "local_r2bc": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_recovery_v1/07_r2bc/set_piece_breakthrough.json",
+      "sha256": "f6eadcb7618090ddf73bd954c4bf377947c892ca27db79465a397f63f8055e56",
+      "bytes": 14603
+    },
+    "recovery_before": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_recovery_v1/FROZEN_INPUT_SHA256_BEFORE.json",
+      "sha256": "0fdac66cf5c83844d4b0c10f8b110507903b8d9cc0d91d3ce31352c180782ca2",
+      "bytes": 1433
+    },
+    "matches_695b1ec_evidence": true,
+    "matches_695b1ec_graph": true
+  },
+  "695b1ec_artifacts_preserved": true,
+  "discovery": {
+    "out": "artifacts/B_set_piece_long_discovery_v1/long_relation_discovery.json",
+    "local_core_count": 2,
+    "n_long_candidates": 1,
+    "candidate": {
+      "id": "set_piece_breakthrough:long:1",
+      "status": "LONG_NARRATIVE_HYPOTHESIS_UNVERIFIED",
+      "subjects": [
+        "team_1",
+        "team_2"
+      ],
+      "cores": [
+        "set_piece_breakthrough:1",
+        "set_piece_breakthrough:2"
+      ],
+      "composition_basis": "recurring_restart_type_and_consecutive_bound_score_transitions",
+      "context_selection_status": "NOT_SELECTED",
+      "n_context_pool": 19,
+      "regions": {
+        "before_first_core": 10,
+        "between_or_near_cores": 5,
+        "after_last_core": 4
+      },
+      "kinds": {
+        "recurring_restart_attempt": 2,
+        "support_chain_context": 17
+      }
+    }
+  },
+  "special_checks": {
+    "early_set_piece_attempts_found": true,
+    "early_set_piece_attempt_ids": [
+      "context:1",
+      "context:2"
+    ],
+    "n_support_context_core1": 8,
+    "n_support_context_core2": 9,
+    "n_after_last_core": 4,
+    "n_between_or_near": 5,
+    "notes": {
+      "early_attempts": "recurring_restart_attempt units before first core (Corner→Shot[+Save] on predicted chains)",
+      "organization_before_goals": "support_chain_context from each core support chains (build-up co-members), co_membership_only",
+      "post_goal_response": "units with region=after_last_core (and any between-core aftermath of first goal if present)"
+    }
+  },
+  "st089_gap_path": "artifacts/B_set_piece_long_discovery_v1/ST089_OFFLINE_GAP.json",
+  "inventory_path": "artifacts/B_set_piece_long_discovery_v1/CONTEXT_POOL_INVENTORY.json"
+}
