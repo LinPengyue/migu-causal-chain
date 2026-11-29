@@ -14,22 +14,23 @@ from episode_semantics import Roles
 def inputs():
     e=evidence(atom("prior_goal",20,"","Goal"),
                atom("outside_before",10,"2队球员抢断成功","Defensive_action"),
-               atom("setup",40,"2队球员拦截1队球员传球获得球权","Defensive_action",
+               atom("setup",340,"2队球员拦截1队球员传球获得球权","Defensive_action",
                     {"Defender":["2队球员"]}),
-               atom("conflict",50,"2队球员抢断成功","Defensive_action",{"Defender":["1队球员"]}),
-               atom("foul",65,"","Foul_Being_fouled"),
-               atom("r",80,"2队球员抢断成功","Defensive_action"),
-               atom("a",83,"2队球员传球","Assist"),
-               atom("g",87,"","Goal"),
-               atom("response",120,"2队球员挡住1队球员的射门并解围","Defensive_action"),
-               atom("opponent",130,"1队球员射门","Shot"),
-               atom("next_goal",180,"","Goal"),
-               atom("outside_after",200,"2队球员抢断成功","Defensive_action"))
-    e["duration_sec"]=240
+               atom("conflict",350,"2队球员抢断成功","Defensive_action",{"Defender":["1队球员"]}),
+               atom("foul",365,"","Foul_Being_fouled"),
+               atom("r",380,"2队球员抢断成功","Defensive_action"),
+               atom("a",383,"2队球员传球","Assist"),
+               atom("g",387,"","Goal"),
+               atom("response",420,"2队球员挡住1队球员的射门并解围","Defensive_action"),
+               atom("opponent",430,"1队球员射门","Shot"),
+               atom("next_goal",780,"","Goal"),
+               atom("outside_after",800,"2队球员抢断成功","Defensive_action"))
+    e["duration_sec"]=840
     chain(e,["foul","r","a","g"],subtype="turnover_counter_goal")
-    s=score((30,"0:1"),(100,"0:2"),(190,"1:2"))
+    s=score((30,"0:1"),(400,"0:2"),(790,"1:2"))
     g=graph(e,s)
     local=run(e,g,project_roles(g),s,[t("turnover_to_goal")])["results"]["turnover_to_goal"]
+    assert len(local["candidates"])==1, "fixture must have one independently bound local core"
     return e,g,local
 
 
@@ -41,7 +42,7 @@ class SingleCoreTests(unittest.TestCase):
         c=d["candidates"][0]
         self.assertEqual(c["core"]["event_ids"],["r","a","g"])
         self.assertEqual(c["score_phase_bounds"]["before_start_sec"],21)
-        self.assertEqual(c["score_phase_bounds"]["after_end_sec"],179)
+        self.assertEqual(c["score_phase_bounds"]["after_end_sec"],779)
         pool={x["event_ids"][0]:x for x in c["context_pool"]}
         self.assertEqual(set(pool),{"setup","foul","response","opponent"})
         self.assertEqual(pool["setup"]["role_claims"][0]["kind"],"observed_recovery")
