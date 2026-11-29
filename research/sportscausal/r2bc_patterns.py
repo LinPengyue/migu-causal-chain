@@ -81,6 +81,9 @@ def run(evidence,graph,bundle,score,templates):
                 if c.get("restart_actor_hypothesis"):
                     task["restart_actor_hypothesis"]=deepcopy(c["restart_actor_hypothesis"])
                     task["questions"].insert(0,"identify the actual corner-taking team independently; test the conditional actor hypothesis rather than assume it")
+                if c.get("turnover_actor_hypothesis"):
+                    task["turnover_actor_hypothesis"]=deepcopy(c["turnover_actor_hypothesis"])
+                    task["questions"].insert(0,"independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted")
             else:
                 task.update(task_type="phase_switch_verification",
                     search_interval=c["switch_search_interval"],
