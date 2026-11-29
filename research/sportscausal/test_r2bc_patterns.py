@@ -186,6 +186,66 @@ class PathTests(unittest.TestCase):
         e["atoms"]["r"].pop("enrichment_provenance")
         self.assertFalse(relation_candidates(t("set_piece_breakthrough"),graph(e,s),e))
 
+class ConditionalTurnoverTests(unittest.TestCase):
+    def fixture(self, *, subtype="turnover_counter_goal", note="", attrs=None, phase="LIVE"):
+        recovery=atom("r",80,note,"Defensive_action",attrs,phase=phase)
+        recovery["enrichment_provenance"]="causal_atom_fill"
+        e=evidence(recovery,atom("a",83,"","Assist"),atom("g",87,"","Goal"))
+        e["input_tier"]="HUMAN_ATOM_ENRICHED_DEV"
+        chain(e,["missing","r","a","g"],state="PARTIAL",available=["r","a","g"],subtype=subtype)
+        return e,score((100,"0:1"))
+
+    def test_missing_recovery_action_and_actor_are_only_hypotheses(self):
+        e,s=self.fixture()
+        g=graph(e,s); b=project_roles(g); before=deepcopy((e,g,b))
+        result=run(e,g,b,s,[t("turnover_to_goal")])
+        c=result["results"]["turnover_to_goal"]["candidates"][0]
+        h=c["turnover_actor_hypothesis"]
+        self.assertEqual(h["actor_hypothesis"],"team_2")
+        self.assertEqual(h["status"],"CONDITIONAL_UNVERIFIED")
+        self.assertEqual(h["action_type_hypothesis"],"ball_recovery")
+        self.assertFalse(h["action_type_verified"])
+        self.assertFalse(h["execution_verified"])
+        self.assertEqual(c["nodes"][0]["actor_role"],"ball_recovery_team_hypothesis")
+        self.assertEqual(c["path_alternatives"][0]["event_ids"],["r","a","g"])
+        task=next(x for x in result["observation_tasks"] if x["task_type"]=="relation_path_verification")
+        self.assertEqual(task["turnover_actor_hypothesis"],h)
+        self.assertFalse(task["resolved"])
+        self.assertEqual((e,g,b),before)
+        self.assertFalse(c["release_authorized"])
+
+    def test_reject_untyped_support_conflict_or_nonlive(self):
+        for kw in ({"subtype":"outcome_other"},{"phase":"REPLAY"},
+                   {"note":"1队球员抢断"},{"attrs":{"Defensive_Action":["Clearance"]}}):
+            e,s=self.fixture(**kw)
+            self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e,s),e))
+
+    def test_no_missing_edge_opponent_possession_or_restart(self):
+        for extra in (atom("x",81,"1队球员控球","Ball_possession"),
+                      atom("x",81,"1队球员发任意球","Free_kick")):
+            e,s=self.fixture()
+            e["atoms"]["x"]=extra
+            self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e,s),e))
+        e,s=self.fixture()
+        chain(e,["r","missing","a","g"],state="PARTIAL",available=["r","a","g"],subtype="turnover_counter_goal")
+        self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e,s),e))
+
+    def test_no_unbound_goal_or_assistless_path(self):
+        e,s=self.fixture()
+        self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e),e))
+        e["atoms"]["g"]["notes"]="1队球员自摆乌龙"
+        self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e,s),e))
+        e,s=self.fixture()
+        e["atoms"].pop("a")
+        chain(e,["r","g"],subtype="turnover_counter_goal")
+        self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e,s),e))
+
+    def test_no_generic_raw_event_actor_inference(self):
+        e,s=self.fixture()
+        e["atoms"]["r"].pop("enrichment_provenance")
+        self.assertFalse(relation_candidates(t("turnover_to_goal"),graph(e,s),e))
+
+
 class PhaseTests(unittest.TestCase):
     def test_two_independent_threats_each_side(self):
         e=evidence(shot("a",10,1),shot("b",20,1),shot("c",40,2),shot("d",50,2))
