@@ -1,0 +1,612 @@
+{
+  "schema": "sportscausal_c_turnover_recovery_audit_v1",
+  "git_head": "203bb205f8dc913c2fd703e34cce6e6a58848366",
+  "http_calls": 0,
+  "api_cost_usd": 0.0,
+  "video_render": false,
+  "story_agent_run": false,
+  "algo_modified": false,
+  "fanedit_used": false,
+  "expected_path_audit_only": [
+    "atom_fill_0094_Defensive_action_5683594",
+    "atom_fill_0095_Assist_5686329",
+    "atom_fill_0096_Goal_5690415"
+  ],
+  "c_turnover_n_old": 0,
+  "c_turnover_n_new": 1,
+  "c_recovered_candidate_id": "turnover_to_goal:1",
+  "c_fingerprint": {
+    "candidate_id": "turnover_to_goal:1",
+    "subjects": [
+      "team_2"
+    ],
+    "paths": [
+      [
+        "atom_fill_0094_Defensive_action_5683594",
+        "atom_fill_0095_Assist_5686329",
+        "atom_fill_0096_Goal_5690415"
+      ]
+    ],
+    "hypothesis_status": "CONDITIONAL_UNVERIFIED",
+    "actor_hypothesis": "team_2",
+    "action_type_hypothesis": "ball_recovery",
+    "support_chain_ids": [
+      "pred_0057"
+    ],
+    "score_before": "0:2",
+    "score_after": "0:3",
+    "scope": "conditional recovery action and actor hypothesis; verify actual recovery, team and continuity",
+    "sha256": "0633a5413e0e5a071be6792275d67f147d1da3661236c1a0abff77c33581005e"
+  },
+  "checks": [
+    {
+      "check": "C.evidence_unmodified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.relation_graph_unmodified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.http_0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.turnover_n",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "C.id_turnover_to_goal_1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.path_exact",
+      "pass": true,
+      "detail": [
+        [
+          "atom_fill_0094_Defensive_action_5683594",
+          "atom_fill_0095_Assist_5686329",
+          "atom_fill_0096_Goal_5690415"
+        ]
+      ]
+    },
+    {
+      "check": "C.subjects_team_2",
+      "pass": true,
+      "detail": [
+        "team_2"
+      ]
+    },
+    {
+      "check": "C.CONDITIONAL_UNVERIFIED",
+      "pass": true,
+      "detail": "CONDITIONAL_UNVERIFIED"
+    },
+    {
+      "check": "C.action_type_ball_recovery",
+      "pass": true,
+      "detail": "ball_recovery"
+    },
+    {
+      "check": "C.actor_hypothesis_team_2",
+      "pass": true,
+      "detail": "team_2"
+    },
+    {
+      "check": "C.pred_0057_support",
+      "pass": true,
+      "detail": [
+        "pred_0057"
+      ]
+    },
+    {
+      "check": "C.path_chain_pred_0057",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.score_0_2_to_0_3",
+      "pass": true,
+      "detail": {
+        "before": "0:2",
+        "after": "0:3"
+      }
+    },
+    {
+      "check": "C.pred_0060_members_not_in_path",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.pred_0060_not_supporting",
+      "pass": true,
+      "detail": "{\"hyp\": {\"status\": \"CONDITIONAL_UNVERIFIED\", \"basis\": \"same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding\", \"assumption\": \"actual_ball_recovery_and_subsequent_attack_continui"
+    },
+    {
+      "check": "C.no_pred_0060_path_chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.has_r2bc_obs_task",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.obs_requires_actual_recovery",
+      "pass": true,
+      "detail": [
+        "independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted",
+        "verify continuity and actual action roles",
+        "verify tactical or turnover-to-goal relationship",
+        "confirm first live footage"
+      ]
+    },
+    {
+      "check": "C.obs_requires_executor_team",
+      "pass": true,
+      "detail": [
+        "independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted",
+        "verify continuity and actual action roles",
+        "verify tactical or turnover-to-goal relationship",
+        "confirm first live footage"
+      ]
+    },
+    {
+      "check": "C.obs_requires_continuity_to_goal",
+      "pass": true,
+      "detail": [
+        "independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted",
+        "verify continuity and actual action roles",
+        "verify tactical or turnover-to-goal relationship",
+        "confirm first live footage"
+      ]
+    },
+    {
+      "check": "C.obs_carries_turnover_actor_hypothesis",
+      "pass": true,
+      "detail": {
+        "status": "CONDITIONAL_UNVERIFIED",
+        "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+        "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+        "event_id": "atom_fill_0094_Defensive_action_5683594",
+        "actor_hypothesis": "team_2",
+        "goal_event_id": "atom_fill_0096_Goal_5690415",
+        "support_chain_ids": [
+          "pred_0057"
+        ],
+        "execution_verified": false,
+        "causal_verified": false,
+        "first_live_verified": false,
+        "action_type_hypothesis": "ball_recovery",
+        "action_type_verified": false
+      }
+    },
+    {
+      "check": "C.other_unchanged::comeback",
+      "pass": true,
+      "detail": {
+        "old": [],
+        "new": []
+      }
+    },
+    {
+      "check": "C.other_unchanged::equalization",
+      "pass": true,
+      "detail": {
+        "old": [],
+        "new": []
+      }
+    },
+    {
+      "check": "C.other_unchanged::lead_preservation",
+      "pass": true,
+      "detail": {
+        "old": [
+          "lead_preservation:1"
+        ],
+        "new": [
+          "lead_preservation:1"
+        ]
+      }
+    },
+    {
+      "check": "C.other_unchanged::set_piece_breakthrough",
+      "pass": true,
+      "detail": {
+        "old": [],
+        "new": []
+      }
+    },
+    {
+      "check": "C.other_unchanged::threat_phase_change",
+      "pass": true,
+      "detail": {
+        "old": [],
+        "new": []
+      }
+    },
+    {
+      "check": "cross.A.other_unchanged::comeback",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "comeback:1"
+        ],
+        "new_ids": [
+          "comeback:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.A.other_unchanged::equalization",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "equalization:1"
+        ],
+        "new_ids": [
+          "equalization:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.A.other_unchanged::lead_preservation",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "lead_preservation:1"
+        ],
+        "new_ids": [
+          "lead_preservation:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.A.other_unchanged::set_piece_breakthrough",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.A.other_unchanged::threat_phase_change",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "threat_phase_change:1"
+        ],
+        "new_ids": [
+          "threat_phase_change:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.B.other_unchanged::comeback",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "comeback:1"
+        ],
+        "new_ids": [
+          "comeback:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.B.other_unchanged::equalization",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "equalization:1",
+          "equalization:2"
+        ],
+        "new_ids": [
+          "equalization:1",
+          "equalization:2"
+        ]
+      }
+    },
+    {
+      "check": "cross.B.other_unchanged::lead_preservation",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "lead_preservation:1"
+        ],
+        "new_ids": [
+          "lead_preservation:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.B.set_piece_matches_recovery_artifact",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": [
+          "set_piece_breakthrough:1",
+          "set_piece_breakthrough:2"
+        ],
+        "matches_B_set_piece_recovery_v1": true
+      }
+    },
+    {
+      "check": "cross.B.other_vs_historical_preflight::set_piece_breakthrough",
+      "pass": false,
+      "detail": {
+        "old_ids": [],
+        "new_ids": [
+          "set_piece_breakthrough:1",
+          "set_piece_breakthrough:2"
+        ],
+        "matches_B_set_piece_recovery_v1": true
+      }
+    },
+    {
+      "check": "cross.B.other_unchanged::threat_phase_change",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.C.other_unchanged::comeback",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.C.other_unchanged::equalization",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.C.other_unchanged::lead_preservation",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "lead_preservation:1"
+        ],
+        "new_ids": [
+          "lead_preservation:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.C.other_unchanged::set_piece_breakthrough",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.C.other_unchanged::threat_phase_change",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.FRA.other_unchanged::comeback",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "comeback:1"
+        ],
+        "new_ids": [
+          "comeback:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.FRA.other_unchanged::equalization",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "equalization:1"
+        ],
+        "new_ids": [
+          "equalization:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.FRA.other_unchanged::lead_preservation",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "lead_preservation:1"
+        ],
+        "new_ids": [
+          "lead_preservation:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.FRA.other_unchanged::set_piece_breakthrough",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "set_piece_breakthrough:1",
+          "set_piece_breakthrough:2"
+        ],
+        "new_ids": [
+          "set_piece_breakthrough:1",
+          "set_piece_breakthrough:2"
+        ]
+      }
+    },
+    {
+      "check": "cross.FRA.other_unchanged::threat_phase_change",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.CRO.other_unchanged::comeback",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "comeback:1"
+        ],
+        "new_ids": [
+          "comeback:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.CRO.other_unchanged::equalization",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "equalization:1"
+        ],
+        "new_ids": [
+          "equalization:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.CRO.other_unchanged::lead_preservation",
+      "pass": true,
+      "detail": {
+        "old_ids": [
+          "lead_preservation:1"
+        ],
+        "new_ids": [
+          "lead_preservation:1"
+        ]
+      }
+    },
+    {
+      "check": "cross.CRO.other_unchanged::set_piece_breakthrough",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    },
+    {
+      "check": "cross.CRO.other_unchanged::threat_phase_change",
+      "pass": true,
+      "detail": {
+        "old_ids": [],
+        "new_ids": []
+      }
+    }
+  ],
+  "n_pass": 51,
+  "n_fail": 1,
+  "errors": [
+    {
+      "check": "cross.B.other_vs_historical_preflight::set_piece_breakthrough",
+      "detail": {
+        "old_ids": [],
+        "new_ids": [
+          "set_piece_breakthrough:1",
+          "set_piece_breakthrough:2"
+        ],
+        "matches_B_set_piece_recovery_v1": true
+      }
+    }
+  ],
+  "cross_match_summary": {
+    "A": {
+      "added": [],
+      "removed": [],
+      "changed_common": [],
+      "suspicious_lacking_defensive_support": [],
+      "other_templates_changed_vs_frozen_baseline": [],
+      "new_turnover_ids": [
+        "turnover_to_goal:1"
+      ],
+      "old_turnover_ids": [
+        "turnover_to_goal:1"
+      ]
+    },
+    "B": {
+      "added": [
+        "turnover_to_goal:1"
+      ],
+      "removed": [],
+      "changed_common": [],
+      "suspicious_lacking_defensive_support": [],
+      "other_templates_changed_vs_frozen_baseline": [
+        {
+          "tid": "set_piece_breakthrough",
+          "vs": "historical_r2bc_preflight",
+          "detail": {
+            "old_ids": [],
+            "new_ids": [
+              "set_piece_breakthrough:1",
+              "set_piece_breakthrough:2"
+            ],
+            "matches_B_set_piece_recovery_v1": true
+          }
+        }
+      ],
+      "new_turnover_ids": [
+        "turnover_to_goal:1"
+      ],
+      "old_turnover_ids": []
+    },
+    "C": {
+      "added": [
+        "turnover_to_goal:1"
+      ],
+      "removed": [],
+      "changed_common": [],
+      "suspicious_lacking_defensive_support": [],
+      "other_templates_changed_vs_frozen_baseline": [],
+      "new_turnover_ids": [
+        "turnover_to_goal:1"
+      ],
+      "old_turnover_ids": []
+    },
+    "FRA": {
+      "added": [
+        "turnover_to_goal:1"
+      ],
+      "removed": [],
+      "changed_common": [],
+      "suspicious_lacking_defensive_support": [],
+      "other_templates_changed_vs_frozen_baseline": [],
+      "new_turnover_ids": [
+        "turnover_to_goal:1"
+      ],
+      "old_turnover_ids": []
+    },
+    "CRO": {
+      "added": [],
+      "removed": [],
+      "changed_common": [],
+      "suspicious_lacking_defensive_support": [],
+      "other_templates_changed_vs_frozen_baseline": [],
+      "new_turnover_ids": [],
+      "old_turnover_ids": []
+    }
+  },
+  "stage_times": {
+    "c_r2bc_sec": 0.027836,
+    "cross_match_sec": 0.168456,
+    "wall_sec": 0.23978
+  },
+  "known_baseline_note": "B set_piece vs v3r_general_r2bc_preflight/B is expectedly different (0→2); equals B_set_piece_recovery_v1. Reported as historical-preflight delta, not silently ignored."
+}

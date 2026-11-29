@@ -1,0 +1,97 @@
+[
+  {
+    "task_id": "observe:r2bc:turnover_to_goal:1",
+    "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+    "candidate_id": "turnover_to_goal:1",
+    "preview_only": true,
+    "resolved": false,
+    "media_windows": [],
+    "task_type": "relation_path_verification",
+    "path_alternatives": [
+      {
+        "event_ids": [
+          "atom_fill_0094_Defensive_action_5683594",
+          "atom_fill_0095_Assist_5686329",
+          "atom_fill_0096_Goal_5690415"
+        ],
+        "path_chain_ids": [
+          "pred_0057"
+        ],
+        "media_windows": [
+          [
+            5683.594,
+            5685.594
+          ],
+          [
+            5686.329,
+            5688.329
+          ],
+          [
+            5690.415,
+            5692.415
+          ]
+        ],
+        "links": [
+          {
+            "from": "atom_fill_0094_Defensive_action_5683594",
+            "to": "atom_fill_0095_Assist_5686329",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0057",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          },
+          {
+            "from": "atom_fill_0095_Assist_5686329",
+            "to": "atom_fill_0096_Goal_5690415",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0057",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          }
+        ],
+        "intermediate_event_ids": [
+          "atom_fill_0095_Assist_5686329"
+        ]
+      }
+    ],
+    "event_ids": [
+      "atom_fill_0094_Defensive_action_5683594",
+      "atom_fill_0095_Assist_5686329",
+      "atom_fill_0096_Goal_5690415"
+    ],
+    "questions": [
+      "independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted",
+      "verify continuity and actual action roles",
+      "verify tactical or turnover-to-goal relationship",
+      "confirm first live footage"
+    ],
+    "turnover_actor_hypothesis": {
+      "status": "CONDITIONAL_UNVERIFIED",
+      "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+      "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+      "event_id": "atom_fill_0094_Defensive_action_5683594",
+      "actor_hypothesis": "team_2",
+      "goal_event_id": "atom_fill_0096_Goal_5690415",
+      "support_chain_ids": [
+        "pred_0057"
+      ],
+      "execution_verified": false,
+      "causal_verified": false,
+      "first_live_verified": false,
+      "action_type_hypothesis": "ball_recovery",
+      "action_type_verified": false
+    }
+  }
+]

@@ -1,0 +1,214 @@
+{
+  "fingerprint": {
+    "candidate_id": "turnover_to_goal:1",
+    "subjects": [
+      "team_2"
+    ],
+    "paths": [
+      [
+        "atom_fill_0094_Defensive_action_5683594",
+        "atom_fill_0095_Assist_5686329",
+        "atom_fill_0096_Goal_5690415"
+      ]
+    ],
+    "hypothesis_status": "CONDITIONAL_UNVERIFIED",
+    "actor_hypothesis": "team_2",
+    "action_type_hypothesis": "ball_recovery",
+    "support_chain_ids": [
+      "pred_0057"
+    ],
+    "score_before": "0:2",
+    "score_after": "0:3",
+    "scope": "conditional recovery action and actor hypothesis; verify actual recovery, team and continuity",
+    "sha256": "0633a5413e0e5a071be6792275d67f147d1da3661236c1a0abff77c33581005e"
+  },
+  "candidate": {
+    "candidate_id": "turnover_to_goal:1",
+    "subjects": [
+      "team_2"
+    ],
+    "nodes": [
+      {
+        "node_id": "start",
+        "kind": "relation_start",
+        "actor": "team_2",
+        "actor_role": "ball_recovery_team_hypothesis",
+        "predicate": "turnover_recovery",
+        "event_ids": [
+          "atom_fill_0094_Defensive_action_5683594"
+        ],
+        "anchor_t": 5683.594,
+        "media_windows": [
+          [
+            5683.594,
+            5685.594
+          ]
+        ],
+        "story_anchor": true,
+        "actor_hypothesis": {
+          "status": "CONDITIONAL_UNVERIFIED",
+          "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+          "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+          "event_id": "atom_fill_0094_Defensive_action_5683594",
+          "actor_hypothesis": "team_2",
+          "goal_event_id": "atom_fill_0096_Goal_5690415",
+          "support_chain_ids": [
+            "pred_0057"
+          ],
+          "execution_verified": false,
+          "causal_verified": false,
+          "first_live_verified": false,
+          "action_type_hypothesis": "ball_recovery",
+          "action_type_verified": false
+        }
+      },
+      {
+        "node_id": "outcome",
+        "kind": "score_outcome",
+        "actor": "team_2",
+        "actor_role": "score_beneficiary",
+        "predicate": "scoring_outcome",
+        "event_ids": [
+          "atom_fill_0096_Goal_5690415"
+        ],
+        "anchor_t": 5690.415,
+        "media_windows": [
+          [
+            5690.415,
+            5692.415
+          ]
+        ],
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_2",
+            "goal_executor": null,
+            "attacking_team": null,
+            "goal_kind": "untyped_goal",
+            "execution_status": "UNRESOLVED",
+            "execution_claims": [],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 3,
+              "score_beneficiary": "team_2",
+              "score_before": "0:2",
+              "score_after": "0:3",
+              "confirmation_t_sec": 5789.37,
+              "carrier_event_id": "event_000349",
+              "previous_score_observed_t_sec": 5649.71,
+              "candidate_ids": [
+                "atom_fill_0096_Goal_5690415"
+              ],
+              "search_interval": [
+                5609.37,
+                5804.37
+              ],
+              "event_id": "atom_fill_0096_Goal_5690415",
+              "action_t_sec": 5690.415,
+              "media_window": [
+                5690.415,
+                5692.415
+              ],
+              "basis": "unique_live_goal_and_v3r_score_increment",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "story_anchor": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "start",
+        "to": "outcome",
+        "relation": "predicted_relation_path_hypothesis",
+        "causal_verified": false
+      }
+    ],
+    "path_alternatives": [
+      {
+        "event_ids": [
+          "atom_fill_0094_Defensive_action_5683594",
+          "atom_fill_0095_Assist_5686329",
+          "atom_fill_0096_Goal_5690415"
+        ],
+        "path_chain_ids": [
+          "pred_0057"
+        ],
+        "media_windows": [
+          [
+            5683.594,
+            5685.594
+          ],
+          [
+            5686.329,
+            5688.329
+          ],
+          [
+            5690.415,
+            5692.415
+          ]
+        ],
+        "links": [
+          {
+            "from": "atom_fill_0094_Defensive_action_5683594",
+            "to": "atom_fill_0095_Assist_5686329",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0057",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          },
+          {
+            "from": "atom_fill_0095_Assist_5686329",
+            "to": "atom_fill_0096_Goal_5690415",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0057",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          }
+        ],
+        "intermediate_event_ids": [
+          "atom_fill_0095_Assist_5686329"
+        ]
+      }
+    ],
+    "observation_task_ids": [
+      "observe:4",
+      "observe:r2bc:turnover_to_goal:1"
+    ],
+    "requires_path_video_verification": true,
+    "turnover_actor_hypothesis": {
+      "status": "CONDITIONAL_UNVERIFIED",
+      "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+      "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+      "event_id": "atom_fill_0094_Defensive_action_5683594",
+      "actor_hypothesis": "team_2",
+      "goal_event_id": "atom_fill_0096_Goal_5690415",
+      "support_chain_ids": [
+        "pred_0057"
+      ],
+      "execution_verified": false,
+      "causal_verified": false,
+      "first_live_verified": false,
+      "action_type_hypothesis": "ball_recovery",
+      "action_type_verified": false
+    },
+    "scope": "conditional recovery action and actor hypothesis; verify actual recovery, team and continuity",
+    "quality_verified": false,
+    "first_live_verified": false,
+    "release_authorized": false
+  }
+}

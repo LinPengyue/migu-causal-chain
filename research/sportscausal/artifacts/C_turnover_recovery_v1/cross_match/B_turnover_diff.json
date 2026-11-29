@@ -1,0 +1,93 @@
+{
+  "label": "B",
+  "elapsed_sec": 0.048758,
+  "old_turnover_ids": [],
+  "new_turnover_ids": [
+    "turnover_to_goal:1"
+  ],
+  "added": [
+    "turnover_to_goal:1"
+  ],
+  "removed": [],
+  "changed_common": [],
+  "new_fps": [
+    {
+      "candidate_id": "turnover_to_goal:1",
+      "subjects": [
+        "team_2"
+      ],
+      "paths": [
+        [
+          "atom_fill_0034_Defensive_action_1970563",
+          "atom_fill_0035_Assist_1973489",
+          "atom_fill_0036_Shot_1977587",
+          "atom_fill_0037_Goal_1979427"
+        ]
+      ],
+      "hypothesis_status": "CONDITIONAL_UNVERIFIED",
+      "actor_hypothesis": "team_2",
+      "action_type_hypothesis": "ball_recovery",
+      "support_chain_ids": [
+        "pred_0017"
+      ],
+      "score_before": "0:0",
+      "score_after": "0:1",
+      "scope": "conditional recovery action and actor hypothesis; verify actual recovery, team and continuity",
+      "sha256": "462411ee6b0103b6a2f4e12261d7f653c234440510681a7f65ac46f31e11315e"
+    }
+  ],
+  "added_or_changed_review": [
+    {
+      "candidate_id": "turnover_to_goal:1",
+      "event_ids": [
+        "atom_fill_0034_Defensive_action_1970563",
+        "atom_fill_0035_Assist_1973489",
+        "atom_fill_0036_Shot_1977587",
+        "atom_fill_0037_Goal_1979427"
+      ],
+      "types": [
+        "Defensive_action",
+        "Assist",
+        "Shot",
+        "Goal"
+      ],
+      "hypothesis": {
+        "status": "CONDITIONAL_UNVERIFIED",
+        "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+        "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+        "event_id": "atom_fill_0034_Defensive_action_1970563",
+        "actor_hypothesis": "team_2",
+        "goal_event_id": "atom_fill_0037_Goal_1979427",
+        "support_chain_ids": [
+          "pred_0017"
+        ],
+        "execution_verified": false,
+        "causal_verified": false,
+        "first_live_verified": false,
+        "action_type_hypothesis": "ball_recovery",
+        "action_type_verified": false
+      },
+      "reasons": [
+        "has_Defensive_action_but_recovery_unverified"
+      ],
+      "note": "has_Defensive_action_in_path; CONDITIONAL_UNVERIFIED — not auto-trusted",
+      "suspicious": false
+    }
+  ],
+  "suspicious_lacking_defensive_support": [],
+  "other_templates_changed_vs_frozen_baseline": [
+    {
+      "tid": "set_piece_breakthrough",
+      "vs": "historical_r2bc_preflight",
+      "detail": {
+        "old_ids": [],
+        "new_ids": [
+          "set_piece_breakthrough:1",
+          "set_piece_breakthrough:2"
+        ],
+        "matches_B_set_piece_recovery_v1": true
+      }
+    }
+  ],
+  "http_calls": 0
+}
