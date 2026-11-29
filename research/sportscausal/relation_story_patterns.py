@@ -50,6 +50,16 @@ def _unbound_corner(a, raw, predicate):
             and not execution.get("team") and not execution.get("claims"))
 
 
+def _unbound_turnover(a, raw, predicate):
+    """A missing defensive-action subtype AND actor, not an observed recovery."""
+    execution = a.get("execution_actor") or {}
+    return (predicate == "turnover_recovery" and a["type"] == "Defensive_action"
+            and raw.get("enrichment_provenance") == "causal_atom_fill"
+            and not raw.get("notes") and not raw.get("attributes")
+            and execution.get("team_status") == "UNRESOLVED"
+            and not execution.get("team") and not execution.get("claims"))
+
+
 def _goal_endpoint(a):
     r=a.get("goal_roles") or {}
     if not is_goal(a) or r.get("goal_kind")=="cancelled":
@@ -107,6 +117,12 @@ def relation_candidates(template,graph,evidence):
                      and start["event_id"] in c.get("available_event_ids",[])}
             if support:
                 starts.extend((start,side,True,support) for side in ("team_1","team_2"))
+        elif _unbound_turnover(start,evidence["atoms"][start["event_id"]],p["start_predicate"]):
+            support={cid for cid,c in evidence["chains"].items()
+                     if c.get("subtype")=="turnover_counter_goal"
+                     and start["event_id"] in c.get("available_event_ids",[])}
+            if support:
+                starts.extend((start,side,True,support) for side in ("team_1","team_2"))
     for start,actor,conditional,initial_support in starts:
         # A DAG path must maintain a common original predicted chain ID.
         stack=[([start["event_id"]],initial_support)]
@@ -140,7 +156,9 @@ def relation_candidates(template,graph,evidence):
                         continue
                     if conditional and (r.get("goal_kind") not in {"untyped_goal","ordinary_goal_annotation"}
                             or not r.get("score_binding")
-                            or not any(by[x]["type"]=="Shot" for x in trail[1:-1])):
+                            or not any(by[x]["type"] in (
+                                {"Assist", "Shot"} if p["start_predicate"]=="turnover_recovery"
+                                else {"Shot"}) for x in trail[1:-1])):
                         continue
                     key=tuple(trail)
                     if key not in pairs:
@@ -153,6 +171,10 @@ def relation_candidates(template,graph,evidence):
                 # The next explicit start replaces the earlier starting point.
                 # Keep a different same-side control action as path context.
                 if _start(b,p["start_predicate"],roles):
+                    continue
+                # Do not bridge another unresolved defensive action: it could
+                # be a different recovery, clearance or loss of possession.
+                if conditional and p["start_predicate"]=="turnover_recovery" and b["type"]=="Defensive_action":
                     continue
                 shot=_actor(b,"attacking_attempt")
                 if shot and shot!=actor:
@@ -206,7 +228,15 @@ def relation_candidates(template,graph,evidence):
                         "goal_event_id":key[1],
                         "support_chain_ids":sorted({cid for alt in alternatives for cid in alt["path_chain_ids"]}),
                         "execution_verified":False,"causal_verified":False,"first_live_verified":False}
-            nodes[0]["actor_role"]="restart_executor_hypothesis"
+            if p["start_predicate"]=="turnover_recovery":
+                hypothesis.update(
+                    basis="same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+                    assumption="actual_ball_recovery_and_subsequent_attack_continuity",
+                    action_type_hypothesis="ball_recovery",
+                    action_type_verified=False)
+                nodes[0]["actor_role"]="ball_recovery_team_hypothesis"
+            else:
+                nodes[0]["actor_role"]="restart_executor_hypothesis"
             nodes[0]["actor_hypothesis"]=deepcopy(hypothesis)
         task_ids=[t["task_id"] for t in graph["observation_tasks"]
                   if t.get("goal_event_id")==key[1]]
@@ -216,8 +246,11 @@ def relation_candidates(template,graph,evidence):
                       "causal_verified":False}],"path_alternatives":alternatives,
             "observation_task_ids":task_ids,
             "requires_path_video_verification":True,
-            **({"restart_actor_hypothesis":hypothesis} if hypothesis else {}),
-            "scope":("conditional restart actor hypothesis; verify actual team and continuity"
+            **({("turnover_actor_hypothesis" if p["start_predicate"]=="turnover_recovery"
+                 else "restart_actor_hypothesis"):hypothesis} if hypothesis else {}),
+            "scope":(("conditional recovery action and actor hypothesis; verify actual recovery, team and continuity"
+                      if p["start_predicate"]=="turnover_recovery" else
+                      "conditional restart actor hypothesis; verify actual team and continuity")
                      if hypothesis else
                      "start actor and score beneficiary align; execution and tactical causal link require observation"),
             "quality_verified":False,"first_live_verified":False,"release_authorized":False})
