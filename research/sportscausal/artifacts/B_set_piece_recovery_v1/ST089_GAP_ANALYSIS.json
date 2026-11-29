@@ -1,0 +1,89 @@
+{
+  "fanedit_ref": {
+    "story_id": "ST-089-723B1912",
+    "reference_segments": 10,
+    "policy": "OFFLINE_ONLY_NOT_USED_TO_BUILD_EDL",
+    "plan_status_at_461dbf7_base": "ZERO_CANDIDATE_ON_MATCHED_EXISTING_B_AUDIT_FIRST (pre-fix); this round recovers local candidates only"
+  },
+  "recovered_local_candidates": [
+    {
+      "id": "set_piece_breakthrough:1",
+      "edl_segments": 1,
+      "media_span_sec": 5.038,
+      "events": [
+        "atom_fill_0070_Corner_kick_3130930",
+        "atom_fill_0071_Shot_3132270",
+        "atom_fill_0072_Goal_3133968"
+      ]
+    },
+    {
+      "id": "set_piece_breakthrough:2",
+      "edl_segments": 1,
+      "media_span_sec": 4.203,
+      "events": [
+        "atom_fill_0114_Corner_kick_5655418",
+        "atom_fill_0115_Shot_5657158",
+        "atom_fill_0116_Goal_5657621"
+      ]
+    }
+  ],
+  "supporting_predicted_chains_longer_than_local_path": [
+    {
+      "chain_id": "pred_0030",
+      "subtype": "corner_coop_goal",
+      "state": "PARTIAL",
+      "n_members": 30,
+      "t_span": [
+        3042.59,
+        3133.968
+      ],
+      "duration_sec": 91.3779999999997,
+      "first_last": [
+        "event_000442",
+        "atom_fill_0083_Goal_3187459"
+      ]
+    },
+    {
+      "chain_id": "pred_0053",
+      "subtype": "corner_coop_goal",
+      "state": "PARTIAL",
+      "n_members": 21,
+      "t_span": [
+        5585.63,
+        5712.01
+      ],
+      "duration_sec": 126.38000000000011,
+      "first_last": [
+        "event_000555",
+        "event_000560"
+      ]
+    },
+    {
+      "chain_id": "pred_0054",
+      "subtype": "corner_coop_goal",
+      "state": "PARTIAL",
+      "n_members": 18,
+      "t_span": [
+        5655.418,
+        5761.83
+      ],
+      "duration_sec": 106.41200000000026,
+      "first_last": [
+        "atom_fill_0114_Corner_kick_5655418",
+        "event_000564"
+      ]
+    }
+  ],
+  "gap_summary": [
+    "Local candidates materialize only the contiguous corner→shot→goal path members (~4–5s, 1 EDL segment).",
+    "ST-089 FanEdit reference has 10 segments, indicating a longer editorial story (setup/tactical execution/aftermath), not just the terminal scoring micro-path.",
+    "Predicted corner_coop_goal chains are PARTIAL and span tens of seconds with many preceding build-up members; relation_path intentionally does not stitch the full predicted window into the story EDL.",
+    "Corner actor remains CONDITIONAL_UNVERIFIED; execution/tactical continuity still require independent video observation — recovery ≠ verified ST-089 recognition.",
+    "Single-segment EDL yields n_p1_pairs=0 in zero-HTTP critic preflight (no adjacent anchor pair); Agent template context still carries unverified_actor_hypotheses + hypothesis_policy for when multi-segment editing begins."
+  ],
+  "explicit_non_claims": [
+    "Does NOT claim ST-089 full story identified",
+    "Does NOT use FanEdit gold to stitch EDL",
+    "Does NOT authorize release or first-live verification"
+  ]
+}

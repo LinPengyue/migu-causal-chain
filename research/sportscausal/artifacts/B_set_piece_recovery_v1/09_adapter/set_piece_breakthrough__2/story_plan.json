@@ -1,0 +1,396 @@
+{
+  "a_story_template_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "set_piece_breakthrough",
+    "category": "关键转折故事链",
+    "subtype": "定位球战术执行与破局",
+    "narrative_goal": [
+      "定位球到比分结果的有序关系路径候选"
+    ],
+    "subjects": [
+      "team_2"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "奥萨苏纳",
+        "color": "红色"
+      },
+      "team_2": {
+        "name": "塞尔塔维戈",
+        "color": "蓝色"
+      }
+    },
+    "unverified_actor_hypotheses": [
+      {
+        "status": "CONDITIONAL_UNVERIFIED",
+        "basis": "same_predicted_corner_coop_goal_contiguous_path_to_unique_score_binding",
+        "assumption": "restart_execution_and_subsequent_attack_continuity",
+        "event_id": "atom_fill_0114_Corner_kick_5655418",
+        "actor_hypothesis": "team_2",
+        "goal_event_id": "atom_fill_0116_Goal_5657621",
+        "support_chain_ids": [
+          "pred_0053",
+          "pred_0054"
+        ],
+        "execution_verified": false,
+        "causal_verified": false,
+        "first_live_verified": false
+      }
+    ],
+    "hypothesis_policy": "Hypothesized team is not observed execution; verify from source footage independently before accepting."
+  },
+  "agent_story_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "set_piece_breakthrough",
+    "category": "关键转折故事链",
+    "subtype": "定位球战术执行与破局",
+    "narrative_goal": [
+      "定位球到比分结果的有序关系路径候选"
+    ],
+    "subjects": [
+      "team_2"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "奥萨苏纳",
+        "color": "红色"
+      },
+      "team_2": {
+        "name": "塞尔塔维戈",
+        "color": "蓝色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "outcome",
+        "score_before": "2:1",
+        "score_after": "2:2",
+        "confirmation_t_sec": 5712.01,
+        "action_t_sec": 5657.621,
+        "event_id": "atom_fill_0116_Goal_5657621"
+      }
+    ],
+    "required_nodes": [
+      {
+        "node_id": "start",
+        "type": "anchor",
+        "role": "set_piece_execution",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "path_context",
+        "type": "context",
+        "role": "context",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "outcome",
+        "type": "anchor",
+        "role": "scoring_goal_action",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:1"
+        ]
+      }
+    ],
+    "chain_ids": [
+      "pred_0053",
+      "pred_0054"
+    ],
+    "observation_task_ids": [
+      "observe:3",
+      "observe:r2bc:set_piece_breakthrough:2"
+    ],
+    "causal_relations_are_hypotheses": true
+  },
+  "schema_version": "r3_legacy_agent_input_v1",
+  "algorithm": "R3",
+  "template_id": "set_piece_breakthrough",
+  "template_name": "定位球战术执行与破局",
+  "template": {
+    "category": "关键转折故事链",
+    "subtype": "定位球战术执行与破局",
+    "narrative_goal": [
+      "定位球到比分结果的有序关系路径候选"
+    ],
+    "subjects": [
+      "team_2"
+    ],
+    "narrative_edges": [
+      {
+        "from": "start",
+        "to": "outcome",
+        "edge_type": "predicted_relation_path_hypothesis",
+        "relation": "predicted_relation_path_hypothesis",
+        "causal_verified": false
+      },
+      {
+        "from": "start",
+        "to": "path_context",
+        "edge_type": "predicted_path_context",
+        "causal_verified": false
+      },
+      {
+        "from": "path_context",
+        "to": "outcome",
+        "edge_type": "predicted_path_context",
+        "causal_verified": false
+      }
+    ]
+  },
+  "title": "定位球战术执行与破局",
+  "match_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+  "protagonist": {
+    "side": "right",
+    "team_name": "塞尔塔维戈",
+    "teams": {
+      "left": "奥萨苏纳",
+      "right": "塞尔塔维戈"
+    }
+  },
+  "beats": [
+    {
+      "node_id": "start",
+      "node_type": "anchor",
+      "kind": "relation_start",
+      "predicate": "set_piece_execution",
+      "actor": "team_2",
+      "actor_role": "restart_executor_hypothesis",
+      "required": true,
+      "actor_hypothesis": {
+        "status": "CONDITIONAL_UNVERIFIED",
+        "basis": "same_predicted_corner_coop_goal_contiguous_path_to_unique_score_binding",
+        "assumption": "restart_execution_and_subsequent_attack_continuity",
+        "event_id": "atom_fill_0114_Corner_kick_5655418",
+        "actor_hypothesis": "team_2",
+        "goal_event_id": "atom_fill_0116_Goal_5657621",
+        "support_chain_ids": [
+          "pred_0053",
+          "pred_0054"
+        ],
+        "execution_verified": false,
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "event_ids": [
+        "atom_fill_0114_Corner_kick_5655418"
+      ],
+      "media_windows": [
+        [
+          5655.418,
+          5657.418
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "set_piece_execution"
+    },
+    {
+      "node_id": "path_context",
+      "node_type": "context",
+      "required": true,
+      "event_ids": [
+        "atom_fill_0115_Shot_5657158"
+      ],
+      "media_windows": [],
+      "observation_task_ids": [
+        "observe:3",
+        "observe:r2bc:set_piece_breakthrough:2"
+      ],
+      "role": "context"
+    },
+    {
+      "node_id": "outcome",
+      "node_type": "anchor",
+      "kind": "score_outcome",
+      "predicate": "scoring_outcome",
+      "actor": "team_2",
+      "actor_role": "score_beneficiary",
+      "required": true,
+      "event_ids": [
+        "atom_fill_0116_Goal_5657621"
+      ],
+      "media_windows": [
+        [
+          5657.621,
+          5659.621
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "scoring_goal_action"
+    }
+  ],
+  "story_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "missing_evidence": [],
+  "segments": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+      "media_in": 5655.418,
+      "media_out": 5659.621,
+      "event_ids": [
+        "atom_fill_0114_Corner_kick_5655418",
+        "atom_fill_0115_Shot_5657158",
+        "atom_fill_0116_Goal_5657621"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "start",
+        "path_context",
+        "outcome"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "start",
+        "path_context",
+        "outcome"
+      ],
+      "role": "set_piece_execution",
+      "beat": "set_piece_execution",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5655.418,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+      "media_in": 5655.418,
+      "media_out": 5659.621,
+      "event_ids": [
+        "atom_fill_0114_Corner_kick_5655418",
+        "atom_fill_0115_Shot_5657158",
+        "atom_fill_0116_Goal_5657621"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "start",
+        "path_context",
+        "outcome"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "start",
+        "path_context",
+        "outcome"
+      ],
+      "role": "set_piece_execution",
+      "beat": "set_piece_execution",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5655.418,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "candidate_edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+      "media_in": 5655.418,
+      "media_out": 5659.621,
+      "event_ids": [
+        "atom_fill_0114_Corner_kick_5655418",
+        "atom_fill_0115_Shot_5657158",
+        "atom_fill_0116_Goal_5657621"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "start",
+        "path_context",
+        "outcome"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "start",
+        "path_context",
+        "outcome"
+      ],
+      "role": "set_piece_execution",
+      "beat": "set_piece_execution",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5655.418,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "render_ready_edl": [],
+  "render_ready": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "verification_status": "not_render_ready",
+  "r3_adapter": {
+    "schema": "sportscausal_r3_legacy_adapter_v1",
+    "story_id": "set_piece_breakthrough:2",
+    "seed_basis": "r3_anchor_materials",
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "anchor_bindings": [
+      {
+        "node_id": "start",
+        "segment_id": "seg:1",
+        "all_segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "outcome",
+        "segment_id": "seg:1",
+        "all_segment_ids": [
+          "seg:1"
+        ]
+      }
+    ],
+    "missing_node_ids": []
+  }
+}

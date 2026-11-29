@@ -1,0 +1,154 @@
+[
+  {
+    "task_type": "goal_execution_roles",
+    "event_ids": [
+      "atom_fill_0115_Shot_5657158",
+      "atom_fill_0116_Goal_5657621"
+    ],
+    "goal_event_id": "atom_fill_0116_Goal_5657621",
+    "score_beneficiary": "team_2",
+    "goal_kind": "untyped_goal",
+    "known_executor": null,
+    "known_attacking_team": null,
+    "role_conflict": false,
+    "media_windows": [
+      [
+        5657.158,
+        5659.621
+      ]
+    ],
+    "questions": [
+      "identify actual ball-striking team",
+      "identify attacking team",
+      "ordinary goal, own goal, or other deflection",
+      "confirm first live footage"
+    ],
+    "reason": "separate execution, attack and score roles",
+    "resolved": false,
+    "task_id": "observe:3",
+    "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+    "preview_only": true
+  },
+  {
+    "task_id": "observe:r2bc:set_piece_breakthrough:2",
+    "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+    "candidate_id": "set_piece_breakthrough:2",
+    "preview_only": true,
+    "resolved": false,
+    "media_windows": [],
+    "task_type": "relation_path_verification",
+    "path_alternatives": [
+      {
+        "event_ids": [
+          "atom_fill_0114_Corner_kick_5655418",
+          "atom_fill_0115_Shot_5657158",
+          "atom_fill_0116_Goal_5657621"
+        ],
+        "path_chain_ids": [
+          "pred_0053",
+          "pred_0054"
+        ],
+        "media_windows": [
+          [
+            5655.418,
+            5659.621
+          ]
+        ],
+        "links": [
+          {
+            "from": "atom_fill_0114_Corner_kick_5655418",
+            "to": "atom_fill_0115_Shot_5657158",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0053",
+                "state": "PARTIAL",
+                "subtype": "corner_coop_goal"
+              },
+              {
+                "chain_id": "pred_0054",
+                "state": "PARTIAL",
+                "subtype": "corner_coop_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          },
+          {
+            "from": "atom_fill_0115_Shot_5657158",
+            "to": "atom_fill_0116_Goal_5657621",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0053",
+                "state": "PARTIAL",
+                "subtype": "corner_coop_goal"
+              },
+              {
+                "chain_id": "pred_0054",
+                "state": "PARTIAL",
+                "subtype": "corner_coop_goal"
+              }
+            ],
+            "typed_local_relation": {
+              "kind": "shot_goal_context",
+              "event_ids": [
+                "atom_fill_0115_Shot_5657158",
+                "atom_fill_0116_Goal_5657621"
+              ],
+              "chain_support": [
+                {
+                  "chain_id": "pred_0053",
+                  "state": "PARTIAL",
+                  "subtype": "corner_coop_goal"
+                },
+                {
+                  "chain_id": "pred_0054",
+                  "state": "PARTIAL",
+                  "subtype": "corner_coop_goal"
+                }
+              ],
+              "shooter": null,
+              "goal_executor": null,
+              "score_beneficiary": "team_2",
+              "attacking_team": null,
+              "basis": "ordered_local_predicted_members_context_only",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "causal_verified": false
+          }
+        ],
+        "intermediate_event_ids": [
+          "atom_fill_0115_Shot_5657158"
+        ]
+      }
+    ],
+    "event_ids": [
+      "atom_fill_0114_Corner_kick_5655418",
+      "atom_fill_0115_Shot_5657158",
+      "atom_fill_0116_Goal_5657621"
+    ],
+    "questions": [
+      "identify the actual corner-taking team independently; test the conditional actor hypothesis rather than assume it",
+      "verify continuity and actual action roles",
+      "verify tactical or turnover-to-goal relationship",
+      "confirm first live footage"
+    ],
+    "restart_actor_hypothesis": {
+      "status": "CONDITIONAL_UNVERIFIED",
+      "basis": "same_predicted_corner_coop_goal_contiguous_path_to_unique_score_binding",
+      "assumption": "restart_execution_and_subsequent_attack_continuity",
+      "event_id": "atom_fill_0114_Corner_kick_5655418",
+      "actor_hypothesis": "team_2",
+      "goal_event_id": "atom_fill_0116_Goal_5657621",
+      "support_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "execution_verified": false,
+      "causal_verified": false,
+      "first_live_verified": false
+    }
+  }
+]
