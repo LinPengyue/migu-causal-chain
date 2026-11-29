@@ -1,0 +1,155 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球后画面无进攻推进或进球序列，则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "restart_to_second_goal_sequence",
+      "narrative_summary": "开球重启后连续出现助攻与进球事件，或暗示一次新的进攻波次而非单次反击。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球后短时内是否形成射门",
+          "question": "开球后是否立即出现进攻推进？",
+          "target_id": "event:event_000348"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "开球后是否紧接新的进球序列尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000348",
+          "target_event_id": "atom_fill_0098_Goal_5736421"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000348",
+        "atom_fill_0097_Assist_5734265",
+        "atom_fill_0098_Goal_5736421"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶与解围之间无球权关联，则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_to_clearance_chain",
+      "narrative_summary": "争顶成功后紧接解围，可能构成一次防守化解的连续片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶落点与解围动作是否连续",
+          "question": "争顶后球权是否立即转为解围？",
+          "target_id": "event:event_000349"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶成功是否直接导致随后解围尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000349",
+          "target_event_id": "event_000350"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000349",
+        "event_000350",
+        "event_000351"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次抢断之间无同一进攻回合关联，则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "repeated_tackle_pressure_sequence",
+      "narrative_summary": "短时间内连续两次抢断，或反映同一阶段的反复防守施压。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "两次抢断间隔内是否同一球权",
+          "question": "首次抢断后是否迅速再次形成抢断？",
+          "target_id": "event:event_000352"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次抢断是否属于同一防守波次尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000352",
+          "target_event_id": "event_000353"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000352",
+        "event_000353",
+        "event_000354"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球后未出现带球突破，则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "throw_in_break_sequence",
+      "narrative_summary": "界外球后出现带球突破，可能形成一次由死球转入推进的片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后首次触球是否形成突破",
+          "question": "界外球发出后是否立即出现带球突破？",
+          "target_id": "event:event_000354"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球是否直接引发随后带球突破尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000354",
+          "target_event_id": "event_000355"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000354",
+        "event_000355"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

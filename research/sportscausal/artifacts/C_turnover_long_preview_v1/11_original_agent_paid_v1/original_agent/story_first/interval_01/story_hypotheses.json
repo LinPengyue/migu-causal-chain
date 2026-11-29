@@ -1,0 +1,189 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若取消进球后无任何进攻组织画面则反差叙事不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "var_disallowed_then_goal_contrast",
+      "narrative_summary": "越位判罚取消进球后，同一时段内又出现连续防守与助攻破门，形成判罚反差。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "连续传递或推进画面",
+          "question": "助攻前是否有连续进攻组织？",
+          "target_id": "event:atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "判罚取消进球与后续助攻或存叙事反差",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000339",
+          "target_event_id": "atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000339",
+        "event_000345",
+        "atom_fill_0095_Assist_5686329"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若解围与助攻之间无球权转换画面则关联不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "defensive_sequence_to_assist",
+      "narrative_summary": "多次抢断解围后紧接一次助攻，防守段落或与进攻转化存在时间关联。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围后同队控球推进",
+          "question": "助攻是否源自本方解围后的推进？",
+          "target_id": "event:atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "解围后快速转换或促成助攻，尚未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000345",
+          "target_event_id": "atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000341",
+        "event_000343",
+        "event_000345",
+        "atom_fill_0095_Assist_5686329"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后争顶者与换人无关则关联不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitution_then_aerial_duel",
+      "narrative_summary": "换人后随即出现争顶成功与防守动作，人员调整或与随后对抗节奏相关。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "替补球员参与争顶",
+          "question": "争顶者是否为刚替补登场球员？",
+          "target_id": "event:atom_fill_0093_Win_an_aerial_duel_5680904"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人或改变对抗配置，导致随后争顶，未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "atom_fill_0092_Substitution_5674071",
+          "target_event_id": "atom_fill_0093_Win_an_aerial_duel_5680904"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0092_Substitution_5674071",
+        "atom_fill_0093_Win_an_aerial_duel_5680904",
+        "atom_fill_0094_Defensive_action_5683594"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若犯规后无进攻组织画面则递进叙事不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "fouls_escalating_before_goal",
+      "narrative_summary": "危险动作犯规连续出现后紧接换人与破门，犯规段落或与后续进球存在叙事递进。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规后同队进攻组织",
+          "question": "助攻前是否有犯规后的定位球或推进？",
+          "target_id": "event:atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规升级与随后助攻或构成递进叙事，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000347",
+          "target_event_id": "atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000346",
+        "event_000347",
+        "atom_fill_0092_Substitution_5674071",
+        "atom_fill_0095_Assist_5686329"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次换人之间无防守动作画面则关联不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "early_substitution_to_late_defensive_action",
+      "narrative_summary": "两次换人之间穿插多次防守动作，人员调整或与防守段落存在时间关联。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前防守动作画面",
+          "question": "第二次换人前是否有连续防守动作？",
+          "target_id": "event:atom_fill_0092_Substitution_5674071"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次换人之间防守动作密集，或为同一调整周期",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000340",
+          "target_event_id": "atom_fill_0092_Substitution_5674071"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000340",
+        "event_000342",
+        "event_000344",
+        "atom_fill_0092_Substitution_5674071"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

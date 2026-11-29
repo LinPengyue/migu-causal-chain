@@ -1,0 +1,188 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若这些事件分属不同球权且无防守方连续触球则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "post_goal_defensive_consolidation_sequence",
+      "narrative_summary": "进球后客队连续以争顶、解围、抢断与界外球化解主队反扑，形成防守巩固链。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一防守方连续触球",
+          "question": "解围是否紧接争顶后的同一防守回合？",
+          "target_id": "event:event_000350"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后接连解围抢断或为同一防守段落，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000349",
+          "target_event_id": "event_000353"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000349",
+        "event_000350",
+        "event_000352",
+        "event_000353"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球与抢断之间无球权转换迹象则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "restart_cycle_throwin_tackle_alternation",
+      "narrative_summary": "界外球与抢断交替出现，可能反映进球后双方反复争夺球权的重启循环。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后短时内球权易手",
+          "question": "界外球后是否立即出现抢断或突破？",
+          "target_id": "event:event_000354"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球到突破或为多次重启的交替，非连续进攻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000351",
+          "target_event_id": "event_000355"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000351",
+        "event_000352",
+        "event_000354",
+        "event_000355"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若突破与先前抢断无时间或球权关联则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "late_dribble_break_after_defensive_series",
+      "narrative_summary": "多次防守动作后出现一次突破，可能是防守段落末端的对抗转折点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "抢断后短时内出现带球突破",
+          "question": "突破是否紧接抢断后的同一回合？",
+          "target_id": "event:event_000355"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "抢断后紧接突破或标志防守转攻，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000353",
+          "target_event_id": "event_000355"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000350",
+        "event_000353",
+        "event_000355"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球与争顶之间无球权或时间连续性则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "kickoff_to_aerial_duel_restart_phase",
+      "narrative_summary": "开球后进入争顶与解围，可能是进球后重新开球阶段的对抗延续。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球后短时内出现空中争抢",
+          "question": "开球后是否立即出现争顶对抗？",
+          "target_id": "event:event_000349"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "开球后争顶解围或属重启阶段，非因果链",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000348",
+          "target_event_id": "event_000350"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000348",
+        "event_000349",
+        "event_000350"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若回放内容与现场事件无对应关系则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "replay_goal_cluster_context_only",
+      "narrative_summary": "多次助攻进球回放集中于进球后时段，仅作背景，不能作为现场观察目标。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "回放后出现开球动作",
+          "question": "回放结束后现场是否重新开球？",
+          "target_id": "event:event_000348"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放序列或为同一进球的多角度呈现，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0097_Assist_5734265",
+          "target_event_id": "atom_fill_0101_Goal_5745960"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0097_Assist_5734265",
+        "atom_fill_0098_Goal_5736421",
+        "atom_fill_0101_Goal_5745960"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

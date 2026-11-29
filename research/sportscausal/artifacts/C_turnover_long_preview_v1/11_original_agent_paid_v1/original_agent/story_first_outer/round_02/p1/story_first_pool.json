@@ -1,0 +1,671 @@
+{
+  "initial_edl_sha256": "dc33d4cdf63901db3f7c181164dd0c64803ca602fc61440f8a1a52f8de5294b6",
+  "intervals": [
+    {
+      "candidate_count": 5,
+      "from_segment_id": "seg:1",
+      "interval_id": "interval_01",
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "earlier_recovery_context",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5522.63,
+          5690.415
+        ],
+        "to_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "status": "GENERATED",
+      "to_segment_id": "seg:4"
+    },
+    {
+      "candidate_count": 4,
+      "from_segment_id": "seg:4",
+      "interval_id": "interval_02",
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "relation_3_goal_action",
+        "from_segment_id": "seg:4",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5692.415,
+          5842.28
+        ],
+        "to_role": "defensive_follow_through",
+        "to_segment_id": "seg:5"
+      },
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "status": "GENERATED",
+      "to_segment_id": "seg:5"
+    }
+  ],
+  "proposals": [
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员出界在先"
+          },
+          "event_id": "event_000339",
+          "event_type": "Video_Assistant_Referee",
+          "known_replay_or_slowmo": true,
+          "source_pts_sec": 5533.72
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队中后卫解围成功"
+          },
+          "event_id": "event_000345",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5643.35
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0094_Defensive_action_5683594",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5683.594
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0095_Assist_5686329",
+          "event_type": "Assist",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5686.329
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若取消进球后无任何进攻组织镜头则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围后球权归属与推进方向",
+          "question": "解围后球权是否转入进攻方向？",
+          "target_id": "event:event_000345"
+        }
+      ],
+      "proposal_id": "interval_01:H1",
+      "relations": [
+        {
+          "claim": "判罚取消进球与后续助攻或存叙事对照",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000339",
+          "target_event_id": "atom_fill_0095_Assist_5686329"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "earlier_recovery_context",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5522.63,
+          5690.415
+        ],
+        "to_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "越位判罚取消进球后，同一时段内多次防守解围与犯规最终导向另一粒进球。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队23号球员截获球权"
+          },
+          "event_id": "event_000342",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5605.61
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员拦截2队球员传球获得球权"
+          },
+          "event_id": "event_000343",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5628.37
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员拦截1队球员传球获得球权"
+          },
+          "event_id": "event_000344",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5629.81
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0093_Win_an_aerial_duel_5680904",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5680.904
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶前无任何防守动作衔接则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶前一次触球类型",
+          "question": "争顶是否紧接防守动作之后？",
+          "target_id": "event:atom_fill_0093_Win_an_aerial_duel_5680904"
+        }
+      ],
+      "proposal_id": "interval_01:H2",
+      "relations": [
+        {
+          "claim": "连续防守动作或为争顶创造前提，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000344",
+          "target_event_id": "atom_fill_0093_Win_an_aerial_duel_5680904"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "earlier_recovery_context",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5522.63,
+          5690.415
+        ],
+        "to_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "连续解围与拦截构成防守段落，随后争顶成功可能衔接进攻推进。"
+    },
+    {
+      "events": [
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0092_Substitution_5674071",
+          "event_type": "Substitution",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5674.071
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0093_Win_an_aerial_duel_5680904",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5680.904
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0094_Defensive_action_5683594",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5683.594
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后无任何相关球员参与动作则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后首次防守参与者",
+          "question": "换人后首次防守动作由谁完成？",
+          "target_id": "event:atom_fill_0092_Substitution_5674071"
+        }
+      ],
+      "proposal_id": "interval_01:H3",
+      "relations": [
+        {
+          "claim": "换人后防守动作或与人员调整相关，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0092_Substitution_5674071",
+          "target_event_id": "atom_fill_0094_Defensive_action_5683594"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "earlier_recovery_context",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5522.63,
+          5690.415
+        ],
+        "to_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "换人调整后短时间内出现争顶与防守动作，或反映人员变化带来的节奏变化。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员拦截1队球员传球获得球权"
+          },
+          "event_id": "event_000344",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5629.81
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队中后卫解围成功"
+          },
+          "event_id": "event_000345",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5643.35
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球16号员对2队7号球员造成犯规"
+          },
+          "event_id": "event_000346",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5649.71
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若犯规与解围之间无对抗延续则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规后球权归属",
+          "question": "犯规后球权如何转换？",
+          "target_id": "event:event_000346"
+        }
+      ],
+      "proposal_id": "interval_01:H4",
+      "relations": [
+        {
+          "claim": "犯规与解围或同属对抗段落，因果未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000346",
+          "target_event_id": "event_000345"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "earlier_recovery_context",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5522.63,
+          5690.415
+        ],
+        "to_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "两次危险动作犯规后出现解围，可能显示对抗强度延续至防守处理。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队7号换上2队79号"
+          },
+          "event_id": "event_000340",
+          "event_type": "Substitution",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5559.93
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员拦截1队球员传球获得球权"
+          },
+          "event_id": "event_000341",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5598.36
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员拦截2队球员传球获得球权"
+          },
+          "event_id": "event_000343",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5628.37
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0094_Defensive_action_5683594",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5683.594
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后无防守动作延续则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "替补球员是否参与防守",
+          "question": "换人后首次防守动作是否由替补参与？",
+          "target_id": "event:event_000341"
+        }
+      ],
+      "proposal_id": "interval_01:H5",
+      "relations": [
+        {
+          "claim": "早段换人与后续防守动作或有关联，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000340",
+          "target_event_id": "atom_fill_0094_Defensive_action_5683594"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "earlier_recovery_context",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5522.63,
+          5690.415
+        ],
+        "to_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "早段换人后经历多次防守动作，可能形成从调整到防守收尾的叙事弧。"
+    },
+    {
+      "events": [
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0097_Assist_5734265",
+          "event_type": "Assist",
+          "known_replay_or_slowmo": true,
+          "source_pts_sec": 5734.265
+        },
+        {
+          "annotation": null,
+          "event_id": "atom_fill_0098_Goal_5736421",
+          "event_type": "Goal",
+          "known_replay_or_slowmo": true,
+          "source_pts_sec": 5736.421
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队被进球，中场开球"
+          },
+          "event_id": "event_000348",
+          "event_type": "Kick_off",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5757.86
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球后画面无进攻推进或进球序列，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球后短时内是否形成射门",
+          "question": "开球后是否立即出现进攻推进？",
+          "target_id": "event:event_000348"
+        }
+      ],
+      "proposal_id": "interval_02:H1",
+      "relations": [
+        {
+          "claim": "开球后是否紧接新的进球序列尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000348",
+          "target_event_id": "atom_fill_0098_Goal_5736421"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "relation_3_goal_action",
+        "from_segment_id": "seg:4",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5692.415,
+          5842.28
+        ],
+        "to_role": "defensive_follow_through",
+        "to_segment_id": "seg:5"
+      },
+      "summary": "开球重启后连续出现助攻与进球事件，或暗示一次新的进攻波次而非单次反击。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000349",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5789.37
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队中后卫解围成功化解危机"
+          },
+          "event_id": "event_000350",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5791.24
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队右边后卫发出界外球"
+          },
+          "event_id": "event_000351",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5799.26
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶与解围之间无球权关联，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶落点与解围动作是否连续",
+          "question": "争顶后球权是否立即转为解围？",
+          "target_id": "event:event_000349"
+        }
+      ],
+      "proposal_id": "interval_02:H2",
+      "relations": [
+        {
+          "claim": "争顶成功是否直接导致随后解围尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000349",
+          "target_event_id": "event_000350"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "relation_3_goal_action",
+        "from_segment_id": "seg:4",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5692.415,
+          5842.28
+        ],
+        "to_role": "defensive_follow_through",
+        "to_segment_id": "seg:5"
+      },
+      "summary": "争顶成功后紧接解围，可能构成一次防守化解的连续片段。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员抢断成功"
+          },
+          "event_id": "event_000352",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5806.27
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员抢断成功"
+          },
+          "event_id": "event_000353",
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5813.45
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员获得界外球"
+          },
+          "event_id": "event_000354",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5820.74
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次抢断之间无同一进攻回合关联，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "两次抢断间隔内是否同一球权",
+          "question": "首次抢断后是否迅速再次形成抢断？",
+          "target_id": "event:event_000352"
+        }
+      ],
+      "proposal_id": "interval_02:H3",
+      "relations": [
+        {
+          "claim": "两次抢断是否属于同一防守波次尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000352",
+          "target_event_id": "event_000353"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "relation_3_goal_action",
+        "from_segment_id": "seg:4",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5692.415,
+          5842.28
+        ],
+        "to_role": "defensive_follow_through",
+        "to_segment_id": "seg:5"
+      },
+      "summary": "短时间内连续两次抢断，或反映同一阶段的反复防守施压。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员获得界外球"
+          },
+          "event_id": "event_000354",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5820.74
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队四号球员在中场三区连停带过过掉二队球员"
+          },
+          "event_id": "event_000355",
+          "event_type": "Dribble_past",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 5834.94
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球后未出现带球突破，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后首次触球是否形成突破",
+          "question": "界外球发出后是否立即出现带球突破？",
+          "target_id": "event:event_000354"
+        }
+      ],
+      "proposal_id": "interval_02:H4",
+      "relations": [
+        {
+          "claim": "界外球是否直接引发随后带球突破尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000354",
+          "target_event_id": "event_000355"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "relation_3_goal_action",
+        "from_segment_id": "seg:4",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          5692.415,
+          5842.28
+        ],
+        "to_role": "defensive_follow_through",
+        "to_segment_id": "seg:5"
+      },
+      "summary": "界外球后出现带球突破，可能形成一次由死球转入推进的片段。"
+    }
+  ],
+  "source_sha256": "5ab8ee77ed0d0cb56f020348d4c73b4c27c738f6285db941e1797f87bb1d4d73"
+}

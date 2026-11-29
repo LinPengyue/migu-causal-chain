@@ -1,0 +1,102 @@
+{
+  "schema": "v3a_revision_case_bundle_v1",
+  "match_tag": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+  "n_cases": 1,
+  "cases": [
+    {
+      "schema": "v3a_revision_case_v1",
+      "match_tag": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "issue_id": "story_first:9a738c0b789b56a99d5424fd",
+      "revision_intent_id": "story_first_9a738c0b789b56a99d5424fd_01",
+      "original_story_problem": {
+        "observation": null,
+        "missing_information": null,
+        "causal_explanation": null,
+        "story_role": null,
+        "diagnosis_status": null,
+        "story_defect_confirmed": null,
+        "confidence": null,
+        "evidence_sufficiency": null
+      },
+      "video_observation_evidence": null,
+      "defect_cause_hypothesis": null,
+      "target_action": "search_add",
+      "candidate_footage": {
+        "source_pts": {
+          "start": 5635.35,
+          "end": 5651.35
+        },
+        "event_ids": [
+          "event_000345"
+        ],
+        "why_solves_problem": null,
+        "apply": {
+          "intent": "story_first_9a738c0b789b56a99d5424fd_01",
+          "action": "search_add",
+          "status": "applied_evidence_bound",
+          "segment_id": "seg_story_first_9a738c0b789b56a99d5424fd_01",
+          "media_in": 5635.35,
+          "media_out": 5651.35,
+          "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+          "first_live_status": "NOT_VERIFIED",
+          "authorization": {
+            "allow": true,
+            "denies": [],
+            "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+            "method": "bound_source_window"
+          },
+          "observation_ref": "search:story_first_9a738c0b789b56a99d5424fd_01",
+          "insert_after_segment_id": "seg:1"
+        }
+      },
+      "story_first_trial_id": "9a738c0b789b56a99d5424fd",
+      "source_event_observations": [
+        {
+          "event_id": "event_000345",
+          "status": "SUPPORTED",
+          "reason": "Frame f2 (5643.35s) shows a defender in white (Team 2) clearing the ball away from the penalty area under pressure from an attacker in dark blue (Team 1), matching the annotation for a successful clearance by Team 2's center back.",
+          "frame_ids": [
+            "f2"
+          ]
+        }
+      ],
+      "before_after_video_windows": null,
+      "expected_improvement": "The turnover-to-goal template centers on defensive recovery converting into the assist and goal. H2 selects a non-replay defensive action (event_000345) and the assist (atom_fill_0095_Assist_5686329) with a causal hypothesis that clearance led to quick transition. This is the most compact, template-aligned trial with concrete falsification conditions and a discriminating observation query. Other proposals involve replay/slow-mo events (H1 event_000339), substitutions (H3, H5), or fouls (H4) that are less central to the 攻守转换 goal. Interval_02 proposals concern post-goal defensive follow-through",
+      "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+      "actual_observation": null,
+      "verifier_judgment": {
+        "quality_judgment": null,
+        "original_issue_resolved": null,
+        "introduced_new_defect": null,
+        "evidence_refs": null,
+        "confidence": null,
+        "note": "Verifier must check whether the original diagnosed problem was solved, not only which cut looks nicer. BETTER ≠ ACCEPT ≠ IMPROVED."
+      },
+      "pts_safety": {
+        "schema": "v3a_edl_source_pts_monotonic_v1",
+        "ok": true,
+        "n_media_rows": 6,
+        "breaks": [],
+        "gate": "safety",
+        "note": "Monotonic source PTS is a safety constraint, not a quality score."
+      },
+      "final_decision": "REJECT",
+      "failure_reasons": [
+        "verifier_or_pipeline_rejected"
+      ],
+      "formal_final_is_baseline": true,
+      "bindings": {
+        "issue_id": "story_first:9a738c0b789b56a99d5424fd",
+        "evidence": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_9a738c0b789b56a99d5424fd_01"
+          }
+        ],
+        "edit": "search_add",
+        "expected_effect": "The turnover-to-goal template centers on defensive recovery converting into the assist and goal. H2 selects a non-replay defensive action (event_000345) and the assist (atom_fill_0095_Assist_5686329) with a causal hypothesis that clearance led to quick transition. This is the most compact, template-aligned trial with concrete falsification conditions and a discriminating observation query. Other proposals involve replay/slow-mo events (H1 event_000339), substitutions (H3, H5), or fouls (H4) that are less central to the 攻守转换 goal. Interval_02 proposals concern post-goal defensive follow-through"
+      },
+      "duration_pad_forbidden_as_quality_proxy": true
+    }
+  ]
+}
