@@ -40,6 +40,12 @@ def validate_source_events(evidence,doc):
     return events
 
 def _role(n, template_id=None):
+    if n.get("long_relation_core"):
+        binding=n["goal_roles"][0]["score_binding"]
+        i=binding["path_index"]
+        check(type(i) is int and i>0 and i==n.get("score_path_index")
+              and binding["event_id"] in n["event_ids"],"long core score identity mismatch")
+        return f"relation_{i}_goal_action"
     if n.get("kind") in ("score_state","score_outcome"):
         # State sign describes the scoreboard AFTER a goal, not the goal's
         # narrative function. A continuous lead can contain several distinct
@@ -176,6 +182,16 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         required=[nid for nid in bound if nodes[nid]["required"]]
         anchors=[nid for nid in required if nodes[nid]["node_type"]=="anchor"]
         role=r.get("role") if use_legacy else (_role(nodes[anchors[0]],graph["template_id"]) if anchors else "story_context")
+        # Only the physical row containing the bound goal may carry its
+        # goal role. Other disjoint members retain context and protection.
+        if not use_legacy and graph.get("operator")=="long_relation_narrative":
+            goal_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("long_relation_core")
+                        and nodes[nid]["goal_roles"][0]["score_binding"]["event_id"] in event_ids]
+            check(len(goal_nodes)<=1,"multiple distinct goal cores in one physical row")
+            if goal_nodes:
+                role=_role(goal_nodes[0],graph["template_id"])
+            elif any(nodes[nid].get("long_relation_core") for nid in anchors):
+                role="relation_core_context"
         check(isinstance(role,str) and role,"missing native role")
         row={**deepcopy(r),"segment_id":sid,"video_id":graph["video_id"],"event_ids":event_ids,
              "story_node_ids":bound,"required_story_node_ids":required,
@@ -237,6 +253,10 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
     # in the actual bounded P1 prompt, not only in a separately archived task.
     hypotheses=[deepcopy(n["actor_hypothesis"]) for n in nodes.values()
                 if n.get("actor_hypothesis")]
+    if graph.get("operator")=="long_relation_narrative":
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["context_policy"]="Search the full source event interval for useful tactical development and responses; do not assume continuity or fill elapsed time for its own sake."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
