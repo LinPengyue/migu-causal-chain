@@ -1,0 +1,223 @@
+{
+  "trial": {
+    "trial_id": "81c71bce0d89f1085f9b446f",
+    "proposal_ids": [
+      "interval_01:H5"
+    ],
+    "events": [
+      {
+        "event_id": "event_000449",
+        "source_pts_sec": 3078.58,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1球24号球员在防守三区长传向前场"
+        }
+      },
+      {
+        "event_id": "event_000450",
+        "source_pts_sec": 3081.88,
+        "event_type": "Ball_possession",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员在防守三区将队友传球控下"
+        }
+      },
+      {
+        "event_id": "event_000453",
+        "source_pts_sec": 3093.71,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员在中场三区将球传出"
+        }
+      },
+      {
+        "event_id": "event_000455",
+        "source_pts_sec": 3099.81,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员在防守三区将球向前直塞"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_01:H5:r1",
+        "source_event_id": "event_000453",
+        "target_event_id": "event_000455",
+        "relation_type": "narrative_association",
+        "claim": "末段连续传球或形成前场压迫与角球机会",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_01:H5",
+        "summary": "比赛末段连续传球与控球推进，可能为角球得分创造前场压力。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "检查连续传球后是否进入禁区或获得角球"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000449",
+          "event_000450",
+          "event_000453",
+          "event_000455"
+        ],
+        "source_pts_start": 3070.58,
+        "source_pts_end": 3107.81,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_81c71bce0d89f1085f9b446f_01",
+        "issue_id": "story_first:81c71bce0d89f1085f9b446f"
+      }
+    ],
+    "narrative_purpose": "interval_01:H5 is the most compact and directly relevant to the story goal of set-piece breakthrough: it covers the final possession sequence immediately before the corner-kick goal (seg:3), with events at 3078-3099s source PTS, close to the goal action at 3130.93s. It offers the strongest concrete evidence question: whether the passing sequence enters the attacking third and creates the corner that leads to the goal. This directly tests the causal bridge between tactical_attempt and relation_3_goal_action without assuming causality."
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000449",
+      "event_000450",
+      "event_000453",
+      "event_000455"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000449",
+        "status": "SUPPORTED",
+        "reason": "Frame f1 shows a player in red (Team 1) executing a long pass from the defensive third towards the opponent's goal, matching the annotation.",
+        "frame_ids": [
+          "f1"
+        ]
+      },
+      {
+        "event_id": "event_000450",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures a Team 1 player controlling the ball in the defensive third immediately after the long pass, consistent with receiving possession.",
+        "frame_ids": [
+          "f3"
+        ]
+      },
+      {
+        "event_id": "event_000453",
+        "status": "SUPPORTED",
+        "reason": "Frame f4 depicts a Team 1 player in the midfield third passing the ball laterally/forward, aligning with the short pass description.",
+        "frame_ids": [
+          "f4"
+        ]
+      },
+      {
+        "event_id": "event_000455",
+        "status": "SUPPORTED",
+        "reason": "Frame f6 shows a Team 1 player near the penalty area boundary making a forward through pass into space, supporting the 'forward through pass' annotation.",
+        "frame_ids": [
+          "f6"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000449",
+          "event_000450",
+          "event_000453",
+          "event_000455"
+        ],
+        "source_pts_start": 3070.58,
+        "source_pts_end": 3107.81,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_81c71bce0d89f1085f9b446f_01",
+        "issue_id": "story_first:81c71bce0d89f1085f9b446f",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "81c71bce0d89f1085f9b446f",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_81c71bce0d89f1085f9b446f_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:81c71bce0d89f1085f9b446f",
+        "story_first_trial_id": "81c71bce0d89f1085f9b446f",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_81c71bce0d89f1085f9b446f_01",
+        "new_segment_id": "seg_story_first_81c71bce0d89f1085f9b446f_01",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3070.58,
+          "end": 3107.81
+        },
+        "event_ids": [
+          "event_000449",
+          "event_000450",
+          "event_000453",
+          "event_000455"
+        ],
+        "narrative_purpose": "interval_01:H5 is the most compact and directly relevant to the story goal of set-piece breakthrough: it covers the final possession sequence immediately before the corner-kick goal (seg:3), with events at 3078-3099s source PTS, close to the goal action at 3130.93s. It offers the strongest concrete evidence question: whether the passing sequence enters the attacking third and creates the corner that leads to the goal. This directly tests the causal bridge between tactical_attempt and relation_3_goal_action without assuming causality.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000449",
+            "status": "SUPPORTED",
+            "reason": "Frame f1 shows a player in red (Team 1) executing a long pass from the defensive third towards the opponent's goal, matching the annotation.",
+            "frame_ids": [
+              "f1"
+            ]
+          },
+          {
+            "event_id": "event_000450",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures a Team 1 player controlling the ball in the defensive third immediately after the long pass, consistent with receiving possession.",
+            "frame_ids": [
+              "f3"
+            ]
+          },
+          {
+            "event_id": "event_000453",
+            "status": "SUPPORTED",
+            "reason": "Frame f4 depicts a Team 1 player in the midfield third passing the ball laterally/forward, aligning with the short pass description.",
+            "frame_ids": [
+              "f4"
+            ]
+          },
+          {
+            "event_id": "event_000455",
+            "status": "SUPPORTED",
+            "reason": "Frame f6 shows a Team 1 player near the penalty area boundary making a forward through pass into space, supporting the 'forward through pass' annotation.",
+            "frame_ids": [
+              "f6"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "interval_01:H5 is the most compact and directly relevant to the story goal of set-piece breakthrough: it covers the final possession sequence immediately before the corner-kick goal (seg:3), with events at 3078-3099s source PTS, close to the goal action at 3130.93s. It offers the strongest concrete evidence question: whether the passing sequence enters the attacking third and creates the corner that leads to the goal. This directly tests the causal bridge between tactical_attempt and relation_3_goal_action without assuming causality.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_81c71bce0d89f1085f9b446f_01"
+          }
+        ]
+      }
+    ]
+  }
+}

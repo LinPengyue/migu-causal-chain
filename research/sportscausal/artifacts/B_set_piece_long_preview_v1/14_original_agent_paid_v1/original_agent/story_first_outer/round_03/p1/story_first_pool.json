@@ -1,0 +1,1206 @@
+{
+  "source_sha256": "0d422f60e2999cc200d52fa145b1e10439cf89541cb6b627c2df117bf9e3bfaa",
+  "initial_edl_sha256": "b646b752ade8d72c6cd9d31df48fa4ffd9d5c12b5a222b430c822a2146517e7a",
+  "intervals": [
+    {
+      "interval_id": "interval_01",
+      "from_segment_id": "seg:2",
+      "to_segment_id": "seg:3",
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "tactical_attempt",
+        "to_segment_id": "seg:3",
+        "to_role": "relation_3_goal_action",
+        "source_interval_sec": [
+          635.19,
+          3130.93
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "status": "GENERATED",
+      "candidate_count": 5
+    },
+    {
+      "interval_id": "interval_02",
+      "from_segment_id": "seg:3",
+      "to_segment_id": "seg:4",
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4",
+        "to_role": "relation_4_goal_action",
+        "source_interval_sec": [
+          3135.968,
+          5655.418
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "status": "GENERATED",
+      "candidate_count": 5
+    },
+    {
+      "interval_id": "interval_03",
+      "from_segment_id": "seg:4",
+      "to_segment_id": "seg:5",
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "scope": {
+        "from_segment_id": "seg:4",
+        "from_role": "relation_4_goal_action",
+        "to_segment_id": "seg:5",
+        "to_role": "attacking_follow_through",
+        "source_interval_sec": [
+          5659.621,
+          5718.88
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "status": "GENERATED",
+      "candidate_count": 2
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "interval_01:H1",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "tactical_attempt",
+        "to_segment_id": "seg:3",
+        "to_role": "relation_3_goal_action",
+        "source_interval_sec": [
+          635.19,
+          3130.93
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "两次角球连续制造射门与扑救，构成定位球施压的重复模式。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "atom_fill_0050_Corner_kick_2240110",
+          "source_pts_sec": 2240.11,
+          "event_type": "Corner_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0051_Shot_2241199",
+          "source_pts_sec": 2241.199,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0052_Save_2242332",
+          "source_pts_sec": 2242.332,
+          "event_type": "Save",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        },
+        {
+          "event_id": "event_000357",
+          "source_pts_sec": 2369.28,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队4号在禁区内将球解围"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "atom_fill_0050_Corner_kick_2240110",
+          "target_event_id": "event_000357",
+          "relation_type": "narrative_association",
+          "claim": "角球攻势与后续解围或属同一施压主题",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若角球后无射门或扑救画面则模式不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:atom_fill_0050_Corner_kick_2240110",
+          "question": "角球是否直接产生射门？",
+          "discriminating_signal": "角球后紧接射门"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H2",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "tactical_attempt",
+        "to_segment_id": "seg:3",
+        "to_role": "relation_3_goal_action",
+        "source_interval_sec": [
+          635.19,
+          3130.93
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "禁区内犯规经VAR确认判罚点球，构成判罚转折链。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000371",
+          "source_pts_sec": 2449.85,
+          "event_type": "Video_Assistant_Referee",
+          "known_replay_or_slowmo": true,
+          "annotation": {
+            "description": "",
+            "notes": "1队24号和2队7号球员在防守三区争抢时倒地"
+          }
+        },
+        {
+          "event_id": "event_000377",
+          "source_pts_sec": 2488.85,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在防守三区将球传中"
+          }
+        },
+        {
+          "event_id": "event_000378",
+          "source_pts_sec": 2490.03,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队12号在禁区将1队17号拽到在地"
+          }
+        },
+        {
+          "event_id": "event_000379",
+          "source_pts_sec": 2492.82,
+          "event_type": "Referees_decision",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队12号犯规裁判判罚"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000377",
+          "target_event_id": "event_000379",
+          "relation_type": "causal_hypothesis",
+          "claim": "传中后犯规或触发裁判判罚决定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若裁判未判点球或VAR未介入则链断"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000378",
+          "question": "犯规是否发生在禁区内？",
+          "discriminating_signal": "裁判指向点球点"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H3",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "tactical_attempt",
+        "to_segment_id": "seg:3",
+        "to_role": "relation_3_goal_action",
+        "source_interval_sec": [
+          635.19,
+          3130.93
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "多次射门被扑救，形成攻守反复的射门-扑救对抗模式。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "atom_fill_0001_Shot_670216",
+          "source_pts_sec": 670.216,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0002_Save_672088",
+          "source_pts_sec": 672.088,
+          "event_type": "Save",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0017_Shot_1008508",
+          "source_pts_sec": 1008.508,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0018_Save_1009211",
+          "source_pts_sec": 1009.211,
+          "event_type": "Save",
+          "known_replay_or_slowmo": false,
+          "annotation": null
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "atom_fill_0001_Shot_670216",
+          "target_event_id": "atom_fill_0018_Save_1009211",
+          "relation_type": "narrative_association",
+          "claim": "早期射门扑救与后期射门扑救或属重复对抗",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若射门后无扑救或射门非同一方则模式弱"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:atom_fill_0017_Shot_1008508",
+          "question": "射门是否被扑出？",
+          "discriminating_signal": "门将扑救动作"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H4",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "tactical_attempt",
+        "to_segment_id": "seg:3",
+        "to_role": "relation_3_goal_action",
+        "source_interval_sec": [
+          635.19,
+          3130.93
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "犯规后出现黄牌，随后又有危险动作，构成纪律升级线索。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000168",
+          "source_pts_sec": 1166.58,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队9号队员在中场三区争抢时犯规1队24号队员倒地"
+          }
+        },
+        {
+          "event_id": "event_000169",
+          "source_pts_sec": 1171.71,
+          "event_type": "Receive_a_card",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队9号队员犯规，裁判向2队9号队员出示黄牌"
+          }
+        },
+        {
+          "event_id": "event_000239",
+          "source_pts_sec": 1566.29,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队29号队员在防守三区犯规2队9号队员倒地"
+          }
+        },
+        {
+          "event_id": "event_000369",
+          "source_pts_sec": 2433.91,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队24号和2队7号在防守三区争抢过程中倒地"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000168",
+          "target_event_id": "event_000369",
+          "relation_type": "narrative_association",
+          "claim": "早期犯规黄牌与后续犯规或属纪律累积主题",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若后续犯规无牌或非同一队则升级不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000169",
+          "question": "犯规后是否出示黄牌？",
+          "discriminating_signal": "裁判举黄牌"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H5",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "tactical_attempt",
+        "to_segment_id": "seg:3",
+        "to_role": "relation_3_goal_action",
+        "source_interval_sec": [
+          635.19,
+          3130.93
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "多次传中被解围，形成边路传中与防守解围的循环模式。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000097",
+          "source_pts_sec": 850.66,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队5号队员边路将球传向中路"
+          }
+        },
+        {
+          "event_id": "event_000098",
+          "source_pts_sec": 852.09,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队29号在禁区将球解围出边界"
+          }
+        },
+        {
+          "event_id": "event_000259",
+          "source_pts_sec": 1712.59,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队21号球员在禁区将球传中"
+          }
+        },
+        {
+          "event_id": "event_000260",
+          "source_pts_sec": 1713.28,
+          "event_type": "Save",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队13号守门员在禁区将球扑住"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000097",
+          "target_event_id": "event_000259",
+          "relation_type": "narrative_association",
+          "claim": "早期传中解围与后期传中扑救或属同一进攻模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若传中后无解围或扑救则循环不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000259",
+          "question": "传中是否造成威胁？",
+          "discriminating_signal": "传中后出现扑救"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H1",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4",
+        "to_role": "relation_4_goal_action",
+        "source_interval_sec": [
+          3135.968,
+          5655.418
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "2:1进球后直播画面出现连续突破、关键传球与射门，或构成一次未果的进攻回应。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000456",
+          "source_pts_sec": 3199.66,
+          "event_type": "Dribble_past",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在中场三区带球过人"
+          }
+        },
+        {
+          "event_id": "event_000457",
+          "source_pts_sec": 3202.87,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在防守三区将球直塞到禁区"
+          }
+        },
+        {
+          "event_id": "event_000458",
+          "source_pts_sec": 3208.75,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在禁区起脚射门射偏球飞出边界"
+          }
+        },
+        {
+          "event_id": "event_000459",
+          "source_pts_sec": 3236.09,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在防守三区发界外球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000456",
+          "target_event_id": "event_000458",
+          "relation_type": "narrative_association",
+          "claim": "突破后经关键传球形成射门，关联未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示射门与突破非同一进攻序列则推翻"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000457",
+          "question": "关键传球是否直接导向随后的射门？",
+          "discriminating_signal": "传球与射门同一进攻波"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H2",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4",
+        "to_role": "relation_4_goal_action",
+        "source_interval_sec": [
+          3135.968,
+          5655.418
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "多次空中对抗与解围交替出现，可能反映双方在禁区前沿的反复争夺。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000467",
+          "source_pts_sec": 3342.47,
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在防守三区争顶成功"
+          }
+        },
+        {
+          "event_id": "event_000468",
+          "source_pts_sec": 3345.9,
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在防守三区争顶成功"
+          }
+        },
+        {
+          "event_id": "event_000469",
+          "source_pts_sec": 3349.24,
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在防守三区争顶成功"
+          }
+        },
+        {
+          "event_id": "event_000470",
+          "source_pts_sec": 3351.47,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在防守三区将球解围踢向前场"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000467",
+          "target_event_id": "event_000470",
+          "relation_type": "narrative_association",
+          "claim": "连续空中对抗后以解围收尾，关联未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示这些对抗分属不同回合则推翻"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000468",
+          "question": "空中对抗是否连续发生在同一区域？",
+          "discriminating_signal": "同一区域连续争顶"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H3",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4",
+        "to_role": "relation_4_goal_action",
+        "source_interval_sec": [
+          3135.968,
+          5655.418
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "下半场多次犯规、黄牌与任意球交替，可能显示比赛对抗强度上升。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000538",
+          "source_pts_sec": 5254.38,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在防守三区犯规2队9号球员倒地"
+          }
+        },
+        {
+          "event_id": "event_000539",
+          "source_pts_sec": 5257.34,
+          "event_type": "Receive_a_card",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在防守三区犯规2队9号球员倒地，裁判向1队24号球员出示黄牌"
+          }
+        },
+        {
+          "event_id": "event_000542",
+          "source_pts_sec": 5385.78,
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队22号球员在防守三区开出直接任意球"
+          }
+        },
+        {
+          "event_id": "event_000549",
+          "source_pts_sec": 5464.99,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队7号犯规1队24号倒地"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000538",
+          "target_event_id": "event_000542",
+          "relation_type": "narrative_association",
+          "claim": "犯规与黄牌后出现任意球，关联未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示任意球与前述犯规无关则推翻"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000542",
+          "question": "任意球是否由前述犯规直接产生？",
+          "discriminating_signal": "犯规地点与任意球一致"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H4",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4",
+        "to_role": "relation_4_goal_action",
+        "source_interval_sec": [
+          3135.968,
+          5655.418
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "连续换人后出现多次抢断与拦截，可能反映换人后防守节奏变化。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000534",
+          "source_pts_sec": 5196.1,
+          "event_type": "Substitution",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队12号球员换下3号球员换上"
+          }
+        },
+        {
+          "event_id": "event_000535",
+          "source_pts_sec": 5199.41,
+          "event_type": "Substitution",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队14号球员换下22号球员换上"
+          }
+        },
+        {
+          "event_id": "event_000537",
+          "source_pts_sec": 5241.93,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在中场三区将球抢断"
+          }
+        },
+        {
+          "event_id": "event_000548",
+          "source_pts_sec": 5456.32,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在防守三区将球截获"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000534",
+          "target_event_id": "event_000537",
+          "relation_type": "narrative_association",
+          "claim": "换人后紧接抢断，关联未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示抢断与换人无时间关联则推翻"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000537",
+          "question": "抢断是否发生在换人后同一阶段？",
+          "discriminating_signal": "换人后短时间出现抢断"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H5",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "relation_3_goal_action",
+        "to_segment_id": "seg:4",
+        "to_role": "relation_4_goal_action",
+        "source_interval_sec": [
+          3135.968,
+          5655.418
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "2:2前多次任意球与争顶、解围交替，或构成定位球施压的叙事铺垫。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000551",
+          "source_pts_sec": 5495.01,
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在中场三区开出任意球"
+          }
+        },
+        {
+          "event_id": "event_000555",
+          "source_pts_sec": 5585.63,
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员在中场三区开出任意球"
+          }
+        },
+        {
+          "event_id": "event_000556",
+          "source_pts_sec": 5587.9,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在中场三区将球截获"
+          }
+        },
+        {
+          "event_id": "event_000559",
+          "source_pts_sec": 5607.36,
+          "event_type": "Ball_possession",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在防守三区控球前进"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000555",
+          "target_event_id": "event_000559",
+          "relation_type": "narrative_association",
+          "claim": "任意球后经拦截到控球，关联未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示任意球未形成后续进攻则推翻"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000556",
+          "question": "任意球后是否立即出现防守拦截？",
+          "discriminating_signal": "任意球后紧接拦截"
+        }
+      ],
+      "replay_window_edits": [
+        {
+          "event_ids": [
+            "event_000551"
+          ],
+          "removed_event_ids": [],
+          "original_source_window_sec": [
+            5487.01,
+            5503.01
+          ],
+          "removed_source_windows_sec": [
+            [
+              5482.81,
+              5492.84
+            ]
+          ],
+          "retained_source_windows_sec": [
+            [
+              5492.84,
+              5503.01
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_03:H1",
+      "scope": {
+        "from_segment_id": "seg:4",
+        "from_role": "relation_4_goal_action",
+        "to_segment_id": "seg:5",
+        "to_role": "attacking_follow_through",
+        "source_interval_sec": [
+          5659.621,
+          5718.88
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "回放中连续角球与射门后，直播端出现一次拦截，可能标志攻势被终结。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "atom_fill_0117_Corner_kick_5679390",
+          "source_pts_sec": 5679.39,
+          "event_type": "Corner_kick",
+          "known_replay_or_slowmo": true,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0122_Shot_5692727",
+          "source_pts_sec": 5692.727,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": true,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0126_Ball_possession_5702991",
+          "source_pts_sec": 5702.991,
+          "event_type": "Ball_possession",
+          "known_replay_or_slowmo": true,
+          "annotation": null
+        },
+        {
+          "event_id": "event_000560",
+          "source_pts_sec": 5712.01,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在禁区将球截获"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "atom_fill_0126_Ball_possession_5702991",
+          "target_event_id": "event_000560",
+          "relation_type": "state_transition",
+          "claim": "控球后紧接拦截，或为攻势终止节点",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若5712秒前无任何进攻组织画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000560",
+          "question": "拦截前是否有连续进攻组织？",
+          "discriminating_signal": "拦截前传球或带球次数"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_03:H3",
+      "scope": {
+        "from_segment_id": "seg:4",
+        "from_role": "relation_4_goal_action",
+        "to_segment_id": "seg:5",
+        "to_role": "attacking_follow_through",
+        "source_interval_sec": [
+          5659.621,
+          5718.88
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "回放进球密集段之后，直播端拦截可能反映比赛节奏由攻转守。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "atom_fill_0119_Goal_5682006",
+          "source_pts_sec": 5682.006,
+          "event_type": "Goal",
+          "known_replay_or_slowmo": true,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0123_Goal_5693948",
+          "source_pts_sec": 5693.948,
+          "event_type": "Goal",
+          "known_replay_or_slowmo": true,
+          "annotation": null
+        },
+        {
+          "event_id": "atom_fill_0124_Pass_5699043",
+          "source_pts_sec": 5699.043,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": true,
+          "annotation": null
+        },
+        {
+          "event_id": "event_000560",
+          "source_pts_sec": 5712.01,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队球员在禁区将球截获"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "atom_fill_0123_Goal_5693948",
+          "target_event_id": "event_000560",
+          "relation_type": "state_transition",
+          "claim": "进球回放后直播拦截，或为节奏转换",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若拦截前无任何传球序列则转换假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000560",
+          "question": "拦截是否发生在传球序列之后？",
+          "discriminating_signal": "拦截前是否有连续传球"
+        }
+      ]
+    }
+  ],
+  "replay_base_proposals_sha256": "2e2030175d29632d02cebcd2be6e67946cc78db9122336ec51a737628abdec74",
+  "replay_revision_history": [
+    {
+      "trial": {
+        "trial_id": "3ac1dee29d374eec6de0ec78",
+        "proposal_ids": [
+          "interval_02:H5"
+        ],
+        "events": [
+          {
+            "event_id": "event_000551",
+            "source_pts_sec": 5495.01,
+            "event_type": "Free_kick",
+            "known_replay_or_slowmo": false,
+            "annotation": {
+              "description": "",
+              "notes": "1队球员在中场三区开出任意球"
+            }
+          },
+          {
+            "event_id": "event_000555",
+            "source_pts_sec": 5585.63,
+            "event_type": "Free_kick",
+            "known_replay_or_slowmo": false,
+            "annotation": {
+              "description": "",
+              "notes": "1队球员在中场三区开出任意球"
+            }
+          },
+          {
+            "event_id": "event_000556",
+            "source_pts_sec": 5587.9,
+            "event_type": "Defensive_action",
+            "known_replay_or_slowmo": false,
+            "annotation": {
+              "description": "",
+              "notes": "2队球员在中场三区将球截获"
+            }
+          },
+          {
+            "event_id": "event_000559",
+            "source_pts_sec": 5607.36,
+            "event_type": "Ball_possession",
+            "known_replay_or_slowmo": false,
+            "annotation": {
+              "description": "",
+              "notes": "2队球员在防守三区控球前进"
+            }
+          }
+        ],
+        "relations": [],
+        "story_context": [
+          {
+            "proposal_id": "interval_02:H5",
+            "summary": "2:2前多次任意球与争顶、解围交替，或构成定位球施压的叙事铺垫。",
+            "expected_story_contribution": "",
+            "falsification_conditions": [
+              "若视频显示任意球未形成后续进攻则推翻"
+            ]
+          }
+        ],
+        "windows": [
+          {
+            "event_ids": [
+              "event_000551"
+            ],
+            "source_pts_start": 5487.01,
+            "source_pts_end": 5503.01,
+            "insert_after_segment_id": "seg:3",
+            "before_segment_id": "seg:4",
+            "candidate_id": "story_first_3ac1dee29d374eec6de0ec78_01",
+            "issue_id": "story_first:3ac1dee29d374eec6de0ec78"
+          },
+          {
+            "event_ids": [
+              "event_000555",
+              "event_000556"
+            ],
+            "source_pts_start": 5577.63,
+            "source_pts_end": 5595.9,
+            "insert_after_segment_id": "seg:3",
+            "before_segment_id": "seg:4",
+            "candidate_id": "story_first_3ac1dee29d374eec6de0ec78_02",
+            "issue_id": "story_first:3ac1dee29d374eec6de0ec78"
+          },
+          {
+            "event_ids": [
+              "event_000559"
+            ],
+            "source_pts_start": 5599.36,
+            "source_pts_end": 5615.36,
+            "insert_after_segment_id": "seg:3",
+            "before_segment_id": "seg:4",
+            "candidate_id": "story_first_3ac1dee29d374eec6de0ec78_03",
+            "issue_id": "story_first:3ac1dee29d374eec6de0ec78"
+          }
+        ],
+        "narrative_purpose": "The accepted cut already preserves the tactical_attempt anchor, the 2:1 corner-kick goal, the 2:2 corner-kick goal, and the attacking_follow_through. The template's narrative goal is to develop a shared tactical motif across distinct score transitions, specifically set-piece execution and breakthrough. Among the fresh P1 candidates, interval_02:H5 is the strongest addition because it directly reinforces the set-piece motif between the 2:1 goal and the 2:2 goal. It contains two free kicks at 5495.01s and 5585.63s, followed by a defensive interception at 5587.9s and ball possession at 5607.36s, "
+      },
+      "review": {
+        "status": "NEEDS_REVISION",
+        "feedback": [
+          {
+            "window_id": "story_first_3ac1dee29d374eec6de0ec78_01",
+            "event_ids": [
+              "event_000551"
+            ],
+            "status": "REPLAY_CONFIRMED",
+            "reason": "window_overlaps_replay_or_slowmo_annotation",
+            "replay_event_ids": [
+              "event_000550"
+            ]
+          }
+        ],
+        "advisory": [],
+        "annotation_supported_event_ids": [],
+        "event_observations": [],
+        "candidates": [
+          {
+            "event_ids": [
+              "event_000555",
+              "event_000556"
+            ],
+            "source_pts_start": 5577.63,
+            "source_pts_end": 5595.9,
+            "insert_after_segment_id": "seg:3",
+            "before_segment_id": "seg:4",
+            "candidate_id": "story_first_3ac1dee29d374eec6de0ec78_02",
+            "issue_id": "story_first:3ac1dee29d374eec6de0ec78",
+            "evidence_tier": "EVENT_PTS_CANDIDATE",
+            "first_live_status": "NOT_VERIFIED",
+            "first_live_available": false,
+            "executable_safe_revision": false,
+            "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+            "story_first_trial_id": "3ac1dee29d374eec6de0ec78",
+            "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+            "preview_only": true
+          },
+          {
+            "event_ids": [
+              "event_000559"
+            ],
+            "source_pts_start": 5599.36,
+            "source_pts_end": 5615.36,
+            "insert_after_segment_id": "seg:3",
+            "before_segment_id": "seg:4",
+            "candidate_id": "story_first_3ac1dee29d374eec6de0ec78_03",
+            "issue_id": "story_first:3ac1dee29d374eec6de0ec78",
+            "evidence_tier": "EVENT_PTS_CANDIDATE",
+            "first_live_status": "NOT_VERIFIED",
+            "first_live_available": false,
+            "executable_safe_revision": false,
+            "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+            "story_first_trial_id": "3ac1dee29d374eec6de0ec78",
+            "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+            "preview_only": true
+          }
+        ],
+        "intents": []
+      },
+      "changes": [
+        {
+          "proposal_id": "interval_02:H5",
+          "status": "REPLACED",
+          "removed_event_ids": [],
+          "window_edits": [
+            {
+              "event_ids": [
+                "event_000551"
+              ],
+              "removed_event_ids": [],
+              "original_source_window_sec": [
+                5487.01,
+                5503.01
+              ],
+              "removed_source_windows_sec": [
+                [
+                  5482.81,
+                  5492.84
+                ]
+              ],
+              "retained_source_windows_sec": [
+                [
+                  5492.84,
+                  5503.01
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

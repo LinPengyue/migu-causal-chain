@@ -1,0 +1,241 @@
+{
+  "schema": "sportscausal_original_agent_paid_runtime_profile_v1",
+  "story_id": "set_piece_breakthrough:long:1",
+  "created_at": "2026-11-29T12:41:41.114292+00:00",
+  "claim_boundary": "original Story Agent research preview; ACCEPTED_PREVIEW is not quality IMPROVED; formal verifier did not authorize release",
+  "inputs": {
+    "pack": "09_adapter",
+    "prepared_dir": "12_standard_v0_render_only",
+    "standard_v0_sha256": "97ef21cc3cbb3d48f2fc3aeb3495b62a984146e280f65c4b6c61f3860509688a",
+    "reused_prepared_seed": true,
+    "fresh_v3r": false,
+    "v3r_not_rerun": true,
+    "virtual_observation_audit_not_called": true
+  },
+  "command": {
+    "entry": "research/sportscausal/run_r3_original_agent.py",
+    "flags": [
+      "--prepared-dir 12_standard_v0_render_only",
+      "--enable-real-api",
+      "--approve-budget",
+      "--main-rounds 3",
+      "--outer-rounds 3",
+      "--max-calls 24",
+      "--max-cost-usd 0.10"
+    ],
+    "env_required_for_original_story_first": [
+      "STORY_API_ENABLE=1",
+      "STORY_FIRST_LLM_MODEL=DeepSeek-V4.1-Flash"
+    ]
+  },
+  "wall_clock": {
+    "usr_bin_time_elapsed_sec": 884.2,
+    "report_elapsed_sec": 872.337,
+    "audit_elapsed_sec": 872.082,
+    "prepared_seed_reuse_render_manifest_elapsed_sec": 0.102,
+    "note": "usr_bin_time includes source sha256 + overlay staging; report/audit elapsed is runner+run_story_e2e; prepared seed elapsed is reuse/alignment not V0 re-encode"
+  },
+  "historical_not_this_run": {
+    "v3r_evidence_r2a_wall_sec": "NOT_MEASURED",
+    "standard_v0_render_manifest_sec": 66.947,
+    "note": "standard V0 66.947s is historical 12_standard_v0_render_only; not added into this Agent wall. Cache/prepared-dir read is not V3-R inference time."
+  },
+  "stage_timings": {
+    "story_first_candidate_generation_wall_sec": "NOT_MEASURED",
+    "causal4_scoring_wall_sec": "NOT_MEASURED",
+    "planner_wall_sec": "NOT_MEASURED",
+    "frame_extract_and_visual_observe_wall_sec": "NOT_MEASURED",
+    "p2_verify_wall_sec": "NOT_MEASURED",
+    "p3_reflect_wall_sec": "NOT_MEASURED",
+    "final_verifier_wall_sec": "NOT_MEASURED",
+    "trial_render_wall_sec_by_version": {
+      "v0_this_run_reencode_sec": "NOT_RENDERED_REUSED_PREPARED",
+      "v1_candidate_render_sec": "NOT_MEASURED",
+      "v2_outer_trial_render_sec": "NOT_MEASURED",
+      "v3_outer_trial_render_sec": "NOT_MEASURED"
+    },
+    "reason": "original logs expose http_attempts/tokens/cost and round decisions, not independent per-stage wall clocks"
+  },
+  "api": {
+    "http_calls": 22,
+    "est_cost_usd": 0.082444,
+    "cost_is_estimate_not_invoice": true,
+    "max_calls": 24,
+    "max_cost_usd": 0.1,
+    "main_round_api_usage_after_p3_by_role": {
+      "revision_planner": {
+        "http_attempts": 1,
+        "tokens": 12426,
+        "est_cost_usd": 0.002052,
+        "output_budget_exceeded": false
+      },
+      "story_first_generator": {
+        "http_attempts": 3,
+        "tokens": 93590,
+        "est_cost_usd": 0.015483,
+        "output_budget_exceeded": true
+      },
+      "story_first_p3_caption": {
+        "http_attempts": 1,
+        "tokens": 18269,
+        "est_cost_usd": 0.002927,
+        "output_budget_exceeded": false
+      },
+      "story_first_p3_planner": {
+        "http_attempts": 1,
+        "tokens": 10032,
+        "est_cost_usd": 0.001716,
+        "output_budget_exceeded": false
+      },
+      "vision": {
+        "http_attempts": 1,
+        "tokens": 14788,
+        "est_cost_usd": 0.002373,
+        "output_budget_exceeded": false
+      }
+    },
+    "outer_http_calls_added_by_continuation": 15,
+    "outer_api_usage_http_attempts": 22,
+    "outer_api_est_cost_usd_real": 0.082444,
+    "final_api_usage_by_role": {
+      "revision_planner": {
+        "http_attempts": 1,
+        "tokens": 12426,
+        "est_cost_usd": 0.002052,
+        "output_budget_exceeded": false
+      },
+      "story_first_generator": {
+        "http_attempts": 9,
+        "tokens": 283745,
+        "est_cost_usd": 0.046769,
+        "output_budget_exceeded": true
+      },
+      "story_first_p35_planner": {
+        "http_attempts": 3,
+        "tokens": 32132,
+        "est_cost_usd": 0.005361,
+        "output_budget_exceeded": false
+      },
+      "story_first_p3_caption": {
+        "http_attempts": 3,
+        "tokens": 82682,
+        "est_cost_usd": 0.013449,
+        "output_budget_exceeded": false
+      },
+      "story_first_p3_planner": {
+        "http_attempts": 3,
+        "tokens": 33495,
+        "est_cost_usd": 0.005743,
+        "output_budget_exceeded": false
+      },
+      "vision": {
+        "http_attempts": 3,
+        "tokens": 57421,
+        "est_cost_usd": 0.009069,
+        "output_budget_exceeded": false
+      }
+    },
+    "final_tokens_sum": 501901,
+    "note_main_vs_final": "main_round_api_usage_after_p3_by_role is mid-run after main P3; final_api_usage_by_role is end-of-run including outer continuation"
+  },
+  "rounds": {
+    "main_rounds_executed": 1,
+    "main_round_1": {
+      "decision": "REVISE",
+      "accepted": false,
+      "retain_baseline": true,
+      "edl_changed": true,
+      "candidate_rendered": true,
+      "candidate_accepted": false,
+      "verified": false,
+      "improved": false,
+      "p3_stop_reason": "PLANNER_KEEP",
+      "elapsed_sec": "NOT_MEASURED"
+    },
+    "main_rounds_2_and_3": "NOT_EXECUTED",
+    "outer": {
+      "requested": 3,
+      "attempted": 3,
+      "accepted_preview_changes": 3,
+      "round_history": [
+        {
+          "round": 1,
+          "status": "ACCEPTED_PREVIEW",
+          "p3_stop_reason": "PLANNER_KEEP"
+        },
+        {
+          "round": 2,
+          "status": "ACCEPTED_PREVIEW",
+          "p3_stop_reason": "PLANNER_KEEP"
+        },
+        {
+          "round": 3,
+          "status": "ACCEPTED_PREVIEW",
+          "p3_stop_reason": "PLANNER_KEEP"
+        }
+      ]
+    },
+    "stop_reason_summary": {
+      "main_p3": "PLANNER_KEEP",
+      "phase8_transition_stop_reason": "PLANNER_KEEP",
+      "formal_delivery_version": "v0",
+      "release_authorized": false
+    }
+  },
+  "versions": [
+    {
+      "outer_rounds": 0,
+      "native_status": "V3_R",
+      "accepted_changes": 0,
+      "duration_sec": 39.614,
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/01_initial_story/story_clean.mp4",
+      "mp4_sha256": "97ef21cc3cbb3d48f2fc3aeb3495b62a984146e280f65c4b6c61f3860509688a",
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/story_first_outer/v0_edl.json",
+      "quality_claim": "baseline_unverified_v0"
+    },
+    {
+      "outer_rounds": 1,
+      "native_status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 1,
+      "duration_sec": 76.882,
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "mp4_sha256": "637c984c372700b7de8357abd1f698f69586d19cd0fa2f06caa254403f167733",
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/story_first_outer/v1_edl.json",
+      "quality_claim": "not_evaluated"
+    },
+    {
+      "outer_rounds": 2,
+      "native_status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 2,
+      "duration_sec": 111.178,
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "mp4_sha256": "9c9f3f8246af555419d1ae6b908074352b4907fc83e8e73752cb17bc097e9b80",
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/story_first_outer/v2_edl.json",
+      "quality_claim": "not_evaluated"
+    },
+    {
+      "outer_rounds": 3,
+      "native_status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 3,
+      "duration_sec": 155.714,
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+      "mp4_sha256": "494fe3d3e2791a3970e4450de1e6e59bbdd8a90ed86afe3ada62154151d6eeb5",
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/story_first_outer/v3_edl.json",
+      "quality_claim": "not_evaluated"
+    }
+  ],
+  "http_calls": 22,
+  "first_live_verified": false,
+  "quality_verified": false,
+  "release_authorized": false,
+  "accepted_preview_is_not_quality_improved": true,
+  "formal_delivery": {
+    "delivery_version_id": "v0",
+    "story_final_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/14_original_agent_paid_v1/original_agent/99_final/story_final.mp4",
+    "story_final_sha256": "97ef21cc3cbb3d48f2fc3aeb3495b62a984146e280f65c4b6c61f3860509688a",
+    "matches_standard_v0": true,
+    "release_authorized": false,
+    "delivery_status": "HUMAN_REVIEW_REQUIRED",
+    "v1_v2_v3_are_accepted_preview_only": true
+  }
+}

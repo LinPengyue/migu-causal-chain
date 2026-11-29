@@ -1,0 +1,88 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若5712秒前无任何进攻组织画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "replay_goal_sequence_then_live_interception",
+      "narrative_summary": "回放中连续角球与射门后，直播端出现一次拦截，可能标志攻势被终结。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "拦截前传球或带球次数",
+          "question": "拦截前是否有连续进攻组织？",
+          "target_id": "event:event_000560"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球后紧接拦截，或为攻势终止节点",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "atom_fill_0126_Ball_possession_5702991",
+          "target_event_id": "event_000560"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0117_Corner_kick_5679390",
+        "atom_fill_0122_Shot_5692727",
+        "atom_fill_0126_Ball_possession_5702991",
+        "event_000560"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若拦截前无任何传球序列则转换假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "live_interception_after_replay_goal_burst",
+      "narrative_summary": "回放进球密集段之后，直播端拦截可能反映比赛节奏由攻转守。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "拦截前是否有连续传球",
+          "question": "拦截是否发生在传球序列之后？",
+          "target_id": "event:event_000560"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "进球回放后直播拦截，或为节奏转换",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "atom_fill_0123_Goal_5693948",
+          "target_event_id": "event_000560"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0119_Goal_5682006",
+        "atom_fill_0123_Goal_5693948",
+        "atom_fill_0124_Pass_5699043",
+        "event_000560"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 1,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
