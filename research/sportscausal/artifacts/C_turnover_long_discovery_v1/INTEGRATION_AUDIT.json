@@ -1,0 +1,396 @@
+{
+  "schema": "sportscausal_c_turnover_long_discovery_audit_v1",
+  "git_head": "eb77c7997dafd7864130db6610ff76c736cb2144",
+  "http_calls": 0,
+  "api_cost_usd": 0.0,
+  "fanedit_used": false,
+  "edl_generated": false,
+  "video_render": false,
+  "algo_modified": false,
+  "pytest_failed": true,
+  "pytest_summary": "2 failed, 53 passed (fixture local R2bc returned 0 turnover candidates under current patterns; algorithm not modified)",
+  "c_candidate_id": "turnover_to_goal:1:expanded",
+  "core_event_ids": [
+    "atom_fill_0094_Defensive_action_5683594",
+    "atom_fill_0095_Assist_5686329",
+    "atom_fill_0096_Goal_5690415"
+  ],
+  "subjects": [
+    "team_2"
+  ],
+  "score_phase_bounds": {
+    "before_start_sec": 2082.78,
+    "after_end_sec": 7764.074,
+    "previous_boundary": "bound_goal",
+    "next_boundary": "source_end"
+  },
+  "n_context": 90,
+  "kind_counts": {
+    "observed_recovery": 40,
+    "attacking_delivery": 16,
+    "attacking_attempt": 3,
+    "observed_defensive_response": 19,
+    "observed_possession": 8,
+    "goalkeeper_rescue": 1,
+    "same_core_support_chain_only": 5
+  },
+  "checks": [
+    {
+      "check": "C.discovery_reproducible",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.http_0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.evidence_unmodified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.graph_unmodified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.local_unmodified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.n_candidates_1",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "C.core_path_0094_0095_0096",
+      "pass": true,
+      "detail": [
+        "atom_fill_0094_Defensive_action_5683594",
+        "atom_fill_0095_Assist_5686329",
+        "atom_fill_0096_Goal_5690415"
+      ]
+    },
+    {
+      "check": "C.hypothesis_preserved",
+      "pass": true,
+      "detail": {
+        "subjects": [
+          "team_2"
+        ],
+        "core_actor": "team_2",
+        "local_hyp": {
+          "status": "CONDITIONAL_UNVERIFIED",
+          "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+          "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+          "event_id": "atom_fill_0094_Defensive_action_5683594",
+          "actor_hypothesis": "team_2",
+          "goal_event_id": "atom_fill_0096_Goal_5690415",
+          "support_chain_ids": [
+            "pred_0057"
+          ],
+          "execution_verified": false,
+          "causal_verified": false,
+          "first_live_verified": false,
+          "action_type_hypothesis": "ball_recovery",
+          "action_type_verified": false
+        },
+        "core_hyp": null
+      }
+    },
+    {
+      "check": "C.bounds_present",
+      "pass": true,
+      "detail": {
+        "before_start_sec": 2082.78,
+        "after_end_sec": 7764.074,
+        "previous_boundary": "bound_goal",
+        "next_boundary": "source_end"
+      }
+    },
+    {
+      "check": "C.not_selected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.status_unverified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.no_causal_claims_in_pool",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.pool_all_unselected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "C.issue_rows_empty_or_documented",
+      "pass": true,
+      "detail": {
+        "n_issues": 0,
+        "issues": []
+      }
+    },
+    {
+      "check": "cross.A.expanded_count_matches_local",
+      "pass": true,
+      "detail": {
+        "label": "A",
+        "local_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_recovery_v1/cross_match/A_turnover_to_goal_new.json",
+        "n_local": 1,
+        "status": "OK",
+        "n_expanded": 1,
+        "http_calls": 0,
+        "candidate_ids": [
+          "turnover_to_goal:1:expanded"
+        ],
+        "all_unselected": true,
+        "pool_sizes": [
+          50
+        ],
+        "bounds": [
+          {
+            "before_start_sec": 6451.644,
+            "after_end_sec": 8149.48,
+            "previous_boundary": "bound_goal",
+            "next_boundary": "source_end"
+          }
+        ],
+        "core_paths": [
+          [
+            "event_000668",
+            "event_000669",
+            "atom_fill_0100_Pass_6829010",
+            "atom_fill_0101_Win_an_aerial_duel_6831837",
+            "atom_fill_0102_Assist_6836608",
+            "atom_fill_0103_Shot_6841456",
+            "atom_fill_0104_Goal_6843088"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "cross.A.all_unselected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cross.A.http_0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cross.B.expanded_count_matches_local",
+      "pass": true,
+      "detail": {
+        "label": "B",
+        "local_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_recovery_v1/cross_match/B_turnover_to_goal_new.json",
+        "n_local": 1,
+        "status": "OK",
+        "n_expanded": 1,
+        "http_calls": 0,
+        "candidate_ids": [
+          "turnover_to_goal:1:expanded"
+        ],
+        "all_unselected": true,
+        "pool_sizes": [
+          224
+        ],
+        "bounds": [
+          {
+            "before_start_sec": 0,
+            "after_end_sec": null,
+            "previous_boundary": "source_start",
+            "next_boundary": "unresolved"
+          }
+        ],
+        "core_paths": [
+          [
+            "atom_fill_0034_Defensive_action_1970563",
+            "atom_fill_0035_Assist_1973489",
+            "atom_fill_0036_Shot_1977587",
+            "atom_fill_0037_Goal_1979427"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "cross.B.all_unselected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cross.B.http_0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cross.FRA.expanded_count_matches_local",
+      "pass": true,
+      "detail": {
+        "label": "FRA",
+        "local_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_recovery_v1/cross_match/FRA_turnover_to_goal_new.json",
+        "n_local": 1,
+        "status": "OK",
+        "n_expanded": 1,
+        "http_calls": 0,
+        "candidate_ids": [
+          "turnover_to_goal:1:expanded"
+        ],
+        "all_unselected": true,
+        "pool_sizes": [
+          108
+        ],
+        "bounds": [
+          {
+            "before_start_sec": 2412.091,
+            "after_end_sec": 5434.743,
+            "previous_boundary": "bound_goal",
+            "next_boundary": "bound_goal"
+          }
+        ],
+        "core_paths": [
+          [
+            "atom_fill_0032_Defensive_action_2722043",
+            "atom_fill_0033_Assist_2723661",
+            "atom_fill_0034_Pass_2724317",
+            "atom_fill_0035_Shot_2725100",
+            "atom_fill_0036_Goal_2726188"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "cross.FRA.all_unselected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cross.FRA.http_0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "report_typo_fixed",
+      "pass": true,
+      "detail": {
+        "changed": true
+      }
+    }
+  ],
+  "n_pass": 24,
+  "n_fail": 0,
+  "errors": [],
+  "cross": {
+    "A": {
+      "label": "A",
+      "local_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_recovery_v1/cross_match/A_turnover_to_goal_new.json",
+      "n_local": 1,
+      "status": "OK",
+      "n_expanded": 1,
+      "http_calls": 0,
+      "candidate_ids": [
+        "turnover_to_goal:1:expanded"
+      ],
+      "all_unselected": true,
+      "pool_sizes": [
+        50
+      ],
+      "bounds": [
+        {
+          "before_start_sec": 6451.644,
+          "after_end_sec": 8149.48,
+          "previous_boundary": "bound_goal",
+          "next_boundary": "source_end"
+        }
+      ],
+      "core_paths": [
+        [
+          "event_000668",
+          "event_000669",
+          "atom_fill_0100_Pass_6829010",
+          "atom_fill_0101_Win_an_aerial_duel_6831837",
+          "atom_fill_0102_Assist_6836608",
+          "atom_fill_0103_Shot_6841456",
+          "atom_fill_0104_Goal_6843088"
+        ]
+      ]
+    },
+    "B": {
+      "label": "B",
+      "local_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_recovery_v1/cross_match/B_turnover_to_goal_new.json",
+      "n_local": 1,
+      "status": "OK",
+      "n_expanded": 1,
+      "http_calls": 0,
+      "candidate_ids": [
+        "turnover_to_goal:1:expanded"
+      ],
+      "all_unselected": true,
+      "pool_sizes": [
+        224
+      ],
+      "bounds": [
+        {
+          "before_start_sec": 0,
+          "after_end_sec": null,
+          "previous_boundary": "source_start",
+          "next_boundary": "unresolved"
+        }
+      ],
+      "core_paths": [
+        [
+          "atom_fill_0034_Defensive_action_1970563",
+          "atom_fill_0035_Assist_1973489",
+          "atom_fill_0036_Shot_1977587",
+          "atom_fill_0037_Goal_1979427"
+        ]
+      ]
+    },
+    "FRA": {
+      "label": "FRA",
+      "local_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_recovery_v1/cross_match/FRA_turnover_to_goal_new.json",
+      "n_local": 1,
+      "status": "OK",
+      "n_expanded": 1,
+      "http_calls": 0,
+      "candidate_ids": [
+        "turnover_to_goal:1:expanded"
+      ],
+      "all_unselected": true,
+      "pool_sizes": [
+        108
+      ],
+      "bounds": [
+        {
+          "before_start_sec": 2412.091,
+          "after_end_sec": 5434.743,
+          "previous_boundary": "bound_goal",
+          "next_boundary": "bound_goal"
+        }
+      ],
+      "core_paths": [
+        [
+          "atom_fill_0032_Defensive_action_2722043",
+          "atom_fill_0033_Assist_2723661",
+          "atom_fill_0034_Pass_2724317",
+          "atom_fill_0035_Shot_2725100",
+          "atom_fill_0036_Goal_2726188"
+        ]
+      ]
+    }
+  },
+  "stage_times": {
+    "c_discover_sec": 0.030047,
+    "cross_sec": 0.106696,
+    "wall_sec": 0.143699
+  }
+}

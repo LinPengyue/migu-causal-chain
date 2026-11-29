@@ -1,0 +1,1850 @@
+{
+  "schema": "sportscausal_single_core_discovery_v1",
+  "video_id": "10月12日 2025世预赛亚洲区 阿联酋VS阿曼 国语",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "template": {
+    "template_id": "turnover_to_goal",
+    "category": "关键转折故事链",
+    "subtype": "攻守转换与关键破门",
+    "narrative_goal": [
+      "球权夺回到比分结果的关系路径候选"
+    ],
+    "pattern": {
+      "operator": "relation_path",
+      "start_predicate": "turnover_recovery",
+      "end_predicate": "scoring_outcome",
+      "max_span_sec": 45,
+      "max_edge_gap_sec": 15
+    }
+  },
+  "local_core_count": 1,
+  "candidates": [
+    {
+      "candidate_id": "turnover_to_goal:1:expanded",
+      "status": "SINGLE_CORE_NARRATIVE_HYPOTHESIS_UNVERIFIED",
+      "composition_basis": "pivotal_relation_with_adjacent_score_phase_context",
+      "core": {
+        "core_id": "turnover_to_goal:1",
+        "motif": "turnover_recovery",
+        "start_type": "Defensive_action",
+        "actor": "team_1",
+        "actor_role": "ball_recovery_team",
+        "actor_hypothesis": null,
+        "start_event_id": "event_000668",
+        "outcome_event_id": "atom_fill_0104_Goal_6843088",
+        "start_t": 6820.61,
+        "outcome_t": 6843.088,
+        "score_binding": {
+          "path_index": 3,
+          "score_beneficiary": "team_1",
+          "score_before": "1:1",
+          "score_after": "2:1",
+          "confirmation_t_sec": 6957.12,
+          "carrier_event_id": "event_000670",
+          "previous_score_observed_t_sec": null,
+          "candidate_ids": [
+            "atom_fill_0104_Goal_6843088"
+          ],
+          "search_interval": [
+            6777.12,
+            6972.12
+          ],
+          "event_id": "atom_fill_0104_Goal_6843088",
+          "action_t_sec": 6843.088,
+          "media_window": [
+            6843.088,
+            6845.088
+          ],
+          "basis": "unique_live_goal_and_v3r_score_increment",
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        "event_ids": [
+          "event_000668",
+          "event_000669",
+          "atom_fill_0100_Pass_6829010",
+          "atom_fill_0101_Win_an_aerial_duel_6831837",
+          "atom_fill_0102_Assist_6836608",
+          "atom_fill_0103_Shot_6841456",
+          "atom_fill_0104_Goal_6843088"
+        ],
+        "path_alternatives": [
+          {
+            "event_ids": [
+              "event_000668",
+              "event_000669",
+              "atom_fill_0100_Pass_6829010",
+              "atom_fill_0101_Win_an_aerial_duel_6831837",
+              "atom_fill_0102_Assist_6836608",
+              "atom_fill_0103_Shot_6841456",
+              "atom_fill_0104_Goal_6843088"
+            ],
+            "path_chain_ids": [
+              "pred_0067",
+              "pred_0068"
+            ],
+            "media_windows": [
+              [
+                6810.16,
+                6824.07
+              ],
+              [
+                6829.01,
+                6831.01
+              ],
+              [
+                6831.837,
+                6833.837
+              ],
+              [
+                6836.608,
+                6838.608
+              ],
+              [
+                6841.456,
+                6845.088
+              ]
+            ],
+            "links": [
+              {
+                "from": "event_000668",
+                "to": "event_000669",
+                "relation": "ordered_predicted_members",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0067",
+                    "state": "PARTIAL",
+                    "subtype": "outcome_other"
+                  },
+                  {
+                    "chain_id": "pred_0068",
+                    "state": "PARTIAL",
+                    "subtype": "rebound_follow_up_goal"
+                  }
+                ],
+                "typed_local_relation": null,
+                "causal_verified": false
+              },
+              {
+                "from": "event_000669",
+                "to": "atom_fill_0100_Pass_6829010",
+                "relation": "ordered_predicted_members",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0067",
+                    "state": "PARTIAL",
+                    "subtype": "outcome_other"
+                  },
+                  {
+                    "chain_id": "pred_0068",
+                    "state": "PARTIAL",
+                    "subtype": "rebound_follow_up_goal"
+                  }
+                ],
+                "typed_local_relation": null,
+                "causal_verified": false
+              },
+              {
+                "from": "atom_fill_0100_Pass_6829010",
+                "to": "atom_fill_0101_Win_an_aerial_duel_6831837",
+                "relation": "ordered_predicted_members",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0067",
+                    "state": "PARTIAL",
+                    "subtype": "outcome_other"
+                  },
+                  {
+                    "chain_id": "pred_0068",
+                    "state": "PARTIAL",
+                    "subtype": "rebound_follow_up_goal"
+                  }
+                ],
+                "typed_local_relation": null,
+                "causal_verified": false
+              },
+              {
+                "from": "atom_fill_0101_Win_an_aerial_duel_6831837",
+                "to": "atom_fill_0102_Assist_6836608",
+                "relation": "ordered_predicted_members",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0067",
+                    "state": "PARTIAL",
+                    "subtype": "outcome_other"
+                  },
+                  {
+                    "chain_id": "pred_0068",
+                    "state": "PARTIAL",
+                    "subtype": "rebound_follow_up_goal"
+                  }
+                ],
+                "typed_local_relation": null,
+                "causal_verified": false
+              },
+              {
+                "from": "atom_fill_0102_Assist_6836608",
+                "to": "atom_fill_0103_Shot_6841456",
+                "relation": "ordered_predicted_members",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0067",
+                    "state": "PARTIAL",
+                    "subtype": "outcome_other"
+                  },
+                  {
+                    "chain_id": "pred_0068",
+                    "state": "PARTIAL",
+                    "subtype": "rebound_follow_up_goal"
+                  }
+                ],
+                "typed_local_relation": null,
+                "causal_verified": false
+              },
+              {
+                "from": "atom_fill_0103_Shot_6841456",
+                "to": "atom_fill_0104_Goal_6843088",
+                "relation": "ordered_predicted_members",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0067",
+                    "state": "PARTIAL",
+                    "subtype": "outcome_other"
+                  },
+                  {
+                    "chain_id": "pred_0068",
+                    "state": "PARTIAL",
+                    "subtype": "rebound_follow_up_goal"
+                  }
+                ],
+                "typed_local_relation": {
+                  "kind": "shot_goal_context",
+                  "event_ids": [
+                    "atom_fill_0103_Shot_6841456",
+                    "atom_fill_0104_Goal_6843088"
+                  ],
+                  "chain_support": [
+                    {
+                      "chain_id": "pred_0067",
+                      "state": "PARTIAL",
+                      "subtype": "outcome_other"
+                    },
+                    {
+                      "chain_id": "pred_0068",
+                      "state": "PARTIAL",
+                      "subtype": "rebound_follow_up_goal"
+                    },
+                    {
+                      "chain_id": "pred_0069",
+                      "state": "PARTIAL",
+                      "subtype": "rebound_follow_up_goal"
+                    }
+                  ],
+                  "shooter": null,
+                  "goal_executor": null,
+                  "score_beneficiary": "team_1",
+                  "attacking_team": null,
+                  "basis": "ordered_local_predicted_members_context_only",
+                  "causal_verified": false,
+                  "first_live_verified": false
+                },
+                "causal_verified": false
+              }
+            ],
+            "intermediate_event_ids": [
+              "event_000669",
+              "atom_fill_0100_Pass_6829010",
+              "atom_fill_0101_Win_an_aerial_duel_6831837",
+              "atom_fill_0102_Assist_6836608",
+              "atom_fill_0103_Shot_6841456"
+            ]
+          }
+        ],
+        "support_chain_ids": [
+          "pred_0067",
+          "pred_0068"
+        ],
+        "observation_task_ids": [
+          "observe:3",
+          "observe:r2bc:turnover_to_goal:1"
+        ],
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "subjects": [
+        "team_1"
+      ],
+      "score_phase_bounds": {
+        "before_start_sec": 6451.644,
+        "after_end_sec": 8149.48,
+        "previous_boundary": "bound_goal",
+        "next_boundary": "source_end"
+      },
+      "context_pool": [
+        {
+          "context_id": "context:1",
+          "event_ids": [
+            "event_000640"
+          ],
+          "source_windows": [
+            [
+              6552.01,
+              6562.64
+            ]
+          ],
+          "action_interval": [
+            6557.14,
+            6557.14
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "attacking_attempt",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            },
+            {
+              "actor": "team_1",
+              "kind": "attacking_threat",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:2",
+          "event_ids": [
+            "event_000641"
+          ],
+          "source_windows": [
+            [
+              6552.01,
+              6562.64
+            ]
+          ],
+          "action_interval": [
+            6557.97,
+            6557.97
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "goalkeeper_rescue",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:3",
+          "event_ids": [
+            "event_000644"
+          ],
+          "source_windows": [
+            [
+              6622.03,
+              6635.05
+            ]
+          ],
+          "action_interval": [
+            6627.72,
+            6627.72
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:4",
+          "event_ids": [
+            "event_000645"
+          ],
+          "source_windows": [
+            [
+              6622.03,
+              6635.05
+            ]
+          ],
+          "action_interval": [
+            6631.33,
+            6631.33
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:5",
+          "event_ids": [
+            "event_000646"
+          ],
+          "source_windows": [
+            [
+              6622.03,
+              6635.05
+            ]
+          ],
+          "action_interval": [
+            6632.81,
+            6632.81
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:6",
+          "event_ids": [
+            "event_000648"
+          ],
+          "source_windows": [
+            [
+              6638.94,
+              6650.4
+            ]
+          ],
+          "action_interval": [
+            6648.31,
+            6648.31
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:7",
+          "event_ids": [
+            "event_000649"
+          ],
+          "source_windows": [
+            [
+              6652.97,
+              6665.39
+            ]
+          ],
+          "action_interval": [
+            6655.54,
+            6655.54
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:8",
+          "event_ids": [
+            "event_000652"
+          ],
+          "source_windows": [
+            [
+              6652.97,
+              6665.39
+            ]
+          ],
+          "action_interval": [
+            6660.67,
+            6660.67
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:9",
+          "event_ids": [
+            "event_000653"
+          ],
+          "source_windows": [
+            [
+              6671.46,
+              6684.26
+            ]
+          ],
+          "action_interval": [
+            6680.46,
+            6680.46
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:10",
+          "event_ids": [
+            "event_000654"
+          ],
+          "source_windows": [
+            [
+              6686.6,
+              6697.46
+            ]
+          ],
+          "action_interval": [
+            6693.73,
+            6693.73
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:11",
+          "event_ids": [
+            "event_000655"
+          ],
+          "source_windows": [
+            [
+              6699.03,
+              6710.26
+            ]
+          ],
+          "action_interval": [
+            6703.22,
+            6703.22
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_attempt",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:12",
+          "event_ids": [
+            "event_000658"
+          ],
+          "source_windows": [
+            [
+              6715.35,
+              6727.17
+            ]
+          ],
+          "action_interval": [
+            6724.31,
+            6724.31
+          ],
+          "region": "before_core",
+          "role_claims": [],
+          "core_support_chain_ids": [
+            "pred_0067"
+          ],
+          "subject_relation": "unresolved",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:13",
+          "event_ids": [
+            "event_000659"
+          ],
+          "source_windows": [
+            [
+              6767.67,
+              6778.15
+            ]
+          ],
+          "action_interval": [
+            6768.94,
+            6768.94
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_delivery",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [
+            "pred_0067"
+          ],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:14",
+          "event_ids": [
+            "event_000660"
+          ],
+          "source_windows": [
+            [
+              6767.67,
+              6778.15
+            ]
+          ],
+          "action_interval": [
+            6772.02,
+            6772.02
+          ],
+          "region": "before_core",
+          "role_claims": [],
+          "core_support_chain_ids": [
+            "pred_0067"
+          ],
+          "subject_relation": "unresolved",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:15",
+          "event_ids": [
+            "event_000661"
+          ],
+          "source_windows": [
+            [
+              6767.67,
+              6778.15
+            ]
+          ],
+          "action_interval": [
+            6774.49,
+            6774.49
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_attempt",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [
+            "pred_0067"
+          ],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:16",
+          "event_ids": [
+            "event_000665"
+          ],
+          "source_windows": [
+            [
+              6797.2,
+              6808.45
+            ]
+          ],
+          "action_interval": [
+            6799.93,
+            6799.93
+          ],
+          "region": "before_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [
+            "pred_0067",
+            "pred_0068"
+          ],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:17",
+          "event_ids": [
+            "event_000666"
+          ],
+          "source_windows": [
+            [
+              6797.2,
+              6808.45
+            ]
+          ],
+          "action_interval": [
+            6803.48,
+            6803.48
+          ],
+          "region": "before_core",
+          "role_claims": [],
+          "core_support_chain_ids": [
+            "pred_0067",
+            "pred_0068"
+          ],
+          "subject_relation": "unresolved",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:18",
+          "event_ids": [
+            "event_000673"
+          ],
+          "source_windows": [
+            [
+              7000.75,
+              7012.05
+            ]
+          ],
+          "action_interval": [
+            7004.58,
+            7004.58
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_delivery",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:19",
+          "event_ids": [
+            "event_000675"
+          ],
+          "source_windows": [
+            [
+              7000.75,
+              7012.05
+            ]
+          ],
+          "action_interval": [
+            7010.65,
+            7010.65
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_defensive_response",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:20",
+          "event_ids": [
+            "event_000681"
+          ],
+          "source_windows": [
+            [
+              7133.97,
+              7145.39
+            ]
+          ],
+          "action_interval": [
+            7140.13,
+            7140.13
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_attempt",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            },
+            {
+              "actor": "team_2",
+              "kind": "attacking_threat",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:21",
+          "event_ids": [
+            "event_000682"
+          ],
+          "source_windows": [
+            [
+              7133.97,
+              7145.39
+            ]
+          ],
+          "action_interval": [
+            7140.33,
+            7140.33
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_defensive_response",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:22",
+          "event_ids": [
+            "event_000684"
+          ],
+          "source_windows": [
+            [
+              7161.35,
+              7177.71
+            ]
+          ],
+          "action_interval": [
+            7162.47,
+            7162.47
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_delivery",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:23",
+          "event_ids": [
+            "event_000685"
+          ],
+          "source_windows": [
+            [
+              7161.35,
+              7177.71
+            ]
+          ],
+          "action_interval": [
+            7168.36,
+            7168.36
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:24",
+          "event_ids": [
+            "event_000686"
+          ],
+          "source_windows": [
+            [
+              7161.35,
+              7177.71
+            ]
+          ],
+          "action_interval": [
+            7176.28,
+            7176.28
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:25",
+          "event_ids": [
+            "event_000687"
+          ],
+          "source_windows": [
+            [
+              7218.38,
+              7229.51
+            ]
+          ],
+          "action_interval": [
+            7223.93,
+            7223.93
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_attempt",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:26",
+          "event_ids": [
+            "event_000690"
+          ],
+          "source_windows": [
+            [
+              7245.87,
+              7256.21
+            ]
+          ],
+          "action_interval": [
+            7246.59,
+            7246.59
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "attacking_delivery",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:27",
+          "event_ids": [
+            "event_000696"
+          ],
+          "source_windows": [
+            [
+              7377.05,
+              7387.77
+            ]
+          ],
+          "action_interval": [
+            7383.12,
+            7383.12
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:28",
+          "event_ids": [
+            "event_000697"
+          ],
+          "source_windows": [
+            [
+              7390.52,
+              7402.66
+            ]
+          ],
+          "action_interval": [
+            7393.29,
+            7393.29
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:29",
+          "event_ids": [
+            "event_000698"
+          ],
+          "source_windows": [
+            [
+              7390.52,
+              7402.66
+            ]
+          ],
+          "action_interval": [
+            7399.28,
+            7399.28
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:30",
+          "event_ids": [
+            "event_000702"
+          ],
+          "source_windows": [
+            [
+              7426.4,
+              7438.84
+            ]
+          ],
+          "action_interval": [
+            7436.97,
+            7436.97
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:31",
+          "event_ids": [
+            "event_000707"
+          ],
+          "source_windows": [
+            [
+              7485.81,
+              7496.42
+            ]
+          ],
+          "action_interval": [
+            7494.26,
+            7494.26
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_defensive_response",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:32",
+          "event_ids": [
+            "event_000708"
+          ],
+          "source_windows": [
+            [
+              7523.2,
+              7537.03
+            ]
+          ],
+          "action_interval": [
+            7525.29,
+            7525.29
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:33",
+          "event_ids": [
+            "event_000710"
+          ],
+          "source_windows": [
+            [
+              7572.37,
+              7585.98
+            ]
+          ],
+          "action_interval": [
+            7574.86,
+            7574.86
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "attacking_delivery",
+              "basis": "normalized_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:34",
+          "event_ids": [
+            "event_000711"
+          ],
+          "source_windows": [
+            [
+              7572.37,
+              7585.98
+            ]
+          ],
+          "action_interval": [
+            7584.58,
+            7584.58
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:35",
+          "event_ids": [
+            "event_000717"
+          ],
+          "source_windows": [
+            [
+              7636.55,
+              7647.35
+            ]
+          ],
+          "action_interval": [
+            7639.8,
+            7639.8
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:36",
+          "event_ids": [
+            "event_000720"
+          ],
+          "source_windows": [
+            [
+              7658.0,
+              7668.46
+            ]
+          ],
+          "action_interval": [
+            7664.52,
+            7664.52
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:37",
+          "event_ids": [
+            "event_000722"
+          ],
+          "source_windows": [
+            [
+              7669.92,
+              7681.35
+            ]
+          ],
+          "action_interval": [
+            7677.67,
+            7677.67
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:38",
+          "event_ids": [
+            "event_000725"
+          ],
+          "source_windows": [
+            [
+              7694.91,
+              7705.42
+            ]
+          ],
+          "action_interval": [
+            7699.54,
+            7699.54
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_possession",
+              "basis": "role_bound_annotation",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:39",
+          "event_ids": [
+            "event_000727"
+          ],
+          "source_windows": [
+            [
+              7717.65,
+              7730.87
+            ]
+          ],
+          "action_interval": [
+            7719.62,
+            7719.62
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:40",
+          "event_ids": [
+            "event_000729"
+          ],
+          "source_windows": [
+            [
+              7717.65,
+              7730.87
+            ]
+          ],
+          "action_interval": [
+            7727.96,
+            7727.96
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:41",
+          "event_ids": [
+            "event_000734"
+          ],
+          "source_windows": [
+            [
+              7868.72,
+              7880.85
+            ]
+          ],
+          "action_interval": [
+            7877.19,
+            7877.19
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:42",
+          "event_ids": [
+            "event_000735"
+          ],
+          "source_windows": [
+            [
+              7884.9,
+              7895.79
+            ]
+          ],
+          "action_interval": [
+            7892.65,
+            7892.65
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:43",
+          "event_ids": [
+            "event_000736"
+          ],
+          "source_windows": [
+            [
+              7897.32,
+              7908.96
+            ]
+          ],
+          "action_interval": [
+            7900.84,
+            7900.84
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:44",
+          "event_ids": [
+            "event_000740"
+          ],
+          "source_windows": [
+            [
+              7931.09,
+              7944.4
+            ]
+          ],
+          "action_interval": [
+            7937.35,
+            7937.35
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:45",
+          "event_ids": [
+            "event_000741"
+          ],
+          "source_windows": [
+            [
+              7931.09,
+              7944.4
+            ]
+          ],
+          "action_interval": [
+            7942.78,
+            7942.78
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:46",
+          "event_ids": [
+            "event_000742"
+          ],
+          "source_windows": [
+            [
+              7945.41,
+              7961.06
+            ]
+          ],
+          "action_interval": [
+            7948.09,
+            7948.09
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_2",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "opponent",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:47",
+          "event_ids": [
+            "event_000743"
+          ],
+          "source_windows": [
+            [
+              7945.41,
+              7961.06
+            ]
+          ],
+          "action_interval": [
+            7957.68,
+            7957.68
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:48",
+          "event_ids": [
+            "event_000744"
+          ],
+          "source_windows": [
+            [
+              7964.69,
+              7978.59
+            ]
+          ],
+          "action_interval": [
+            7974.24,
+            7974.24
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:49",
+          "event_ids": [
+            "event_000746"
+          ],
+          "source_windows": [
+            [
+              7981.8,
+              7995.87
+            ]
+          ],
+          "action_interval": [
+            7988.45,
+            7988.45
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_defensive_response",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        },
+        {
+          "context_id": "context:50",
+          "event_ids": [
+            "event_000748"
+          ],
+          "source_windows": [
+            [
+              7998.07,
+              8010.71
+            ]
+          ],
+          "action_interval": [
+            8007.74,
+            8007.74
+          ],
+          "region": "after_core",
+          "role_claims": [
+            {
+              "actor": "team_1",
+              "kind": "observed_recovery",
+              "basis": "explicit_defensive_action_note",
+              "actor_status": "ANNOTATION_BOUND"
+            }
+          ],
+          "core_support_chain_ids": [],
+          "subject_relation": "same_team",
+          "relation_to_core": "editorial_context_hypothesis_not_direct_causation",
+          "selected": false,
+          "causal_verified": false,
+          "first_live_verified": false
+        }
+      ],
+      "context_selection_status": "NOT_SELECTED",
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    }
+  ],
+  "http_calls": 0,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false
+}

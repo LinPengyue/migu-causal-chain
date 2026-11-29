@@ -10,8 +10,8 @@
 - recovered: `turnover_to_goal:1`
 - path: `['atom_fill_0094_Defensive_action_5683594', 'atom_fill_0095_Assist_5686329', 'atom_fill_0096_Goal_5690415']`
 - subjects: ['team_2']
-- action/actor hypothesis: `ball_recovery` / `team_1` status=`CONDITIONAL_UNVERIFIED`
-- support_chain_ids: ['pred_0020']
+- action/actor hypothesis: `ball_recovery` / `team_2` status=`CONDITIONAL_UNVERIFIED`
+- support_chain_ids: ['pred_0057']
 - score: 0:2 → 0:3
 - pred_0060 excluded from path/support: yes
 - Evidence/R2a.4 graph unmodified: yes
@@ -30,3 +30,6 @@
 
 ## Failed checks
 - `cross.B.other_vs_historical_preflight::set_piece_breakthrough`: {"old_ids": [], "new_ids": ["set_piece_breakthrough:1", "set_piece_breakthrough:2"], "matches_B_set_piece_recovery_v1": true}
+
+## ERRATA
+- 报告笔误已纠正：C主体假设为 **team_2**，支持短链为 **pred_0057**（以 `turnover_to_goal_new.json` / INTEGRATION_AUDIT 为准；原始 JSON 未改）。
