@@ -1,0 +1,29 @@
+..F.F..................................................                  [100%]
+=================================== FAILURES ===================================
+______ SingleCoreTests.test_phase_context_is_unselected_and_source_bound _______
+
+self = <test_single_core_narrative_discovery.SingleCoreTests testMethod=test_phase_context_is_unselected_and_source_bound>
+
+    def test_phase_context_is_unselected_and_source_bound(self):
+        args=inputs(); old=deepcopy(args)
+        d=discover(*args)
+>       self.assertEqual(len(d["candidates"]),1)
+E       AssertionError: 0 != 1
+
+test_single_core_narrative_discovery.py:40: AssertionError
+___ SingleCoreTests.test_unresolved_adjacent_goal_does_not_expand_across_it ____
+
+self = <test_single_core_narrative_discovery.SingleCoreTests testMethod=test_unresolved_adjacent_goal_does_not_expand_across_it>
+
+    def test_unresolved_adjacent_goal_does_not_expand_across_it(self):
+        e,g,local=inputs()
+>       c=discover(e,g,local)["candidates"][0]
+E       IndexError: list index out of range
+
+test_single_core_narrative_discovery.py:67: IndexError
+=========================== short test summary info ============================
+FAILED test_single_core_narrative_discovery.py::SingleCoreTests::test_phase_context_is_unselected_and_source_bound
+FAILED test_single_core_narrative_discovery.py::SingleCoreTests::test_unresolved_adjacent_goal_does_not_expand_across_it
+2 failed, 53 passed in 0.34s
+Command exited with non-zero status 1
+TIME_ELAPSED_SEC 0.78
