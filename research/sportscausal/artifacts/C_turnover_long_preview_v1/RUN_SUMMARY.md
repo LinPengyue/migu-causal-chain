@@ -1,0 +1,30 @@
+# C场攻守转换 Single-Core R3 Preview + Adapter
+
+- git: `07bbcbabfab04a31fa3e0fd519a44a708569c824`
+- pytest: **80 passed**（此前 2 个失败用例已恢复）
+- HTTP=0, API Cost=0；仅 Adapter/P1 准备，无模型调用
+
+## R3 Preview
+- semantic anchors (3): [('seed:earlier_recovery_context', 'earlier_recovery_context', 'editorial_context_anchor', ['event_000338']), ('core:3', 'scoring_outcome', 'score_outcome', ['atom_fill_0094_Defensive_action_5683594', 'atom_fill_0095_Assist_5686329', 'atom_fill_0096_Goal_5690415']), ('seed:defensive_follow_through', 'defensive_follow_through', 'editorial_context_anchor', ['event_000357'])]
+- three kinds present: True
+- selected_context: {'context:44': 'earlier_recovery_context', 'context:57': 'defensive_follow_through'}
+- selected detail: [{"node_id": "seed:earlier_recovery_context", "predicate": "earlier_recovery_context", "event_id": "event_000338", "notes": "2队球员铲球拦截获得球权", "type": "Defensive_action", "t": 5513.57, "window": [5501.65, 5522.63], "actor": "team_2"}, {"node_id": "core:3", "predicate": "scoring_outcome", "event_ids": ["atom_fill_0094_Defensive_action_5683594", "atom_fill_0095_Assist_5686329", "atom_fill_0096_Goal_5690415"], "actor": "team_2", "score": "0:3", "actor_hypothesis": {"status": "CONDITIONAL_UNVERIFIED", "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding", "assumption": "actual_ball_recovery_and_subsequent_attack_continuity", "event_id": "atom_fill_0094_Defensive_action_5683594", "actor_hypothesis": "team_2", "goal_event_id": "atom_fill_0096_Goal_5690415", "support_chain_ids": ["pred_0057"], "execution_verified": false, "causal_verified": false, "first_live_verified": false, "action_type_hypothesis": "ball_recovery", "action_type_verified": false}}, {"node_id": "seed:defensive_follow_through", "predicate": "defensive_follow_through", "event_id": "event_000357", "notes": "2队球员用身体挡住1队球员的射门并解围", "type": "Defensive_action", "t": 5849.53, "window": [5842.28, 5868.69], "actor": "team_2"}]
+- unselected retained: 88 / 90
+- core path node ids: ['atom_fill_0094_Defensive_action_5683594', 'atom_fill_0095_Assist_5686329', 'atom_fill_0096_Goal_5690415']; full source core: ['atom_fill_0094_Defensive_action_5683594', 'atom_fill_0095_Assist_5686329', 'atom_fill_0096_Goal_5690415']
+- EDL segments=5, duration=53.39s
+- core internal gaps: [{'from': 5685.594, 'to': 5686.329, 'gap_sec': 0.735}, {'from': 5688.329, 'to': 5690.415, 'gap_sec': 2.086}]
+- hypothesis preserved: True
+- hypothesis: {"status": "CONDITIONAL_UNVERIFIED", "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding", "assumption": "actual_ball_recovery_and_subsequent_attack_continuity", "event_id": "atom_fill_0094_Defensive_action_5683594", "actor_hypothesis": "team_2", "goal_event_id": "atom_fill_0096_Goal_5690415", "support_chain_ids": ["pred_0057"], "execution_verified": false, "causal_verified": false, "first_live_verified": false, "action_type_hypothesis": "ball_recovery", "action_type_verified": false}
+- replay overlaps: []
+
+## Adapter / P1
+- roles: [('seg:1', 'earlier_recovery_context', True, ['event_000338']), ('seg:2', 'relation_core_context', False, ['atom_fill_0094_Defensive_action_5683594']), ('seg:3', 'relation_core_context', False, ['atom_fill_0095_Assist_5686329']), ('seg:4', 'relation_3_goal_action', True, ['atom_fill_0096_Goal_5690415']), ('seg:5', 'defensive_follow_through', True, ['event_000357'])]
+- unique goal_action: [('seg:4', 'relation_3_goal_action', True, ['atom_fill_0096_Goal_5690415'])]
+- core members in EDL: True
+- anchor_bindings: [{"node_id": "seed:earlier_recovery_context", "segment_id": "seg:1", "all_segment_ids": ["seg:1"]}, {"node_id": "core:3", "segment_id": "seg:4", "all_segment_ids": ["seg:2", "seg:3", "seg:4"]}, {"node_id": "seed:defensive_follow_through", "segment_id": "seg:5", "all_segment_ids": ["seg:5"]}]
+- P1 intervals: [{"interval_id": "interval_01", "from_segment_id": "seg:1", "to_segment_id": "seg:4", "from_role": "earlier_recovery_context", "to_role": "relation_3_goal_action", "source_interval_sec": [5522.63, 5690.415]}, {"interval_id": "interval_02", "from_segment_id": "seg:4", "to_segment_id": "seg:5", "from_role": "relation_3_goal_action", "to_role": "defensive_follow_through", "source_interval_sec": [5692.415, 5842.28]}]
+- hypothesis in P1: True
+- unverified_actor_hypotheses: [{"status": "CONDITIONAL_UNVERIFIED", "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding", "assumption": "actual_ball_recovery_and_subsequent_attack_continuity", "event_id": "atom_fill_0094_Defensive_action_5683594", "actor_hypothesis": "team_2", "goal_event_id": "atom_fill_0096_Goal_5690415", "support_chain_ids": ["pred_0057"], "execution_verified": false, "causal_verified": false, "first_live_verified": false, "action_type_hypothesis": "ball_recovery", "action_type_verified": false}]
+- r2bc obs tasks: [{"task_id": "observe:r2bc:turnover_to_goal:1", "task_type": "relation_path_verification", "questions": ["independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted", "verify continuity and actual action roles", "verify tactical or turnover-to-goal relationship", "confirm first live footage"], "turnover_actor_hypothesis": {"status": "CONDITIONAL_UNVERIFIED", "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding", "assumption": "actual_ball_recovery_and_subsequent_attack_continuity", "event_id": "atom_fill_0094_Defensive_action_5683594", "actor_hypothesis": "team_2", "goal_event_id": "atom_fill_0096_Goal_5690415", "support_chain_ids": ["pred_0057"], "execution_verified": false, "causal_verified": false, "first_live_verified": false, "action_type_hypothesis": "ball_recovery", "action_type_verified": false}, "event_ids": ["atom_fill_0094_Defensive_action_5683594", "atom_fill_0095_Assist_5686329", "atom_fill_0096_Goal_5690415"]}]
+- core re-add risk hits: []
+- adapter nonlive overlaps: []

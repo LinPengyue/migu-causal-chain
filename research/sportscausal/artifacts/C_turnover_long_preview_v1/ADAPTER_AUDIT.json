@@ -1,0 +1,171 @@
+{
+  "roles": [
+    [
+      "seg:1",
+      "earlier_recovery_context",
+      true,
+      [
+        "event_000338"
+      ]
+    ],
+    [
+      "seg:2",
+      "relation_core_context",
+      false,
+      [
+        "atom_fill_0094_Defensive_action_5683594"
+      ]
+    ],
+    [
+      "seg:3",
+      "relation_core_context",
+      false,
+      [
+        "atom_fill_0095_Assist_5686329"
+      ]
+    ],
+    [
+      "seg:4",
+      "relation_3_goal_action",
+      true,
+      [
+        "atom_fill_0096_Goal_5690415"
+      ]
+    ],
+    [
+      "seg:5",
+      "defensive_follow_through",
+      true,
+      [
+        "event_000357"
+      ]
+    ]
+  ],
+  "unique_goal_action_roles": [
+    [
+      "seg:4",
+      "relation_3_goal_action",
+      true,
+      [
+        "atom_fill_0096_Goal_5690415"
+      ]
+    ]
+  ],
+  "n_unique_goal_roles": 1,
+  "core_members_in_edl": true,
+  "anchor_bindings": [
+    {
+      "node_id": "seed:earlier_recovery_context",
+      "segment_id": "seg:1",
+      "all_segment_ids": [
+        "seg:1"
+      ]
+    },
+    {
+      "node_id": "core:3",
+      "segment_id": "seg:4",
+      "all_segment_ids": [
+        "seg:2",
+        "seg:3",
+        "seg:4"
+      ]
+    },
+    {
+      "node_id": "seed:defensive_follow_through",
+      "segment_id": "seg:5",
+      "all_segment_ids": [
+        "seg:5"
+      ]
+    }
+  ],
+  "p1_intervals": [
+    {
+      "interval_id": "interval_01",
+      "from_segment_id": "seg:1",
+      "to_segment_id": "seg:4",
+      "from_role": "earlier_recovery_context",
+      "to_role": "relation_3_goal_action",
+      "source_interval_sec": [
+        5522.63,
+        5690.415
+      ]
+    },
+    {
+      "interval_id": "interval_02",
+      "from_segment_id": "seg:4",
+      "to_segment_id": "seg:5",
+      "from_role": "relation_3_goal_action",
+      "to_role": "defensive_follow_through",
+      "source_interval_sec": [
+        5692.415,
+        5842.28
+      ]
+    }
+  ],
+  "p1_http_calls": 0,
+  "hypothesis_in_p1_plan": true,
+  "unverified_actor_hypotheses": [
+    {
+      "status": "CONDITIONAL_UNVERIFIED",
+      "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+      "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+      "event_id": "atom_fill_0094_Defensive_action_5683594",
+      "actor_hypothesis": "team_2",
+      "goal_event_id": "atom_fill_0096_Goal_5690415",
+      "support_chain_ids": [
+        "pred_0057"
+      ],
+      "execution_verified": false,
+      "causal_verified": false,
+      "first_live_verified": false,
+      "action_type_hypothesis": "ball_recovery",
+      "action_type_verified": false
+    }
+  ],
+  "goal_targets": [
+    {
+      "node_id": "core:3",
+      "score_before": "0:2",
+      "score_after": "0:3",
+      "confirmation_t_sec": 5789.37,
+      "action_t_sec": 5690.415,
+      "event_id": "atom_fill_0096_Goal_5690415"
+    }
+  ],
+  "r2bc_observation_tasks": [
+    {
+      "task_id": "observe:r2bc:turnover_to_goal:1",
+      "task_type": "relation_path_verification",
+      "questions": [
+        "independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted",
+        "verify continuity and actual action roles",
+        "verify tactical or turnover-to-goal relationship",
+        "confirm first live footage"
+      ],
+      "turnover_actor_hypothesis": {
+        "status": "CONDITIONAL_UNVERIFIED",
+        "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+        "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+        "event_id": "atom_fill_0094_Defensive_action_5683594",
+        "actor_hypothesis": "team_2",
+        "goal_event_id": "atom_fill_0096_Goal_5690415",
+        "support_chain_ids": [
+          "pred_0057"
+        ],
+        "execution_verified": false,
+        "causal_verified": false,
+        "first_live_verified": false,
+        "action_type_hypothesis": "ball_recovery",
+        "action_type_verified": false
+      },
+      "event_ids": [
+        "atom_fill_0094_Defensive_action_5683594",
+        "atom_fill_0095_Assist_5686329",
+        "atom_fill_0096_Goal_5690415"
+      ]
+    }
+  ],
+  "core_member_readd_risk_hits": [],
+  "annotated_nonlive_overlaps": [],
+  "report_status": "ADAPTER_PREPARED_ZERO_HTTP"
+}
