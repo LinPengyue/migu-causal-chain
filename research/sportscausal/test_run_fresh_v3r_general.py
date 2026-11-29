@@ -134,9 +134,59 @@ class FreshEntryTests(unittest.TestCase):
                      "comeback", "equalization", "lead_preservation", "set_piece_breakthrough",
                      "turnover_to_goal", "threat_phase_change"})
                 self.assertFalse(summary["first_live_verified"])
+                long_path = out / "07_r2bc" / "long_relation_discovery.json"
+                self.assertEqual(long_path.exists(), not selected or selected == "set_piece_breakthrough")
+                if long_path.exists():
+                    self.assertEqual(read(long_path)["candidates"], [])
+                    self.assertEqual(audit["stages"][-1]["long_relation"]["long_candidate_ids"], [])
+                    self.assertEqual(summary["template_counts"]["set_piece_breakthrough"], 0)
                 self.assertEqual(read(native), raw)
                 with self.assertRaises(FileExistsError):
                     entry.run(args)
+
+    def test_long_relation_promotion_preserves_other_templates_and_local_provenance(self):
+        from test_relation_narrative_discovery import fixture
+        from test_r2a4_roles import graph
+        from test_r2bc_patterns import t
+        from r2a4_patterns import project_roles
+        from r2bc_patterns import run
+        from r3_long_relation_preview import compile_preview
+        e, s = fixture()
+        e["duration_sec"] = 600
+        g = graph(e, s)
+        bc = run(e, g, project_roles(g), s, [t("set_piece_breakthrough")])
+        old_bc = deepcopy(bc)
+        local = bc["results"]["set_piece_breakthrough"]["candidates"]
+        ids = {c["candidate_id"] for c in local}
+        self.assertEqual(len(ids), 2)
+        other = {"story_graph": {"template_id": "keeper_rescue"}, "fixture": True}
+        pack = {"stories": {sid: {"story_graph": {"template_id": "set_piece_breakthrough"}}
+                            for sid in ids},
+                "template_counts": {"set_piece_breakthrough": len(ids), "keeper_rescue": 1}}
+        pack["stories"]["keeper_rescue:1"] = deepcopy(other)
+        discovery, audit = entry.integrate_long_relation(e, g, bc, pack)
+        self.assertEqual(set(audit["consumed_local_ids"]), ids)
+        self.assertEqual(audit["retained_local_ids"], [])
+        self.assertEqual(len(audit["long_candidate_ids"]), 1)
+        sid = audit["long_candidate_ids"][0]
+        self.assertEqual(set(pack["stories"]), {sid, "keeper_rescue:1"})
+        self.assertEqual(pack["stories"]["keeper_rescue:1"], other)
+        self.assertEqual(pack["template_counts"], {"set_piece_breakthrough": 1, "keeper_rescue": 1})
+        self.assertEqual(pack["stories"][sid],
+                         compile_preview(discovery, g, e, bc["observation_tasks"], sid))
+        self.assertEqual(bc, old_bc)
+        # With only one local core, composition is absent and the existing
+        # local fallback must survive unchanged.
+        one = deepcopy(bc)
+        one["results"]["set_piece_breakthrough"]["candidates"] = local[:1]
+        local_id = local[0]["candidate_id"]
+        fallback = {"stories": {local_id: {"story_graph": {"template_id": "set_piece_breakthrough"}}},
+                    "template_counts": {"set_piece_breakthrough": 1}}
+        old_fallback = deepcopy(fallback)
+        d, a = entry.integrate_long_relation(e, g, one, fallback)
+        self.assertEqual(d["candidates"], [])
+        self.assertEqual(a["retained_local_ids"], [local_id])
+        self.assertEqual(fallback, old_fallback)
 
     def test_raw_full_pipeline(self):
         self.exercise("RAW_EVENTS_ONLY")
