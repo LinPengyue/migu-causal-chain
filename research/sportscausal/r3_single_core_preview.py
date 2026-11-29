@@ -95,13 +95,18 @@ def compile_preview(discovery, graph, evidence, tasks, candidate_id):
     other=opposite(actor)
     aliases=[re.escape(k) for k,v in roles.aliases.items() if v==other]
     opp_shot=re.compile(r"(?:"+"|".join(sorted(aliases,key=len,reverse=True))+r")[^，。；！？,;.!?]{0,32}(?:射门|打门|抽射)")
-    def explicit_pressure(u):
+    def response_rank(u):
         a=by[u["event_ids"][0]]
-        return bool(opp_shot.search(a.get("notes") or "") or
-                    any(x["team"]==other for x in roles.claims(a,["Attacker"])))
+        # An explicitly described opposing shot is more informative than
+        # generic attacker metadata; neither establishes causal continuity.
+        if opp_shot.search(a.get("notes") or ""):
+            return 0
+        if any(x["team"]==other for x in roles.claims(a,["Attacker"])):
+            return 1
+        return 2
     after=[u for u in pool if u["region"]=="after_core" and
            has(u,actor,{"observed_defensive_response","goalkeeper_rescue"})]
-    after.sort(key=lambda u:(not explicit_pressure(u),u["action_interval"][0],u["context_id"]))
+    after.sort(key=lambda u:(response_rank(u),u["action_interval"][0],u["context_id"]))
     selected={}
     for options,predicate in ((before,"earlier_recovery_context"),(after,"defensive_follow_through")):
         if not options:
