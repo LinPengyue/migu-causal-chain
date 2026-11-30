@@ -1,0 +1,156 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球前无任何死球或中断信号则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "replay_shot_then_live_restart",
+      "narrative_summary": "回放中的射门片段之后，比赛以开球重新开始，可能标志威胁阶段的切换。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "死球哨声或球出界画面",
+          "question": "开球前是否出现死球或中断？",
+          "target_id": "event:event_000089"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放射门与随后开球或属不同阶段，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000083",
+          "target_event_id": "event_000089"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000083",
+        "event_000089",
+        "event_000090"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若射门与争顶之间无传球连接则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_chain_to_shot",
+      "narrative_summary": "连续的争顶与传中之后出现射门，可能构成一次空中进攻序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "连续传球或直接解围画面",
+          "question": "争顶到射门之间是否有连续传球？",
+          "target_id": "gap:002"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后传中可能促成射门，但未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000086",
+          "target_event_id": "event_000087"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000084",
+        "event_000085",
+        "event_000086",
+        "event_000087"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若裁判判罚与开球无时间关联则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "referee_decision_before_restart",
+      "narrative_summary": "裁判确认判罚出现在开球之后，可能反映一次中断后的重新组织。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "判罚手势与开球后首次触球",
+          "question": "裁判判罚是否紧接开球后的动作？",
+          "target_id": "event:event_000090"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "开球后裁判确认判罚，或为中断后恢复，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000089",
+          "target_event_id": "event_000090"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000089",
+        "event_000090"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门之间无同一进攻延续则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "late_shot_after_duel_sequence",
+      "narrative_summary": "争顶与传中序列后出现两次射门，可能是一次空中进攻的延续。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权是否连续保持",
+          "question": "两次射门之间是否属同一进攻波次？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "早期争顶可能为后续射门铺垫，但未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000084",
+          "target_event_id": "event_000088"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000084",
+        "event_000087",
+        "event_000088"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 2,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

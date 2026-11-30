@@ -1,0 +1,113 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若解围前无该传中画面或解围非同一进攻回合则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "cross_then_clearance_sequence",
+      "narrative_summary": "一次传中后紧接成功解围，可能构成瑞士进攻被塞尔维亚化解的片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围前是否出现传中落点",
+          "question": "解围是否直接来自该传中？",
+          "target_id": "event:event_000079"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传中可能引发随后的解围，但未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000078",
+          "target_event_id": "event_000079"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000078",
+        "event_000079"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若回放射门与直播传中分属不同进攻回合则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "replay_shot_then_live_cross",
+      "narrative_summary": "回放中的一对一射门与随后直播传中可能属同一威胁延续，但证据不足。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传中前是否出现相同进攻球员",
+          "question": "传中是否延续回放中的攻势？",
+          "target_id": "event:event_000078"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放射门与后续传中或为同一攻势，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000077",
+          "target_event_id": "event_000078"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000077",
+        "event_000078"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若间隙内无球权转换或进攻组织则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "gap_between_clearance_and_cross",
+      "narrative_summary": "解围与传中之间存在未记录阶段，可能包含攻防转换但无事件支撑。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "是否出现新的进攻组织",
+          "question": "解围后是否出现球权转换？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "解围后到传中间或有转换，但无事件证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000079",
+          "target_event_id": "event_000078"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000079",
+        "event_000078"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

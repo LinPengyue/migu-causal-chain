@@ -1,0 +1,1474 @@
+{
+  "schema": "sportscausal_d_paid_experiment_detail_v1",
+  "created_at": "2026-11-30T08:06:15.158018+00:00",
+  "stop_reason": "STOP_NO_ACTION",
+  "delivery_version_id": "v0",
+  "round_history": [
+    {
+      "next_action": "STOP_NO_ACTION",
+      "reason_codes": [
+        "no_executable_revision_or_valid_source"
+      ],
+      "candidate_version_id": "v1",
+      "working_ref": "v0",
+      "best_ref": "v0",
+      "quality": "UNCERTAIN",
+      "safety": "PASS"
+    }
+  ],
+  "main_rounds_executed": 1,
+  "outer_rounds_executed": 0,
+  "story_first_outer_dir_exists": false,
+  "edl_unchanged_v0_v1_final": true,
+  "edl_diff": {
+    "changed": false
+  },
+  "apply_report": {
+    "skipped": true
+  },
+  "revision_status": {
+    "schema": "v3a_revision_status_v1",
+    "APPLIED": false,
+    "VERIFIED": false,
+    "IMPROVED": false,
+    "safety_ok": true,
+    "edl_changed": false,
+    "candidate_rendered": false,
+    "candidate_accepted": false,
+    "vision_backed": false,
+    "semantic_passed": false,
+    "quality_delta": "NOT_EVALUATED",
+    "BETTER_not_auto_IMPROVED": true,
+    "note": "APPLIED=EDL mutated under safety; VERIFIED=accepted with vision; IMPROVED=verified+accepted+vision+semantic+safety+quality_delta. One model BETTER never auto-upgrades to IMPROVED. PTS/first-live/goal gates cannot be overridden by BETTER."
+  },
+  "revision_plan_keys": [
+    "schema",
+    "decision",
+    "rationale",
+    "offline",
+    "semantic_confirmation",
+    "search_confirmation",
+    "narrative_fit_required",
+    "narrative_fit_confirmation",
+    "event_pts_search_available",
+    "protected_goal_segment_ids",
+    "revision_intents",
+    "feedback_context",
+    "fullcut_learning_enabled",
+    "fullcut_edit_selection",
+    "agent_narrative_graph_context",
+    "budget",
+    "phase6_rules",
+    "phase8_rules",
+    "narrative_purposes_supported",
+    "constraints",
+    "search_feedback_filter",
+    "llm_overlay_note",
+    "llm_error",
+    "search_revise_suppressed_by_llm",
+    "nonadditive_apply_gate",
+    "narrative_fit_apply_gate",
+    "one_edit_apply_gate",
+    "goal_coverage_mutation_gate"
+  ],
+  "revision_plan": {
+    "schema": "v3a_story_revision_plan_v1",
+    "decision": "UNRESOLVED",
+    "rationale": "llm_revision_planner_failed:parse:JSONDecodeError:Expecting ',' delimiter: line 76 column 8 (char 3245)",
+    "offline": false,
+    "semantic_confirmation": false,
+    "search_confirmation": false,
+    "narrative_fit_required": true,
+    "narrative_fit_confirmation": false,
+    "event_pts_search_available": true,
+    "protected_goal_segment_ids": [
+      "seg:1",
+      "seg:2",
+      "seg:3",
+      "seg:4",
+      "seg:5",
+      "seg:6",
+      "seg:7",
+      "seg:8",
+      "seg:9"
+    ],
+    "revision_intents": [],
+    "feedback_context": {
+      "schema": "v3a_phase8_feedback_summary_v1",
+      "n_records": 0,
+      "tried_revisions": [],
+      "confirmed_negatives": [],
+      "uncertain_or_unverified": [],
+      "technical_failures": [],
+      "positives": [],
+      "current_issue_signatures": [],
+      "forbid_identical_retry_without_new_evidence": true,
+      "never_permanently_ban_pts": true,
+      "opaque_reject_is_not_confirmed_negative": true
+    },
+    "fullcut_learning_enabled": true,
+    "fullcut_edit_selection": null,
+    "agent_narrative_graph_context": {
+      "data_role": "AGENT_INFERRED",
+      "edl_sha256": "99b6be6616ef99c1aa747471e793dc60d0ed2b642a8c0643a98c208669ac1dd8",
+      "summary": {
+        "node_count": 9,
+        "edge_count": 8,
+        "event_or_short_chain_reference_links": 31,
+        "event_reference_links": 18,
+        "short_chain_prediction_reference_links": 13,
+        "unclassified_reference_count": 0,
+        "unreviewed_narrative_transitions": 0,
+        "model_reviewed_transitions": 0
+      },
+      "authorizes_revision": false
+    },
+    "budget": {
+      "max_rounds": 3,
+      "round_idx": 1,
+      "max_calls": 24,
+      "max_cost_usd": 0.1,
+      "http_calls_so_far": 8,
+      "est_cost_usd_so_far": 0.012728
+    },
+    "phase6_rules": {
+      "no_auto_add_on_large_source_gap_alone": true,
+      "duration_pad_not_quality_proxy": true,
+      "require_confirmed_defect_for_search_add": true,
+      "require_narrative_fit_triplet_before_insert": true,
+      "temporal_jump_alone_can_be_kept": true,
+      "one_confirmed_edit_per_round": true,
+      "hypothesis_status": "HYPOTHESIS_NEEDS_VIDEO"
+    },
+    "phase8_rules": {
+      "use_prior_round_feedback": true,
+      "block_identical_pts_action_without_new_evidence": true,
+      "never_permanently_ban_pts": true,
+      "unverified_reject_is_not_confirmed_negative": true,
+      "stop_if_no_narrative_live_after_filter": true
+    },
+    "narrative_purposes_supported": [
+      "supplement_buildup",
+      "adjust_non_goal_segments",
+      "repair_transitions",
+      "drop_redundant_or_meaningless",
+      "improve_ending_closure",
+      "preserve_true_match_time_and_causality",
+      "protect_confirmed_goal_anchors"
+    ],
+    "constraints": {
+      "no_replay_or_slowmo": true,
+      "no_scoreboard_time_as_goal_action": true,
+      "new_footage_must_trace_to_source_pts": true,
+      "max_rounds": 3
+    },
+    "search_feedback_filter": {
+      "filtered_count": 0,
+      "kept_count": 7
+    },
+    "llm_overlay_note": "llm_revision_planner_failed_fail_closed_unresolved",
+    "llm_error": "parse:JSONDecodeError:Expecting ',' delimiter: line 76 column 8 (char 3245)",
+    "search_revise_suppressed_by_llm": false,
+    "nonadditive_apply_gate": {
+      "required": true,
+      "blocked_intents": [],
+      "n_blocked": 0,
+      "explicitly_protected_goals": []
+    },
+    "narrative_fit_apply_gate": {
+      "required": true,
+      "approved_candidate_count": 0,
+      "blocked_intents": [],
+      "n_blocked": 0
+    },
+    "one_edit_apply_gate": {
+      "required": true,
+      "selected_intent_id": null,
+      "deferred_intents": [],
+      "n_deferred": 0
+    },
+    "goal_coverage_mutation_gate": {
+      "blocked": [],
+      "n_blocked": 0,
+      "no_auto_goal_from_scoreboard": true
+    }
+  },
+  "llm_revision_planner": {
+    "ok": false,
+    "error": "parse:JSONDecodeError:Expecting ',' delimiter: line 76 column 8 (char 3245)",
+    "provider_mode": "real",
+    "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"所有诊断问题均为 HYPOTHESIS_NEEDS_VIDEO 或 temporal_discontinuity_only，无视频确认的叙事缺陷。goal_coverage 问题缺少 first_live_verified 和 auto_insert_authorized；source jump 问题明确说明压缩本身不是缺陷。search_candidates 全部为 NOT_VERIFIED / NEEDS_VIDEO_REVIEW，不满足 search_add 条件。VLM critic 无可用观察。因此不执行编辑，保留现有剪辑。\",\n  \"revision_intents\": [\n    {\n      \"intent_id\": \"intent_unresolved_goal_coverage_00_to_01\",\n      \"action\": \"mark_unresolved\",\n      \"target_segment_id\": \"seg:3\",\n      \"role\": \"attacking_threat\",\n      \"narrative_purpose\": \"确认 0:0 → 0:1 进球动作是否缺失，需视频验证后再决定是否插入。\",\n      \"rationale\": \"issue goal_coverage_00_to_01 为 HYPOTHESIS_NEEDS_VIDEO，score_confirmation 不等于 action timestamp，且 first_live_verified=false，auto_insert_authorized=false。\",\n      \"expected_improvement\": \"避免在无视频证据时错误插入进球动作。\",\n      \"risk\": \"若实际缺失进球动作，故事完整性受损；但当前证据不足以执行编辑。\",\n      \"evidence_refs\": [\"goal_coverage_00_to_01\"],\n      \"anchor_id\": \"beat:4\",\n      \"search_windows\": [\n        {\n          \"media_in\": 1741.43,\n          \"media_out\": 1890.0,\n          \"source\": \"last_old_score_observation_with_30s_lag_pad\"\n        }\n      ]\n    },\n    {\n      \"intent_id\": \"intent_unresolved_goal_coverage_21_to_22\",\n      \"action\": \"mark_unresolved\",\n      \"target_segment_id\": \"seg:6\",\n      \"role\": \"attacking_threat\",\n      \"narrative_purpose\": \"确认 2:1 → 2:2 进球动作是否缺失，需视频验证后再决定是否插入。\",\n      \"rationale\": \"issue goal_coverage_21_to_22 为 HYPOTHESIS_NEEDS_VIDEO，first_live_verified=false，auto_insert_authorized=false。\","
+  },
+  "verifier_report_summary": {
+    "schema": "v3a_story_video_verifier_v1",
+    "decision_input": "UNRESOLVED",
+    "hard_vetoes": [],
+    "business_first_live_review": {
+      "schema": "v3a_light_first_live_business_v1",
+      "status": "NO_NEW_SOURCE_WINDOWS",
+      "windows": [],
+      "hard_vetoes": [],
+      "first_live_verified": false,
+      "edit_authorized": false,
+      "note": "Business checks are an independent negative/diagnostic layer. Only existing source-PTS/frame-bound broadcast evidence ledger can certify FIRST_LIVE; VLM claims and score timing cannot."
+    },
+    "warnings": [
+      "vision_backed_explicitly_false"
+    ],
+    "render_rows_ok": true,
+    "goal_protection": {
+      "baseline_goals": {},
+      "candidate_goals": {},
+      "intact": true
+    },
+    "video_probe": {
+      "baseline_exists": true,
+      "candidate_exists": true,
+      "baseline_duration_sec": 91.58,
+      "candidate_duration_sec": 91.58,
+      "duration_delta_sec": 0.0,
+      "method": "ffprobe_duration_and_existence",
+      "note": "Technical probe only; not semantic story quality."
+    },
+    "edl_delta": {
+      "baseline_count": 9,
+      "candidate_count": 9,
+      "added_segment_ids": [],
+      "removed_segment_ids": [],
+      "changed_segments": [],
+      "exactly_equal": true
+    },
+    "sent_frame_ids": [],
+    "vision_backed": false,
+    "dual_verifier": {
+      "rule_verification_status": "PASSED",
+      "semantic_verification_status": "NOT_EVALUATED",
+      "ok_for_semantic_accept": false,
+      "provider_mode": "skipped",
+      "rule_baseline_score": null,
+      "rule_candidate_score": null
+    },
+    "dual_verifier_full": {
+      "rule_baseline": {
+        "track": "rule",
+        "ok": true,
+        "rule_verification_status": "PASSED",
+        "audit": {
+          "schema": "v3a_story_quality_audit_v1",
+          "mode": "READ_ONLY_RULE_BASELINE",
+          "match_id": "2022-12-03 塞尔维亚vs瑞士",
+          "story_tier": "HUMAN_ATOM_ENRICHED_DEV",
+          "dimensions": {
+            "story_element_coverage": {
+              "score": null,
+              "score_kind": "candidate_edl_role_proxy",
+              "required_roles": [
+                {
+                  "name": "opponent_opening",
+                  "required": false,
+                  "edl_present": null,
+                  "status": "UNKNOWN_SCOPE"
+                },
+                {
+                  "name": "equalizer",
+                  "required": false,
+                  "edl_present": null,
+                  "status": "UNKNOWN_SCOPE"
+                },
+                {
+                  "name": "go_ahead",
+                  "required": false,
+                  "edl_present": null,
+                  "status": "UNKNOWN_SCOPE"
+                }
+              ],
+              "not_measured": [
+                "visual_truth",
+                "missing_unannotated_events",
+                "tactical_causality"
+              ]
+            },
+            "story_coherence": {
+              "score": 100.0,
+              "score_kind": "edl_structural_proxy",
+              "checks": {
+                "valid_media_windows": true,
+                "narrative_beat_order": true,
+                "unique_goal_event_roles": true
+              },
+              "not_measured": [
+                "semantic_narrative_coherence",
+                "shot_relevance"
+              ]
+            },
+            "image_quality": {
+              "status": "NOT_MEASURED",
+              "score": null,
+              "reason": "no_rendered_video_supplied"
+            }
+          },
+          "hard_gate_findings": [],
+          "diagnostic_issues": [],
+          "unverified": [
+            "live_vs_replay_visual_truth",
+            "VLM_semantics",
+            "shot_event_grounding"
+          ],
+          "input_missing_evidence": [],
+          "revision_requests": [],
+          "structural_proxy_pass": false,
+          "render_ready": false,
+          "release_decision": "NOT_AUTHORIZED",
+          "note": "Scores are deterministic structural proxies, not calibrated quality or semantic release certification."
+        },
+        "p0_count": 0,
+        "semantic_scores": {
+          "story_element_coverage": "NOT_EVALUATED",
+          "narrative_coherence": "NOT_EVALUATED",
+          "image_content_quality": "NOT_EVALUATED",
+          "live_authenticity": "NOT_EVALUATED"
+        },
+        "note": "Rule track does not certify multimodal semantic quality."
+      },
+      "rule_candidate": {
+        "track": "rule",
+        "ok": true,
+        "rule_verification_status": "PASSED",
+        "audit": {
+          "schema": "v3a_story_quality_audit_v1",
+          "mode": "READ_ONLY_RULE_BASELINE",
+          "match_id": "2022-12-03 塞尔维亚vs瑞士",
+          "story_tier": "HUMAN_ATOM_ENRICHED_DEV",
+          "dimensions": {
+            "story_element_coverage": {
+              "score": null,
+              "score_kind": "candidate_edl_role_proxy",
+              "required_roles": [
+                {
+                  "name": "opponent_opening",
+                  "required": false,
+                  "edl_present": null,
+                  "status": "UNKNOWN_SCOPE"
+                },
+                {
+                  "name": "equalizer",
+                  "required": false,
+                  "edl_present": null,
+                  "status": "UNKNOWN_SCOPE"
+                },
+                {
+                  "name": "go_ahead",
+                  "required": false,
+                  "edl_present": null,
+                  "status": "UNKNOWN_SCOPE"
+                }
+              ],
+              "not_measured": [
+                "visual_truth",
+                "missing_unannotated_events",
+                "tactical_causality"
+              ]
+            },
+            "story_coherence": {
+              "score": 100.0,
+              "score_kind": "edl_structural_proxy",
+              "checks": {
+                "valid_media_windows": true,
+                "narrative_beat_order": true,
+                "unique_goal_event_roles": true
+              },
+              "not_measured": [
+                "semantic_narrative_coherence",
+                "shot_relevance"
+              ]
+            },
+            "image_quality": {
+              "status": "NOT_MEASURED",
+              "score": null,
+              "reason": "no_rendered_video_supplied"
+            }
+          },
+          "hard_gate_findings": [],
+          "diagnostic_issues": [],
+          "unverified": [
+            "live_vs_replay_visual_truth",
+            "VLM_semantics",
+            "shot_event_grounding"
+          ],
+          "input_missing_evidence": [],
+          "revision_requests": [],
+          "structural_proxy_pass": false,
+          "render_ready": false,
+          "release_decision": "NOT_AUTHORIZED",
+          "note": "Scores are deterministic structural proxies, not calibrated quality or semantic release certification."
+        },
+        "p0_count": 0,
+        "semantic_scores": {
+          "story_element_coverage": "NOT_EVALUATED",
+          "narrative_coherence": "NOT_EVALUATED",
+          "image_content_quality": "NOT_EVALUATED",
+          "live_authenticity": "NOT_EVALUATED"
+        },
+        "note": "Rule track does not certify multimodal semantic quality."
+      },
+      "api": {
+        "ok": false,
+        "error": "api_verifier_not_authorized",
+        "provider_mode": "skipped",
+        "ok_for_semantic_accept": false,
+        "semantic_verification_status": "NOT_EVALUATED",
+        "rule_fallback_success": false,
+        "semantic_pretend_pass": false,
+        "validated": {
+          "issues": [],
+          "dimensions": {
+            "story_element_coverage": {
+              "status": "NOT_EVALUATED",
+              "summary": "API Verifier unavailable or failed; score not assigned",
+              "evidence_refs": [],
+              "problems": [],
+              "score": null
+            },
+            "narrative_coherence": {
+              "status": "NOT_EVALUATED",
+              "summary": "API Verifier unavailable or failed; score not assigned",
+              "evidence_refs": [],
+              "problems": [],
+              "score": null
+            },
+            "image_content_quality": {
+              "status": "NOT_EVALUATED",
+              "summary": "API Verifier unavailable or failed; score not assigned",
+              "evidence_refs": [],
+              "problems": [],
+              "score": null
+            },
+            "live_authenticity": {
+              "status": "NOT_EVALUATED",
+              "summary": "API Verifier unavailable or failed; score not assigned",
+              "evidence_refs": [],
+              "problems": [],
+              "score": null
+            }
+          },
+          "hard_vetoes": [],
+          "evidence_of_improvement": [],
+          "quality_delta_vs_baseline": "NOT_EVALUATED",
+          "validated": true,
+          "semantic_status": "NOT_EVALUATED"
+        },
+        "fallback_reason": "api_verifier_not_authorized"
+      },
+      "rule_verification_status": "PASSED",
+      "semantic_verification_status": "NOT_EVALUATED",
+      "ok_for_semantic_accept": false,
+      "ok": false,
+      "validated": {
+        "issues": [],
+        "dimensions": {
+          "story_element_coverage": {
+            "status": "NOT_EVALUATED",
+            "summary": "API Verifier unavailable or failed; score not assigned",
+            "evidence_refs": [],
+            "problems": [],
+            "score": null
+          },
+          "narrative_coherence": {
+            "status": "NOT_EVALUATED",
+            "summary": "API Verifier unavailable or failed; score not assigned",
+            "evidence_refs": [],
+            "problems": [],
+            "score": null
+          },
+          "image_content_quality": {
+            "status": "NOT_EVALUATED",
+            "summary": "API Verifier unavailable or failed; score not assigned",
+            "evidence_refs": [],
+            "problems": [],
+            "score": null
+          },
+          "live_authenticity": {
+            "status": "NOT_EVALUATED",
+            "summary": "API Verifier unavailable or failed; score not assigned",
+            "evidence_refs": [],
+            "problems": [],
+            "score": null
+          }
+        },
+        "hard_vetoes": [],
+        "evidence_of_improvement": [],
+        "quality_delta_vs_baseline": "NOT_EVALUATED",
+        "validated": true
+      },
+      "provider_mode": "skipped",
+      "error": "api_verifier_not_authorized",
+      "attempts": [],
+      "rule_fallback_success": false,
+      "semantic_pretend_pass": false,
+      "fallback_reason": "api_verifier_not_authorized"
+    },
+    "candidate_accepted": false,
+    "retain_baseline": true,
+    "phase8_verdict": {
+      "schema": "v3a_phase8_verdict_v1",
+      "safety": "PASS",
+      "hard_safety": {
+        "safety": "PASS",
+        "reasons": [],
+        "accept_candidate_ignored": true,
+        "first_live_status": "N_A_NO_NEW_FOOTAGE",
+        "first_live_ledger": {
+          "schema": "v3a_first_live_window_ledger_v1",
+          "source_sha": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+          "windows": [],
+          "n_windows": 0,
+          "all_windows_verified": false,
+          "any_window_unverified": false,
+          "any_replay_confirmed": false,
+          "any_frame_bound_pending_timeline": false,
+          "aggregate_status": "N_A_NO_NEW_WINDOWS",
+          "note": "FRAME_BOUND_VALID ≠ FIRST_LIVE_VERIFIED. Hard-safety PASS needs independent broadcast-timeline review on every new window; binding-only stays UNKNOWN; REPLAY_CONFIRMED ⇒ FAIL."
+        }
+      },
+      "quality": "UNCERTAIN",
+      "evidence": "INSUFFICIENT",
+      "issue_effect": "UNOBSERVED",
+      "global_regression": "UNKNOWN",
+      "focus_issue_id": null,
+      "evidence_refs": [],
+      "observed_changes": null,
+      "unresolved_questions": [],
+      "suggested_next_evidence": null,
+      "failure_class": "TECHNICAL_FAILURE",
+      "compared_parent_version_id": null,
+      "verdict_provenance": "OFFLINE_RULE",
+      "source_kind": "OFFLINE_RULE",
+      "accept_candidate_raw": false,
+      "accept_not_synthesized_from_promising": true,
+      "safety_independent_of_accept_candidate": true,
+      "note": "Hard safety is independent of narrative accept_candidate. FIXTURE/OFFLINE_RULE never establish real IMPROVED; REAL_VLM requires recorded successful provider call + frame bindings."
+    },
+    "evidence_basis": "insufficient_visual_evidence",
+    "note": "Semantic accept requires aligned dual-video frames with citable frame_ids. EDL/text/ffprobe alone never authorizes release. phase8_verdict is advisory for exploration; accept_candidate does not synthesize from PROMISING."
+  },
+  "diagnosis_issue_count": 4,
+  "diagnosis_issues_sample": [
+    {
+      "issue_id": "goal_coverage_00_to_01",
+      "category": "goal_coverage",
+      "severity": "major"
+    },
+    {
+      "issue_id": "goal_coverage_21_to_22",
+      "category": "goal_coverage",
+      "severity": "major"
+    },
+    {
+      "issue_id": "large_source_jump_seg:6_to_seg:7",
+      "category": "transition",
+      "severity": "info"
+    },
+    {
+      "issue_id": "large_source_jump_seg:8_to_seg:9",
+      "category": "transition",
+      "severity": "info"
+    }
+  ],
+  "goal_video_repair_decisions": {
+    "schema": "v3a_goal_video_repair_v1",
+    "changed": false,
+    "decisions": [
+      {
+        "issue_id": "goal_coverage_00_to_01",
+        "status": "UNRESOLVED",
+        "reason": "independent_first_live_evidence_missing_for_window",
+        "review_provided": false,
+        "observation_bridge_status": "UNRESOLVED"
+      },
+      {
+        "issue_id": "goal_coverage_21_to_22",
+        "status": "UNRESOLVED",
+        "reason": "goal_video_observation_issue_mismatch",
+        "review_provided": false,
+        "observation_bridge_status": "UNRESOLVED"
+      }
+    ],
+    "auto_succeeded_without_video_proof": false,
+    "release_authorized": false,
+    "candidate_quality_improved": "UNVERIFIED",
+    "input_review_mode": "IN_PROCESS_OBSERVATION_INCOMPLETE"
+  },
+  "goal_localization_summary": {
+    "schema": "v3_p3_first_live_localization_v1",
+    "role": "goal_gap_goal_coverage_00_to_01",
+    "score_before": [
+      0,
+      0
+    ],
+    "score_after": [
+      0,
+      1
+    ],
+    "score_confirmation_sec": 1890.5,
+    "score_bounds": {
+      "last_before": {
+        "media_sec": 1776.5,
+        "score_tuple": [
+          0,
+          0
+        ],
+        "source": "ocr",
+        "status": "ok"
+      },
+      "first_after": {
+        "media_sec": 1890.5,
+        "score_tuple": [
+          0,
+          1
+        ],
+        "source": "event_score_recognition",
+        "event_id": "event_000055",
+        "status": "event"
+      },
+      "unknown_interval": {
+        "media_in": 1776.5,
+        "media_out": 1890.5
+      }
+    },
+    "n_candidates": 2,
+    "labels": [
+      "unresolved",
+      "unresolved"
+    ],
+    "top_candidate_id": "goal_gap_goal_coverage_00_to_01_score_unknown_core_1768",
+    "top_semantic_label": "unresolved",
+    "n_candidate_extracted_ok": 2,
+    "n_goal_action_verified_ok": 0,
+    "n_agent_auto_verified": 0,
+    "n_human_video_supported": 0,
+    "verdict_bucket": "not_found_in_budget",
+    "render_ready": false
+  },
+  "goal_coverage_final_edl": {
+    "event_000054": [
+      {
+        "media_in": 1770.07,
+        "media_out": 1780.14,
+        "segment_id": "seg:3"
+      }
+    ],
+    "event_000061": [
+      {
+        "media_in": 2172.91,
+        "media_out": 2182.97,
+        "segment_id": "seg:4"
+      }
+    ],
+    "event_000109": [
+      {
+        "media_in": 2682.97,
+        "media_out": 2693.87,
+        "segment_id": "seg:5"
+      }
+    ],
+    "event_000110": [
+      {
+        "media_in": 3238.89,
+        "media_out": 3248.93,
+        "segment_id": "seg:6"
+      }
+    ],
+    "event_000111": [
+      {
+        "media_in": 4627.18,
+        "media_out": 4636.2,
+        "segment_id": "seg:7"
+      }
+    ]
+  },
+  "goal_coverage_baseline_edl": {
+    "event_000054": [
+      {
+        "media_in": 1770.07,
+        "media_out": 1780.14,
+        "segment_id": "seg:3"
+      }
+    ],
+    "event_000061": [
+      {
+        "media_in": 2172.91,
+        "media_out": 2182.97,
+        "segment_id": "seg:4"
+      }
+    ],
+    "event_000109": [
+      {
+        "media_in": 2682.97,
+        "media_out": 2693.87,
+        "segment_id": "seg:5"
+      }
+    ],
+    "event_000110": [
+      {
+        "media_in": 3238.89,
+        "media_out": 3248.93,
+        "segment_id": "seg:6"
+      }
+    ],
+    "event_000111": [
+      {
+        "media_in": 4627.18,
+        "media_out": 4636.2,
+        "segment_id": "seg:7"
+      }
+    ]
+  },
+  "feedback_memory_summary": {
+    "schema": "v3a_phase8_feedback_summary_v1",
+    "n_records": 1,
+    "tried_revisions": [
+      {
+        "round": 1,
+        "action": null,
+        "source_pts": null,
+        "quality": "UNCERTAIN",
+        "failure_class": "TECHNICAL_FAILURE",
+        "issue_signature": {
+          "template_id": "unknown",
+          "category": "unknown",
+          "anchor_segment_ids": [],
+          "missing_narrative_info": "unspecified"
+        },
+        "next_search_requirement": "prefer_alternate_live_with_visible_narrative_function",
+        "new_evidence_required_for_retry": true
+      }
+    ],
+    "confirmed_negatives": [],
+    "uncertain_or_unverified": [],
+    "technical_failures": [
+      {
+        "schema": "v3a_phase8_feedback_v1",
+        "round": 1,
+        "issue_signature": {
+          "template_id": "unknown",
+          "category": "unknown",
+          "anchor_segment_ids": [],
+          "missing_narrative_info": "unspecified"
+        },
+        "intent_id": null,
+        "action": null,
+        "source_pts": null,
+        "parent_version_id": "v0",
+        "candidate_version_id": "v1",
+        "quality": "UNCERTAIN",
+        "evidence_status": "INSUFFICIENT",
+        "failure_class": "TECHNICAL_FAILURE",
+        "observation": "no_revision_cases; verifier-level feedback only",
+        "next_search_requirement": "prefer_alternate_live_with_visible_narrative_function",
+        "source_kind": "OFFLINE_RULE",
+        "evidence_refs": [],
+        "new_evidence_required_for_retry": true,
+        "legacy_accept_candidate": false,
+        "sent_frame_ids": [],
+        "observation_limitations": [
+          "sparse_dual_frames_not_full_video_watch",
+          "api_verifier_not_authorized"
+        ],
+        "pts_permanently_banned": false
+      }
+    ],
+    "positives": [],
+    "current_issue_signatures": [],
+    "forbid_identical_retry_without_new_evidence": true,
+    "never_permanently_ban_pts": true,
+    "opaque_reject_is_not_confirmed_negative": true
+  },
+  "story_first_intervals": [
+    {
+      "interval": "interval_01",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    },
+    {
+      "interval": "interval_02",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    },
+    {
+      "interval": "interval_03",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    },
+    {
+      "interval": "interval_04",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    },
+    {
+      "interval": "interval_05",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    },
+    {
+      "interval": "interval_06",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    },
+    {
+      "interval": "interval_07",
+      "files": [
+        "prepared_story_input.json"
+      ]
+    },
+    {
+      "interval": "interval_08",
+      "files": [
+        "generator_request.json",
+        "generator_response.txt",
+        "generator_usage.json",
+        "observation_plan.json",
+        "prepared_story_input.json",
+        "story_hypotheses.json"
+      ]
+    }
+  ],
+  "story_first_pool_keys": [
+    "initial_edl_sha256",
+    "intervals",
+    "proposals",
+    "source_sha256"
+  ],
+  "story_first_search_in_audit": {
+    "intervals": [
+      {
+        "interval_id": "interval_01",
+        "from_segment_id": "seg:1",
+        "to_segment_id": "seg:2",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:1",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:2",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            646.33,
+            1224.0
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 5
+      },
+      {
+        "interval_id": "interval_02",
+        "from_segment_id": "seg:2",
+        "to_segment_id": "seg:3",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:2",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:3",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            1234.01,
+            1770.07
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 5
+      },
+      {
+        "interval_id": "interval_03",
+        "from_segment_id": "seg:3",
+        "to_segment_id": "seg:4",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:3",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:4",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            1780.14,
+            2172.91
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 3
+      },
+      {
+        "interval_id": "interval_04",
+        "from_segment_id": "seg:4",
+        "to_segment_id": "seg:5",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:4",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:5",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            2182.97,
+            2682.97
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 4
+      },
+      {
+        "interval_id": "interval_05",
+        "from_segment_id": "seg:5",
+        "to_segment_id": "seg:6",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:5",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:6",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            2693.87,
+            3238.89
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 3
+      },
+      {
+        "interval_id": "interval_06",
+        "from_segment_id": "seg:6",
+        "to_segment_id": "seg:7",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:6",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:7",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            3248.93,
+            4627.18
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 4
+      },
+      {
+        "interval_id": "interval_07",
+        "from_segment_id": "seg:7",
+        "to_segment_id": "seg:8",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:7",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:8",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            4636.2,
+            5544.0
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "INSUFFICIENT_EVENTS",
+        "candidate_count": 0
+      },
+      {
+        "interval_id": "interval_08",
+        "from_segment_id": "seg:8",
+        "to_segment_id": "seg:9",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:8",
+          "from_role": "attacking_threat",
+          "to_segment_id": "seg:9",
+          "to_role": "attacking_threat",
+          "source_interval_sec": [
+            5555.18,
+            7093.22
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "GENERATED",
+        "candidate_count": 5
+      }
+    ],
+    "proposal_count": 29
+  },
+  "last_revision_cases": {
+    "schema": "v3a_revision_case_bundle_v1",
+    "match_tag": "2022-12-03 塞尔维亚vs瑞士",
+    "n_cases": 0,
+    "cases": []
+  },
+  "last_diagnosis_issues": [
+    {
+      "issue_id": "goal_coverage_00_to_01",
+      "story_time_range": [
+        17.05,
+        23.05
+      ],
+      "segment_ids": [
+        "seg:2",
+        "seg:3"
+      ],
+      "observation": "Observed broadcast score transition (0, 0) -> (0, 1) at score-confirmation PTS 1890.500s, but no distinct active non-replay goal_action cut covers the bounded preceding scoreboard-lag interval.",
+      "narrative_problem": "A game-state change may be missing its on-ball action in the edited story. Locate and verify original first-live source footage before proposing an EDL insertion.",
+      "severity": "major",
+      "suggested_fix": "source_goal_action_search_then_video_verify",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "goal_coverage",
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "score_before": [
+        0,
+        0
+      ],
+      "score_after": [
+        0,
+        1
+      ],
+      "score_confirmation_sec": 1890.5,
+      "score_confirmation_carrier_event_id": "event_000055",
+      "source_search_interval": {
+        "media_in": 1741.43,
+        "media_out": 1890.0,
+        "source": "last_old_score_observation_with_30s_lag_pad",
+        "note": "Source search prior only, not the goal timestamp."
+      },
+      "possible_action_interval": {
+        "media_in": 1710.5,
+        "media_out": 1890.0,
+        "source": "score_recognition_bounded_180s_not_goal_action"
+      },
+      "score_transition_source": "raw_or_permitted_enriched_event_scoreboard",
+      "action_timestamp_known": false,
+      "first_live_verified": false,
+      "auto_insert_authorized": false,
+      "board_confirmation_is_not_action": true,
+      "r3_goal_target": {
+        "node_id": "beat:4",
+        "score_before": "0:0",
+        "score_after": "0:1",
+        "confirmation_t_sec": 1890.5,
+        "action_t_sec": 1771.43,
+        "event_id": "event_000054"
+      },
+      "story_role": "missing_key_action_hypothesis",
+      "observed_evidence": "Observed broadcast score transition (0, 0) -> (0, 1) at score-confirmation PTS 1890.500s, but no distinct active non-replay goal_action cut covers the bounded preceding scoreboard-lag interval.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "A game-state change may be missing its on-ball action in the edited story. Locate and verify original first-live source footage before proposing an EDL insertion.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect.",
+      "critic_video_evidence": {
+        "status": "INCOMPLETE_SOURCE_VIDEO_OBSERVATION",
+        "source_sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+        "issue_id": "goal_coverage_00_to_01",
+        "candidate_id": "goal_gap_goal_coverage_00_to_01_uncovered_gap_tail_1865",
+        "source_window": [
+          1865.5,
+          1890.5
+        ],
+        "shot_sec": null,
+        "net_sec": null,
+        "cited_frame_ids": [
+          "f_0000_1865550",
+          "f_0001_1869107",
+          "f_0002_1872664",
+          "f_0003_1876221",
+          "f_0004_1879779",
+          "f_0005_1883336",
+          "f_0006_1886893",
+          "f_0007_1890450"
+        ],
+        "model_frame_ids": [
+          "f_0000_1865550",
+          "f_0001_1869107",
+          "f_0002_1872664",
+          "f_0003_1876221",
+          "f_0004_1879779",
+          "f_0005_1883336",
+          "f_0006_1886893",
+          "f_0007_1890450"
+        ],
+        "evidence_kind": "real_source_video_vlm_observation",
+        "first_live_verified": false,
+        "auto_edit_authorized": false
+      }
+    },
+    {
+      "issue_id": "goal_coverage_21_to_22",
+      "story_time_range": [
+        48.08,
+        54.08
+      ],
+      "segment_ids": [
+        "seg:5",
+        "seg:6"
+      ],
+      "observation": "Observed broadcast score transition (2, 1) -> (2, 2) at score-confirmation PTS 3241.000s, but no distinct active non-replay goal_action cut covers the bounded preceding scoreboard-lag interval.",
+      "narrative_problem": "A game-state change may be missing its on-ball action in the edited story. Locate and verify original first-live source footage before proposing an EDL insertion.",
+      "severity": "major",
+      "suggested_fix": "source_goal_action_search_then_video_verify",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "goal_coverage",
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "score_before": [
+        2,
+        1
+      ],
+      "score_after": [
+        2,
+        2
+      ],
+      "score_confirmation_sec": 3241.0,
+      "score_confirmation_carrier_event_id": "event_000110",
+      "source_search_interval": {
+        "media_in": 3210.0,
+        "media_out": 3240.5,
+        "source": "last_old_score_observation_with_30s_lag_pad",
+        "note": "Source search prior only, not the goal timestamp."
+      },
+      "possible_action_interval": {
+        "media_in": 3061.0,
+        "media_out": 3240.5,
+        "source": "score_recognition_bounded_180s_not_goal_action"
+      },
+      "score_transition_source": "raw_or_permitted_enriched_event_scoreboard",
+      "action_timestamp_known": false,
+      "first_live_verified": false,
+      "auto_insert_authorized": false,
+      "board_confirmation_is_not_action": true,
+      "r3_goal_target": {
+        "node_id": "beat:9",
+        "score_before": "2:1",
+        "score_after": "2:2",
+        "confirmation_t_sec": 4627.93,
+        "action_t_sec": 4629,
+        "event_id": "event_000111"
+      },
+      "story_role": "missing_key_action_hypothesis",
+      "observed_evidence": "Observed broadcast score transition (2, 1) -> (2, 2) at score-confirmation PTS 3241.000s, but no distinct active non-replay goal_action cut covers the bounded preceding scoreboard-lag interval.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "A game-state change may be missing its on-ball action in the edited story. Locate and verify original first-live source footage before proposing an EDL insertion.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect."
+    },
+    {
+      "issue_id": "large_source_jump_seg:6_to_seg:7",
+      "story_time_range": [
+        60.62,
+        61.62
+      ],
+      "segment_ids": [
+        "seg:6",
+        "seg:7"
+      ],
+      "observation": "Adjacent cuts jump 1378.3s in source PTS (3248.93 → 4627.18) while contiguous on story timeline.",
+      "narrative_problem": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "severity": "info",
+      "suggested_fix": "verify_story_state_before_and_after;keep_if_coherent",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "transition",
+      "temporal_discontinuity_only": true,
+      "source_gap_sec": 1378.25,
+      "required_missing_information_evidence": "specific_unexplained_story_state_change_observed_in_both_adjacent_cuts",
+      "story_role": "transition_break",
+      "observed_evidence": "Adjacent cuts jump 1378.3s in source PTS (3248.93 → 4627.18) while contiguous on story timeline.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect."
+    },
+    {
+      "issue_id": "large_source_jump_seg:8_to_seg:9",
+      "story_time_range": [
+        80.82,
+        81.82
+      ],
+      "segment_ids": [
+        "seg:8",
+        "seg:9"
+      ],
+      "observation": "Adjacent cuts jump 1538.0s in source PTS (5555.18 → 7093.22) while contiguous on story timeline.",
+      "narrative_problem": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "severity": "info",
+      "suggested_fix": "verify_story_state_before_and_after;keep_if_coherent",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "transition",
+      "temporal_discontinuity_only": true,
+      "source_gap_sec": 1538.04,
+      "required_missing_information_evidence": "specific_unexplained_story_state_change_observed_in_both_adjacent_cuts",
+      "story_role": "transition_break",
+      "observed_evidence": "Adjacent cuts jump 1538.0s in source PTS (5555.18 → 7093.22) while contiguous on story timeline.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect."
+    }
+  ],
+  "api_http_calls": 9,
+  "api_est_cost_usd": 0.016775,
+  "metrics": {
+    "revise_proposed": 0,
+    "edl_changed_rounds": 0,
+    "candidate_rendered": 0,
+    "candidate_accepted": 0,
+    "search_success_rounds": 1,
+    "invalid_candidate": 0,
+    "goal_damage_flags": 0,
+    "false_or_unverified_improve_claims": 0
+  },
+  "delivery": {
+    "release_authorized": false,
+    "delivery_label": "BLOCKED",
+    "delivery_status": "BLOCKED",
+    "blocked_reasons": [
+      "unresolved_without_safe_candidate_preview",
+      "final_edl_missing_goal_anchors"
+    ],
+    "human_review": {
+      "required": false
+    },
+    "final_mp4": null,
+    "final_edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/99_final/final_edl.json",
+    "decision": "UNRESOLVED",
+    "release_gate": {
+      "release_authorized": false,
+      "reasons": [
+        "edl_unchanged",
+        "candidate_not_rendered",
+        "candidate_not_accepted",
+        "semantic_verification_not_passed",
+        "decision_not_revise",
+        "fixture_or_offline_source_not_releasable"
+      ],
+      "final_mp4_duration_sec": 91.58,
+      "edl_hard_ok": true,
+      "blocking_issue_ids": [],
+      "note": "workflow_completed/final_mp4_exists/semantic_verification_passed alone never authorize formal release.",
+      "delivery_version_id": "v0",
+      "delivery_snapshot": {
+        "version_id": "v0",
+        "parent_version_id": null,
+        "safety": "UNKNOWN",
+        "quality": "BASELINE_UNVERIFIED",
+        "verdict_provenance": "OFFLINE_RULE",
+        "semantic_verification_passed": false,
+        "candidate_rendered": true,
+        "compared_against_best": null,
+        "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/01_initial_story/story_clean.mp4",
+        "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/01_initial_story/candidate_edl.json"
+      },
+      "delivery_source": "OFFLINE_RULE",
+      "last_round_ignored_for_release": true,
+      "last_verifier_version_id": "v1",
+      "note_phase8": "Release authorization is version-specific from delivery snapshot; a later rejected/uncertain round does not revoke or grant release of selected best.",
+      "delivery_digest_check": {
+        "source_sha256_expected": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+        "edl_sha256_expected": "99b6be6616ef99c1aa747471e793dc60d0ed2b642a8c0643a98c208669ac1dd8",
+        "mp4_sha256_expected": "6821e17947633ea019dd7a93dcd5100262271282588c94371887601b7a754f9b",
+        "edl_sha256_now": "99b6be6616ef99c1aa747471e793dc60d0ed2b642a8c0643a98c208669ac1dd8",
+        "mp4_sha256_now": "6821e17947633ea019dd7a93dcd5100262271282588c94371887601b7a754f9b",
+        "ok": true,
+        "reasons": []
+      }
+    },
+    "metrics": {
+      "revise_proposed": 0,
+      "edl_changed_rounds": 0,
+      "candidate_rendered": 0,
+      "candidate_accepted": 0,
+      "search_success_rounds": 1,
+      "invalid_candidate": 0,
+      "goal_damage_flags": 0,
+      "false_or_unverified_improve_claims": 0
+    },
+    "timeline_mp4_alignment": {
+      "aligned": true,
+      "mp4_duration_sec": 91.58,
+      "story_duration_sec": 91.24,
+      "media_duration_sec": 91.24,
+      "placeholder_duration_sec": 0.0,
+      "delta_sec": 0.34,
+      "root_cause_hint": "media_only"
+    },
+    "first_live_visual": {
+      "authority": "final_delivery_edl",
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/99_final/final_goal_evidence_manifest.json",
+      "status_counts": {
+        "FIRST_LIVE_VERIFIED": 0,
+        "POSSIBLE_FIRST_LIVE": 0,
+        "REPLAY_DETECTED": 0,
+        "UNRESOLVED": 0
+      },
+      "n_goal_anchors": 0,
+      "any_first_live_verified": false,
+      "any_replay_on_retained": false,
+      "n_inherited": 0,
+      "n_reverified": 0,
+      "goals": [],
+      "candidate_separate": {
+        "path": null,
+        "status_counts": null,
+        "n_goal_anchors": null
+      },
+      "v3r_historical_ref": null
+    },
+    "final_goal_evidence_manifest": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/99_final/final_goal_evidence_manifest.json",
+    "goal_lineage_report": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/99_final/goal_lineage_report.json",
+    "goal_lineage": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/11_original_agent_paid_v1/original_agent/99_final/goal_lineage_report.json",
+      "n_final_goal_segments": 0,
+      "n_strict_complete": 0,
+      "n_inferred": 0,
+      "n_unresolved": 0,
+      "n_structurally_traced_to_mp4": 0,
+      "duplicate_segment_ids": [],
+      "prior_source_trust": {
+        "prior_provided": false,
+        "prior_has_trusted_sha": false,
+        "stamped_current_sha_onto_prior": false
+      },
+      "candidate_delivery_binding": {
+        "schema": "v3a_candidate_delivery_video_binding_v1",
+        "same_source_video_sha256": true,
+        "delivery_sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+        "candidate_sha256": null,
+        "shared_goal_segments": [],
+        "window_changed_segments": [],
+        "candidate_only_goal_segments": [],
+        "delivery_only_goal_segments": [],
+        "note": "Candidate and delivery manifests must not share verification conclusions across changed windows; both must bind to the same source video SHA."
+      }
+    },
+    "note": "Formal delivery requires release_authorized=true under full conjunction gates. workflow_completed / final_mp4_exists / semantic_verification_passed alone never authorize. HUMAN_REVIEW_REQUIRED means a safe candidate preview exists for human judgment. RELEASE_READY requires FIRST_LIVE_VERIFIED on every final-delivery EDL goal (final_goal_evidence_manifest), not V3-R historical first-live stats."
+  },
+  "status_gates": {
+    "workflow_completed": true,
+    "story_diagnosis_valid": true,
+    "revision_applied": false,
+    "candidate_rendered": false,
+    "semantic_verification_passed": false,
+    "release_authorized": false,
+    "final_mp4_exists": true
+  },
+  "round0_keys": [
+    "round",
+    "diagnosis_issue_count",
+    "semantic_observation_claimed",
+    "agent_narrative_graph",
+    "api_usage_after_narrative_fit",
+    "proactive_turn_context_targets",
+    "api_usage_after_goal_video_observation",
+    "native_broadcast_phase_observation",
+    "goal_video_review_queue",
+    "search_success",
+    "search_verified_count",
+    "api_usage_after_story_first_search",
+    "api_usage_after_rp",
+    "decision",
+    "goal_video_repair_pending",
+    "edl_pts_safety_ok",
+    "fullcut_delta_report",
+    "verdict_provenance",
+    "accepted",
+    "retain_baseline",
+    "revision_status",
+    "revision_case_count",
+    "fullcut_feedback_entries",
+    "deferred_confirmed_alternatives",
+    "phase8_transition",
+    "phase8_verdict",
+    "parent_version_id",
+    "candidate_version_id",
+    "working_version_id",
+    "best_verified_version_id",
+    "gates_snapshot",
+    "edl_changed"
+  ],
+  "round0_decision_fields": {
+    "search_verified_count": 7,
+    "decision": "UNRESOLVED",
+    "edl_pts_safety_ok": true,
+    "accepted": false,
+    "revision_status": {
+      "schema": "v3a_revision_status_v1",
+      "APPLIED": false,
+      "VERIFIED": false,
+      "IMPROVED": false,
+      "safety_ok": true,
+      "edl_changed": false,
+      "candidate_rendered": false,
+      "candidate_accepted": false,
+      "vision_backed": false,
+      "semantic_passed": false,
+      "quality_delta": "NOT_EVALUATED",
+      "BETTER_not_auto_IMPROVED": true,
+      "note": "APPLIED=EDL mutated under safety; VERIFIED=accepted with vision; IMPROVED=verified+accepted+vision+semantic+safety+quality_delta. One model BETTER never auto-upgrades to IMPROVED. PTS/first-live/goal gates cannot be overridden by BETTER."
+    },
+    "best_verified_version_id": "v0",
+    "edl_changed": false
+  }
+}

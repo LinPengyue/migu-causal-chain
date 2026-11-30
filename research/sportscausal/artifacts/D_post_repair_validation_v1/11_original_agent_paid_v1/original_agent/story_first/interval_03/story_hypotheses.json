@@ -1,0 +1,115 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示传中与射门非同一进攻序列则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "cross_volley_clearance_sequence",
+      "narrative_summary": "瑞士传中后凌空射门被门线解围，构成一次未果的连续进攻威胁。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传中落点与射门触球点一致",
+          "question": "凌空射门是否源自该传中？",
+          "target_id": "event:event_000056"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传中可能引发射门与门线解围的连续反应",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000055",
+          "target_event_id": "event_000057"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000055",
+        "event_000056",
+        "event_000057"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球前无任何停顿或球权转换则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "goal_line_clearance_to_throwin_transition",
+      "narrative_summary": "门线解围后约四分钟出现界外球，可能标志威胁阶段向重新组织过渡。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权归属与比赛节奏变化",
+          "question": "解围到界外球之间发生了什么？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "解围后比赛可能进入重新组织阶段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000057",
+          "target_event_id": "event_000058"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000057",
+        "event_000058"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球由对方获得且无进攻延续则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "blocked_attempt_then_restart",
+      "narrative_summary": "一次被解围的射门尝试后，球队通过界外球重新发起进攻，形成未果后的再尝试。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "掷球方与进攻方向",
+          "question": "界外球由哪方掷出？",
+          "target_id": "event:event_000058"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "解围与后续界外球可能同属一次进攻循环",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000057",
+          "target_event_id": "event_000058"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000056",
+        "event_000057",
+        "event_000058"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
