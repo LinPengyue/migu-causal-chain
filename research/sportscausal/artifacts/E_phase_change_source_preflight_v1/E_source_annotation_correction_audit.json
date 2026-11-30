@@ -1,0 +1,158 @@
+{
+  "schema": "E_source_annotation_correction_v1",
+  "scope": "development source only; existing FanEdit full annotation independently audited",
+  "raw_before_blob": "62bbf59eb43a8450ba64e918a297f14bf1939865",
+  "raw_after_blob": "b501d5370cb139fd7e2e3767e85a7fc80b9c8ae6",
+  "causal_before_blob": "30570a1fe5732508b3b513aaec60bfc1ce578fac",
+  "causal_after_blob": "bedfad7222c9c4a715f821eaa5a9229f0807e4ae",
+  "original_events": 265,
+  "corrected_events": 273,
+  "changed_existing_event_ids": [
+    "event_000153"
+  ],
+  "new_events": [
+    {
+      "event_id": "event_000266",
+      "type": "Shot",
+      "t_sec": 814.556,
+      "source_chain": "ann_0001"
+    },
+    {
+      "event_id": "event_000267",
+      "type": "Goal",
+      "t_sec": 816.735,
+      "source_chain": "ann_0001"
+    },
+    {
+      "event_id": "event_000268",
+      "type": "Shot",
+      "t_sec": 1961.815,
+      "source_chain": "ann_0006"
+    },
+    {
+      "event_id": "event_000269",
+      "type": "Goal",
+      "t_sec": 1962.436,
+      "source_chain": "ann_0006"
+    },
+    {
+      "event_id": "event_000270",
+      "type": "Shot",
+      "t_sec": 2994.251,
+      "source_chain": "ann_0009"
+    },
+    {
+      "event_id": "event_000271",
+      "type": "Goal",
+      "t_sec": 2995.44,
+      "source_chain": "ann_0009"
+    },
+    {
+      "event_id": "event_000272",
+      "type": "Shot",
+      "t_sec": 3443.408,
+      "source_chain": "ann_0014"
+    },
+    {
+      "event_id": "event_000273",
+      "type": "Goal",
+      "t_sec": 3444.24,
+      "source_chain": "ann_0014"
+    }
+  ],
+  "live_goal_annotations": [
+    {
+      "event_id": "event_000267",
+      "t_sec": 816.735,
+      "goal_kind": "ordinary"
+    },
+    {
+      "event_id": "event_000269",
+      "t_sec": 1962.436,
+      "goal_kind": "ordinary"
+    },
+    {
+      "event_id": "event_000271",
+      "t_sec": 2995.44,
+      "goal_kind": "own_goal"
+    },
+    {
+      "event_id": "event_000273",
+      "t_sec": 3444.24,
+      "goal_kind": "disallowed"
+    }
+  ],
+  "valid_scoring_goals": 3,
+  "live_chain_ids": [
+    "ann_0001",
+    "ann_0006",
+    "ann_0009",
+    "ann_0014"
+  ],
+  "quarantined_chain_ids": [
+    "ann_0016",
+    "ann_0017",
+    "ann_0018",
+    "ann_0019",
+    "ann_0022",
+    "ann_0024",
+    "ann_0026",
+    "ann_0028",
+    "ann_0030",
+    "ann_0032",
+    "ann_0034",
+    "ann_0035",
+    "ann_0038",
+    "ann_0040",
+    "ann_0042",
+    "ann_0044",
+    "ann_0046",
+    "ann_0048"
+  ],
+  "remaining_1_12": 0,
+  "unique_event_ids": 273,
+  "source_atom_binding_errors": [],
+  "score_mapping": {
+    "left": "team_1",
+    "right": "team_2",
+    "basis": "team metadata plus observed score progression and public final score; not independent frame verification"
+  },
+  "fanedit": {
+    "version": "v1.1.1-d-review",
+    "match_id": "FH-32D51E0B",
+    "video_id": "FH-32D51E0B-V79b9e8e39c55",
+    "atomic_events_blob": "787622db151d7d357a6d8584347df1377baad6e4",
+    "match_atomic_events": 249,
+    "goal_ids": [
+      "event_000019",
+      "event_000094",
+      "event_000160",
+      "event_000203"
+    ],
+    "goal_times_sec": [
+      816.74,
+      1962.44,
+      2995.44,
+      3444.24
+    ],
+    "fourth_goal_disallowed": true,
+    "halftime_contamination_events_between_3602_46_and_4179_97": 0,
+    "score_1_12_rows": 0,
+    "causal_chains": 4,
+    "story_chains": 4,
+    "change_required": false,
+    "reason": "Full-annotation benchmark already contains corrected facts, source IDs differ from reduced development file. No duplicate additions."
+  },
+  "sources": [
+    "https://canadasoccer.com/match/3299/",
+    "https://www.theguardian.com/football/live/2022/dec/01/canada-v-morocco-world-cup-2022-live-score-updates",
+    "https://www.skysports.com/football/canada-vs-morocco/463001"
+  ],
+  "limitations": [
+    "No source video inspected; no new frame-level first-live claims.",
+    "Legacy is_replay=true used to exclude suspected non-match halftime chains, exact broadcast class unverified.",
+    "Recovered source windows use existing full annotation source-segment metadata; not new PTS estimation.",
+    "Disallowed goal is preserved as an on-ball event, not a scoring increment.",
+    "Server enrichment and algorithm regression not yet executed."
+  ]
+}
