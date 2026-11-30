@@ -257,6 +257,14 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
         essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
         essential["context_policy"]="Search the full source event interval for useful tactical development and responses; do not assume continuity or fill elapsed time for its own sake."
+    if graph.get("composition_policy")=="alternating_run_representatives":
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=[
+            {"node_id":n["node_id"],"actor":n["actor"],"run_index":n["run_index"],
+             "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]],
+             "selection_reason":n["selection_reason"]}
+            for n in nodes.values() if n["required"]]
+        essential["context_policy"]="Search for useful attacking development, defensive responses and changes of threat actor between anchors. Observed threat runs do not prove continuous possession or dominance. Keep goal actions distinct from unlocalized scoreboard changes."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
