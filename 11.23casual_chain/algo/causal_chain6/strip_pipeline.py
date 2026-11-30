@@ -101,7 +101,13 @@ def score_segment_chain4(
     # 保证 category 来自 chain4 模板表
     if result.chain_template_id in CHAIN4_TEMPLATES:
         result.chain_category = CHAIN4_TEMPLATES[result.chain_template_id]["category"]
-    return _result_to_scored(seg, result)
+    scored = _result_to_scored(seg, result)
+    # Exp5-D3: attach ordered full-window IDs (not the truncated classify input).
+    # Preserve repeated events; empty strings mark incomplete identity.
+    scored.identity = tuple(
+        str(e.get("event_id") or "") for e in events[seg.i0 : seg.i1 + 1]
+    )
+    return scored
 
 
 def passes_margin(seg: ScoredSegment, min_margin: float, min_prob_top1: float) -> bool:
@@ -132,6 +138,7 @@ def finalize_strip_selection(
     template_whitelist: Optional[List[str]],
     sliding_post_nms: str = "off",
     key_event_support_v1: bool = False,
+    identity_nms_d3: bool = False,
 ) -> List[ScoredSegment]:
     """从已打分 segment 池选出 final clips（anchor + sliding supplement + dedupe）。"""
     post_nms = (sliding_post_nms or "off").strip().lower()
@@ -181,6 +188,7 @@ def finalize_strip_selection(
             iou_thresh=0.65,
             event_jaccard_thresh=0.60,
             score_eps=0.08,
+            identity_nms_d3=identity_nms_d3,
         )
     return combined
 
@@ -220,6 +228,7 @@ def run_strip_highlights_events(
         llm_cfg["enabled"] = False
     profile["llm"] = llm_cfg
     key_support = bool((profile.get("strip") or {}).get("key_event_support_v1", False))
+    identity_nms = bool((profile.get("strip") or {}).get("identity_nms_d3", False))
 
     def candidate_passes(seg: ScoredSegment) -> bool:
         return passes_margin(seg, min_margin, min_prob_top1) and (not key_support or has_key_event_support(seg))
@@ -328,6 +337,7 @@ def run_strip_highlights_events(
         template_whitelist=template_whitelist,
         sliding_post_nms=post_nms,
         key_event_support_v1=key_support,
+        identity_nms_d3=identity_nms,
     )
     n_before_nms = len(combined)
 

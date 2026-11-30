@@ -61,6 +61,8 @@ class ScoredSegment:
     margin: float
     probs: Dict[str, float] = field(default_factory=dict)
     rule_evidence: Optional[Dict[str, Any]] = None
+    # Ordered full-window event IDs (seg.i0..i1). Used by opt-in identity NMS (Exp5-D3).
+    identity: Optional[Tuple[str, ...]] = None
 
 
 def time_iou(a0: int, a1: int, b0: int, b1: int) -> float:
@@ -283,6 +285,21 @@ def _prefer_over(a: ScoredSegment, b: ScoredSegment, *, score_eps: float = 0.08)
     return a.prob_top1 >= b.prob_top1
 
 
+def _identity_nms_d3_allows_suppress(a: ScoredSegment, b: ScoredSegment) -> bool:
+    """Exp5-D3: after legacy redundancy, require same terminal event ID and ID-set Jaccard >= 0.30.
+
+    Missing/incomplete identities keep legacy suppress behavior.
+    """
+    x = a.identity or ()
+    y = b.identity or ()
+    if not x or not y or not all(x) or not all(y):
+        return True
+    union = set(x) | set(y)
+    if not union:
+        return True
+    return x[-1] == y[-1] and len(set(x) & set(y)) / len(union) >= 0.30
+
+
 def _same_chain_redundant(
     a: ScoredSegment,
     b: ScoredSegment,
@@ -290,10 +307,12 @@ def _same_chain_redundant(
     cat_lookup: Dict[str, str],
     iou_thresh: float,
     event_jaccard_thresh: float,
+    identity_nms_d3: bool = False,
 ) -> bool:
     """是否明显同一事件链上的冗余候选（可 suppress 其一）。
 
     保守：默认要求同 template，避免相邻同类别 gold 互删。
+    identity_nms_d3（默认 off）：在原谓词为真后再用事件身份收紧。
     """
     _ = cat_lookup
     iou = time_iou(a.t0_ms, a.t1_ms, b.t0_ms, b.t1_ms)
@@ -312,11 +331,16 @@ def _same_chain_redundant(
     if not same_terminal and iou < 0.75 and not contained:
         return False
 
+    legacy = False
     if iou >= iou_thresh or (contained and (same_terminal or jac >= 0.45)):
+        legacy = True
+    elif jac >= event_jaccard_thresh and iou >= 0.45:
+        legacy = True
+    if not legacy:
+        return False
+    if not identity_nms_d3:
         return True
-    if jac >= event_jaccard_thresh and iou >= 0.45:
-        return True
-    return False
+    return _identity_nms_d3_allows_suppress(a, b)
 
 
 def post_score_candidate_nms(
@@ -326,6 +350,7 @@ def post_score_candidate_nms(
     iou_thresh: float = 0.65,
     event_jaccard_thresh: float = 0.60,
     score_eps: float = 0.08,
+    identity_nms_d3: bool = False,
 ) -> List[ScoredSegment]:
     """Score 后的候选去冗余：不 merge/union，只 suppress。
 
@@ -351,6 +376,7 @@ def post_score_candidate_nms(
                 cat_lookup=lookup,
                 iou_thresh=iou_thresh,
                 event_jaccard_thresh=event_jaccard_thresh,
+                identity_nms_d3=identity_nms_d3,
             ):
                 continue
             if _prefer_over(s, k, score_eps=score_eps):

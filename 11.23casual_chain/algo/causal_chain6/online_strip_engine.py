@@ -343,6 +343,7 @@ class OnlineStripEngine:
                 template_whitelist=self.template_whitelist,
                 sliding_post_nms=self.sliding_post_nms,
                 key_event_support_v1=bool((self.profile.get("strip") or {}).get("key_event_support_v1", False)),
+                identity_nms_d3=bool((self.profile.get("strip") or {}).get("identity_nms_d3", False)),
             )
             if cache:
                 self._selection_cache_key = key

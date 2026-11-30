@@ -20,9 +20,9 @@ python research/exp10/reproduce.py delivery online --out reports/exp10_delivery_
 
 The two JSON profiles are frozen research configurations, not replacements for
 production.json (their internal name/description retain the original profile metadata).
-The runner installs the exact Exp5-D3 process-local identity NMS wrapper; this
-is essential to reproduce the Online metrics. Do not run the standard evaluator
-directly with the new profile and expect identical results before integrating NMS.
+Exp5-D3 identity NMS is sourced via `strip.identity_nms_d3` (default off in
+production; enabled in `online.json`). `reproduce.py` no longer monkeypatches.
+See `INTEGRATION_REPORT.md` for the Final engineering acceptance results.
 
 Local handoff rerun: 8/8 tests and all four full evaluations passed, with exact
 aggregate counts and media latency matching Exp10 FINAL.
