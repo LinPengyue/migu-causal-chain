@@ -1,0 +1,102 @@
+{
+  "schema": "sportscausal_d_serbia_switzerland_fresh_v3r_runtime_v1",
+  "created_at": "2026-11-30T03:36:13.368664+00:00",
+  "entry": "research/sportscausal/run_fresh_v3r_general.py",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "template_id_filter": null,
+  "http_calls": 0,
+  "api_cost_usd": 0.0,
+  "paid_api_enabled": false,
+  "wall_clock": {
+    "usr_bin_time_elapsed_sec": 12.14,
+    "stage_timings_sec": {
+      "01_enrich": "NOT_MEASURED",
+      "02_strip831": "NOT_MEASURED",
+      "03_v1_adapt": "NOT_MEASURED",
+      "04_evidence": "NOT_MEASURED",
+      "05_r1": "NOT_MEASURED",
+      "06_r2a4": "NOT_MEASURED",
+      "07_r2bc": "NOT_MEASURED",
+      "08_r3": "NOT_MEASURED"
+    },
+    "note": "Runner/run_manifest expose stage counts/hashes but not per-stage wall clocks; only /usr/bin/time total measured"
+  },
+  "run_manifest_status": "COMPLETE",
+  "run_manifest_http_calls": 0,
+  "stages": [
+    {
+      "stage": "01_enrich",
+      "n_raw": 108,
+      "n_enriched": 108,
+      "n_injected": 0,
+      "sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336"
+    },
+    {
+      "stage": "02_strip831",
+      "n_events": 108,
+      "n_chains": 30,
+      "sha256": "27331c6705ac1f548079a186428f86bbf21f8959631d1e95c5ea51f958403163"
+    },
+    {
+      "stage": "03_v1_adapt",
+      "n_chains": 30,
+      "sha256": "ab76791d1fa6d87140406e11a9ad2246aad459c7b418cff5b1aa39776c8c041a"
+    },
+    {
+      "stage": "04_evidence",
+      "n_atoms": 94,
+      "n_chains": 30,
+      "n_score_nodes": 6,
+      "sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf"
+    },
+    {
+      "stage": "05_r1",
+      "n_atoms": 94
+    },
+    {
+      "stage": "06_r2a4"
+    },
+    {
+      "stage": "07_r2bc",
+      "candidate_counts": {
+        "comeback": 1,
+        "equalization": 2,
+        "lead_preservation": 1,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 1
+      }
+    },
+    {
+      "stage": "08_r3",
+      "n_stories": 9,
+      "template_counts": {
+        "keeper_rescue": 2,
+        "alternating_threats": 1,
+        "alternating_threats_score_context": 1,
+        "comeback": 1,
+        "equalization": 2,
+        "lead_preservation": 1,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 1
+      },
+      "long_relation": {
+        "policy": "promote_composed_long_story_preserve_unconsumed_local",
+        "local_candidate_ids": [],
+        "consumed_local_ids": [],
+        "retained_local_ids": [],
+        "long_candidate_ids": [],
+        "http_calls": 0
+      }
+    }
+  ],
+  "score_side_mapping": {
+    "left": "team_1",
+    "right": "team_2"
+  },
+  "no_render": true,
+  "no_story_agent": true,
+  "no_algo_edit": true,
+  "no_fanedit_algo_input": true
+}

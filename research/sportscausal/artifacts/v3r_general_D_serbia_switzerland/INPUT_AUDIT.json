@@ -1,0 +1,238 @@
+{
+  "schema": "sportscausal_d_serbia_switzerland_input_audit_v1",
+  "created_at": "2026-11-30T03:32:34.058824+00:00",
+  "policy": {
+    "no_filename_only_score_mapping": true,
+    "no_fanedit_as_algo_input": true,
+    "no_render": true,
+    "no_story_agent": true,
+    "no_algo_edit": true,
+    "http_calls": 0
+  },
+  "discovery": {
+    "requested_search_dir": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out",
+    "initially_present_in_交付_out": false,
+    "imported_from": "/data2/lpy1/causal-chain2/11.23casual_chain/data/足球第一批",
+    "import_action": "cp -n identical bytes from 11.23casual_chain/data/足球第一批 into data/交付_out",
+    "batch_events_sha256": "cbb368db79d3d36b4ac3972f4af671b949f1f91ff337c1483c962d1ba3818cc3",
+    "交付_out_events_sha256": "cbb368db79d3d36b4ac3972f4af671b949f1f91ff337c1483c962d1ba3818cc3",
+    "bytes_identical_events": true,
+    "bytes_identical_atoms": true
+  },
+  "video": {
+    "path": "/mnt/data4/migu/2022-12-03 塞尔维亚vs瑞士.mp4",
+    "sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+    "ffprobe_duration_sec": 8054.468,
+    "ffprobe_size_bytes": 8185775880,
+    "video_codec": "hevc",
+    "resolution": "1920x1080",
+    "r_frame_rate": "50/1",
+    "audio_codec": "aac",
+    "annotation_video_duration_sec": 8054.468,
+    "duration_match_annotation_meta": true,
+    "annotation_file_name": "2022-12-03 塞尔维亚vs瑞士.mp4",
+    "file_name_matches_source_basename": true
+  },
+  "events_json": {
+    "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-03 塞尔维亚vs瑞士.json",
+    "sha256": "cbb368db79d3d36b4ac3972f4af671b949f1f91ff337c1483c962d1ba3818cc3",
+    "match_id": "2022-12-03 塞尔维亚vs瑞士",
+    "n_events": 108,
+    "live_replay": {
+      "LIVE": 94,
+      "REPLAY": 14
+    },
+    "is_replay_true_count": 14,
+    "media_time_min_sec": 422.96,
+    "media_time_max_sec": 7790.74,
+    "all_event_times_within_video": true,
+    "annotation_scope": {
+      "reviewed_start_time_sec": 422.96,
+      "reviewed_end_time_sec": 7790.74,
+      "is_reviewed_scope_complete": true,
+      "scope_note": "有效比赛事件识别范围为 422.96-7790.74 秒，0-422.96 秒为赛前/进场/广告，7790.74 秒之后为赛后内容，均不纳入事件识别",
+      "exhaustive_event_types": [
+        "Corner_kick",
+        "Defensive_action",
+        "Foul_Being_fouled",
+        "Free_kick",
+        "Full_time",
+        "Goal",
+        "Goal_line_clearance",
+        "Kick_off",
+        "Lineup",
+        "Pass",
+        "Players_enter_the_pitch",
+        "Referees_decision",
+        "Save",
+        "Shot",
+        "Substitution",
+        "Throw_in",
+        "Win_an_aerial_duel"
+      ]
+    },
+    "teams": {
+      "team_1": {
+        "name": "塞尔维亚",
+        "color": "红色"
+      },
+      "team_2": {
+        "name": "瑞士",
+        "color": "白色"
+      }
+    }
+  },
+  "causal_atoms_json": {
+    "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-03 塞尔维亚vs瑞士_causal.json",
+    "sha256": "7add0b5a4c50936bd12d9e865ffdda46337e45fe89f50cdbcec7cb6149a56423",
+    "match_id": "2022-12-03 塞尔维亚vs瑞士",
+    "video_name": "2022-12-03 塞尔维亚vs瑞士.mp4",
+    "team_1_name": "塞尔维亚",
+    "team_2_name": "瑞士",
+    "n_causal_chains": 8,
+    "teams_consistent_with_events_json": true
+  },
+  "team_and_score_mapping": {
+    "team_1_name": "塞尔维亚",
+    "team_2_name": "瑞士",
+    "score_left_team": "team_1",
+    "score_right_team": "team_2",
+    "method": "independent_annotation_cross_check_not_filename",
+    "evidence": [
+      {
+        "claim": "left column increments when team_1 scores",
+        "support": "LIVE Goal event_000061 Related_Player=['1队'] notes='1队球员挣顶成功头球破门'; score_recognition on event=0:1; subsequent score_recognition becomes 1:1"
+      },
+      {
+        "claim": "right column increments when team_2 scores",
+        "support": "LIVE Goal event_000054 Related_Player=['2队'] notes='2队球员禁区射门进球'; score_recognition on event still 0:0 (pre-update on goal row); next scored events show 0:1"
+      },
+      {
+        "claim": "score_recognition path observed in annotations",
+        "path": [
+          "0:0",
+          "0:1",
+          "1:1",
+          "2:1",
+          "2:2",
+          "2:3"
+        ],
+        "rows": [
+          {
+            "t_sec": 643.12,
+            "event_id": "event_000011",
+            "event_type": "Shot",
+            "score_recognition": "0:0",
+            "related_player": null,
+            "notes": "2队球员在禁区内挣到球后直接起脚射门",
+            "broadcast_phase": "LIVE"
+          },
+          {
+            "t_sec": 1890.5,
+            "event_id": "event_000055",
+            "event_type": "Pass",
+            "score_recognition": "0:1",
+            "related_player": [
+              "2队"
+            ],
+            "notes": "2队球边路传中",
+            "broadcast_phase": "LIVE"
+          },
+          {
+            "t_sec": 2372.73,
+            "event_id": "event_000063",
+            "event_type": "Pass",
+            "score_recognition": "1:1",
+            "related_player": [
+              "1队"
+            ],
+            "notes": "1队球员传中球",
+            "broadcast_phase": "LIVE"
+          },
+          {
+            "t_sec": 3058.16,
+            "event_id": "event_000078",
+            "event_type": "Pass",
+            "score_recognition": "2:1",
+            "related_player": [
+              "team_2_player_13"
+            ],
+            "notes": "2队13号传中",
+            "broadcast_phase": "LIVE"
+          },
+          {
+            "t_sec": 4627.93,
+            "event_id": "event_000091",
+            "event_type": "Pass",
+            "score_recognition": "2:2",
+            "related_player": [
+              "2队"
+            ],
+            "notes": "2队禁区传中",
+            "broadcast_phase": "LIVE"
+          },
+          {
+            "t_sec": 5548.98,
+            "event_id": "event_000093",
+            "event_type": "Shot",
+            "score_recognition": "2:3",
+            "related_player": null,
+            "notes": "1队禁区边路射门",
+            "broadcast_phase": "LIVE"
+          }
+        ]
+      },
+      {
+        "claim": "filename home/away order NOT used as sole mapping evidence",
+        "note": "teams.team_1/team_2 names from JSON + Related_Player/notes vs score_recognition transitions are primary"
+      }
+    ],
+    "goals_annotated": [
+      {
+        "event_id": "event_000054",
+        "t_sec": 1771.43,
+        "broadcast_phase": "LIVE",
+        "is_replay": false,
+        "score_recognition_on_event": "0:0",
+        "related_player": [
+          "2队"
+        ],
+        "notes": "2队球员禁区射门进球"
+      },
+      {
+        "event_id": "event_000061",
+        "t_sec": 2176.5,
+        "broadcast_phase": "LIVE",
+        "is_replay": false,
+        "score_recognition_on_event": "0:1",
+        "related_player": [
+          "1队"
+        ],
+        "notes": "1队球员挣顶成功头球破门"
+      },
+      {
+        "event_id": "event_000065",
+        "t_sec": 2374.67,
+        "broadcast_phase": "LIVE",
+        "is_replay": false,
+        "score_recognition_on_event": "1:1",
+        "related_player": [
+          "1队"
+        ],
+        "notes": "1队球员头球进球"
+      },
+      {
+        "event_id": "event_000067",
+        "t_sec": 2381.39,
+        "broadcast_phase": "LIVE",
+        "is_replay": false,
+        "score_recognition_on_event": "1:1",
+        "related_player": [
+          "1队"
+        ],
+        "notes": "1队头球进球"
+      }
+    ],
+    "caveat": "Annotated Goal rows=4 but score_recognition reaches 2:3; intermediate 2:1/2:2/2:3 transitions lack dedicated Goal event rows in raw match JSON (possible incomplete Goal labeling; atom-fill may inject)"
+  }
+}

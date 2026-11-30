@@ -1,0 +1,561 @@
+{
+  "schema": "sportscausal_story_anchors_v2",
+  "video_id": "2022-12-03 塞尔维亚vs瑞士",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "template": {
+    "template_id": "threat_phase_change",
+    "category": "攻防故事链",
+    "subtype": "攻势换手",
+    "narrative_goal": [
+      "连续观测到的攻防威胁序列发生主体切换"
+    ],
+    "pattern": {
+      "operator": "phase_change",
+      "predicate": "attacking_threat",
+      "min_episodes_per_phase": 2
+    }
+  },
+  "operator": "phase_change",
+  "candidates": [
+    {
+      "candidate_id": "threat_phase_change:1",
+      "subjects": [
+        "team_2",
+        "team_1"
+      ],
+      "nodes": [
+        {
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "event_ids": [
+            "event_000042"
+          ],
+          "core_event_ids": [
+            "event_000042"
+          ],
+          "anchor_t": 1435.32,
+          "window": [
+            1433.97,
+            1444.02
+          ],
+          "media_windows": [
+            [
+              1433.97,
+              1444.02
+            ]
+          ],
+          "score_observations": [
+            {
+              "event_id": "event_000042",
+              "score": [
+                0,
+                0
+              ]
+            }
+          ],
+          "relation": null,
+          "causal_verified": false,
+          "distinct_episode_basis": "atomic_window_proxy",
+          "component_id": "attack:event_000042",
+          "predicate_evidence": [
+            {
+              "event_id": "event_000042",
+              "actor": "team_2",
+              "basis": "annotated_dangerous_shot_result"
+            }
+          ],
+          "goal_score_bindings": [],
+          "episode_id": "episode:14",
+          "actor_role": "attacking_team",
+          "goal_roles": [],
+          "node_id": "phase:1:episode:14",
+          "kind": "phase_episode",
+          "phase_index": 1,
+          "story_anchor": true
+        },
+        {
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "event_ids": [
+            "event_000054"
+          ],
+          "core_event_ids": [
+            "event_000054"
+          ],
+          "anchor_t": 1771.43,
+          "window": [
+            1770.07,
+            1780.14
+          ],
+          "media_windows": [
+            [
+              1770.07,
+              1780.14
+            ]
+          ],
+          "score_observations": [
+            {
+              "event_id": "event_000054",
+              "score": [
+                0,
+                0
+              ]
+            }
+          ],
+          "relation": null,
+          "causal_verified": false,
+          "distinct_episode_basis": "atomic_window_proxy",
+          "component_id": "attack:event_000054",
+          "predicate_evidence": [
+            {
+              "event_id": "event_000054",
+              "actor": "team_2",
+              "basis": "independent_goal_action_annotation"
+            }
+          ],
+          "goal_score_bindings": [],
+          "episode_id": "episode:15",
+          "actor_role": "attacking_team",
+          "goal_roles": [
+            {
+              "score_beneficiary": "team_2",
+              "goal_executor": "team_2",
+              "attacking_team": "team_2",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_2",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "2队球员禁区射门进球"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": {
+                "path_index": 1,
+                "score_beneficiary": "team_2",
+                "score_before": "0:0",
+                "score_after": "0:1",
+                "confirmation_t_sec": 1890.5,
+                "carrier_event_id": "event_000055",
+                "previous_score_observed_t_sec": 1771.43,
+                "candidate_ids": [
+                  "event_000054"
+                ],
+                "search_interval": [
+                  1710.5,
+                  1905.5
+                ],
+                "event_id": "event_000054",
+                "action_t_sec": 1771.43,
+                "media_window": [
+                  1770.07,
+                  1780.14
+                ],
+                "basis": "unique_live_goal_and_v3r_score_increment",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "first_live_verified": false
+            }
+          ],
+          "node_id": "phase:1:episode:15",
+          "kind": "phase_episode",
+          "phase_index": 1,
+          "story_anchor": true
+        },
+        {
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "event_ids": [
+            "event_000056",
+            "event_000057"
+          ],
+          "core_event_ids": [
+            "event_000056",
+            "event_000057"
+          ],
+          "anchor_t": 1891.28,
+          "window": [
+            1888.88,
+            1898.94
+          ],
+          "media_windows": [
+            [
+              1888.88,
+              1898.94
+            ]
+          ],
+          "score_observations": [
+            {
+              "event_id": "event_000056",
+              "score": [
+                0,
+                1
+              ]
+            },
+            {
+              "event_id": "event_000057",
+              "score": [
+                0,
+                1
+              ]
+            }
+          ],
+          "relation": {
+            "kind": "typed_relation_path",
+            "edges": [
+              {
+                "kind": "shot_save",
+                "event_ids": [
+                  "event_000056",
+                  "event_000057"
+                ],
+                "attacker": "team_2",
+                "keeper": "team_1",
+                "basis": "local_role_compatible_action_pair",
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0012",
+                    "state": "FULL",
+                    "subtype": "goal_line_extreme_save_chain"
+                  }
+                ],
+                "causal_verified": false,
+                "inferred_shooter": false,
+                "inferred_keeper": false
+              }
+            ],
+            "causal_verified": false
+          },
+          "causal_verified": false,
+          "distinct_episode_basis": "local_predicted_relation",
+          "component_id": "attack:event_000056",
+          "predicate_evidence": [
+            {
+              "event_id": "event_000056",
+              "actor": "team_2",
+              "basis": "annotated_dangerous_shot_result"
+            },
+            {
+              "event_id": "event_000057",
+              "actor": "team_2",
+              "basis": "explicit_opponent_action_in_keeper_note"
+            }
+          ],
+          "goal_score_bindings": [],
+          "episode_id": "episode:17",
+          "actor_role": "attacking_team",
+          "goal_roles": [],
+          "node_id": "phase:1:episode:17",
+          "kind": "phase_episode",
+          "phase_index": 1,
+          "story_anchor": true
+        },
+        {
+          "predicate": "attacking_threat",
+          "actor": "team_1",
+          "event_ids": [
+            "event_000061"
+          ],
+          "core_event_ids": [
+            "event_000061"
+          ],
+          "anchor_t": 2176.5,
+          "window": [
+            2172.91,
+            2182.97
+          ],
+          "media_windows": [
+            [
+              2172.91,
+              2182.97
+            ]
+          ],
+          "score_observations": [
+            {
+              "event_id": "event_000061",
+              "score": [
+                0,
+                1
+              ]
+            }
+          ],
+          "relation": null,
+          "causal_verified": false,
+          "distinct_episode_basis": "atomic_window_proxy",
+          "component_id": "attack:event_000061",
+          "predicate_evidence": [
+            {
+              "event_id": "event_000061",
+              "actor": "team_1",
+              "basis": "independent_goal_action_annotation"
+            }
+          ],
+          "goal_score_bindings": [],
+          "episode_id": "episode:20",
+          "actor_role": "attacking_team",
+          "goal_roles": [
+            {
+              "score_beneficiary": null,
+              "goal_executor": "team_1",
+              "attacking_team": "team_1",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_1",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "1队球员挣顶成功头球破门"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": null,
+              "first_live_verified": false
+            }
+          ],
+          "node_id": "phase:2:episode:20",
+          "kind": "phase_episode",
+          "phase_index": 2,
+          "story_anchor": true
+        },
+        {
+          "predicate": "attacking_threat",
+          "actor": "team_1",
+          "event_ids": [
+            "event_000065",
+            "event_000067"
+          ],
+          "core_event_ids": [
+            "event_000065",
+            "event_000067"
+          ],
+          "anchor_t": 2374.67,
+          "window": [
+            2371.95,
+            2381.94
+          ],
+          "media_windows": [
+            [
+              2371.95,
+              2381.94
+            ]
+          ],
+          "score_observations": [
+            {
+              "event_id": "event_000065",
+              "score": [
+                1,
+                1
+              ]
+            },
+            {
+              "event_id": "event_000067",
+              "score": [
+                1,
+                1
+              ]
+            }
+          ],
+          "relation": null,
+          "causal_verified": false,
+          "distinct_episode_basis": "atomic_window_proxy",
+          "component_id": "attack:event_000065+attack:event_000067",
+          "predicate_evidence": [
+            {
+              "event_id": "event_000065",
+              "actor": "team_1",
+              "basis": "independent_goal_action_annotation"
+            },
+            {
+              "event_id": "event_000067",
+              "actor": "team_1",
+              "basis": "independent_goal_action_annotation"
+            }
+          ],
+          "goal_score_bindings": [],
+          "episode_id": "episode:21",
+          "actor_role": "attacking_team",
+          "goal_roles": [
+            {
+              "score_beneficiary": null,
+              "goal_executor": "team_1",
+              "attacking_team": "team_1",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_1",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "1队球员头球进球"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": null,
+              "first_live_verified": false
+            },
+            {
+              "score_beneficiary": null,
+              "goal_executor": "team_1",
+              "attacking_team": "team_1",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_1",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "1队头球进球"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": null,
+              "first_live_verified": false
+            }
+          ],
+          "node_id": "phase:2:episode:21",
+          "kind": "phase_episode",
+          "phase_index": 2,
+          "story_anchor": true
+        },
+        {
+          "predicate": "attacking_threat",
+          "actor": "team_1",
+          "event_ids": [
+            "event_000075"
+          ],
+          "core_event_ids": [
+            "event_000075"
+          ],
+          "anchor_t": 2688.22,
+          "window": [
+            2682.97,
+            2693.87
+          ],
+          "media_windows": [
+            [
+              2682.97,
+              2693.87
+            ]
+          ],
+          "score_observations": [
+            {
+              "event_id": "event_000075",
+              "score": [
+                1,
+                1
+              ]
+            }
+          ],
+          "relation": null,
+          "causal_verified": false,
+          "distinct_episode_basis": "atomic_window_proxy",
+          "component_id": "attack:event_000075",
+          "predicate_evidence": [
+            {
+              "event_id": "event_000075",
+              "actor": "team_1",
+              "basis": "annotated_dangerous_shot_result"
+            }
+          ],
+          "goal_score_bindings": [],
+          "episode_id": "episode:24",
+          "actor_role": "attacking_team",
+          "goal_roles": [],
+          "node_id": "phase:2:episode:24",
+          "kind": "phase_episode",
+          "phase_index": 2,
+          "story_anchor": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "phase:1:episode:14",
+          "to": "phase:1:episode:15",
+          "relation": "within_observed_threat_run",
+          "causal_verified": false
+        },
+        {
+          "from": "phase:1:episode:15",
+          "to": "phase:1:episode:17",
+          "relation": "within_observed_threat_run",
+          "causal_verified": false
+        },
+        {
+          "from": "phase:1:episode:17",
+          "to": "phase:2:episode:20",
+          "relation": "observed_phase_switch",
+          "causal_verified": false
+        },
+        {
+          "from": "phase:2:episode:20",
+          "to": "phase:2:episode:21",
+          "relation": "within_observed_threat_run",
+          "causal_verified": false
+        },
+        {
+          "from": "phase:2:episode:21",
+          "to": "phase:2:episode:24",
+          "relation": "within_observed_threat_run",
+          "causal_verified": false
+        }
+      ],
+      "phases": [
+        {
+          "actor": "team_2",
+          "episode_ids": [
+            "episode:14",
+            "episode:15",
+            "episode:17"
+          ],
+          "n_observed_episodes": 3,
+          "observed_interval": [
+            1435.32,
+            1891.28
+          ]
+        },
+        {
+          "actor": "team_1",
+          "episode_ids": [
+            "episode:20",
+            "episode:21",
+            "episode:24"
+          ],
+          "n_observed_episodes": 3,
+          "observed_interval": [
+            2176.5,
+            2688.22
+          ]
+        }
+      ],
+      "switch_search_interval": [
+        1898.94,
+        2172.91
+      ],
+      "score_context": [],
+      "phase_semantics": "observed_sustained_threat_run_change_not_dominance",
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false,
+      "observation_task_ids": [
+        "observe:r2bc:threat_phase_change:1"
+      ]
+    }
+  ],
+  "ambiguous_episode_ids": [
+    "episode:2",
+    "episode:4"
+  ],
+  "n_observed_episodes": 14,
+  "min_episodes_per_phase": 2,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false
+}

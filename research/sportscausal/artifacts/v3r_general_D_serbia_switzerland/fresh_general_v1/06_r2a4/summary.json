@@ -1,0 +1,440 @@
+{
+  "schema": "v3r_general_r2a4_roles_v1",
+  "video_id": "2022-12-03 塞尔维亚vs瑞士",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "http_calls": 0,
+  "reused_without_score_graph": false,
+  "n_attack_save_links": 6,
+  "n_score_bound_goals": 1,
+  "n_goal_context_edges": 0,
+  "n_role_inferences": 0,
+  "n_score_derived_executor_or_shooter_inferences": 0,
+  "goal_roles": [
+    {
+      "event_id": "event_000054",
+      "score_beneficiary": "team_2",
+      "goal_executor": "team_2",
+      "attacking_team": "team_2",
+      "goal_kind": "ordinary_goal_annotation",
+      "execution_status": "EXPLICIT",
+      "execution_claims": [
+        {
+          "team": "team_2",
+          "player": null,
+          "keeper_explicit": false,
+          "source": "notes.role_action",
+          "text": "2队球员禁区射门进球"
+        }
+      ],
+      "role_conflict": false,
+      "score_binding": {
+        "path_index": 1,
+        "score_beneficiary": "team_2",
+        "score_before": "0:0",
+        "score_after": "0:1",
+        "confirmation_t_sec": 1890.5,
+        "carrier_event_id": "event_000055",
+        "previous_score_observed_t_sec": 1771.43,
+        "candidate_ids": [
+          "event_000054"
+        ],
+        "search_interval": [
+          1710.5,
+          1905.5
+        ],
+        "event_id": "event_000054",
+        "action_t_sec": 1771.43,
+        "media_window": [
+          1770.07,
+          1780.14
+        ],
+        "basis": "unique_live_goal_and_v3r_score_increment",
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "first_live_verified": false
+    },
+    {
+      "event_id": "event_000061",
+      "score_beneficiary": null,
+      "goal_executor": "team_1",
+      "attacking_team": "team_1",
+      "goal_kind": "ordinary_goal_annotation",
+      "execution_status": "EXPLICIT",
+      "execution_claims": [
+        {
+          "team": "team_1",
+          "player": null,
+          "keeper_explicit": false,
+          "source": "notes.role_action",
+          "text": "1队球员挣顶成功头球破门"
+        }
+      ],
+      "role_conflict": false,
+      "score_binding": null,
+      "first_live_verified": false
+    },
+    {
+      "event_id": "event_000065",
+      "score_beneficiary": null,
+      "goal_executor": "team_1",
+      "attacking_team": "team_1",
+      "goal_kind": "ordinary_goal_annotation",
+      "execution_status": "EXPLICIT",
+      "execution_claims": [
+        {
+          "team": "team_1",
+          "player": null,
+          "keeper_explicit": false,
+          "source": "notes.role_action",
+          "text": "1队球员头球进球"
+        }
+      ],
+      "role_conflict": false,
+      "score_binding": null,
+      "first_live_verified": false
+    },
+    {
+      "event_id": "event_000067",
+      "score_beneficiary": null,
+      "goal_executor": "team_1",
+      "attacking_team": "team_1",
+      "goal_kind": "ordinary_goal_annotation",
+      "execution_status": "EXPLICIT",
+      "execution_claims": [
+        {
+          "team": "team_1",
+          "player": null,
+          "keeper_explicit": false,
+          "source": "notes.role_action",
+          "text": "1队头球进球"
+        }
+      ],
+      "role_conflict": false,
+      "score_binding": null,
+      "first_live_verified": false
+    }
+  ],
+  "observation_tasks_by_type": {
+    "missing_goal_localization": 4
+  },
+  "patterns": {
+    "keeper_rescue": {
+      "n_predicate_episodes": 5,
+      "candidates": [
+        {
+          "subjects": [
+            "team_1"
+          ],
+          "actor_runs": null,
+          "event_ids": [
+            [
+              "event_000010"
+            ],
+            [
+              "event_000056",
+              "event_000057"
+            ],
+            [
+              "event_000101",
+              "event_000102"
+            ]
+          ]
+        },
+        {
+          "subjects": [
+            "team_2"
+          ],
+          "actor_runs": null,
+          "event_ids": [
+            [
+              "event_000036",
+              "event_000037"
+            ],
+            [
+              "event_000093",
+              "event_000094"
+            ]
+          ]
+        }
+      ]
+    },
+    "alternating_threats": {
+      "n_predicate_episodes": 14,
+      "candidates": [
+        {
+          "subjects": [
+            "team_1",
+            "team_2"
+          ],
+          "actor_runs": [
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 2
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 3
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 3
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            }
+          ],
+          "event_ids": [
+            [
+              "event_000007",
+              "event_000010",
+              "event_000011"
+            ],
+            [
+              "event_000009"
+            ],
+            [
+              "event_000036",
+              "event_000037"
+            ],
+            [
+              "event_000042"
+            ],
+            [
+              "event_000054"
+            ],
+            [
+              "event_000056",
+              "event_000057"
+            ],
+            [
+              "event_000061"
+            ],
+            [
+              "event_000065",
+              "event_000067"
+            ],
+            [
+              "event_000075"
+            ],
+            [
+              "event_000081"
+            ],
+            [
+              "event_000087",
+              "event_000088"
+            ],
+            [
+              "event_000092"
+            ],
+            [
+              "event_000093",
+              "event_000094"
+            ],
+            [
+              "event_000101",
+              "event_000102"
+            ]
+          ]
+        }
+      ]
+    },
+    "alternating_threats_score_context": {
+      "n_mixed_episodes": 14,
+      "strict_threat_metric_eligible": false,
+      "candidates": [
+        {
+          "subjects": [
+            "team_1",
+            "team_2"
+          ],
+          "mixed_role_runs": [
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 2
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 3
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 3
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_1",
+              "n_episodes": 1
+            },
+            {
+              "actor": "team_2",
+              "n_episodes": 1
+            }
+          ],
+          "n_attack_evidence_nodes": 14,
+          "n_score_only_nodes": 0,
+          "nodes": [
+            {
+              "event_ids": [
+                "event_000007",
+                "event_000010",
+                "event_000011"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000009"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000036",
+                "event_000037"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000042"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000054"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000056",
+                "event_000057"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000061"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000065",
+                "event_000067"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000075"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000081"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000087",
+                "event_000088"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000092"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000093",
+                "event_000094"
+              ],
+              "actor": "team_1",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            },
+            {
+              "event_ids": [
+                "event_000101",
+                "event_000102"
+              ],
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "predicate": "attacking_threat"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "quality_verified": false,
+  "first_live_verified": false
+}
