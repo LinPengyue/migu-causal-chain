@@ -1,0 +1,1006 @@
+{
+  "schema": "sportscausal_d_alternating_threats_semantic_diff_v1",
+  "created_at": "2026-11-30T03:51:21.762478+00:00",
+  "code_head": "d63f4e4",
+  "baseline_artifacts": "artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1",
+  "repair_commits": [
+    "dff6cb8",
+    "d63f4e4"
+  ],
+  "event_000009": {
+    "event_id": "event_000009",
+    "before_predicates": {
+      "attacking_attempt": {
+        "actor": "team_1",
+        "basis": "annotated_shot"
+      },
+      "attacking_threat": {
+        "actor": "team_1",
+        "basis": "annotated_dangerous_shot_result"
+      }
+    },
+    "after_predicates": {
+      "attacking_attempt": {
+        "actor": "team_2",
+        "basis": "annotated_shot"
+      },
+      "attacking_threat": {
+        "actor": "team_2",
+        "basis": "annotated_dangerous_shot_result"
+      }
+    },
+    "before_membership": [
+      {
+        "episode_id": "episode:3",
+        "predicate": "attacking_attempt",
+        "actor": "team_1",
+        "event_ids": [
+          "event_000009"
+        ],
+        "core_event_ids": [
+          "event_000009"
+        ],
+        "window": [
+          636.29,
+          646.33
+        ],
+        "evidence": [
+          {
+            "event_id": "event_000009",
+            "actor": "team_1",
+            "basis": "annotated_shot"
+          }
+        ]
+      },
+      {
+        "episode_id": "episode:4",
+        "predicate": "attacking_threat",
+        "actor": "team_1",
+        "event_ids": [
+          "event_000009"
+        ],
+        "core_event_ids": [
+          "event_000009"
+        ],
+        "window": [
+          636.29,
+          646.33
+        ],
+        "evidence": [
+          {
+            "event_id": "event_000009",
+            "actor": "team_1",
+            "basis": "annotated_dangerous_shot_result"
+          }
+        ]
+      }
+    ],
+    "after_membership": [
+      {
+        "episode_id": "episode:3",
+        "predicate": "attacking_attempt",
+        "actor": "team_2",
+        "event_ids": [
+          "event_000009",
+          "event_000010"
+        ],
+        "core_event_ids": [
+          "event_000009"
+        ],
+        "window": [
+          636.29,
+          646.33
+        ],
+        "evidence": [
+          {
+            "event_id": "event_000009",
+            "actor": "team_2",
+            "basis": "annotated_shot"
+          }
+        ]
+      },
+      {
+        "episode_id": "episode:4",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "event_ids": [
+          "event_000009",
+          "event_000010"
+        ],
+        "core_event_ids": [
+          "event_000009",
+          "event_000010"
+        ],
+        "window": [
+          636.29,
+          646.33
+        ],
+        "evidence": [
+          {
+            "event_id": "event_000009",
+            "actor": "team_2",
+            "basis": "annotated_dangerous_shot_result"
+          },
+          {
+            "event_id": "event_000010",
+            "actor": "team_2",
+            "basis": "explicit_opponent_action_in_keeper_note"
+          }
+        ]
+      }
+    ],
+    "evidence_atom_notes": null,
+    "notes": "2队带球到1队禁区射门",
+    "event_type": "Shot",
+    "interpretation": "Locative phrase masks 1队 as pitch-region owner; shooter resolves to team_2 (notes subject), fixing false team_1 threat that overlapped team_2 window"
+  },
+  "threat_episodes": {
+    "before": {
+      "attacking_threat_n": 14,
+      "attacking_threat_by_actor": {
+        "team_2": 7,
+        "team_1": 7
+      },
+      "attacking_attempt_n": 13,
+      "attacking_attempt_by_actor": {
+        "team_2": 7,
+        "team_1": 6
+      },
+      "threat_episode_ids": [
+        "episode:2",
+        "episode:4",
+        "episode:10",
+        "episode:14",
+        "episode:15",
+        "episode:17",
+        "episode:20",
+        "episode:21",
+        "episode:24",
+        "episode:27",
+        "episode:29",
+        "episode:31",
+        "episode:33",
+        "episode:37"
+      ],
+      "threat_actor_sequence": [
+        [
+          "episode:2",
+          "team_2",
+          638.17,
+          [
+            "event_000007",
+            "event_000010",
+            "event_000011"
+          ]
+        ],
+        [
+          "episode:4",
+          "team_1",
+          641.4,
+          [
+            "event_000009"
+          ]
+        ],
+        [
+          "episode:10",
+          "team_1",
+          1227.08,
+          [
+            "event_000036",
+            "event_000037"
+          ]
+        ],
+        [
+          "episode:14",
+          "team_2",
+          1435.32,
+          [
+            "event_000042"
+          ]
+        ],
+        [
+          "episode:15",
+          "team_2",
+          1771.43,
+          [
+            "event_000054"
+          ]
+        ],
+        [
+          "episode:17",
+          "team_2",
+          1891.28,
+          [
+            "event_000056",
+            "event_000057"
+          ]
+        ],
+        [
+          "episode:20",
+          "team_1",
+          2176.5,
+          [
+            "event_000061"
+          ]
+        ],
+        [
+          "episode:21",
+          "team_1",
+          2374.67,
+          [
+            "event_000065",
+            "event_000067"
+          ]
+        ],
+        [
+          "episode:24",
+          "team_1",
+          2688.22,
+          [
+            "event_000075"
+          ]
+        ],
+        [
+          "episode:27",
+          "team_2",
+          3240.79,
+          [
+            "event_000081"
+          ]
+        ],
+        [
+          "episode:29",
+          "team_1",
+          3759.57,
+          [
+            "event_000087",
+            "event_000088"
+          ]
+        ],
+        [
+          "episode:31",
+          "team_2",
+          4629.46,
+          [
+            "event_000092"
+          ]
+        ],
+        [
+          "episode:33",
+          "team_1",
+          5548.98,
+          [
+            "event_000093",
+            "event_000094"
+          ]
+        ],
+        [
+          "episode:37",
+          "team_2",
+          7096.94,
+          [
+            "event_000101",
+            "event_000102"
+          ]
+        ]
+      ]
+    },
+    "after": {
+      "attacking_threat_n": 15,
+      "attacking_threat_by_actor": {
+        "team_2": 9,
+        "team_1": 6
+      },
+      "attacking_attempt_n": 14,
+      "attacking_attempt_by_actor": {
+        "team_2": 9,
+        "team_1": 5
+      },
+      "threat_episode_ids": [
+        "episode:2",
+        "episode:4",
+        "episode:8",
+        "episode:12",
+        "episode:16",
+        "episode:17",
+        "episode:19",
+        "episode:22",
+        "episode:23",
+        "episode:26",
+        "episode:29",
+        "episode:31",
+        "episode:33",
+        "episode:35",
+        "episode:39"
+      ],
+      "threat_actor_sequence": [
+        [
+          "episode:2",
+          "team_2",
+          638.17,
+          [
+            "event_000007"
+          ]
+        ],
+        [
+          "episode:4",
+          "team_2",
+          641.4,
+          [
+            "event_000009",
+            "event_000010"
+          ]
+        ],
+        [
+          "episode:8",
+          "team_2",
+          643.12,
+          [
+            "event_000011"
+          ]
+        ],
+        [
+          "episode:12",
+          "team_1",
+          1227.08,
+          [
+            "event_000036",
+            "event_000037"
+          ]
+        ],
+        [
+          "episode:16",
+          "team_2",
+          1435.32,
+          [
+            "event_000042"
+          ]
+        ],
+        [
+          "episode:17",
+          "team_2",
+          1771.43,
+          [
+            "event_000054"
+          ]
+        ],
+        [
+          "episode:19",
+          "team_2",
+          1891.28,
+          [
+            "event_000056",
+            "event_000057"
+          ]
+        ],
+        [
+          "episode:22",
+          "team_1",
+          2176.5,
+          [
+            "event_000061"
+          ]
+        ],
+        [
+          "episode:23",
+          "team_1",
+          2374.67,
+          [
+            "event_000065",
+            "event_000067"
+          ]
+        ],
+        [
+          "episode:26",
+          "team_1",
+          2688.22,
+          [
+            "event_000075"
+          ]
+        ],
+        [
+          "episode:29",
+          "team_2",
+          3240.79,
+          [
+            "event_000081"
+          ]
+        ],
+        [
+          "episode:31",
+          "team_1",
+          3759.57,
+          [
+            "event_000087",
+            "event_000088"
+          ]
+        ],
+        [
+          "episode:33",
+          "team_2",
+          4629.46,
+          [
+            "event_000092"
+          ]
+        ],
+        [
+          "episode:35",
+          "team_1",
+          5548.98,
+          [
+            "event_000093",
+            "event_000094"
+          ]
+        ],
+        [
+          "episode:39",
+          "team_2",
+          7096.94,
+          [
+            "event_000101",
+            "event_000102"
+          ]
+        ]
+      ]
+    }
+  },
+  "actor_runs": {
+    "before": [
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 2
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 3
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 3
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      }
+    ],
+    "after": [
+      {
+        "actor": "team_2",
+        "n_episodes": 3
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 3
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 3
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_1",
+        "n_episodes": 1
+      },
+      {
+        "actor": "team_2",
+        "n_episodes": 1
+      }
+    ]
+  },
+  "cross_actor_overlapping_media": {
+    "before": [
+      [
+        "episode:2",
+        "episode:4"
+      ]
+    ],
+    "after": []
+  },
+  "r3": {
+    "strict": {
+      "before": {
+        "folder": "alternating_threats__1",
+        "n_semantic_anchors": 14,
+        "n_edl_segments": 13,
+        "theory_duration_sec": 131.34,
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "summary": {
+          "story_id": "alternating_threats:1",
+          "template_id": "alternating_threats",
+          "operator": "alternate",
+          "subjects": [
+            "team_1",
+            "team_2"
+          ],
+          "n_segments": 13,
+          "duration_sec": 131.34000000000026,
+          "missing_required_nodes": [],
+          "structurally_complete": true,
+          "n_context_candidates": 0,
+          "n_observation_tasks": 2,
+          "strict_threat_metric_eligible": true,
+          "legacy_seed": {
+            "status": "not_applicable"
+          },
+          "agent_seed": {
+            "file": "initial_edl.json",
+            "status": "anchor_preview",
+            "first_live_verified": false,
+            "release_authorized": false
+          },
+          "folder": "alternating_threats__1"
+        },
+        "anchor_actors": [
+          [
+            "episode:2",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:4",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:10",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:14",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:15",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:17",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:20",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:21",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:24",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:27",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:29",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:31",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:33",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:37",
+            "team_2",
+            "attacking_threat"
+          ]
+        ]
+      },
+      "after": {
+        "folder": "alternating_threats__1",
+        "n_semantic_anchors": 15,
+        "n_edl_segments": 13,
+        "theory_duration_sec": 131.34,
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "summary": {
+          "story_id": "alternating_threats:1",
+          "template_id": "alternating_threats",
+          "operator": "alternate",
+          "subjects": [
+            "team_1",
+            "team_2"
+          ],
+          "n_segments": 13,
+          "duration_sec": 131.34000000000026,
+          "missing_required_nodes": [],
+          "structurally_complete": true,
+          "n_context_candidates": 0,
+          "n_observation_tasks": 2,
+          "strict_threat_metric_eligible": true,
+          "legacy_seed": {
+            "status": "not_applicable"
+          },
+          "agent_seed": {
+            "file": "initial_edl.json",
+            "status": "anchor_preview",
+            "first_live_verified": false,
+            "release_authorized": false
+          },
+          "folder": "alternating_threats__1"
+        },
+        "anchor_actors": [
+          [
+            "episode:2",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:4",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:8",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:12",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:16",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:17",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:19",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:22",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:23",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:26",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:29",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:31",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:33",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:35",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:39",
+            "team_2",
+            "attacking_threat"
+          ]
+        ]
+      },
+      "after_summary": {
+        "n_semantic_anchors": 15,
+        "n_edl_segments": 13,
+        "theory_duration_sec": 131.34
+      }
+    },
+    "mixed": {
+      "before": {
+        "folder": "alternating_threats_score_context__1",
+        "n_semantic_anchors": 14,
+        "n_edl_segments": 13,
+        "theory_duration_sec": 131.34,
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "summary": {
+          "story_id": "alternating_threats_score_context:1",
+          "template_id": "alternating_threats_score_context",
+          "operator": "mixed_role_hypothesis",
+          "subjects": [
+            "team_1",
+            "team_2"
+          ],
+          "n_segments": 13,
+          "duration_sec": 131.34000000000026,
+          "missing_required_nodes": [],
+          "structurally_complete": true,
+          "n_context_candidates": 0,
+          "n_observation_tasks": 2,
+          "strict_threat_metric_eligible": false,
+          "legacy_seed": {
+            "status": "not_applicable"
+          },
+          "agent_seed": {
+            "file": "initial_edl.json",
+            "status": "anchor_preview",
+            "first_live_verified": false,
+            "release_authorized": false
+          },
+          "folder": "alternating_threats_score_context__1"
+        },
+        "anchor_actors": [
+          [
+            "episode:2",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:4",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:10",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:14",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:15",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:17",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:20",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:21",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:24",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:27",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:29",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:31",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:33",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:37",
+            "team_2",
+            "attacking_threat"
+          ]
+        ]
+      },
+      "after": {
+        "folder": "alternating_threats_score_context__1",
+        "n_semantic_anchors": 15,
+        "n_edl_segments": 13,
+        "theory_duration_sec": 131.34,
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "summary": {
+          "story_id": "alternating_threats_score_context:1",
+          "template_id": "alternating_threats_score_context",
+          "operator": "mixed_role_hypothesis",
+          "subjects": [
+            "team_1",
+            "team_2"
+          ],
+          "n_segments": 13,
+          "duration_sec": 131.34000000000026,
+          "missing_required_nodes": [],
+          "structurally_complete": true,
+          "n_context_candidates": 0,
+          "n_observation_tasks": 2,
+          "strict_threat_metric_eligible": false,
+          "legacy_seed": {
+            "status": "not_applicable"
+          },
+          "agent_seed": {
+            "file": "initial_edl.json",
+            "status": "anchor_preview",
+            "first_live_verified": false,
+            "release_authorized": false
+          },
+          "folder": "alternating_threats_score_context__1"
+        },
+        "anchor_actors": [
+          [
+            "episode:2",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:4",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:8",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:12",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:16",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:17",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:19",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:22",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:23",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:26",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:29",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:31",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:33",
+            "team_2",
+            "attacking_threat"
+          ],
+          [
+            "episode:35",
+            "team_1",
+            "attacking_threat"
+          ],
+          [
+            "episode:39",
+            "team_2",
+            "attacking_threat"
+          ]
+        ]
+      }
+    }
+  },
+  "subject_changes_on_threat_events": [
+    {
+      "event_id": "event_000009",
+      "before_actors": [
+        "team_1"
+      ],
+      "after_actors": [
+        "team_2"
+      ]
+    }
+  ],
+  "changed_flags": {
+    "threat_count_changed": true,
+    "threat_actor_dist_changed": true,
+    "actor_runs_changed": true,
+    "overlap_changed": true,
+    "r3_strict_changed": true,
+    "story_candidates_changed": false
+  }
+}
