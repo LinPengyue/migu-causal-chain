@@ -32,6 +32,7 @@ class ClassifyResult:
     rationale: str = ""
     parse_ok: bool = True
     category_rationale: str = ""
+    rule_evidence: Optional[Dict[str, Any]] = None
 
 
 def _empty_probs() -> Dict[str, float]:
