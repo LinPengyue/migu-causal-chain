@@ -17,6 +17,7 @@ from causal_chain6.llm.vlm_clip import VlmClipResult, analyze_clip_optional
 from causal_chain6.rules.rank import (
     format_tool_context_v4,
     global_rule_shortlist,
+    global_rule_ranked,
     rank_candidates_rule,
 )
 from causal_chain6.schema.rules import RulesContext
@@ -86,6 +87,41 @@ def _result(tid: str, score: float, category: str, *, rationale: str) -> Classif
     )
 
 
+def _rule_result_v2(ranked: List[Dict[str, Any]], *, rationale: str) -> ClassifyResult:
+    """Rule scores are not calibrated probabilities. Keep absolute quality separate.
+
+    Legacy margin/prob_top2 carry the cross-category raw gap/competitor for NMS.
+    Explicit evidence retains both template and category gaps; None means unknown.
+    """
+    best = ranked[0]
+    tid = best["chain_template_id"]
+    category = CHAIN4_TEMPLATES[tid]["category"]
+    quality = float(best["critic_score"])
+    runner = ranked[1] if len(ranked) > 1 else None
+    cross = next((r for r in ranked[1:] if CHAIN4_TEMPLATES[r["chain_template_id"]]["category"] != category), None)
+    def gap(row):
+        return max(0.0, round(quality - float(row["critic_score"]), 4)) if row is not None else None
+    template_gap, category_gap = gap(runner), gap(cross)
+    cross_score = float(cross["critic_score"]) if cross is not None else None
+    relative_gap = category_gap / max(abs(quality), abs(cross_score), 1e-12) if cross_score is not None else None
+    weights = {r["chain_template_id"]: max(0.0, float(r["critic_score"])) for r in ranked}
+    total = sum(weights.values())
+    shares = {t: weights.get(t, 0.0) / total if total > 0 else 0.0 for t in ALL_TEMPLATE_IDS}
+    if total <= 0:
+        shares[tid] = 1.0
+    return ClassifyResult(
+        chain_template_id=tid, chain_category=category, confidence=quality,
+        prob_top2=cross_score if cross_score is not None else 0.0,
+        margin=category_gap if category_gap is not None else 0.0,
+        probs=shares, rationale=rationale, parse_ok=True,
+        rule_evidence={"score_semantics": "raw_rule_score_and_uncalibrated_positive_score_share",
+                       "quality": quality, "template_gap": template_gap, "category_gap": category_gap,
+                       "relative_category_gap": relative_gap, "template_runner": runner["chain_template_id"] if runner else None,
+                       "category_runner": cross["chain_template_id"] if cross else None,
+                       "category_runner_score": cross_score, "eligible_count": len(ranked)},
+    )
+
+
 def classify_record_v4(
     rec: EvalRecord,
     *,
@@ -136,6 +172,9 @@ def classify_record_v4(
         best = global_ranked[0]
         tid = best["chain_template_id"]
         tr.rationale = f"rule_only margin={rule_margin:.3f}"
+        if bool((profile.get("classify") or {}).get("rule_confidence_v2", False)):
+            ranked = global_rule_ranked(types, profile=profile)
+            return _rule_result_v2(ranked, rationale=tr.rationale)
         return _result(tid, best["critic_score"], CHAIN4_TEMPLATES[tid]["category"], rationale=tr.rationale)
 
     shortlist = [r["chain_template_id"] for r in global_ranked[:5]] or [_FALLBACK]
