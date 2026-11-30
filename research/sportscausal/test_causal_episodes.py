@@ -21,6 +21,56 @@ class EpisodeTests(unittest.TestCase):
         rows=normalize_for_episodes(e)["atoms"]
         self.assertEqual([x["predicates"].get("attacking_attempt",{}).get("actor") for x in rows],
                          ["team_2","team_1",None,None,"team_1"])
+    def test_shot_locative_owner_is_not_actor(self):
+        cases = [
+            ("2队带球到1队禁区射门", "team_2", None),
+            ("1队球员突入2队禁区后打门", "team_1", None),
+            ("乙队9号带球进入甲队的小禁区后射门", "team_2", "9"),
+            ("甲队7号在乙队禁区，起脚射门", "team_1", "7"),
+            ("2队球员向1队球门射门", "team_2", None),
+            ("2队球员带球到1队禁区，1队球员射门", "team_1", None),
+            ("2队球员传球被1队截获，1队球员射门", "team_1", None),
+            ("2队球员封堵1队球员的射门", None, None),
+            ("在1队禁区射门", None, None),
+            ("2队球员在1队禁区被抢断，起脚射门", None, None),
+            ("1队禁区射门", "team_1", None),
+        ]
+        for i, (note, side, player) in enumerate(cases):
+            with self.subTest(note=note):
+                a = atom(str(i), 10, note, "Shot", {"Shot_Result": ["Shot_On_Target"]})
+                row = normalize_for_episodes(evidence(a))["atoms"][0]
+                self.assertEqual(row["shooter"]["team"], side)
+                self.assertEqual(row["shooter"]["player_number"], player)
+                self.assertEqual(row["predicates"].get("attacking_threat", {}).get("actor"), side)
+                self.assertTrue(all(claim["text"] in note for claim in row["shooter"]["claims"]))
+                self.assertEqual(a["notes"], note)
+
+    def test_locative_shot_conflicting_attributes_and_replay(self):
+        a = atom("x", 10, "2队9号突入1队禁区射门", "Shot",
+                 {"Shot_Result": ["Shot_On_Target"], "BallController_team": ["team_1"]})
+        row = normalize_for_episodes(evidence(a))["atoms"][0]
+        self.assertEqual(row["shooter"]["team_status"], "CONFLICT")
+        self.assertFalse(row["predicates"])
+        a["broadcast_phase"] = "REPLAY"
+        self.assertFalse(normalize_for_episodes(evidence(a))["atoms"][0]["predicates"])
+
+    def test_locative_shot_does_not_create_opposing_threat_episode(self):
+        attrs = {"Shot_Result": ["Shot_On_Target"]}
+        e = evidence(
+            atom("s1", 10, "2队在弧顶处起脚射门", "Shot", attrs, window=[9, 19]),
+            atom("s2", 13, "2队带球到1队禁区射门", "Shot", attrs, window=[9, 19]),
+            atom("s3", 15, "2队球员在禁区内争到球后直接起脚射门", "Shot", attrs, window=[9, 19]),
+        )
+        from r2a4_relation_graph import build_role_graph
+        from r2a4_patterns import project_roles
+        g = build_role_graph(normalize_for_episodes(e), e, None)
+        bundle = project_roles(g)
+        threats = [ep for ep in bundle["episodes"] if ep["predicate"] == "attacking_threat"]
+        self.assertTrue(threats)
+        self.assertEqual({ep["actor"] for ep in threats}, {"team_2"})
+        self.assertIn("s2", {eid for ep in threats for eid in ep["event_ids"]})
+        self.assertFalse(match_episodes(template("alternate", "attacking_threat", 3), bundle)["candidates"])
+
     def test_action_is_not_automatically_rescue(self):
         e=evidence(atom("catch",10,"2队13号守门员在禁区将球抱住"),
                    atom("clear",20,"2队13号守门员在禁区将球解围踢走","Defensive_action",
