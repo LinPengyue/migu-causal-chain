@@ -88,6 +88,28 @@ def _role(n, template_id=None):
                 1:"go_ahead_goal_action"}.get(n.get("state_sign"),"scoring_goal_action")
     return n.get("predicate") or "required_path_context"
 
+def _alternating_goal_ids(n,evidence):
+    """Goal action identity is independent of the optional score binding."""
+    if not (n.get("required") and n.get("node_type")=="anchor"
+            and n.get("predicate")=="attacking_threat"
+            and any(r.get("goal_kind")=="ordinary_goal_annotation"
+                    and r.get("attacking_team")==n.get("actor")
+                    and not r.get("role_conflict") for r in n.get("goal_roles",[]))):
+        return []
+    from goal_role_semantics import is_goal, cancelled_goal
+    return [eid for eid in n["event_ids"] if is_goal(evidence["atoms"][eid])
+            and evidence["atoms"][eid].get("broadcast_phase")=="LIVE"
+            and not cancelled_goal(evidence["atoms"][eid])]
+
+
+def _native_node_role(n,graph,evidence):
+    if graph["template_id"]=="alternating_threats":
+        ids=_alternating_goal_ids(n,evidence)
+        if len(ids)==1:
+            return "threat_"+ids[0]+"_goal_action"
+    return _role(n,graph["template_id"])
+
+
 def _node_summary(n):
     return {k:deepcopy(n[k]) for k in ("node_id","node_type","kind","predicate","actor","actor_role",
         "required","score","state_sign","score_beneficiary","actor_hypothesis","event_ids","media_windows",
@@ -109,7 +131,10 @@ def compact_story_context(graph,rows,tasks,evidence):
     for n in graph["nodes"]:
         if not n["required"]:
             continue
-        for role in n.get("goal_roles",[]):
+        # Tactical alternation has no required scoreboard transitions.
+        # Keep goal-action identities separately; do not promote a tentative
+        # score binding (or a missing whole-match score) into a required goal.
+        for role in ([] if graph["template_id"]=="alternating_threats" else n.get("goal_roles",[])):
             b=role.get("score_binding") or {}
             if b.get("score_before") and b.get("score_after"):
                 goals.append({"node_id":n["node_id"],"score_before":b["score_before"],
@@ -123,7 +148,7 @@ def compact_story_context(graph,rows,tasks,evidence):
     # Full graph/EDL remains separately available. Only include compact
     # chain IDs/known membership, not unsupported causal claims.
     required=[{"node_id":n["node_id"],"type":n["node_type"],
-               "role":_role(n,graph["template_id"]) if n["node_type"] in {"anchor","missing"} else n["node_type"],
+               "role":_native_node_role(n,graph,evidence) if n["node_type"] in {"anchor","missing"} else n["node_type"],
                "actor":n.get("actor"),"score":n.get("score"),
                "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]]}
               for n in graph["nodes"] if n["required"]]
@@ -135,6 +160,11 @@ def compact_story_context(graph,rows,tasks,evidence):
              "chain_ids":list(dict.fromkeys(c for r in rows for c in r.get("short_chain_ids",[]))),
              "observation_task_ids":[t["task_id"] for t in tasks],
              "causal_relations_are_hypotheses":True}
+    if graph["template_id"]=="alternating_threats":
+        context["goal_actions"]=[{"event_id":r["goal_event_id"],"segment_id":r["segment_id"],
+            "action_t_sec":r["goal_anchor_t_sec"],"role":r["role"],
+            "first_live_verified":False} for r in rows if r.get("goal_identity_basis")]
+        context["score_binding_policy"]="tactical goal actions required; score transitions not required by this template"
     # Preserve the full structured context for Critic; put the essential
     # template fields in a separately bounded alphabetically early field.
     return context
@@ -182,6 +212,14 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         required=[nid for nid in bound if nodes[nid]["required"]]
         anchors=[nid for nid in required if nodes[nid]["node_type"]=="anchor"]
         role=r.get("role") if use_legacy else (_role(nodes[anchors[0]],graph["template_id"]) if anchors else "story_context")
+        goal_atom_ids=[]
+        if not use_legacy and graph["template_id"]=="alternating_threats":
+            goal_atom_ids=list(dict.fromkeys(eid for nid in anchors
+                for eid in _alternating_goal_ids(nodes[nid],evidence)
+                if eid in event_ids and w[0]<=evidence["atoms"][eid]["t"]<=w[1]))
+            check(len(goal_atom_ids)<=1,"multiple distinct goal annotations in one threat row")
+            if goal_atom_ids:
+                role="threat_"+goal_atom_ids[0]+"_goal_action"
         # Only the physical row containing the bound goal may carry its
         # goal role. Other disjoint members retain context and protection.
         if not use_legacy and graph.get("operator")=="long_relation_narrative":
@@ -200,6 +238,11 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "preview_only":True,"first_live_verified":False,"first_live_status":"NOT_VERIFIED",
              "verification_status":"draft","edl_index":i,"narrative_order":i,
              "source_media_order":w[0],"adapter_seed_basis":basis}
+        if goal_atom_ids:
+            row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
+                       goal_event_id=goal_atom_ids[0],tactical_role="attacking_threat",
+                       goal_identity_basis="live_goal_annotation_not_visual_verification",
+                       beat=role)
         if use_legacy:
             row["legacy_event_ids"]=deepcopy(r.get("event_ids",[]))
         rows.append(row)
@@ -264,6 +307,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]],
              "selection_reason":n["selection_reason"]}
             for n in nodes.values() if n["required"]]
+        essential["goal_actions"]=deepcopy(agent_context["goal_actions"])
         essential["context_policy"]="Search for useful attacking development, defensive responses and changes of threat actor between anchors. Observed threat runs do not prove continuous possession or dominance. Keep goal actions distinct from unlocalized scoreboard changes."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
@@ -276,7 +320,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                       "narrative_edges":[{k:edge[k] for k in ("from","to","edge_type","relation","causal_verified") if k in edge}
                                          for edge in graph.get("edges",[]) if edge.get("selected") is not False]},
           "title":graph["subtype"],"match_id":graph["video_id"],"protagonist":protagonist,
-          "beats":[{**_node_summary(n),"role":_role(n,graph["template_id"]) if n["node_type"] in {"anchor","missing"} else n["node_type"]}
+          "beats":[{**_node_summary(n),"role":_native_node_role(n,graph,evidence) if n["node_type"] in {"anchor","missing"} else n["node_type"]}
                    for n in nodes.values() if n["required"] or n["node_type"]=="transition"],
           "story_tier":graph["input_tier"],"missing_evidence":missing,
           "segments":deepcopy(rows),"edl":deepcopy(rows),"candidate_edl":deepcopy(rows),
