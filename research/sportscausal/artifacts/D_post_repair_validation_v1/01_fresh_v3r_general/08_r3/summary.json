@@ -1,0 +1,286 @@
+{
+  "video_id": "2022-12-03 塞尔维亚vs瑞士",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "template_counts": {
+    "keeper_rescue": 2,
+    "alternating_threats": 1,
+    "alternating_threats_score_context": 1,
+    "comeback": 1,
+    "equalization": 2,
+    "lead_preservation": 1,
+    "set_piece_breakthrough": 0,
+    "turnover_to_goal": 0,
+    "threat_phase_change": 2
+  },
+  "stories": [
+    {
+      "story_id": "keeper_rescue:1",
+      "template_id": "keeper_rescue",
+      "operator": "repeat",
+      "subjects": [
+        "team_1"
+      ],
+      "n_segments": 3,
+      "duration_sec": 30.020000000000095,
+      "missing_required_nodes": [],
+      "structurally_complete": true,
+      "n_context_candidates": 0,
+      "n_observation_tasks": 1,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "keeper_rescue__1"
+    },
+    {
+      "story_id": "keeper_rescue:2",
+      "template_id": "keeper_rescue",
+      "operator": "repeat",
+      "subjects": [
+        "team_2"
+      ],
+      "n_segments": 2,
+      "duration_sec": 21.190000000000282,
+      "missing_required_nodes": [],
+      "structurally_complete": true,
+      "n_context_candidates": 0,
+      "n_observation_tasks": 0,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "keeper_rescue__2"
+    },
+    {
+      "story_id": "alternating_threats:1",
+      "template_id": "alternating_threats",
+      "operator": "alternate",
+      "subjects": [
+        "team_1",
+        "team_2"
+      ],
+      "n_segments": 11,
+      "duration_sec": 111.35000000000002,
+      "missing_required_nodes": [],
+      "structurally_complete": true,
+      "n_context_candidates": 0,
+      "n_observation_tasks": 2,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "alternating_threats__1"
+    },
+    {
+      "story_id": "alternating_threats_score_context:1",
+      "template_id": "alternating_threats_score_context",
+      "operator": "mixed_role_hypothesis",
+      "subjects": [
+        "team_1",
+        "team_2"
+      ],
+      "n_segments": 11,
+      "duration_sec": 111.35000000000002,
+      "missing_required_nodes": [],
+      "structurally_complete": true,
+      "n_context_candidates": 0,
+      "n_observation_tasks": 2,
+      "strict_threat_metric_eligible": false,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "alternating_threats_score_context__1"
+    },
+    {
+      "story_id": "comeback:1",
+      "template_id": "comeback",
+      "operator": "state_transition",
+      "subjects": [
+        "team_2"
+      ],
+      "n_segments": 1,
+      "duration_sec": 9.019999999999527,
+      "missing_required_nodes": [
+        "score:3",
+        "score:5"
+      ],
+      "structurally_complete": false,
+      "n_context_candidates": 2,
+      "n_observation_tasks": 3,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "legacy_seed_not_supplied",
+        "use_policy": "anchor_only_comparison_not_legacy_replacement"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "comeback__1"
+    },
+    {
+      "story_id": "equalization:1",
+      "template_id": "equalization",
+      "operator": "state_transition",
+      "subjects": [
+        "team_1"
+      ],
+      "n_segments": 1,
+      "duration_sec": 10.070000000000164,
+      "missing_required_nodes": [
+        "score:2"
+      ],
+      "structurally_complete": false,
+      "n_context_candidates": 7,
+      "n_observation_tasks": 3,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "equalization__1"
+    },
+    {
+      "story_id": "equalization:2",
+      "template_id": "equalization",
+      "operator": "state_transition",
+      "subjects": [
+        "team_2"
+      ],
+      "n_segments": 1,
+      "duration_sec": 9.019999999999527,
+      "missing_required_nodes": [
+        "score:3"
+      ],
+      "structurally_complete": false,
+      "n_context_candidates": 3,
+      "n_observation_tasks": 2,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "equalization__2"
+    },
+    {
+      "story_id": "lead_preservation:1",
+      "template_id": "lead_preservation",
+      "operator": "state_transition",
+      "subjects": [
+        "team_2"
+      ],
+      "n_segments": 1,
+      "duration_sec": 9.019999999999527,
+      "missing_required_nodes": [
+        "score:5"
+      ],
+      "structurally_complete": false,
+      "n_context_candidates": 1,
+      "n_observation_tasks": 2,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "lead_preservation__1"
+    },
+    {
+      "story_id": "threat_phase_change:1",
+      "template_id": "threat_phase_change",
+      "operator": "phase_change",
+      "subjects": [
+        "team_2",
+        "team_1"
+      ],
+      "n_segments": 5,
+      "duration_sec": 51.1400000000001,
+      "missing_required_nodes": [],
+      "structurally_complete": true,
+      "n_context_candidates": 0,
+      "n_observation_tasks": 2,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "threat_phase_change__1"
+    },
+    {
+      "story_id": "threat_phase_change:2",
+      "template_id": "threat_phase_change",
+      "operator": "phase_change",
+      "subjects": [
+        "team_1",
+        "team_2"
+      ],
+      "n_segments": 4,
+      "duration_sec": 40.01999999999953,
+      "missing_required_nodes": [],
+      "structurally_complete": true,
+      "n_context_candidates": 0,
+      "n_observation_tasks": 2,
+      "strict_threat_metric_eligible": true,
+      "legacy_seed": {
+        "status": "not_applicable"
+      },
+      "agent_seed": {
+        "file": "initial_edl.json",
+        "status": "anchor_preview",
+        "first_live_verified": false,
+        "release_authorized": false
+      },
+      "folder": "threat_phase_change__2"
+    }
+  ],
+  "n_global_observation_tasks": 5,
+  "http_calls": 0,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false
+}
