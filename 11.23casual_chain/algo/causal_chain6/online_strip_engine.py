@@ -8,6 +8,8 @@ P3.1：advance_time(t_ms) 可在无新事件时关闭已到期 pending（不依�
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from bisect import bisect_left, bisect_right
+from copy import deepcopy
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from causal_chain2.segmentation_geom import ANCHOR_TYPES, GeoSegment
@@ -73,6 +75,18 @@ class OnlineStripEngine:
     _n_feeds: int = 0
     _clock_ms: Optional[int] = None
 
+    _selection_cache_key: Optional[Tuple[int, int]] = None
+    _selection_cache: List[ScoredSegment] = field(default_factory=list)
+    _exp10_stats: Dict[str, int] = field(default_factory=dict)
+
+    def _stat(self, key: str) -> None:
+        self._exp10_stats[key] = self._exp10_stats.get(key, 0) + 1
+
+    def _cfg10(self) -> Dict[str, Any]:
+        if (self.profile.get("llm") or {}).get("enabled") or (self.profile.get("vlm") or {}).get("enabled"):
+            return {}
+        return (self.profile.get("strip") or {}).get("adaptive_confirm_v1") or {}
+
     def reset(self) -> None:
         self.events.clear()
         self.anchor_pending.clear()
@@ -84,6 +98,9 @@ class OnlineStripEngine:
         self._t_min = None
         self._n_feeds = 0
         self._clock_ms = None
+        self._selection_cache_key = None
+        self._selection_cache.clear()
+        self._exp10_stats.clear()
 
     @property
     def clock_ms(self) -> Optional[int]:
@@ -103,12 +120,18 @@ class OnlineStripEngine:
     def _make_anchor_pending(self, anchor_i: int) -> None:
         times, _ = self._times_types()
         t_anchor = times[anchor_i]
-        close_ms = t_anchor + self.post_ms
+        # Exp10: only shorten the existing anchor deadline; never look ahead.
+        waits = self._cfg10().get("anchor_wait_ms", {})
+        wait = int(waits.get(self.events[anchor_i]["type"], waits.get("*", self.post_ms)))
+        close_ms = t_anchor + max(0, min(wait, self.post_ms))
         t0 = t_anchor - self.pre_ms
         n = len(times)
         i0 = next((k for k in range(n) if times[k] >= t0), 0)
         i1 = next((k for k in range(n - 1, -1, -1) if times[k] <= close_ms), n - 1)
-        if i1 < i0 or i1 - i0 + 1 < self.min_events:
+        # Opt-in: keep a first-event anchor pending until its post-window closes.
+        # A singleton is still rejected by _pending_to_geom if no second event arrives.
+        allow_first = bool((self.profile.get("strip") or {}).get("keeper_save_anchor_v1", False)) and anchor_i == 0
+        if i1 < i0 or (i1 - i0 + 1 < self.min_events and not allow_first):
             return
         self.anchor_pending[anchor_i] = _PendingAnchor(
             anchor_i=anchor_i,
@@ -123,11 +146,12 @@ class OnlineStripEngine:
         n = len(times)
         for p in list(self.anchor_pending.values()):
             t0 = p.t_anchor - self.pre_ms
-            i0 = next((k for k in range(n) if times[k] >= t0), 0)
-            i1 = next(
-                (k for k in range(n - 1, -1, -1) if times[k] <= p.close_ms),
-                n - 1,
-            )
+            if self._cfg10().get("cache_selection"):
+                lo, hi = bisect_left(times, t0), bisect_right(times, p.close_ms) - 1
+                i0, i1 = (lo if lo < n else 0), (hi if hi >= 0 else n - 1)
+            else:
+                i0 = next((k for k in range(n) if times[k] >= t0), 0)
+                i1 = next((k for k in range(n - 1, -1, -1) if times[k] <= p.close_ms), n - 1)
             p.i0, p.i1 = i0, i1
 
     def _schedule_sliding_windows(self, t_max: int) -> None:
@@ -153,11 +177,12 @@ class OnlineStripEngine:
         times, _ = self._times_types()
         n = len(times)
         for p in self.sliding_pending.values():
-            i0 = next((k for k in range(n) if times[k] >= p.start_ms), 0)
-            i1 = next(
-                (k for k in range(n - 1, -1, -1) if times[k] <= p.end_ms),
-                n - 1,
-            )
+            if self._cfg10().get("cache_selection"):
+                lo, hi = bisect_left(times, p.start_ms), bisect_right(times, p.end_ms) - 1
+                i0, i1 = (lo if lo < n else 0), (hi if hi >= 0 else n - 1)
+            else:
+                i0 = next((k for k in range(n) if times[k] >= p.start_ms), 0)
+                i1 = next((k for k in range(n - 1, -1, -1) if times[k] <= p.end_ms), n - 1)
             p.i0, p.i1 = i0, i1
 
     def _pending_to_geom(self, p: _PendingAnchor | _PendingSliding, source: str) -> Optional[GeoSegment]:
@@ -179,6 +204,7 @@ class OnlineStripEngine:
         key = _segment_key(seg)
         if key in self.scored_keys:
             return
+        self._stat("classifications")
         sc = score_segment_chain4(
             self.events,
             seg,
@@ -297,21 +323,37 @@ class OnlineStripEngine:
         return self._current_clips()
 
     def _current_clips(self) -> List[Dict[str, Any]]:
-        combined = finalize_strip_selection(
-            anchor_scored=self.anchor_scored,
-            slide_scored=self.slide_scored,
-            min_margin=self.min_margin,
-            min_prob_top1=self.min_prob_top1,
-            iou_dedupe_thresh=self.iou_dedupe,
-            iou_recall_thresh=self.iou_recall,
-            use_sliding_recall=self.use_sliding_recall,
-            template_whitelist=self.template_whitelist,
-            sliding_post_nms=self.sliding_post_nms,
-        )
-        return [
+        cache = bool(self._cfg10().get("cache_selection"))
+        # Scored pools are append-only between reset calls. Cache selection,
+        # not returned clip dictionaries, so callers cannot mutate the cache.
+        key = (len(self.anchor_scored), len(self.slide_scored))
+        if cache and key == self._selection_cache_key:
+            self._stat("selection_cache_hits")
+            combined = self._selection_cache
+        else:
+            self._stat("selection_calls")
+            combined = finalize_strip_selection(
+                anchor_scored=self.anchor_scored,
+                slide_scored=self.slide_scored,
+                min_margin=self.min_margin,
+                min_prob_top1=self.min_prob_top1,
+                iou_dedupe_thresh=self.iou_dedupe,
+                iou_recall_thresh=self.iou_recall,
+                use_sliding_recall=self.use_sliding_recall,
+                template_whitelist=self.template_whitelist,
+                sliding_post_nms=self.sliding_post_nms,
+                key_event_support_v1=bool((self.profile.get("strip") or {}).get("key_event_support_v1", False)),
+            )
+            if cache:
+                self._selection_cache_key = key
+                self._selection_cache = combined
+        clips = [
             scored_to_clip_dict(s, f"clip{i:02d}", events=self.events)
             for i, s in enumerate(combined)
         ]
+        # Serialization exposes nested event_types/rule_evidence references.
+        # Copy only in opt-in mode to protect the cached scored candidates.
+        return deepcopy(clips) if cache else clips
 
     def feed(self, event: Dict[str, Any]) -> List[Dict[str, Any]]:
         """摄入单个事件，返回当前 candidate chains（clip dict 列表）。"""
@@ -336,7 +378,8 @@ class OnlineStripEngine:
         if self._t_min is None:
             self._t_min = t_now
 
-        if ev["type"] in ANCHOR_TYPES:
+        extra_keeper = bool((self.profile.get("strip") or {}).get("keeper_save_anchor_v1", False))
+        if ev["type"] in ANCHOR_TYPES or (extra_keeper and ev["type"] == "keeper_save"):
             self._make_anchor_pending(idx)
 
         self._tick(t_now)
