@@ -28,6 +28,43 @@ def _positive_claims(roles, atom, pattern):
     return [c for c in claims if not FAILED.search(c["text"])
             and not re.search(r"被|(?:球员|队员|号)的", c["text"])]
 
+# A team name inside an explicitly locative phrase is the owner of a
+# pitch region, not a new grammatical subject.  Do not mask bare "1队禁区
+# 射门" (often annotation shorthand), player mentions or possession changes.
+_LOCATION_PREFIX = (
+    r"(?:带球(?:到达|来到|进入|突入|冲入|推进至|推进到|到|至|入)|"
+    r"突入|进入|攻入|冲入|冲进|插入|杀入|跑到|来到|抵达|"
+    r"推进(?:到|至)|突破(?:到|至|进入)|传(?:到|至|入)|送(?:到|入)|"
+    r"逼近|接近|在|于|向|朝)"
+)
+_LOCATION_REGION = (
+    r"(?:小禁区|大禁区|禁区|球门|门前|门线|防守三区|进攻三区|"
+    r"防守半场|进攻半场|半场|底线|边线)"
+)
+
+def _shot_note_claims(roles, atom, continuation):
+    note = atom.get("notes") or ""
+    if not isinstance(note, str):
+        return []
+    locative = re.compile(_LOCATION_PREFIX + r"\s*(?P<owner>" + roles.side
+                          + r")\s*(?:的)?\s*" + _LOCATION_REGION)
+    # Mask only the location-owner token in a same-length parsing view.
+    # Match offsets still refer to the original note; evidence is never edited.
+    shadow = list(note)
+    for m in locative.finditer(note):
+        lo, hi = m.span("owner")
+        shadow[lo:hi] = " " * (hi-lo)
+    shadow = "".join(shadow)
+    claims = []
+    for pattern in (roles.shot_action, continuation):
+        for m in pattern.finditer(shadow):
+            phrase = note[m.start():m.end()]
+            if FAILED.search(phrase) or re.search(r"被|(?:球员|队员|号)的", phrase):
+                continue
+            claims.append({"team": roles.aliases[m["side"]], "player": m.groupdict().get("num"),
+                           "keeper_explicit": False, "source": "notes.role_action", "text": phrase})
+    return claims
+
 def normalize_for_episodes(evidence):
     result = normalize(evidence)
     roles = Roles(evidence.get("teams"))
@@ -49,8 +86,7 @@ def normalize_for_episodes(evidence):
             continue
         typ = a["type"]
         if typ == "Shot":
-            row["shooter"] = resolve(_positive_claims(roles,a,roles.shot_action)
-                + _positive_claims(roles,a,continuation)
+            row["shooter"] = resolve(_shot_note_claims(roles,a,continuation)
                 + roles.claims(a,["BallController_player","BallController_team"]))
             row["attacking_team"] = row["shooter"]
             side = row["shooter"]["team"]
