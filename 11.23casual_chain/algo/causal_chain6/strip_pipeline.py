@@ -12,7 +12,7 @@ from causal_chain2.timeline_highlights import (
     ScoredSegment,
     dedupe_same_template_iou,
     geom_to_dict,
-    passes_margin,
+    passes_margin as _legacy_passes_margin,
     post_score_candidate_nms,
     scored_to_clip_dict,
     scored_to_dict,
@@ -24,6 +24,8 @@ from causal_chain2.timeline_io import load_timeline_json
 from causal_chain6.io.eval_record import EvalRecord
 from causal_chain6.llm.agent import AgentV4Trace, classify_record_v4
 from causal_chain6.schema.templates import CHAIN4_TEMPLATES, template_label_zh
+from causal_chain6.schema.skeletons import CHAIN4_SKELETONS
+from causal_chain6.rules.robust import normalize_types
 
 
 def _events_to_eval_record(
@@ -60,6 +62,7 @@ def _result_to_scored(seg: GeoSegment, result: ClassifyResult) -> ScoredSegment:
         prob_top2=float(result.prob_top2),
         margin=float(result.margin),
         probs=dict(result.probs),
+        rule_evidence=result.rule_evidence,
     )
 
 
@@ -101,6 +104,22 @@ def score_segment_chain4(
     return _result_to_scored(seg, result)
 
 
+def passes_margin(seg: ScoredSegment, min_margin: float, min_prob_top1: float) -> bool:
+    # In opt-in rule mode, the historical threshold is an absolute quality floor,
+    # not a category-ambiguity rejection gate. Keep other backends unchanged.
+    if seg.rule_evidence is not None:
+        return float(seg.rule_evidence["quality"]) >= max(min_margin, min_prob_top1)
+    return _legacy_passes_margin(seg, min_margin, min_prob_top1)
+
+
+def has_key_event_support(seg: ScoredSegment) -> bool:
+    """Check observed full-window events; do not alter the input or its order."""
+    meta = CHAIN4_SKELETONS.get(seg.pred_chain_template_id)
+    if not meta or not meta["key_events"]:
+        return True
+    return bool(set(normalize_types(seg.event_types)).intersection(meta["key_events"]))
+
+
 def finalize_strip_selection(
     *,
     anchor_scored: List[ScoredSegment],
@@ -112,6 +131,7 @@ def finalize_strip_selection(
     use_sliding_recall: bool,
     template_whitelist: Optional[List[str]],
     sliding_post_nms: str = "off",
+    key_event_support_v1: bool = False,
 ) -> List[ScoredSegment]:
     """从已打分 segment 池选出 final clips（anchor + sliding supplement + dedupe）。"""
     post_nms = (sliding_post_nms or "off").strip().lower()
@@ -120,6 +140,7 @@ def finalize_strip_selection(
 
     anchor_filtered = [
         s for s in anchor_scored if passes_margin(s, min_margin, min_prob_top1)
+        and (not key_event_support_v1 or has_key_event_support(s))
     ]
     if template_whitelist:
         allow = set(template_whitelist)
@@ -132,6 +153,7 @@ def finalize_strip_selection(
     if use_sliding_recall:
         slide_filtered = [
             s for s in slide_scored if passes_margin(s, min_margin, min_prob_top1)
+            and (not key_event_support_v1 or has_key_event_support(s))
         ]
         if template_whitelist:
             allow = set(template_whitelist)
@@ -197,6 +219,10 @@ def run_strip_highlights_events(
     else:
         llm_cfg["enabled"] = False
     profile["llm"] = llm_cfg
+    key_support = bool((profile.get("strip") or {}).get("key_event_support_v1", False))
+
+    def candidate_passes(seg: ScoredSegment) -> bool:
+        return passes_margin(seg, min_margin, min_prob_top1) and (not key_support or has_key_event_support(seg))
     merge_mode = (sliding_merge_mode or "legacy").strip().lower()
     post_nms = (sliding_post_nms or "off").strip().lower()
     if post_nms not in ("off", "on"):
@@ -250,7 +276,7 @@ def run_strip_highlights_events(
             scored_to_dict(
                 sc,
                 pid,
-                passes_margin=passes_margin(sc, min_margin, min_prob_top1),
+                passes_margin=candidate_passes(sc),
             )
         )
 
@@ -287,7 +313,7 @@ def run_strip_highlights_events(
                 scored_to_dict(
                     sc,
                     pid,
-                    passes_margin=passes_margin(sc, min_margin, min_prob_top1),
+                    passes_margin=candidate_passes(sc),
                 )
             )
 
@@ -301,11 +327,12 @@ def run_strip_highlights_events(
         use_sliding_recall=use_sliding_recall,
         template_whitelist=template_whitelist,
         sliding_post_nms=post_nms,
+        key_event_support_v1=key_support,
     )
     n_before_nms = len(combined)
 
     anchor_selected = dedupe_same_template_iou(
-        [s for s in anchor_scored if passes_margin(s, min_margin, min_prob_top1)],
+        [s for s in anchor_scored if candidate_passes(s)],
         iou_dedupe_thresh,
     )
     if template_whitelist:
@@ -322,7 +349,7 @@ def run_strip_highlights_events(
 
     if use_sliding_recall:
         slide_filtered = [
-            s for s in slide_scored if passes_margin(s, min_margin, min_prob_top1)
+            s for s in slide_scored if candidate_passes(s)
         ]
         if template_whitelist:
             allow = set(template_whitelist)
