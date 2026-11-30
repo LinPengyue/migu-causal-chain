@@ -5,7 +5,7 @@
   "video_id": "FH-8CDA9D5C-V7c0b73bf5ee3",
   "source_video_sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
   "reviewed_v0_sha256": "55be61df4412e962b58418e1a3b20a1752f3d61ebbafff62c35c5e62cee0aa10",
-  "raw_event_commit": "0542471e665e0fb1c505e2d9abf1e93c0c2bf88a",
+  "raw_event_commit": "4a4608c84eb98bd27efb849bb56526e0413ff48a",
   "raw_causal_commit": "4a038efa1c8490d23f1d49c7b4002f40a7a2b21c",
   "remove_source_event_ids": [
     "event_000063",
@@ -13,6 +13,9 @@
     "event_000065",
     "event_000066",
     "event_000067",
+    "event_000084",
+    "event_000085",
+    "event_000086",
     "event_000087",
     "event_000088"
   ],
@@ -597,7 +600,7 @@
   "unchanged_story_ids": [
     "ST-019-8CDA9D5C"
   ],
-  "review_status": "THREE_MISSING_GOALS_HUMAN_LOCALIZED_REPLAY_LINKS_PENDING",
+  "review_status": "THREE_MISSING_GOALS_HUMAN_LOCALIZED_THREE_REPLAY_WINDOWS_EXCLUDED",
   "review_basis": [
     {
       "window": [
@@ -645,12 +648,38 @@
           "score_after": "2:3"
         }
       ]
+    },
+    {
+      "source": "user_original_match_video_review",
+      "date": "2026-11-30",
+      "decision": "user confirmed both queried windows are replays",
+      "windows": [
+        [
+          2371.95,
+          2381.94
+        ],
+        [
+          3723.17,
+          3732.26
+        ]
+      ],
+      "event_ids": [
+        "event_000063",
+        "event_000064",
+        "event_000065",
+        "event_000066",
+        "event_000067",
+        "event_000084",
+        "event_000085",
+        "event_000086"
+      ],
+      "uncertainty": "exact replay-of action identities not individually confirmed"
     }
   ],
   "pending_review": [
-    "Confirm exact replay associations for events 63–67 and 87–88; no unverified replay_of_event_id assigned.",
-    "Review event_000084–000086 and event_000068–000071 for replay context; do not modify without video evidence.",
-    "First two goal windows retain existing source labels; independent video verification and full causal-chain review remain pending."
+    "Exact replay_of_event_id associations for the three corrected replay windows are not uniquely confirmed; keep null.",
+    "First two goal windows retain existing source labels; independent video verification and full causal-chain review remain pending.",
+    "Review event_000068–000069 if needed; events 000070–000071 already marked REPLAY in source."
   ],
   "first_live_verified": false,
   "event_replacements": [
