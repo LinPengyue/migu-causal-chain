@@ -1,0 +1,63 @@
+{
+  "schema": "sportscausal_stage0_cross_template_regression_verdict_v1",
+  "created_at": "2026-11-30T08:46:59.756601+00:00",
+  "commits": {
+    "before": "101471f",
+    "after": "c44c1b3"
+  },
+  "stage0_1": {
+    "pass": true,
+    "verdict": {
+      "d_raw_events_unchanged_between_commits": true,
+      "d_raw_causal_unchanged_between_commits": true,
+      "all_tracked_delivery_out_unchanged_when_present_both": true,
+      "fanedit_tracked_unchanged_when_present_both": true,
+      "algo_11_20_identical": true,
+      "r_pipeline_modules_unchanged_except_allowed_adapter_resume_tests": true,
+      "pass": true
+    },
+    "allowed_code_diffs": [
+      "research/sportscausal/r3_legacy_agent_adapter.py",
+      "research/sportscausal/resume_story_first_after_adapter.py",
+      "research/sportscausal/test_alternating_narrative_preview.py",
+      "research/sportscausal/test_resume_story_first_after_adapter.py"
+    ],
+    "unexpected_sportscausal_diffs": []
+  },
+  "stage0_2": {
+    "pass": true,
+    "n_cases": 18,
+    "n_blocking": 17,
+    "blocking_all_pass": true,
+    "d_acceptance": {
+      "n_goal_actions": 5,
+      "goal_action_event_ids": [
+        "event_000054",
+        "event_000061",
+        "event_000109",
+        "event_000110",
+        "event_000111"
+      ],
+      "n_edl_segments": 9,
+      "duration_sec": 91.24000000000012,
+      "media_windows_equal": true,
+      "event_sets_equal": true,
+      "story_nodes_order_equal": true,
+      "attacking_threat_tactical_on_goals": true,
+      "roles_keep_attacking_threat_or_goal_action": true,
+      "no_first_live_uplift": true,
+      "goal_actions_first_live_false": true,
+      "release_authorized_false": true,
+      "first_live_verified_top_false": true
+    },
+    "note_old_d": "D_old_alternating_preview inventoried as INVARIANT_REJECT_SUPERSEDED (non-blocking); post-repair D is the D acceptance case."
+  },
+  "stage0_3": {
+    "pass": true,
+    "summary": "202 passed in 0.65s",
+    "scope": "top-level research/sportscausal/test_*.py (exclude artifacts/ overlays)",
+    "n_test_modules": 22
+  },
+  "stage0_all_pass": true,
+  "continue_to_story_first_resume": true
+}

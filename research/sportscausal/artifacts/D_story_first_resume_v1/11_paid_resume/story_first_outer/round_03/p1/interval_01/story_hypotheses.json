@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示两次门线解围之间无传中或射门动作则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "repeated_goal_line_clearance_chain",
+      "narrative_summary": "禁区内连续传中与门线解围形成一段反复被化解的威胁序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传中落点与防守球员反应",
+          "question": "该传中是否直接形成门前威胁？",
+          "target_id": "event:event_000024"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传中可能直接引发随后的门线解围",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000024",
+          "target_event_id": "event_000025"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000019",
+        "event_000024",
+        "event_000025",
+        "event_000034"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球后未出现空中争顶画面则关联不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "set_piece_aerial_duel_sequence",
+      "narrative_summary": "角球与任意球后连续空中争顶，构成定位球攻防的重复模式。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶球员起跳与落点",
+          "question": "角球后是否立即出现空中争顶？",
+          "target_id": "event:event_000021"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球后紧接空中争顶，或为定位球攻防模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000020",
+          "target_event_id": "event_000021"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000020",
+        "event_000021",
+        "event_000023",
+        "event_000028"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球后无空中争顶画面则交替模式不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "throw_in_aerial_duel_alternation",
+      "narrative_summary": "多次界外球后伴随空中争顶，形成边线球与争顶交替的片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶发生位置与球员动作",
+          "question": "界外球后是否出现空中争顶？",
+          "target_id": "event:event_000032"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球后反复出现空中争顶，或为固定模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000029",
+          "target_event_id": "event_000032"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000027",
+        "event_000029",
+        "event_000031",
+        "event_000032"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若解围后未出现角球画面则转换假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "clearance_to_corner_recovery",
+      "narrative_summary": "门线解围后获得角球，可能形成解围到角球的攻防转换。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球出底线方向与裁判判罚",
+          "question": "解围后是否立即获得角球？",
+          "target_id": "event:event_000020"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "门线解围可能直接导致随后的角球",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000019",
+          "target_event_id": "event_000020"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000019",
+        "event_000020",
+        "event_000025",
+        "event_000026"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

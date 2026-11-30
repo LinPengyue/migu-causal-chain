@@ -1,0 +1,156 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示射门与长传无球权衔接则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_shot_sequence_after_replay_goal",
+      "narrative_summary": "重放进球片段之后，出现一次长传与一对一射门的连续进攻尝试，可能构成新的威胁波次。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权衔接与射门起点",
+          "question": "射门是否直接源于该长传？",
+          "target_id": "event:event_000069"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "长传可能为随后一对一射门创造机会，尚未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000068",
+          "target_event_id": "event_000069"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000068",
+        "event_000069",
+        "event_000072"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若判罚与掷界外球之间比赛未停顿则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "dead_ball_interruption_between_attempts",
+      "narrative_summary": "在两次射门尝试之间出现掷界外球与裁判判罚，可能中断进攻节奏，形成叙事停顿。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "比赛中断与恢复方式",
+          "question": "判罚是否紧随死球造成比赛停顿？",
+          "target_id": "event:event_000073"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "死球与判罚或使进攻节奏由流动转为停顿，未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000072",
+          "target_event_id": "event_000073"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000069",
+        "event_000072",
+        "event_000073"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若重放显示该链非同一进攻回合则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "cross_then_aerial_duel_replay_chain",
+      "narrative_summary": "重放片段中传中、争顶与进球依次出现，可能构成一次空中进攻链，但均为重放不可作直播证据。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "直播与重放画面差异",
+          "question": "该时段是否有对应直播进攻画面？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传中至争顶至进球或为同一进攻链，仅重放显示",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000063",
+          "target_event_id": "event_000065"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000063",
+        "event_000064",
+        "event_000065"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若掷界外球与射门无时间或球权关联则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "long_pass_shot_then_throwin_phase_shift",
+      "narrative_summary": "长传射门尝试后经掷界外球转入新阶段，可能标志一次进攻波次的结束与重启。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权转换与停顿节点",
+          "question": "射门后至掷界外球间比赛如何过渡？",
+          "target_id": "gap:002"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "射门尝试后掷界外球或标志波次结束，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000071",
+          "target_event_id": "event_000072"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000068",
+        "event_000071",
+        "event_000072"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 1,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

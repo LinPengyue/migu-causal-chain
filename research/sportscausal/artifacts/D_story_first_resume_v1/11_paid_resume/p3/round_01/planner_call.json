@@ -1,0 +1,44 @@
+{
+  "error": null,
+  "parsed": {
+    "actions": [
+      {
+        "action": "KEEP",
+        "rationale": "The bridge clip seg_story_first_6c91508a7b984b33a75b86c0_01 provides a clear attacking threat from Switzerland (team_2) after the goal in seg:3, showing a pass across the penalty area, a shot, and a save by the Serbian goalkeeper. This maintains the alternating threat pattern by inserting a Swiss attack between the Swiss goal (seg:3) and the next Swiss goal action (seg:4), preventing a monotonous sequence of only goal clips. The visible observation supports the story function of sustained pressure and defensive response without claiming an outcome for the saved shot. No concrete pacing or clarity issue is evident from the provided observations."
+      },
+      {
+        "action": "TRIM",
+        "rationale": "The bridge clip's insert phase (story_range_sec [30.12, 47.74]) includes a close-up of a frustrated Swiss player and the Serbian goalkeeper walking after the save. If the goal is to tighten the alternating threat rhythm, trimming the tail after the save could reduce dead time. A strict source sub-window of [1882.5, 1892.12] would preserve the pass, shot, and save while removing the post-save reaction shots, improving pacing without losing the attacking threat function.",
+        "segment_id": "seg_story_first_6c91508a7b984b33a75b86c0_01",
+        "source_window_sec": [
+          1882.5,
+          1892.12
+        ]
+      },
+      {
+        "action": "KEEP",
+        "rationale": "The bridge clip also serves as a setup for the next Swiss goal action (seg:4) by showing Switzerland continuing to attack after scoring. Even though the after phase is MISSING, the visible insert shows a save, which creates tension and context for the subsequent goal. Trimming is not necessary because the current duration (17.62s) is acceptable for a bridge and the post-save reaction adds emotional context without causing a later event. Default to KEEP is appropriate given no strong evidence of pacing harm."
+      }
+    ]
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "story_first_p3_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 18725,
+    "completion_tokens": 467,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1960,
+    "est_cost_usd": 0.0030889499999999996,
+    "http_ok": true,
+    "empty_content": false
+  }
+}

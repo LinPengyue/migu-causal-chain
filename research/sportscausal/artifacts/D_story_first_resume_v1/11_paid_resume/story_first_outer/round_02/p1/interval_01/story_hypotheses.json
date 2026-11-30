@@ -1,0 +1,159 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000025前无角球或传中画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "set_piece_clearance_chain",
+      "narrative_summary": "角球与传中连续制造门前险情，门线解围成为这段攻防的反复主题。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围前出现传中或角球画面",
+          "question": "门线解围前是否有角球或传中？",
+          "target_id": "event:event_000025"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球后传中与门线解围或构成同一威胁链",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000020",
+          "target_event_id": "event_000025"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000020",
+        "event_000024",
+        "event_000025",
+        "event_000032"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000032前无连续争顶画面则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_escalation",
+      "narrative_summary": "多次争顶胜利逐步累积为禁区威胁，最终以门线解围收场。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "连续争顶镜头出现",
+          "question": "该争顶前是否有连续争顶画面？",
+          "target_id": "event:event_000032"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶优势或延续为后续禁区威胁，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000021",
+          "target_event_id": "event_000032"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000017",
+        "event_000021",
+        "event_000028",
+        "event_000032"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球间无争顶或传中画面则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "throw_in_pressure_cycle",
+      "narrative_summary": "界外球反复出现，与争顶交替形成一段断续的边路施压节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球前出现争顶或传中",
+          "question": "该界外球前是否有争顶或传中？",
+          "target_id": "event:event_000034"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球与争顶交替或构成边路施压节奏，不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000027",
+          "target_event_id": "event_000034"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000027",
+        "event_000029",
+        "event_000031",
+        "event_000034"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000024前无任意球画面则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "free_kick_to_cross_sequence",
+      "narrative_summary": "任意球后出现传中与解围，可能构成一次定位球后的连续威胁。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传中前出现任意球主罚",
+          "question": "该传中前是否有任意球画面？",
+          "target_id": "event:event_000024"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "任意球后传中与解围或属同一定位球序列，不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000023",
+          "target_event_id": "event_000025"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000025"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 3,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
