@@ -112,22 +112,25 @@ def rank_candidates_rule(
     return apply_robust_scores(ranked, event_types, profile=profile)
 
 
+def global_rule_ranked(
+    event_types: List[str], *, profile: Dict[str, Any], eligibility_k: int = 15
+) -> List[Dict[str, Any]]:
+    """Original eligibility and robust ranking, before output truncation."""
+    ctx = _rules_ctx(profile)
+    view = _match_types(event_types, profile)
+    best = ctx.best_template(view, top_k=eligibility_k)
+    if best:
+        return apply_robust_scores(best, event_types, profile=profile)
+    return rank_candidates_rule(event_types, list(ALL_TEMPLATE_IDS), ctx, profile=profile)
+
+
 def global_rule_shortlist(
     event_types: List[str],
     *,
     profile: Dict[str, Any],
     top_k: int = 5,
 ) -> List[Dict[str, Any]]:
-    ctx = _rules_ctx(profile)
-    view = _match_types(event_types, profile)
-    best = ctx.best_template(view, top_k=max(top_k * 3, 15))
-    if best:
-        best = apply_robust_scores(best, event_types, profile=profile)
-        return best[:top_k]
-    # fallback
-    return rank_candidates_rule(
-        event_types, list(ALL_TEMPLATE_IDS), ctx, profile=profile
-    )[:top_k]
+    return global_rule_ranked(event_types, profile=profile, eligibility_k=max(top_k * 3, 15))[:top_k]
 
 
 def rule_top1(event_types: List[str], *, profile: Dict[str, Any]) -> str:
