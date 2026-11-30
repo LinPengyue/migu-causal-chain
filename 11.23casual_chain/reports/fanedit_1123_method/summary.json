@@ -1,0 +1,76 @@
+{
+  "protocol": "11.23casual_chain eval_offline/online_strip on FanEdit-built datasets",
+  "data_dir": "/data2/lpy1/causal-chain2/11.23casual_chain/datasets_fanedit",
+  "benchmark_dir": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/benchmark/fanedit/v1.1.1-d-review",
+  "offline_strip": {
+    "total_gold": 715,
+    "strict_matched": 640,
+    "logic_complete_rate": 89.51,
+    "precision": 92.49,
+    "n_matches": 99,
+    "n_pred_total": 692,
+    "recall": 89.51,
+    "f1": 90.98,
+    "alias": "logic_complete_rate ≡ recall"
+  },
+  "online_strip": {
+    "total_gold": 715,
+    "strict_matched": 544,
+    "logic_complete_rate": 76.08,
+    "precision": 75.56,
+    "n_matches": 99,
+    "over_45s_rate": 68.75,
+    "latency_p50_ms": 60000.0,
+    "latency_p90_ms": 167430.0,
+    "recall": 76.08,
+    "f1": 75.82,
+    "alias": "logic_complete_rate ≡ recall"
+  },
+  "baseline_交付_out": {
+    "offline_logic": 82.15,
+    "offline_precision": 93.01,
+    "online_logic": 71.62,
+    "online_precision": 72.79
+  },
+  "reportable_prf1": {
+    "metric_definitions": {
+      "recall": "logic_complete_rate = strict_matched / gold（时间∩ + category + first + last，一对一）",
+      "precision": "offline: strict_matched / n_pred；online: precision_hits / n_tracks",
+      "f1": "2PR/(P+R)",
+      "note": "11.23 报告里的 logic_complete_rate 就是 strict Recall，之前没单独写成 Recall/F1"
+    },
+    "fanedit_1123_method": {
+      "offline_strip": {
+        "gold": 715,
+        "pred": 692,
+        "strict_tp": 640,
+        "precision": 92.49,
+        "recall": 89.51,
+        "f1": 90.98
+      },
+      "online_strip": {
+        "gold": 715,
+        "tracks": 720,
+        "strict_tp": 544,
+        "precision": 75.56,
+        "recall": 76.08,
+        "f1": 75.82,
+        "latency_p50_ms": 60000.0,
+        "latency_p90_ms": 167430.0,
+        "over_45s_rate": 68.75
+      }
+    },
+    "交付_out_baseline": {
+      "offline_strip": {
+        "precision": 93.01,
+        "recall": 82.15,
+        "f1": 87.24
+      },
+      "online_strip": {
+        "precision": 72.79,
+        "recall": 71.62,
+        "f1": 72.2
+      }
+    }
+  }
+}
