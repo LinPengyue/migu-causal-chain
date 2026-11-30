@@ -1,0 +1,1283 @@
+{
+  "mode": "HUMAN_ATOM_ENRICHED_DEV",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "status": "COMPLETE",
+  "http_calls": 0,
+  "n_evidence_atoms": 249,
+  "live_goals": {
+    "all": [
+      {
+        "event_id": "event_000267",
+        "t": 816.735,
+        "cancelled": false,
+        "own": false,
+        "notes": "2队7号球员齐耶赫接对方门将失误传球射门进球",
+        "window": [
+          805.57,
+          818
+        ]
+      },
+      {
+        "event_id": "event_000269",
+        "t": 1962.436,
+        "cancelled": false,
+        "own": false,
+        "notes": "2队19号球员恩内斯里接队友传球射门进球",
+        "window": [
+          1956.56,
+          1969.77
+        ]
+      },
+      {
+        "event_id": "event_000271",
+        "t": 2995.44,
+        "cancelled": false,
+        "own": true,
+        "notes": "2队5号球员阿格尔德将1队球员传中变向打入自家球门，自摆乌龙",
+        "window": [
+          2988.25,
+          3003.06
+        ]
+      },
+      {
+        "event_id": "event_000273",
+        "t": 3444.24,
+        "cancelled": true,
+        "own": false,
+        "notes": "2队19号球员恩内斯里射门入网，因队友越位干扰门将进球无效",
+        "window": [
+          3437.59,
+          3449.28
+        ]
+      }
+    ],
+    "n_live_goal_atoms": 4,
+    "n_valid_scoring": 3,
+    "n_cancelled": 1,
+    "valid_ids": [
+      "event_000267",
+      "event_000269",
+      "event_000271"
+    ],
+    "cancelled_ids": [
+      "event_000273"
+    ],
+    "no_extra_live_valid_goals": true
+  },
+  "own_goal_executor_vs_beneficiary": {
+    "event_id": "event_000271",
+    "annotation_related_player": [
+      "team_2_player_5"
+    ],
+    "annotation_goal_type": [
+      "Own_Goal"
+    ],
+    "notes": "2队5号球员阿格尔德将1队球员传中变向打入自家球门，自摆乌龙",
+    "score_beneficiary": "team_1",
+    "goal_executor_from_r2a4": null,
+    "goal_kind": "own_goal_explicit",
+    "execution_status": "UNRESOLVED",
+    "distinction": "Executor side in notes/Related_Player is team_2 (Morocco); score beneficiary is team_1 (Canada). R2a4 marks own_goal_explicit with beneficiary team_1; executor claim unresolved by role parser (empty execution_claims)."
+  },
+  "score_path": {
+    "video_id": "2022-12-01 加拿大vs摩洛哥",
+    "score_side_mapping": {
+      "left": "team_1",
+      "right": "team_2"
+    },
+    "score_mapping_provenance": "audit_score_mapping_v1: teams.team_1=加拿大 team_2=摩洛哥; LIVE goals 267(0:0→0:1 Morocco), 269(0:1→0:2 Morocco), 271 own-goal by team_2→beneficiary team_1 (0:2→1:2), 273 disallowed (1:2→1:2); left=team_1 right=team_2. Filename order not sole evidence. No frame verification.",
+    "score_path": [
+      {
+        "t_sec": 626.01,
+        "score": "0:0",
+        "opening": true,
+        "delta_side": null,
+        "carrier_event_id": "event_000005"
+      },
+      {
+        "t_sec": 952.52,
+        "score": "0:1",
+        "opening": false,
+        "delta_side": "right",
+        "carrier_event_id": "event_000015",
+        "previous_score_observed_t_sec": 794.73
+      },
+      {
+        "t_sec": 2052.43,
+        "score": "0:2",
+        "opening": false,
+        "delta_side": "right",
+        "carrier_event_id": "event_000071",
+        "previous_score_observed_t_sec": 1951.76
+      },
+      {
+        "t_sec": 3106.55,
+        "score": "1:2",
+        "opening": false,
+        "delta_side": "left",
+        "carrier_event_id": "event_000118",
+        "previous_score_observed_t_sec": 2958.65
+      }
+    ],
+    "source": "11.20 story_chain.score_path.build_score_path on enriched native events",
+    "teams_from_evidence": {
+      "team_1": {
+        "name": "加拿大",
+        "color": "红色"
+      },
+      "team_2": {
+        "name": "摩洛哥",
+        "color": "白色"
+      }
+    }
+  },
+  "r2a4_goal_roles": [
+    {
+      "event_id": "event_000267",
+      "score_beneficiary": "team_2",
+      "goal_executor": "team_2",
+      "attacking_team": "team_2",
+      "goal_kind": "ordinary_goal_annotation",
+      "execution_status": "EXPLICIT",
+      "execution_claims": [
+        {
+          "team": "team_2",
+          "player": "7",
+          "keeper_explicit": false,
+          "source": "notes.role_action",
+          "text": "2队7号球员齐耶赫接对方门将失误传球射门进球"
+        }
+      ],
+      "role_conflict": false,
+      "score_binding": {
+        "path_index": 1,
+        "score_beneficiary": "team_2",
+        "score_before": "0:0",
+        "score_after": "0:1",
+        "confirmation_t_sec": 952.52,
+        "carrier_event_id": "event_000015",
+        "previous_score_observed_t_sec": 794.73,
+        "candidate_ids": [
+          "event_000267"
+        ],
+        "search_interval": [
+          772.52,
+          967.52
+        ],
+        "event_id": "event_000267",
+        "action_t_sec": 816.735,
+        "media_window": [
+          805.57,
+          818
+        ],
+        "basis": "unique_live_goal_and_v3r_score_increment",
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "first_live_verified": false
+    },
+    {
+      "event_id": "event_000269",
+      "score_beneficiary": "team_2",
+      "goal_executor": "team_2",
+      "attacking_team": "team_2",
+      "goal_kind": "ordinary_goal_annotation",
+      "execution_status": "EXPLICIT",
+      "execution_claims": [
+        {
+          "team": "team_2",
+          "player": "19",
+          "keeper_explicit": false,
+          "source": "notes.role_action",
+          "text": "2队19号球员恩内斯里接队友传球射门进球"
+        }
+      ],
+      "role_conflict": false,
+      "score_binding": {
+        "path_index": 2,
+        "score_beneficiary": "team_2",
+        "score_before": "0:1",
+        "score_after": "0:2",
+        "confirmation_t_sec": 2052.43,
+        "carrier_event_id": "event_000071",
+        "previous_score_observed_t_sec": 1951.76,
+        "candidate_ids": [
+          "event_000269"
+        ],
+        "search_interval": [
+          1872.4299999999998,
+          2067.43
+        ],
+        "event_id": "event_000269",
+        "action_t_sec": 1962.436,
+        "media_window": [
+          1956.56,
+          1969.77
+        ],
+        "basis": "unique_live_goal_and_v3r_score_increment",
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "first_live_verified": false
+    },
+    {
+      "event_id": "event_000271",
+      "score_beneficiary": "team_1",
+      "goal_executor": null,
+      "attacking_team": null,
+      "goal_kind": "own_goal_explicit",
+      "execution_status": "UNRESOLVED",
+      "execution_claims": [],
+      "role_conflict": false,
+      "score_binding": {
+        "path_index": 3,
+        "score_beneficiary": "team_1",
+        "score_before": "0:2",
+        "score_after": "1:2",
+        "confirmation_t_sec": 3106.55,
+        "carrier_event_id": "event_000118",
+        "previous_score_observed_t_sec": 2958.65,
+        "candidate_ids": [
+          "event_000271"
+        ],
+        "search_interval": [
+          2926.55,
+          3121.55
+        ],
+        "event_id": "event_000271",
+        "action_t_sec": 2995.44,
+        "media_window": [
+          2988.25,
+          3003.06
+        ],
+        "basis": "unique_live_goal_and_v3r_score_increment",
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "first_live_verified": false
+    },
+    {
+      "event_id": "event_000273",
+      "score_beneficiary": null,
+      "goal_executor": null,
+      "attacking_team": null,
+      "goal_kind": "cancelled",
+      "execution_status": "UNRESOLVED",
+      "execution_claims": [],
+      "role_conflict": false,
+      "score_binding": null,
+      "first_live_verified": false
+    }
+  ],
+  "r2a4_patterns": {
+    "keeper_rescue": {
+      "n_predicate_episodes": 1,
+      "candidates": []
+    },
+    "alternating_threats": {
+      "n_predicate_episodes": 3,
+      "candidates": []
+    },
+    "alternating_threats_score_context": {
+      "n_mixed_episodes": 4,
+      "strict_threat_metric_eligible": false,
+      "candidates": []
+    }
+  },
+  "r2a4_alternating_threats": {
+    "n_predicate_episodes": 3,
+    "n_candidates": 0
+  },
+  "threat_event_sequence": [
+    {
+      "episode_id": "episode:2",
+      "actor": "team_2",
+      "window": [
+        805.57,
+        818
+      ],
+      "anchor_t": 816.735,
+      "event_ids": [
+        "event_000267"
+      ],
+      "core_event_ids": [
+        "event_000267"
+      ],
+      "predicate_evidence": [
+        {
+          "event_id": "event_000267",
+          "actor": "team_2",
+          "basis": "independent_goal_action_annotation"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode:6",
+      "actor": "team_2",
+      "window": [
+        1956.56,
+        1969.77
+      ],
+      "anchor_t": 1962.436,
+      "event_ids": [
+        "event_000269"
+      ],
+      "core_event_ids": [
+        "event_000269"
+      ],
+      "predicate_evidence": [
+        {
+          "event_id": "event_000269",
+          "actor": "team_2",
+          "basis": "independent_goal_action_annotation"
+        }
+      ]
+    },
+    {
+      "episode_id": "episode:9",
+      "actor": "team_1",
+      "window": [
+        3099.7,
+        3111.73
+      ],
+      "anchor_t": 3106.55,
+      "event_ids": [
+        "event_000118",
+        "event_000119"
+      ],
+      "core_event_ids": [
+        "event_000118"
+      ],
+      "predicate_evidence": [
+        {
+          "event_id": "event_000118",
+          "actor": "team_1",
+          "basis": "delivery_to_annotated_rescue"
+        }
+      ]
+    }
+  ],
+  "subject_continuous_runs": [
+    {
+      "actor": "team_2",
+      "episode_ids": [
+        "episode:2",
+        "episode:6"
+      ],
+      "windows": [
+        [
+          805.57,
+          818
+        ],
+        [
+          1956.56,
+          1969.77
+        ]
+      ],
+      "event_ids": [
+        "event_000267",
+        "event_000269"
+      ],
+      "t_span": [
+        805.57,
+        1969.77
+      ]
+    },
+    {
+      "actor": "team_1",
+      "episode_ids": [
+        "episode:9"
+      ],
+      "windows": [
+        [
+          3099.7,
+          3111.73
+        ]
+      ],
+      "event_ids": [
+        "event_000118",
+        "event_000119"
+      ],
+      "t_span": [
+        3099.7,
+        3111.73
+      ]
+    }
+  ],
+  "phase_change_focus": {
+    "before_phase": {
+      "actor": "team_2",
+      "episode_ids": [
+        "episode:2",
+        "episode:6"
+      ],
+      "t_span": [
+        805.57,
+        1969.77
+      ],
+      "n_episodes": 2,
+      "atoms": [
+        {
+          "event_id": "atom_fill_0000_Pass_806515",
+          "type": "Pass",
+          "t": 806.515,
+          "window": [
+            806.515,
+            808.515
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Pass"
+        },
+        {
+          "event_id": "atom_fill_0001_Defensive_action_810137",
+          "type": "Defensive_action",
+          "t": 810.137,
+          "window": [
+            810.137,
+            812.137
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Defensive_action"
+        },
+        {
+          "event_id": "atom_fill_0002_Pass_812737",
+          "type": "Pass",
+          "t": 812.737,
+          "window": [
+            812.737,
+            814.737
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Pass"
+        },
+        {
+          "event_id": "event_000266",
+          "type": "Shot",
+          "t": 814.556,
+          "window": [
+            805.57,
+            818
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队7号球员齐耶赫射门",
+          "teams": null,
+          "label": null
+        },
+        {
+          "event_id": "event_000267",
+          "type": "Goal",
+          "t": 816.735,
+          "window": [
+            805.57,
+            818
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队7号球员齐耶赫接对方门将失误传球射门进球",
+          "teams": null,
+          "label": null
+        },
+        {
+          "event_id": "atom_fill_0019_Assist_1957141",
+          "type": "Assist",
+          "t": 1957.141,
+          "window": [
+            1957.141,
+            1959.141
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Assist"
+        },
+        {
+          "event_id": "event_000268",
+          "type": "Shot",
+          "t": 1961.815,
+          "window": [
+            1956.56,
+            1969.77
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队19号球员恩内斯里射门",
+          "teams": null,
+          "label": null
+        },
+        {
+          "event_id": "event_000269",
+          "type": "Goal",
+          "t": 1962.436,
+          "window": [
+            1956.56,
+            1969.77
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队19号球员恩内斯里接队友传球射门进球",
+          "teams": null,
+          "label": null
+        }
+      ]
+    },
+    "after_phase": {
+      "actor": "team_1",
+      "episode_ids": [
+        "episode:9"
+      ],
+      "t_span": [
+        3099.7,
+        3111.73
+      ],
+      "n_episodes": 1,
+      "atoms": [
+        {
+          "event_id": "event_000118",
+          "type": "Corner_kick",
+          "t": 3106.55,
+          "window": [
+            3099.7,
+            3111.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员发角球",
+          "teams": null,
+          "label": "Corner_kick"
+        },
+        {
+          "event_id": "event_000119",
+          "type": "Save",
+          "t": 3108,
+          "window": [
+            3099.7,
+            3111.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队守门员扑救成功",
+          "teams": null,
+          "label": "Save"
+        }
+      ]
+    },
+    "transition_interval": {
+      "span": [
+        1969.77,
+        3099.7
+      ],
+      "atoms": [
+        {
+          "event_id": "event_000071",
+          "type": "Ball_possession",
+          "t": 2052.43,
+          "window": [
+            2046.94,
+            2058.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000072",
+          "type": "Throw_in",
+          "t": 2101.79,
+          "window": [
+            2098.28,
+            2119.72
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000073",
+          "type": "Ball_possession",
+          "t": 2116.7,
+          "window": [
+            2098.28,
+            2119.72
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000074",
+          "type": "Ball_possession",
+          "t": 2127.03,
+          "window": [
+            2126.35,
+            2136.57
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000075",
+          "type": "Pass",
+          "t": 2131.59,
+          "window": [
+            2126.35,
+            2136.57
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传中",
+          "teams": null,
+          "label": "Cross"
+        },
+        {
+          "event_id": "event_000076",
+          "type": "Defensive_action",
+          "t": 2133.07,
+          "window": [
+            2126.35,
+            2136.57
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员解围门前球",
+          "teams": null,
+          "label": "Clearance"
+        },
+        {
+          "event_id": "event_000077",
+          "type": "Foul_Being_fouled",
+          "t": 2145.13,
+          "window": [
+            2139.7,
+            2150.61
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员对2队球员造成犯规",
+          "teams": null,
+          "label": "Dangerous_Play"
+        },
+        {
+          "event_id": "event_000079",
+          "type": "Receive_a_card",
+          "t": 2195.68,
+          "window": [
+            2190.16,
+            2203.44
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队21号犯规吃到黄牌",
+          "teams": null,
+          "label": "Yellow_Card"
+        },
+        {
+          "event_id": "event_000080",
+          "type": "Win_an_aerial_duel",
+          "t": 2198.74,
+          "window": [
+            2190.16,
+            2203.44
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员争顶成功",
+          "teams": null,
+          "label": "Win_an_aerial_duel"
+        },
+        {
+          "event_id": "event_000081",
+          "type": "Throw_in",
+          "t": 2211.38,
+          "window": [
+            2206.41,
+            2218.5
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000082",
+          "type": "Ball_possession",
+          "t": 2233.1,
+          "window": [
+            2225.83,
+            2236.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000083",
+          "type": "Ball_possession",
+          "t": 2245.07,
+          "window": [
+            2239.7,
+            2250.6
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队5号传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000084",
+          "type": "Ball_possession",
+          "t": 2256.15,
+          "window": [
+            2251.59,
+            2263.48
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队21号传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000085",
+          "type": "Foul_Being_fouled",
+          "t": 2278.61,
+          "window": [
+            2272.1,
+            2283.5
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员对2队球员造成犯规",
+          "teams": null,
+          "label": "Dangerous_Play"
+        },
+        {
+          "event_id": "event_000087",
+          "type": "Foul_Being_fouled",
+          "t": 2308.91,
+          "window": [
+            2302.19,
+            2313.88
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员对2队球员造成犯规",
+          "teams": null,
+          "label": "Dangerous_Play"
+        },
+        {
+          "event_id": "event_000089",
+          "type": "Ball_possession",
+          "t": 2346.03,
+          "window": [
+            2340.24,
+            2351.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000090",
+          "type": "Ball_possession",
+          "t": 2380.65,
+          "window": [
+            2374.72,
+            2386.51
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000091",
+          "type": "Throw_in",
+          "t": 2403.55,
+          "window": [
+            2398.3,
+            2410.68
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队2号手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000092",
+          "type": "Win_an_aerial_duel",
+          "t": 2405.12,
+          "window": [
+            2398.3,
+            2410.68
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员争顶成功",
+          "teams": null,
+          "label": "Win_an_aerial_duel"
+        },
+        {
+          "event_id": "event_000093",
+          "type": "Ball_possession",
+          "t": 2431.39,
+          "window": [
+            2424.06,
+            2436.05
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000094",
+          "type": "Ball_possession",
+          "t": 2443.45,
+          "window": [
+            2437.73,
+            2449.72
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000095",
+          "type": "Ball_possession",
+          "t": 2456.77,
+          "window": [
+            2450.71,
+            2462.7
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000096",
+          "type": "Throw_in",
+          "t": 2495.19,
+          "window": [
+            2491.57,
+            2503.85
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队2号手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000097",
+          "type": "Throw_in",
+          "t": 2501.9,
+          "window": [
+            2491.57,
+            2503.85
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000098",
+          "type": "Ball_possession",
+          "t": 2513.03,
+          "window": [
+            2507.32,
+            2518.52
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000099",
+          "type": "Ball_possession",
+          "t": 2525.03,
+          "window": [
+            2519.94,
+            2531.33
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000100",
+          "type": "Ball_possession",
+          "t": 2537.13,
+          "window": [
+            2533.94,
+            2545.93
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队10号队球员把球传给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000101",
+          "type": "Foul_Being_fouled",
+          "t": 2540.89,
+          "window": [
+            2533.94,
+            2545.93
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员对1队球员造成犯规",
+          "teams": null,
+          "label": "Dangerous_Play"
+        },
+        {
+          "event_id": "event_000102",
+          "type": "Shot",
+          "t": 2570.76,
+          "window": [
+            2562.91,
+            2575.29
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员射门被1队球员挡出",
+          "teams": null,
+          "label": "Regular_Shot"
+        },
+        {
+          "event_id": "event_000103",
+          "type": "Shot",
+          "t": 2587.33,
+          "window": [
+            2584.8,
+            2596.49
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员射门被1队球员挡出",
+          "teams": null,
+          "label": "Regular_Shot"
+        },
+        {
+          "event_id": "event_000104",
+          "type": "Shot",
+          "t": 2593.25,
+          "window": [
+            2584.8,
+            2596.49
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队11号射门被1队球员挡出",
+          "teams": null,
+          "label": "Regular_Shot"
+        },
+        {
+          "event_id": "event_000105",
+          "type": "Ball_possession",
+          "t": 2704.08,
+          "window": [
+            2697.19,
+            2709.68
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000106",
+          "type": "Ball_possession",
+          "t": 2714.81,
+          "window": [
+            2710.47,
+            2722.13
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000107",
+          "type": "Throw_in",
+          "t": 2769.95,
+          "window": [
+            2768.14,
+            2782.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000108",
+          "type": "Ball_possession",
+          "t": 2780.66,
+          "window": [
+            2768.14,
+            2782.73
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000109",
+          "type": "Throw_in",
+          "t": 2808.88,
+          "window": [
+            2801.1,
+            2814.71
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队2号手抛界外球",
+          "teams": null,
+          "label": "Throw_in"
+        },
+        {
+          "event_id": "event_000110",
+          "type": "Ball_possession",
+          "t": 2845.52,
+          "window": [
+            2838.09,
+            2851.63
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000111",
+          "type": "Ball_possession",
+          "t": 2866.14,
+          "window": [
+            2860.43,
+            2872.53
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000112",
+          "type": "Ball_possession",
+          "t": 2884.97,
+          "window": [
+            2879.02,
+            2889.47
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000113",
+          "type": "Win_an_aerial_duel",
+          "t": 2892.8,
+          "window": [
+            2890.25,
+            2901.68
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队球员争顶成功",
+          "teams": null,
+          "label": "Win_an_aerial_duel"
+        },
+        {
+          "event_id": "event_000116",
+          "type": "Ball_possession",
+          "t": 2923.33,
+          "window": [
+            2918.7,
+            2929.75
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "event_000117",
+          "type": "Ball_possession",
+          "t": 2958.65,
+          "window": [
+            2952.08,
+            2965.46
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队球员传球给队友，控制球权",
+          "teams": null,
+          "label": "Ball_possession"
+        },
+        {
+          "event_id": "atom_fill_0034_Assist_2989823",
+          "type": "Assist",
+          "t": 2989.823,
+          "window": [
+            2989.823,
+            2991.823
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Assist"
+        },
+        {
+          "event_id": "atom_fill_0035_Dribble_past_2992243",
+          "type": "Dribble_past",
+          "t": 2992.243,
+          "window": [
+            2992.243,
+            2994.243
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Dribble_past"
+        },
+        {
+          "event_id": "event_000270",
+          "type": "Shot",
+          "t": 2994.251,
+          "window": [
+            2988.25,
+            3003.06
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "1队3号球员传中（原因果链原子类型为Shot）",
+          "teams": null,
+          "label": null
+        },
+        {
+          "event_id": "atom_fill_0036_Save_2995152",
+          "type": "Save",
+          "t": 2995.152,
+          "window": [
+            2995.152,
+            2997.152
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "",
+          "teams": null,
+          "label": "Save"
+        },
+        {
+          "event_id": "event_000271",
+          "type": "Goal",
+          "t": 2995.44,
+          "window": [
+            2988.25,
+            3003.06
+          ],
+          "broadcast_phase": "LIVE",
+          "notes": "2队5号球员阿格尔德将1队球员传中变向打入自家球门，自摆乌龙",
+          "teams": null,
+          "label": null
+        }
+      ],
+      "note": "All evidence atoms with event time inside (before_phase_end, after_phase_start)"
+    },
+    "r2c_candidate_status": "NO_CANDIDATE",
+    "r2c_reason": "n_observed_attacking_threat=3; runs=[('team_2', 2), ('team_1', 1)]; min_episodes_per_phase=2; need >=2 episodes per phase before a valid phase_change candidate."
+  },
+  "r2c_threat_phase_change": {
+    "n_candidates": 0,
+    "n_observed_episodes": 3,
+    "min_episodes_per_phase": 2,
+    "ambiguous_episode_ids": [],
+    "candidates": []
+  },
+  "r3_summary": {
+    "video_id": "2022-12-01 加拿大vs摩洛哥",
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "template_counts": {
+      "keeper_rescue": 0,
+      "alternating_threats": 0,
+      "alternating_threats_score_context": 0,
+      "comeback": 0,
+      "equalization": 0,
+      "lead_preservation": 1,
+      "set_piece_breakthrough": 0,
+      "turnover_to_goal": 1,
+      "threat_phase_change": 0
+    },
+    "stories": [
+      {
+        "story_id": "lead_preservation:1",
+        "template_id": "lead_preservation",
+        "operator": "state_transition",
+        "subjects": [
+          "team_2"
+        ],
+        "n_segments": 3,
+        "duration_sec": 40.44999999999993,
+        "missing_required_nodes": [],
+        "structurally_complete": true,
+        "n_context_candidates": 1,
+        "n_observation_tasks": 2,
+        "strict_threat_metric_eligible": true,
+        "legacy_seed": {
+          "status": "not_applicable"
+        },
+        "agent_seed": {
+          "file": "initial_edl.json",
+          "status": "anchor_preview",
+          "first_live_verified": false,
+          "release_authorized": false
+        },
+        "folder": "lead_preservation__1"
+      },
+      {
+        "story_id": "turnover_to_goal:1",
+        "template_id": "turnover_to_goal",
+        "operator": "relation_path",
+        "subjects": [
+          "team_2"
+        ],
+        "n_segments": 1,
+        "duration_sec": 12.42999999999995,
+        "missing_required_nodes": [],
+        "structurally_complete": true,
+        "n_context_candidates": 0,
+        "n_observation_tasks": 1,
+        "strict_threat_metric_eligible": true,
+        "legacy_seed": {
+          "status": "not_applicable"
+        },
+        "agent_seed": {
+          "file": "initial_edl.json",
+          "status": "anchor_preview",
+          "first_live_verified": false,
+          "release_authorized": false
+        },
+        "folder": "turnover_to_goal__1"
+      }
+    ],
+    "n_global_observation_tasks": 2,
+    "http_calls": 0,
+    "quality_verified": false,
+    "first_live_verified": false,
+    "release_authorized": false
+  },
+  "r3_initial_edls": {
+    "lead_preservation__1": {
+      "path": "artifacts/E_phase_change_source_preflight_v1/02_fresh_human_atom_enriched_dev/08_r3/lead_preservation__1/initial_edl.json",
+      "sha256": "1e8f081e3192a20084f72b51c89b00e5038180c03315d1ab76de2c356b21fab0",
+      "n_segments": 3,
+      "story_graph_sha256": "8e9c2110f195a55b1adeccf53997039e9caebc126f730ad551d43288a4ab82c0"
+    },
+    "turnover_to_goal__1": {
+      "path": "artifacts/E_phase_change_source_preflight_v1/02_fresh_human_atom_enriched_dev/08_r3/turnover_to_goal__1/initial_edl.json",
+      "sha256": "b6d97531935f6798c8608f8b2a3c49af7859fcaffc6231d4b5c0174c965d596c",
+      "n_segments": 1,
+      "story_graph_sha256": "62d00f6b5bbba885574e27b54715d8158ab104dbb3e8933bb1ba54811fa3c1b3"
+    }
+  },
+  "r1_semantics_sha256": "5e5c804f64d3f7e5222407c5692410391f2a176e237ed882c4634a9135f555fc",
+  "r1_n_atoms": 249
+}

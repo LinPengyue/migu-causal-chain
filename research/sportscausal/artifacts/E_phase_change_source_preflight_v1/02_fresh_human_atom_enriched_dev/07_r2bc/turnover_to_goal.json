@@ -1,0 +1,255 @@
+{
+  "schema": "sportscausal_story_anchors_v2",
+  "video_id": "2022-12-01 加拿大vs摩洛哥",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "template": {
+    "template_id": "turnover_to_goal",
+    "category": "关键转折故事链",
+    "subtype": "攻守转换与关键破门",
+    "narrative_goal": [
+      "球权夺回到比分结果的关系路径候选"
+    ],
+    "pattern": {
+      "operator": "relation_path",
+      "start_predicate": "turnover_recovery",
+      "end_predicate": "scoring_outcome",
+      "max_span_sec": 45,
+      "max_edge_gap_sec": 15
+    }
+  },
+  "operator": "relation_path",
+  "candidates": [
+    {
+      "candidate_id": "turnover_to_goal:1",
+      "subjects": [
+        "team_2"
+      ],
+      "nodes": [
+        {
+          "node_id": "start",
+          "kind": "relation_start",
+          "actor": "team_2",
+          "actor_role": "ball_recovery_team_hypothesis",
+          "predicate": "turnover_recovery",
+          "event_ids": [
+            "atom_fill_0001_Defensive_action_810137"
+          ],
+          "anchor_t": 810.137,
+          "media_windows": [
+            [
+              810.137,
+              812.137
+            ]
+          ],
+          "story_anchor": true,
+          "actor_hypothesis": {
+            "status": "CONDITIONAL_UNVERIFIED",
+            "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+            "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+            "event_id": "atom_fill_0001_Defensive_action_810137",
+            "actor_hypothesis": "team_2",
+            "goal_event_id": "event_000267",
+            "support_chain_ids": [
+              "pred_0002"
+            ],
+            "execution_verified": false,
+            "causal_verified": false,
+            "first_live_verified": false,
+            "action_type_hypothesis": "ball_recovery",
+            "action_type_verified": false
+          }
+        },
+        {
+          "node_id": "outcome",
+          "kind": "score_outcome",
+          "actor": "team_2",
+          "actor_role": "score_beneficiary",
+          "predicate": "scoring_outcome",
+          "event_ids": [
+            "event_000267"
+          ],
+          "anchor_t": 816.735,
+          "media_windows": [
+            [
+              805.57,
+              818
+            ]
+          ],
+          "goal_roles": [
+            {
+              "score_beneficiary": "team_2",
+              "goal_executor": "team_2",
+              "attacking_team": "team_2",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_2",
+                  "player": "7",
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "2队7号球员齐耶赫接对方门将失误传球射门进球"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": {
+                "path_index": 1,
+                "score_beneficiary": "team_2",
+                "score_before": "0:0",
+                "score_after": "0:1",
+                "confirmation_t_sec": 952.52,
+                "carrier_event_id": "event_000015",
+                "previous_score_observed_t_sec": 794.73,
+                "candidate_ids": [
+                  "event_000267"
+                ],
+                "search_interval": [
+                  772.52,
+                  967.52
+                ],
+                "event_id": "event_000267",
+                "action_t_sec": 816.735,
+                "media_window": [
+                  805.57,
+                  818
+                ],
+                "basis": "unique_live_goal_and_v3r_score_increment",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "first_live_verified": false
+            }
+          ],
+          "story_anchor": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "outcome",
+          "relation": "predicted_relation_path_hypothesis",
+          "causal_verified": false
+        }
+      ],
+      "path_alternatives": [
+        {
+          "event_ids": [
+            "atom_fill_0001_Defensive_action_810137",
+            "atom_fill_0002_Pass_812737",
+            "event_000266",
+            "event_000267"
+          ],
+          "path_chain_ids": [
+            "pred_0002"
+          ],
+          "media_windows": [
+            [
+              805.57,
+              818
+            ]
+          ],
+          "links": [
+            {
+              "from": "atom_fill_0001_Defensive_action_810137",
+              "to": "atom_fill_0002_Pass_812737",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0002",
+                  "state": "PARTIAL",
+                  "subtype": "turnover_counter_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "atom_fill_0002_Pass_812737",
+              "to": "event_000266",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0002",
+                  "state": "PARTIAL",
+                  "subtype": "turnover_counter_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "event_000266",
+              "to": "event_000267",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0002",
+                  "state": "PARTIAL",
+                  "subtype": "turnover_counter_goal"
+                }
+              ],
+              "typed_local_relation": {
+                "kind": "shot_goal_context",
+                "event_ids": [
+                  "event_000266",
+                  "event_000267"
+                ],
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0002",
+                    "state": "PARTIAL",
+                    "subtype": "turnover_counter_goal"
+                  },
+                  {
+                    "chain_id": "pred_0003",
+                    "state": "PARTIAL",
+                    "subtype": "team_buildup_goal"
+                  }
+                ],
+                "shooter": "team_2",
+                "goal_executor": "team_2",
+                "score_beneficiary": "team_2",
+                "attacking_team": "team_2",
+                "basis": "ordered_local_predicted_members_context_only",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "causal_verified": false
+            }
+          ],
+          "intermediate_event_ids": [
+            "atom_fill_0002_Pass_812737",
+            "event_000266"
+          ]
+        }
+      ],
+      "observation_task_ids": [
+        "observe:r2bc:turnover_to_goal:1"
+      ],
+      "requires_path_video_verification": true,
+      "turnover_actor_hypothesis": {
+        "status": "CONDITIONAL_UNVERIFIED",
+        "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+        "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+        "event_id": "atom_fill_0001_Defensive_action_810137",
+        "actor_hypothesis": "team_2",
+        "goal_event_id": "event_000267",
+        "support_chain_ids": [
+          "pred_0002"
+        ],
+        "execution_verified": false,
+        "causal_verified": false,
+        "first_live_verified": false,
+        "action_type_hypothesis": "ball_recovery",
+        "action_type_verified": false
+      },
+      "scope": "conditional recovery action and actor hypothesis; verify actual recovery, team and continuity",
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    }
+  ],
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false
+}

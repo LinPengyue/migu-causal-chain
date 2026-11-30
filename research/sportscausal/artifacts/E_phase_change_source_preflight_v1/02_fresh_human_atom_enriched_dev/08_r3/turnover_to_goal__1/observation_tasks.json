@@ -1,0 +1,131 @@
+[
+  {
+    "task_id": "observe:r2bc:turnover_to_goal:1",
+    "video_id": "2022-12-01 加拿大vs摩洛哥",
+    "candidate_id": "turnover_to_goal:1",
+    "preview_only": true,
+    "resolved": false,
+    "media_windows": [],
+    "task_type": "relation_path_verification",
+    "path_alternatives": [
+      {
+        "event_ids": [
+          "atom_fill_0001_Defensive_action_810137",
+          "atom_fill_0002_Pass_812737",
+          "event_000266",
+          "event_000267"
+        ],
+        "path_chain_ids": [
+          "pred_0002"
+        ],
+        "media_windows": [
+          [
+            805.57,
+            818
+          ]
+        ],
+        "links": [
+          {
+            "from": "atom_fill_0001_Defensive_action_810137",
+            "to": "atom_fill_0002_Pass_812737",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0002",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          },
+          {
+            "from": "atom_fill_0002_Pass_812737",
+            "to": "event_000266",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0002",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": null,
+            "causal_verified": false
+          },
+          {
+            "from": "event_000266",
+            "to": "event_000267",
+            "relation": "ordered_predicted_members",
+            "chain_support": [
+              {
+                "chain_id": "pred_0002",
+                "state": "PARTIAL",
+                "subtype": "turnover_counter_goal"
+              }
+            ],
+            "typed_local_relation": {
+              "kind": "shot_goal_context",
+              "event_ids": [
+                "event_000266",
+                "event_000267"
+              ],
+              "chain_support": [
+                {
+                  "chain_id": "pred_0002",
+                  "state": "PARTIAL",
+                  "subtype": "turnover_counter_goal"
+                },
+                {
+                  "chain_id": "pred_0003",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "shooter": "team_2",
+              "goal_executor": "team_2",
+              "score_beneficiary": "team_2",
+              "attacking_team": "team_2",
+              "basis": "ordered_local_predicted_members_context_only",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "causal_verified": false
+          }
+        ],
+        "intermediate_event_ids": [
+          "atom_fill_0002_Pass_812737",
+          "event_000266"
+        ]
+      }
+    ],
+    "event_ids": [
+      "atom_fill_0001_Defensive_action_810137",
+      "atom_fill_0002_Pass_812737",
+      "event_000266",
+      "event_000267"
+    ],
+    "questions": [
+      "independently verify whether the defensive action actually recovers possession, which team executes it, and whether that possession leads to the goal; reject the hypothesis if contradicted",
+      "verify continuity and actual action roles",
+      "verify tactical or turnover-to-goal relationship",
+      "confirm first live footage"
+    ],
+    "turnover_actor_hypothesis": {
+      "status": "CONDITIONAL_UNVERIFIED",
+      "basis": "same_predicted_turnover_counter_goal_contiguous_path_to_unique_score_binding",
+      "assumption": "actual_ball_recovery_and_subsequent_attack_continuity",
+      "event_id": "atom_fill_0001_Defensive_action_810137",
+      "actor_hypothesis": "team_2",
+      "goal_event_id": "event_000267",
+      "support_chain_ids": [
+        "pred_0002"
+      ],
+      "execution_verified": false,
+      "causal_verified": false,
+      "first_live_verified": false,
+      "action_type_hypothesis": "ball_recovery",
+      "action_type_verified": false
+    }
+  }
+]

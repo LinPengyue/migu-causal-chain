@@ -1,0 +1,171 @@
+{
+  "schema": "sportscausal_fresh_v3r_general_v1",
+  "status": "COMPLETE",
+  "git_head": "422bf4ce12ec4fe994f3d96df3f0f9753962f0f7",
+  "delivery_ref": "93804fbf9591b54d86fb170385491ed4ced024bd",
+  "video_id": "2022-12-01 加拿大vs摩洛哥",
+  "duration_sec": 7580.483,
+  "inputs": {
+    "match_json": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-01 加拿大vs摩洛哥.json",
+      "sha256": "0a1644760658565520e3ed4308722bbb05e6a31dcfab85b7a20bd69adbd69879"
+    },
+    "source_mp4": {
+      "path": "/mnt/data4/migu/2022-12-01 加拿大vs摩洛哥.mp4",
+      "sha256": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f"
+    }
+  },
+  "score_side_mapping": {
+    "left": "team_1",
+    "right": "team_2"
+  },
+  "score_mapping_provenance": "audit_score_mapping_v1: teams.team_1=加拿大 team_2=摩洛哥; LIVE goals 267(0:0→0:1 Morocco), 269(0:1→0:2 Morocco), 271 own-goal by team_2→beneficiary team_1 (0:2→1:2), 273 disallowed (1:2→1:2); left=team_1 right=team_2. Filename order not sole evidence. No frame verification.",
+  "n_raw_valid_media_windows": 273,
+  "n_raw_events": 273,
+  "identity_note": "Input paths and hashes record caller-selected pairing; not visual identity proof.",
+  "entry_sha256": "ae26283d8a95a8ef6f6fde5e116e344ca92944b22592aa891d6b2cbaef7c687b",
+  "requested_templates": [
+    "alternating_threats",
+    "comeback",
+    "equalization",
+    "keeper_rescue",
+    "lead_preservation",
+    "set_piece_breakthrough",
+    "threat_phase_change",
+    "turnover_to_goal"
+  ],
+  "legacy_seed_manifest": null,
+  "legacy_seed_policy": "explicit_existing_source_matched_seed_only; no automatic T01 rerun",
+  "stages": [
+    {
+      "stage": "01_enrich",
+      "n_raw": 273,
+      "n_enriched": 273,
+      "n_injected": 0,
+      "sha256": "0a1644760658565520e3ed4308722bbb05e6a31dcfab85b7a20bd69adbd69879"
+    },
+    {
+      "stage": "02_strip831",
+      "n_events": 273,
+      "n_chains": 66,
+      "sha256": "36d916d07682770417510141d55330e9acd5fc05ff27742faf4cc1e37262de5c"
+    },
+    {
+      "stage": "03_v1_adapt",
+      "n_chains": 69,
+      "sha256": "8c8a25106d7c5f88148160f56d0ce0c8c7a6ee3c925acf40aad497858d1ff550"
+    },
+    {
+      "stage": "04_evidence",
+      "n_atoms": 240,
+      "n_chains": 69,
+      "n_score_nodes": 4,
+      "sha256": "657362fd0e0f3f72f9ad561fcfa7c92ecfd3b6e10983abb102b3b432f05c93f2"
+    },
+    {
+      "stage": "05_r1",
+      "n_atoms": 240
+    },
+    {
+      "stage": "06_r2a4"
+    },
+    {
+      "stage": "07_r2bc",
+      "candidate_counts": {
+        "comeback": 0,
+        "equalization": 0,
+        "lead_preservation": 1,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      }
+    },
+    {
+      "stage": "08_r3",
+      "n_stories": 1,
+      "template_counts": {
+        "keeper_rescue": 0,
+        "alternating_threats": 0,
+        "alternating_threats_score_context": 0,
+        "comeback": 0,
+        "equalization": 0,
+        "lead_preservation": 1,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      },
+      "long_relation": {
+        "policy": "promote_composed_long_story_preserve_unconsumed_local",
+        "local_candidate_ids": [],
+        "consumed_local_ids": [],
+        "retained_local_ids": [],
+        "long_candidate_ids": [],
+        "http_calls": 0
+      }
+    }
+  ],
+  "paid_api_enabled": false,
+  "http_calls": 0,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "argv": [
+    "run_fresh_v3r_general.py",
+    "--match-json",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-01 加拿大vs摩洛哥.json",
+    "--source-mp4",
+    "/mnt/data4/migu/2022-12-01 加拿大vs摩洛哥.mp4",
+    "--out-dir",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_phase_change_source_preflight_v1/01_fresh_raw_events_only",
+    "--video-id",
+    "2022-12-01 加拿大vs摩洛哥",
+    "--score-left-team",
+    "team_1",
+    "--score-mapping-provenance",
+    "audit_score_mapping_v1: teams.team_1=加拿大 team_2=摩洛哥; LIVE goals 267(0:0→0:1 Morocco), 269(0:1→0:2 Morocco), 271 own-goal by team_2→beneficiary team_1 (0:2→1:2), 273 disallowed (1:2→1:2); left=team_1 right=team_2. Filename order not sole evidence. No frame verification.",
+    "--expected-source-sha256",
+    "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+    "--expected-events-sha256",
+    "0a1644760658565520e3ed4308722bbb05e6a31dcfab85b7a20bd69adbd69879"
+  ],
+  "input_tier": "RAW_EVENTS_ONLY",
+  "artifacts": {
+    "01_enrich/enrich_report.json": "106a989ada8ebbc35e5918155dbd42f59eb566bc2482e87936a816af581c51de",
+    "01_enrich/events_enriched.json": "0a1644760658565520e3ed4308722bbb05e6a31dcfab85b7a20bd69adbd69879",
+    "02_strip831/strip_A_original.json": "36d916d07682770417510141d55330e9acd5fc05ff27742faf4cc1e37262de5c",
+    "02_strip831/timeline_enriched.json": "2a91b2a729b28463268b485e0e916a6ebba4ccd6f22dbd3da13e395383dc09f6",
+    "03_v1_adapt/goal_recovery.json": "86f2c8919ca1bdb37301ae7ae5fbd95e1494a77d9901762f37bf093830d1f804",
+    "03_v1_adapt/predicted_causal.json": "8c8a25106d7c5f88148160f56d0ce0c8c7a6ee3c925acf40aad497858d1ff550",
+    "04_evidence/evidence.json": "657362fd0e0f3f72f9ad561fcfa7c92ecfd3b6e10983abb102b3b432f05c93f2",
+    "04_evidence/score_path.json": "7cfd3ddd1c69d1cdb94639b4c0b4e58ac4d71e72bb2f52e6b8b03112e41ca269",
+    "05_r1/normalized_semantics.json": "37ad0aac30c32e8654cfd16c55505a8665f06149763f4ecafb731c2c58e92a1c",
+    "06_r2a4/alternating_threats.json": "1089164662bb5b1ba093b330a9e1edc9239713997ab1ee90cf2aac7b084a8db7",
+    "06_r2a4/alternating_threats_score_context.json": "8c2c992e28ca8bfabff44e095c26c53a8b7e0a531b97d76339ddbf1aa49cc0bb",
+    "06_r2a4/causal_episodes.json": "de73d5a7cc2517a096bc58adbd2f3f97008b1c9797e1aa8aaf52c7ad13c1bc48",
+    "06_r2a4/keeper_rescue.json": "6fa54df6b4864b772e80558409d0aca4cfa8b7c36e1862e275ca98a1f50190bc",
+    "06_r2a4/observation_tasks.json": "212fcab755eea1fd414d70c27dec9b63e73771ef3b2ce6972f4900ce3ee7202e",
+    "06_r2a4/relation_graph.json": "05eb8acf3837333b764bae30ce3bdf542509ed269a19cbe27951eccd25060d17",
+    "06_r2a4/scoring_outcomes.json": "199daaf78acaa9e599b1b34f6c7fe6828e02065dc237b5f7a1bdc5089ad8be1a",
+    "06_r2a4/summary.json": "254e7d451dd3cabe7c8e6cd9146c36b275fb7f2bc04d89d20a1320dd2ab7b442",
+    "07_r2bc/anchor_pack.json": "1bb7a2a3d9b190c7f707269702c9ed42c51202ede99f1fe92f00020d637e24d5",
+    "07_r2bc/comeback.json": "8b31718739e9ce0102d3034b678ccd7baa4cdc9e1c72c8f391a1234740afd681",
+    "07_r2bc/equalization.json": "50e0143bd567c073f93a6a318aab02fd857341f0866f824ec7f34485dcdf6649",
+    "07_r2bc/lead_preservation.json": "0a07124030699d14e1bac9ab703bd0082d2285f45e398d22cca4a0cc9bfc473f",
+    "07_r2bc/long_relation_discovery.json": "667d30e4d8d037ffea856e02313b884fb9581a72d34beae18081cd8b81730f7e",
+    "07_r2bc/long_relation_promotion.json": "4f81d51c8058ebee2f4819d3da63b501b6f6016b0aee91ba217191e4d045ae12",
+    "07_r2bc/observation_tasks.json": "01bd62f79c8a2c4dc2803cbf25edcdd6e7b0db5dfd5e644885f32503e8a46b06",
+    "07_r2bc/set_piece_breakthrough.json": "8471ccea30326547fc26ceb12fba3c04cf0f352edd5d3b43e50025406ef53257",
+    "07_r2bc/threat_phase_change.json": "0a03cda04e71038786ccfc6d2aba3e8cd526b50f307a596cbd4bcc043551a941",
+    "07_r2bc/turnover_to_goal.json": "df98e8e2b00087caa035d06a8dfa21d3133836844c002a5bb0ca2964bf8e7268",
+    "08_r3/lead_preservation__1/context_pool.json": "64252ee6360175f950e8132e33c13cf31ba171f71528090e2b32f946082a60e3",
+    "08_r3/lead_preservation__1/initial_edl.json": "01cc4d1cb18bd63f453a1244ec01841e16a77b5c620e83ab2c6071283286c548",
+    "08_r3/lead_preservation__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/lead_preservation__1/materials.json": "5101e38acc203b4b898dbbaf977cad4f55f5b8fe30e535d1c20f3fbd86e66d68",
+    "08_r3/lead_preservation__1/observation_tasks.json": "e04912725f01eba8a124ee1f47041a6e989743bee3427d8e1d3b133571836106",
+    "08_r3/lead_preservation__1/story_diagnostics.json": "ae9eb2a2729c716c9f09237133b4cc24bec2e966a5ff6cc7b0d7f0fd890f21d0",
+    "08_r3/lead_preservation__1/story_graph.json": "66c6d6582b8300df36fc7079e9254d7e3936b4fa013fe992412ee000b50edad7",
+    "08_r3/observation_tasks.json": "2c3be1fab3891b64ad17285884c8a0cbbe38708e1bef4a9d572a1ad3caffbe1b",
+    "08_r3/summary.json": "0010fbc662a2137260f6512ddfe626328edd6364baf18e9e6c5a4a1ba816c646",
+    "ffprobe.json": "6cd0e0a0cf5aa1850f11e91cc2a92bb7d4e91553d0dcec58b4aacaf1b1cfacbc"
+  }
+}
