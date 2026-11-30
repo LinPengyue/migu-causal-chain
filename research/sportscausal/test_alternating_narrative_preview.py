@@ -52,6 +52,34 @@ class AlternatingLongPreviewTests(unittest.TestCase):
                 b["context_pool"],args[1],native_events(args[1]))
         self.assertEqual(len(a["anchor_bindings"]),4)
         self.assertEqual(sum(x["story_anchor"] for x in a["edl"]),4)
+        self.assertEqual([x["role"] for x in a["edl"]],
+                         ["attacking_threat","threat_g1_goal_action",
+                          "threat_g2_goal_action","attacking_threat"])
+        self.assertEqual([x["goal_event_id"] for x in a["edl"] if "goal_event_id" in x],
+                         ["g1","g2"])
+        self.assertEqual([x["goal_anchor_t_sec"] for x in a["edl"] if "goal_event_id" in x],
+                         [60,80])
+        self.assertTrue(all(x["tactical_role"]=="attacking_threat"
+                            for x in a["edl"] if "goal_event_id" in x))
+        self.assertEqual([(x["media_in"],x["media_out"],x["event_ids"]) for x in a["edl"]],
+                         [(x["media_in"],x["media_out"],x["event_ids"]) for x in b["initial_edl"]])
+        self.assertEqual(a["plan"]["agent_story_context"]["goal_targets"],[])
+        self.assertEqual(len(a["plan"]["agent_story_context"]["goal_actions"]),2)
+        self.assertEqual(a["plan"]["a_story_template_context"]["goal_actions"],
+                         a["plan"]["agent_story_context"]["goal_actions"])
+        self.assertEqual([x["role"] for x in a["plan"]["beats"] if x["node_type"]=="anchor"],
+                         [x["role"] for x in a["edl"]])
+        self.assertTrue(all(not x["first_live_verified"] for x in a["edl"]))
+        # Neither an absent score binding nor a conflicting tentative score
+        # transition changes the known physical action identity.
+        g=deepcopy(b["story_graph"])
+        goal=next(n for n in g["nodes"] if "g2" in n["event_ids"])
+        goal["goal_roles"][0]["score_binding"]={"event_id":"g2",
+            "score_before":"0:0","score_after":"0:1","action_t_sec":80}
+        x=adapt(g,b["initial_edl"],None,b["observation_tasks"],
+                b["context_pool"],args[1],native_events(args[1]))
+        self.assertEqual(x["plan"]["agent_story_context"]["goal_targets"],[])
+        self.assertEqual(x["edl"],a["edl"])
 
     def test_prefer_response_without_goal_and_keep_outer_extent(self):
         e=fixture(shot("a",10,1),shot("a2",20,1),
