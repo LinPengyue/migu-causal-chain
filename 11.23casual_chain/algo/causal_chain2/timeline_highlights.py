@@ -60,6 +60,7 @@ class ScoredSegment:
     prob_top2: float
     margin: float
     probs: Dict[str, float] = field(default_factory=dict)
+    rule_evidence: Optional[Dict[str, Any]] = None
 
 
 def time_iou(a0: int, a1: int, b0: int, b1: int) -> float:
@@ -425,6 +426,7 @@ def scored_to_dict(
         "prob_top2": round(s.prob_top2, 6),
         "margin": round(s.margin, 6),
         "probs": {k: round(v, 6) for k, v in s.probs.items()},
+        **({"rule_evidence": s.rule_evidence} if s.rule_evidence is not None else {}),
         "passes_margin": passes_margin,
         "in_anchor_selected": in_anchor_selected,
         "in_sliding_selected": in_sliding_selected,
