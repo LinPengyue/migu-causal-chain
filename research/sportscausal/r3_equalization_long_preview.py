@@ -60,7 +60,8 @@ def _groups(e, by, bundle, subject, lo, hi, used):
                      "cancelled_goal_ids": list(cancelled_ids)})
 
     for b in physical_beats(e, bundle):
-        if b["actor"] == subject and not b.get("order_ambiguous"):
+        if (b["actor"] == subject and not b.get("order_ambiguous")
+                and not any(cancelled_goal(e["atoms"][i]) for i in b["event_ids"])):
             add(b["event_ids"], b["grade"], b["anchor_t"],
                 [x["episode_id"] for x in b["source_episodes"]])
     for a in e["atoms"].values():
@@ -160,8 +161,8 @@ def build(result, evidence, graph, bundle, score, candidate_id):
         score_ids.add(eid)
         n["event_ids"] = _ids(evidence, n["event_ids"] + _prior_support(evidence, a))
         n["media_windows"] = _ws(evidence, n["event_ids"])
-        check(len(n["media_windows"]) == 1 and n["media_windows"][0] == a["window"],
-              "nonlocal score anchor")
+        if len(n["media_windows"]) != 1 or n["media_windows"][0] != a["window"]:
+            return blocked("nonlocal_score_anchor")
         n["catchup_long_score"] = True
     lower, upper = nodes[0]["media_windows"][0][0], nodes[-1]["media_windows"][0][1]
     if any(is_goal(a) and not cancelled_goal(a) and lower <= a["t"] <= upper
