@@ -58,3 +58,41 @@ certification is asserted, and no new gold labels are claimed.
 Keep existing comparisons tied to v1.2. If the revised candidate is
 approved, evaluate all methods against the same revised reference, not
 only the development Agent.
+
+
+## Evaluation protocol addendum: valid response rate (2026-12-01)
+
+This is a metric/protocol update, not approval of the provisional E annotation
+repair. Stage 08's three LLM baselines use the frozen **v1.2** 84-match
+reference, public inputs, prompt, and Eval v2
+(`db25a77fe7d6b66f28abf8e9ae20ade67df1be98`).
+No GT is provided to the models. The reference version must be reported;
+if the E repair is subsequently accepted, rescore every method on the
+same approved reference.
+
+For Story Chain Generation, report segment F1@0.3/0.5/0.7, mIoU,
+story recall@0.5, Event F1, **Valid Response Rate (VRR)**, Time and API Cost.
+VRR = number of schema-valid model responses / number of scheduled matches
+(84 for the full benchmark). A valid empty array counts as a valid response
+with zero predictions. A completed, identity- and thinking-verified response
+that violates the schema, taxonomy, event/interval constraints, or stop
+condition counts as invalid, contributes no prediction rows, and retains
+all corresponding ground-truth references in the unchanged evaluator.
+Do not discard invalid matches or repair prediction content. The shared
+`json_or_single_outer_fence_v1` policy permits raw JSON or one enclosing
+Markdown JSON fence, not arbitrary prose or semantic repair. Infrastructure,
+identity, thinking-policy, or unresolved transport failures block the full
+score; do not count unattempted matches as model errors or retry automatically.
+
+`response_metrics.py` supplies the coverage gate and VRR aggregation from
+verified per-match receipts and accepted predictions. It reports null cost
+when actual billing is unavailable, not zero. The existing Eval v2 matching
+and aggregation are unchanged.
+
+Stage 08 uses Qwen3.7-Plus, DeepSeek-V4-Pro-0813, GLM-5.2 (GPT deferred),
+one attempt per model/match. All nine frozen-input pilot receipts are reused
+without selection, including GLM Largest's invalid response and DeepSeek
+Small's format-only normalization; 243 additional requests are planned.
+These nine outcomes were observed before this addendum, so disclose their
+reuse and the post-pilot choice of response-validity metric. No full-scale
+results are claimed by this commit.
