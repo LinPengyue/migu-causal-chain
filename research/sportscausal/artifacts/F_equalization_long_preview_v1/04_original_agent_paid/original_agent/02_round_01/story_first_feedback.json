@@ -1,0 +1,205 @@
+[
+  {
+    "round": 1,
+    "selection": {
+      "selections": [
+        {
+          "proposal_id": "interval_03:H4",
+          "event_ids": [
+            "event_000237",
+            "event_000238",
+            "event_000240",
+            "event_000241"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "interval_03:H4 覆盖 seg:3 到 seg:4 之间、紧邻疑似缺失进球动作的窗口（3715.83–3756.63s），事件均为非回放/非慢动作的界外球与争顶，可能构成扳平进球前的边路进攻铺垫。选择该试验可同时为 goal_coverage_10_to_11 提供进球前上下文观察，且不涉及已确认缺陷或可执行编辑。",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000237",
+          "target_event_id": "event_000241",
+          "relation_type": "narrative_association",
+          "claim": "连续界外球与争顶或构成边路进攻铺垫，最终导向扳平进球阶段"
+        }
+      ]
+    },
+    "stage": "SOURCE_REVIEW",
+    "status": "READY_FOR_TRIAL",
+    "findings": [],
+    "advisory": []
+  },
+  {
+    "round": 1,
+    "stage": "FINISHED_CUT_CAPTION_REVISION",
+    "trial_id": "cca0a9467a893ddafb56ce88",
+    "result": {
+      "schema": "story_first_p3_caption_revision_v1",
+      "release_authorized": false,
+      "promote_best": false,
+      "preview_only": true,
+      "baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+      "baseline_mp4_sha256": "fcc5d658941e7e477d2ec9c7f56c57cf7fd58ac2e0a5d222388524f2568db513",
+      "selected_preview_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "rounds": [
+        {
+          "round": 1,
+          "working_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+          "rejected_actions": [],
+          "action": "KEEP",
+          "rationale": "The bridge segment seg_story_first_cca0a9467a893ddafb56ce88_02 provides the only described visual evidence in the working cut caption for the buildup to the equalizer. The observation at story_range_sec [107.76, 128.95] shows a wide shot of gameplay following a throw-in, with Ecuador #17 receiving the throw-in and play continuing through midfield. This functions as setup and context for the equalizer goal action, bridging the pursuit_cancelled_attempt beat and the equalizer_goal_action beat. The scoreboard discrepancy noted in the uncertainties (NED 1-0 ECU) is a data observation, not a visual defect, and does not undermine the clip's story function. No concrete pacing or clarity improvement"
+        }
+      ],
+      "http_calls": 2,
+      "edit_count_comparison": [
+        {
+          "completed_edits": 0,
+          "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+          "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_first_p3/initial_trial_edl.json",
+          "duration_sec": 143.36
+        }
+      ],
+      "stop_reason": "PLANNER_KEEP",
+      "preview_accepted": true,
+      "max_local_trims": 3,
+      "api_usage": {
+        "http_attempts": 8,
+        "max_calls": 24,
+        "max_cost_usd": 0.1,
+        "est_cost_usd_real": 0.023266,
+        "by_role": {
+          "revision_planner": {
+            "http_attempts": 1,
+            "tokens": 14454,
+            "est_cost_usd": 0.00254,
+            "output_budget_exceeded": false
+          },
+          "story_first_generator": {
+            "http_attempts": 3,
+            "tokens": 41846,
+            "est_cost_usd": 0.007419,
+            "output_budget_exceeded": false
+          },
+          "story_first_p3_caption": {
+            "http_attempts": 1,
+            "tokens": 34556,
+            "est_cost_usd": 0.005579,
+            "output_budget_exceeded": false
+          },
+          "story_first_p3_planner": {
+            "http_attempts": 1,
+            "tokens": 11504,
+            "est_cost_usd": 0.001942,
+            "output_budget_exceeded": false
+          },
+          "vision": {
+            "http_attempts": 2,
+            "tokens": 36181,
+            "est_cost_usd": 0.005786,
+            "output_budget_exceeded": false
+          }
+        },
+        "cost_is_estimate_not_invoice_cap": true,
+        "max_retries": 0,
+        "request_preflight": {
+          "planner": {
+            "model": "DeepSeek-V4-Pro-0813",
+            "thinking_in_body": {
+              "type": "disabled"
+            },
+            "max_tokens_in_body": 1200,
+            "max_completion_tokens_in_body": null,
+            "enable_thinking_in_body": null,
+            "thinking_budget_in_body": null,
+            "request_audit": {
+              "role": "planner",
+              "model": "DeepSeek-V4-Pro-0813",
+              "request_profile": "default",
+              "token_param_configured": "max_tokens",
+              "token_param_sent": "max_tokens",
+              "token_limit_sent": 1200,
+              "temperature_sent": 0.0,
+              "stream_sent": false,
+              "thinking_params_sent": false,
+              "thinking_object_disabled_sent": true,
+              "enable_thinking_sent": null,
+              "thinking_budget_sent": null,
+              "sends_both_token_params": false,
+              "sends_both_thinking_formats": false,
+              "message_count": 1,
+              "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+              "paratera_thinking_object_documented": false
+            },
+            "thinking_object_disabled_cfg": true,
+            "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+          },
+          "vision": {
+            "model": "Qwen3.7-Plus",
+            "thinking_in_body": {
+              "type": "disabled"
+            },
+            "max_tokens_in_body": 1200,
+            "max_completion_tokens_in_body": null,
+            "enable_thinking_in_body": null,
+            "thinking_budget_in_body": null,
+            "request_audit": {
+              "role": "vision",
+              "model": "Qwen3.7-Plus",
+              "request_profile": "video_rsi",
+              "token_param_configured": "max_tokens",
+              "token_param_sent": "max_tokens",
+              "token_limit_sent": 1200,
+              "temperature_sent": 0.0,
+              "stream_sent": false,
+              "thinking_params_sent": false,
+              "thinking_object_disabled_sent": true,
+              "enable_thinking_sent": null,
+              "thinking_budget_sent": null,
+              "sends_both_token_params": false,
+              "sends_both_thinking_formats": false,
+              "message_count": 1,
+              "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+              "paratera_thinking_object_documented": false
+            },
+            "thinking_object_disabled_cfg": true,
+            "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+          }
+        },
+        "env_thinking_overrides": {
+          "before": {
+            "STORY_API_MAX_CALLS": "2",
+            "STORY_API_MAX_COST_USD": "0.10",
+            "STORY_API_MAX_COMPLETION_TOKENS": "512",
+            "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+            "STORY_VLM_REQUEST_PROFILE": null,
+            "STORY_VLM_SEND_THINKING": null,
+            "STORY_VLM_ENABLE_THINKING": null,
+            "STORY_VLM_THINKING_OBJECT_DISABLED": null,
+            "STORY_VLM_TOKEN_PARAM": null,
+            "STORY_API_TOKEN_PARAM": "max_tokens"
+          },
+          "after": {
+            "STORY_API_MAX_CALLS": "24",
+            "STORY_API_MAX_COST_USD": "0.1",
+            "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+            "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+            "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+            "STORY_VLM_SEND_THINKING": null,
+            "STORY_VLM_ENABLE_THINKING": null,
+            "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+            "STORY_VLM_TOKEN_PARAM": "max_tokens",
+            "STORY_API_TOKEN_PARAM": "max_tokens",
+            "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+            "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+            "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+          },
+          "disable_thinking": true
+        }
+      },
+      "selected_preview_mp4_sha256": "e30ba13b6e5ec75852775efe11e1f1f293d46f4d8702b6fdb510ddba9acf9c93",
+      "completed_edits": 0
+    }
+  }
+]

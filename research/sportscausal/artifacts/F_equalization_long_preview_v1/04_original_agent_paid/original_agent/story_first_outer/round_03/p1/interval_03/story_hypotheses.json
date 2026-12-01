@@ -1,0 +1,191 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球前无犯规判罚画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "foul_to_free_kick_set_piece_chain",
+      "narrative_summary": "一次犯规判罚后紧接任意球与争顶，可能构成追平前的定位球铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规后是否立即判任意球",
+          "question": "犯规判罚是否直接产生任意球？",
+          "target_id": "event:event_000229"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规判罚或导致随后任意球机会，尚待验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000229",
+          "target_event_id": "event_000233"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000229",
+        "event_000233",
+        "event_000234",
+        "event_000237"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次争顶分属不同进攻回合则关联不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_sequence_escalation",
+      "narrative_summary": "两次争顶胜利与界外球交替出现，或显示追平前空中对抗逐步升级。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后球权是否连续",
+          "question": "第二次争顶是否延续同一进攻回合？",
+          "target_id": "event:event_000238"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次争顶或属同一空中对抗序列，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000234",
+          "target_event_id": "event_000238"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000234",
+        "event_000237",
+        "event_000238",
+        "event_000240"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次界外球由不同队执行则模式不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "throw_in_repeated_restart_pattern",
+      "narrative_summary": "两次界外球与争顶交替，或反映追平前反复的边线重启节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球执行队与区域是否相同",
+          "question": "第二次界外球是否延续同一压力阶段？",
+          "target_id": "event:event_000240"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次界外球或构成重复重启模式，尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000237",
+          "target_event_id": "event_000240"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000237",
+        "event_000238",
+        "event_000240",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人与开球之间无中断画面则过渡不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "substitution_to_restart_transition",
+      "narrative_summary": "换人与随后开球、犯规判罚相邻，或标志追平前比赛节奏的重新启动。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后是否立即开球",
+          "question": "开球是否紧接换人后的重启？",
+          "target_id": "event:event_000223"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人或伴随比赛重启，因果关系未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000222",
+          "target_event_id": "event_000223"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000222",
+        "event_000223",
+        "event_000229",
+        "event_000233"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若该阶段无连续重启画面则密集模式不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "late_phase_restart_cluster_before_goal",
+      "narrative_summary": "追平前连续出现界外球、争顶与无类型事件，或为进球前的密集重启阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "重启事件间隔是否紧密",
+          "question": "进球前是否持续出现重启事件？",
+          "target_id": "event:event_000241"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "密集重启或为进球前铺垫，非因果证明",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000238",
+          "target_event_id": "event_000241"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000238",
+        "event_000239",
+        "event_000240",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

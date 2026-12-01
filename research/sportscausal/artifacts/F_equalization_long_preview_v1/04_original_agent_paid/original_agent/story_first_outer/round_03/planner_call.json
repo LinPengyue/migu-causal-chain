@@ -1,0 +1,38 @@
+{
+  "error": null,
+  "parsed": {
+    "selection": {
+      "selections": [
+        {
+          "proposal_id": "interval_03:H4",
+          "event_ids": [
+            "event_000222",
+            "event_000223"
+          ],
+          "relation_ids": []
+        }
+      ],
+      "rationale": "选择 interval_03:H4 作为唯一新增故事片段。该候选位于 seg:3（pursuit_cancelled_attempt）与 seg:4（equalizer_goal_action）之间，时间窗口为 3358.7–3758.55 秒，紧邻扳平进球前。其事件 event_000222（换人）和 event_000223（开球）均为非回放、未覆盖事件，符合新鲜 P1 池要求，且未被 prior_round_feedback 中的 tried_event_ids 覆盖。该片段能强化落后追平模板中从被取消进攻到扳平进球的过渡：换人后开球标志比赛节奏重新启动，为 team_2 的持续施压提供具体画面支撑，与已有 bridge 片段（3604.8–3620.8、3658.31–3676.15、3707.83–3729.14、3737.36–3758.55）形成互补，不重复已尝试事件。相比 interval_01 和 interval_02 的候选，interval_03:H4 更直接地服务于追平前的进攻铺垫，且不依赖定位球或界外球等较弱关联。关系保持假设性，不引入未证实因果。"
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "story_first_p35_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 10566,
+    "completion_tokens": 342,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 747,
+    "est_cost_usd": 0.0017901,
+    "http_ok": true,
+    "empty_content": false
+  }
+}

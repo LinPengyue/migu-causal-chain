@@ -1,0 +1,477 @@
+{
+  "schema": "sportscausal_F5_equalization_original_agent_paid_runtime_v1",
+  "story_id": "equalization:1:long",
+  "created_at": "2026-12-01T11:32:36.577502+00:00",
+  "claim_boundary": "ACCEPTED_PREVIEW is not quality IMPROVED; release_authorized only from native gates",
+  "inputs": {
+    "prepared_dir": "03_standard_v0_render_only",
+    "standard_v0_sha256": "fcc5d658941e7e477d2ec9c7f56c57cf7fd58ac2e0a5d222388524f2568db513",
+    "fresh_v3r": false,
+    "v0_rerendered": false
+  },
+  "command": {
+    "entry": "run_r3_original_agent.py",
+    "flags": [
+      "--prepared-dir",
+      "--enable-real-api",
+      "--approve-budget",
+      "--main-rounds 3",
+      "--outer-rounds 3",
+      "--max-calls 24",
+      "--max-cost-usd 0.10"
+    ],
+    "env_exports": [
+      "STORY_API_ENABLE=1",
+      "STORY_FIRST_LLM_MODEL=DeepSeek-V4.1-Flash",
+      "STORY_LLM_MODEL=DeepSeek-V4-Pro-0813",
+      "STORY_VLM_MODEL=Qwen3.7-Plus"
+    ]
+  },
+  "wall_clock": {
+    "usr_bin_time_elapsed_sec": 1059.08,
+    "report_elapsed_sec": 1051.658
+  },
+  "api": {
+    "http_calls": 22,
+    "est_cost_usd": 0.0605,
+    "cost_is_estimate_not_invoice": true
+  },
+  "native": {
+    "delivery_version": "v0",
+    "release_authorized": false
+  },
+  "p2_p3_digest": [
+    {
+      "round": "round_02",
+      "decision": "ACCEPTED_PREVIEW",
+      "keys": [
+        "round",
+        "parent_mp4_sha256",
+        "p1_proposals",
+        "new_proposals",
+        "trial_id",
+        "source_windows_sec",
+        "event_ids",
+        "status",
+        "source_feedback",
+        "source_advisory",
+        "p3_stop_reason",
+        "local_trims",
+        "accepted_source_windows_sec",
+        "local_decisions"
+      ],
+      "status": "ACCEPTED_PREVIEW",
+      "p2_summary": {},
+      "p2_keys": [
+        "trial",
+        "review"
+      ],
+      "p3_summary": {
+        "schema": "story_first_p3_caption_revision_v1",
+        "release_authorized": false,
+        "promote_best": false,
+        "preview_only": true,
+        "baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+        "baseline_mp4_sha256": "e30ba13b6e5ec75852775efe11e1f1f293d46f4d8702b6fdb510ddba9acf9c93",
+        "selected_preview_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+        "rounds": [
+          {
+            "round": 1,
+            "working_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+            "rejected_actions": [],
+            "action": "KEEP",
+            "rationale": "The bridge segment seg_story_first_c3db483a4408c271e9d1ec37_01 provides a wide shot of the penalty area immediately preceding the free kick execution, with players stationary in the wall and attacking positions waiting for the whistle. This functions as setup and tension for the subsequent buildup to the equalizer, bridging the pursuit_cancelled_attempt beat and the equalizer_goal_action beat. The observation is the only described visual evidence for this phase, and no concrete pacing or clarity improvement would result from trimming the 16.0-second clip."
+          }
+        ],
+        "http_calls": 2,
+        "edit_count_comparison": [
+          {
+            "completed_edits": 0,
+            "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+            "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/p3/initial_trial_edl.json",
+            "duration_sec": 177.285
+          }
+        ],
+        "stop_reason": "PLANNER_KEEP",
+        "preview_accepted": true,
+        "max_local_trims": 3,
+        "api_usage": {
+          "http_attempts": 15,
+          "max_calls": 24,
+          "max_cost_usd": 0.1,
+          "est_cost_usd_real": 0.044172,
+          "by_role": {
+            "revision_planner": {
+              "http_attempts": 1,
+              "tokens": 14454,
+              "est_cost_usd": 0.00254,
+              "output_budget_exceeded": false
+            },
+            "story_first_generator": {
+              "http_attempts": 6,
+              "tokens": 85093,
+              "est_cost_usd": 0.015222,
+              "output_budget_exceeded": false
+            },
+            "story_first_p35_planner": {
+              "http_attempts": 1,
+              "tokens": 11123,
+              "est_cost_usd": 0.001815,
+              "output_budget_exceeded": false
+            },
+            "story_first_p3_caption": {
+              "http_attempts": 2,
+              "tokens": 76499,
+              "est_cost_usd": 0.012201,
+              "output_budget_exceeded": false
+            },
+            "story_first_p3_planner": {
+              "http_attempts": 2,
+              "tokens": 23751,
+              "est_cost_usd": 0.003999,
+              "output_budget_exceeded": false
+            },
+            "vision": {
+              "http_attempts": 3,
+              "tokens": 52753,
+              "est_cost_usd": 0.008394,
+              "output_budget_exceeded": false
+            }
+          },
+          "cost_is_estimate_not_invoice_cap": true,
+          "max_retries": 0,
+          "request_preflight": {
+            "planner": {
+              "model": "DeepSeek-V4-Pro-0813",
+              "thinking_in_body": {
+                "type": "disabled"
+              },
+              "max_tokens_in_body": 1200,
+              "max_completion_tokens_in_body": null,
+              "enable_thinking_in_body": null,
+              "thinking_budget_in_body": null,
+              "request_audit": {
+                "role": "planner",
+                "model": "DeepSeek-V4-Pro-0813",
+                "request_profile": "default",
+                "token_param_configured": "max_tokens",
+                "token_param_sent": "max_tokens",
+                "token_limit_sent": 1200,
+                "temperature_sent": 0.0,
+                "stream_sent": false,
+                "thinking_params_sent": false,
+                "thinking_object_disabled_sent": true,
+                "enable_thinking_sent": null,
+                "thinking_budget_sent": null,
+                "sends_both_token_params": false,
+                "sends_both_thinking_formats": false,
+                "message_count": 1,
+                "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+                "paratera_thinking_object_documented": false
+              },
+              "thinking_object_disabled_cfg": true,
+              "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+            },
+            "vision": {
+              "model": "Qwen3.7-Plus",
+              "thinking_in_body": {
+                "type": "disabled"
+              },
+              "max_tokens_in_body": 1200,
+              "max_completion_tokens_in_body": null,
+              "enable_thinking_in_body": null,
+              "thinking_budget_in_body": null,
+              "request_audit": {
+                "role": "vision",
+                "model": "Qwen3.7-Plus",
+                "request_profile": "video_rsi",
+                "token_param_configured": "max_tokens",
+                "token_param_sent": "max_tokens",
+                "token_limit_sent": 1200,
+                "temperature_sent": 0.0,
+                "stream_sent": false,
+                "thinking_params_sent": false,
+                "thinking_object_disabled_sent": true,
+                "enable_thinking_sent": null,
+                "thinking_budget_sent": null,
+                "sends_both_token_params": false,
+                "sends_both_thinking_formats": false,
+                "message_count": 1,
+                "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+                "paratera_thinking_object_documented": false
+              },
+              "thinking_object_disabled_cfg": true,
+              "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+            }
+          },
+          "env_thinking_overrides": {
+            "before": {
+              "STORY_API_MAX_CALLS": "2",
+              "STORY_API_MAX_COST_USD": "0.10",
+              "STORY_API_MAX_COMPLETION_TOKENS": "512",
+              "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+              "STORY_VLM_REQUEST_PROFILE": null,
+              "STORY_VLM_SEND_THINKING": null,
+              "STORY_VLM_ENABLE_THINKING": null,
+              "STORY_VLM_THINKING_OBJECT_DISABLED": null,
+              "STORY_VLM_TOKEN_PARAM": null,
+              "STORY_API_TOKEN_PARAM": "max_tokens"
+            },
+            "after": {
+              "STORY_API_MAX_CALLS": "24",
+              "STORY_API_MAX_COST_USD": "0.1",
+              "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+              "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+              "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+              "STORY_VLM_SEND_THINKING": null,
+              "STORY_VLM_ENABLE_THINKING": null,
+              "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+              "STORY_VLM_TOKEN_PARAM": "max_tokens",
+              "STORY_API_TOKEN_PARAM": "max_tokens",
+              "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+              "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+              "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+            },
+            "disable_thinking": true
+          }
+        },
+        "selected_preview_mp4_sha256": "fa731996ba29237f46b9b68109f357f2c427156b3ef2786d72357994fb608a10",
+        "completed_edits": 0
+      },
+      "p3_keys": [
+        "schema",
+        "release_authorized",
+        "promote_best",
+        "preview_only",
+        "baseline_mp4",
+        "baseline_mp4_sha256",
+        "selected_preview_mp4",
+        "rounds",
+        "http_calls",
+        "edit_count_comparison",
+        "stop_reason",
+        "preview_accepted",
+        "max_local_trims",
+        "api_usage",
+        "selected_preview_mp4_sha256",
+        "completed_edits"
+      ]
+    },
+    {
+      "round": "round_03",
+      "decision": "ACCEPTED_PREVIEW",
+      "keys": [
+        "round",
+        "parent_mp4_sha256",
+        "p1_proposals",
+        "new_proposals",
+        "trial_id",
+        "source_windows_sec",
+        "event_ids",
+        "status",
+        "source_feedback",
+        "source_advisory",
+        "p3_stop_reason",
+        "local_trims",
+        "accepted_source_windows_sec",
+        "local_decisions"
+      ],
+      "status": "ACCEPTED_PREVIEW",
+      "p2_summary": {},
+      "p2_keys": [
+        "trial",
+        "review"
+      ],
+      "p3_summary": {
+        "schema": "story_first_p3_caption_revision_v1",
+        "release_authorized": false,
+        "promote_best": false,
+        "preview_only": true,
+        "baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+        "baseline_mp4_sha256": "fa731996ba29237f46b9b68109f357f2c427156b3ef2786d72357994fb608a10",
+        "selected_preview_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+        "rounds": [
+          {
+            "round": 1,
+            "working_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+            "rejected_actions": [],
+            "action": "KEEP",
+            "rationale": "The bridge segment seg_story_first_76bdef3465a31b039902927f_01 provides the only described visual evidence for the half-time substitution and second-half kickoff. The observation at story_range_sec [86.45, 102.45] shows the fourth official holding up the substitution board and Depay (#10) entering the pitch, with an on-screen graphic confirming the substitution. This functions as setup and context for the second-half restart, bridging the pursuit_cancelled_attempt beat and the equalizer_goal_action beat. The clip establishes a clear temporal marker (half-time) that explains the gap in play and resets the narrative rhythm before the equalizer buildup. No concrete pacing or clarity improvement"
+          }
+        ],
+        "http_calls": 2,
+        "edit_count_comparison": [
+          {
+            "completed_edits": 0,
+            "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+            "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_03/p3/initial_trial_edl.json",
+            "duration_sec": 209.375
+          }
+        ],
+        "stop_reason": "PLANNER_KEEP",
+        "preview_accepted": true,
+        "max_local_trims": 3,
+        "api_usage": {
+          "http_attempts": 22,
+          "max_calls": 24,
+          "max_cost_usd": 0.1,
+          "est_cost_usd_real": 0.0605,
+          "by_role": {
+            "revision_planner": {
+              "http_attempts": 1,
+              "tokens": 14454,
+              "est_cost_usd": 0.00254,
+              "output_budget_exceeded": false
+            },
+            "story_first_generator": {
+              "http_attempts": 9,
+              "tokens": 129475,
+              "est_cost_usd": 0.023204,
+              "output_budget_exceeded": false
+            },
+            "story_first_p35_planner": {
+              "http_attempts": 2,
+              "tokens": 22031,
+              "est_cost_usd": 0.003605,
+              "output_budget_exceeded": false
+            },
+            "story_first_p3_caption": {
+              "http_attempts": 3,
+              "tokens": 89738,
+              "est_cost_usd": 0.014494,
+              "output_budget_exceeded": false
+            },
+            "story_first_p3_planner": {
+              "http_attempts": 3,
+              "tokens": 35879,
+              "est_cost_usd": 0.006068,
+              "output_budget_exceeded": false
+            },
+            "vision": {
+              "http_attempts": 4,
+              "tokens": 66697,
+              "est_cost_usd": 0.010588,
+              "output_budget_exceeded": false
+            }
+          },
+          "cost_is_estimate_not_invoice_cap": true,
+          "max_retries": 0,
+          "request_preflight": {
+            "planner": {
+              "model": "DeepSeek-V4-Pro-0813",
+              "thinking_in_body": {
+                "type": "disabled"
+              },
+              "max_tokens_in_body": 1200,
+              "max_completion_tokens_in_body": null,
+              "enable_thinking_in_body": null,
+              "thinking_budget_in_body": null,
+              "request_audit": {
+                "role": "planner",
+                "model": "DeepSeek-V4-Pro-0813",
+                "request_profile": "default",
+                "token_param_configured": "max_tokens",
+                "token_param_sent": "max_tokens",
+                "token_limit_sent": 1200,
+                "temperature_sent": 0.0,
+                "stream_sent": false,
+                "thinking_params_sent": false,
+                "thinking_object_disabled_sent": true,
+                "enable_thinking_sent": null,
+                "thinking_budget_sent": null,
+                "sends_both_token_params": false,
+                "sends_both_thinking_formats": false,
+                "message_count": 1,
+                "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+                "paratera_thinking_object_documented": false
+              },
+              "thinking_object_disabled_cfg": true,
+              "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+            },
+            "vision": {
+              "model": "Qwen3.7-Plus",
+              "thinking_in_body": {
+                "type": "disabled"
+              },
+              "max_tokens_in_body": 1200,
+              "max_completion_tokens_in_body": null,
+              "enable_thinking_in_body": null,
+              "thinking_budget_in_body": null,
+              "request_audit": {
+                "role": "vision",
+                "model": "Qwen3.7-Plus",
+                "request_profile": "video_rsi",
+                "token_param_configured": "max_tokens",
+                "token_param_sent": "max_tokens",
+                "token_limit_sent": 1200,
+                "temperature_sent": 0.0,
+                "stream_sent": false,
+                "thinking_params_sent": false,
+                "thinking_object_disabled_sent": true,
+                "enable_thinking_sent": null,
+                "thinking_budget_sent": null,
+                "sends_both_token_params": false,
+                "sends_both_thinking_formats": false,
+                "message_count": 1,
+                "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+                "paratera_thinking_object_documented": false
+              },
+              "thinking_object_disabled_cfg": true,
+              "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+            }
+          },
+          "env_thinking_overrides": {
+            "before": {
+              "STORY_API_MAX_CALLS": "2",
+              "STORY_API_MAX_COST_USD": "0.10",
+              "STORY_API_MAX_COMPLETION_TOKENS": "512",
+              "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+              "STORY_VLM_REQUEST_PROFILE": null,
+              "STORY_VLM_SEND_THINKING": null,
+              "STORY_VLM_ENABLE_THINKING": null,
+              "STORY_VLM_THINKING_OBJECT_DISABLED": null,
+              "STORY_VLM_TOKEN_PARAM": null,
+              "STORY_API_TOKEN_PARAM": "max_tokens"
+            },
+            "after": {
+              "STORY_API_MAX_CALLS": "24",
+              "STORY_API_MAX_COST_USD": "0.1",
+              "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+              "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+              "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+              "STORY_VLM_SEND_THINKING": null,
+              "STORY_VLM_ENABLE_THINKING": null,
+              "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+              "STORY_VLM_TOKEN_PARAM": "max_tokens",
+              "STORY_API_TOKEN_PARAM": "max_tokens",
+              "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+              "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+              "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+            },
+            "disable_thinking": true
+          }
+        },
+        "selected_preview_mp4_sha256": "78a9ff32dcef15c11943a949e36484076570f4f9be90b857a9ee8241ec323d76",
+        "completed_edits": 0
+      },
+      "p3_keys": [
+        "schema",
+        "release_authorized",
+        "promote_best",
+        "preview_only",
+        "baseline_mp4",
+        "baseline_mp4_sha256",
+        "selected_preview_mp4",
+        "rounds",
+        "http_calls",
+        "edit_count_comparison",
+        "stop_reason",
+        "preview_accepted",
+        "max_local_trims",
+        "api_usage",
+        "selected_preview_mp4_sha256",
+        "completed_edits"
+      ]
+    }
+  ]
+}

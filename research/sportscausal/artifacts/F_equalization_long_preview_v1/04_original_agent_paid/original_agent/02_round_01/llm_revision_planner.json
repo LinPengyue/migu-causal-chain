@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "provider_mode": "real",
+  "decision": "UNRESOLVED",
+  "revision_intents": [
+    {
+      "intent_id": "mark_unresolved_goal_coverage_10_to_11",
+      "action": "mark_unresolved",
+      "target_segment_id": "seg:3",
+      "narrative_purpose": "标记疑似缺失的扳平进球动作片段，等待视频验证后再决定是否插入。",
+      "rationale": "观察到比分从 1:0 变为 1:1，但无已确认的非回放 goal_action 片段覆盖该区间；候选事件均未通过 first_live 验证，且 critic 视频证据状态为 INCOMPLETE_SOURCE_VIDEO_OBSERVATION，不能据此执行插入。",
+      "expected_improvement": "避免在无视频证据支持下插入错误片段，保留后续验证路径。",
+      "risk": "若实际存在缺失进球动作，故事完整性暂时受损；但错误插入风险更高。",
+      "evidence_refs": [
+        "goal_coverage_10_to_11"
+      ],
+      "anchor_id": "score:2"
+    },
+    {
+      "intent_id": "mark_unresolved_large_source_jump_seg1_to_seg2",
+      "action": "mark_unresolved",
+      "target_segment_id": "seg:2",
+      "narrative_purpose": "标记 seg:1 到 seg:2 之间的大幅源时间跳跃，等待视频语义观察确认是否影响故事理解。",
+      "rationale": "约束明确：never_insert_for_source_time_gap_alone；该问题 severity=info，story_defect_confirmed=false，且无 required_missing_information_evidence。",
+      "expected_improvement": "保持现有剪辑，避免无依据插入破坏节奏。",
+      "risk": "若跳跃确实遗漏关键因果信息，故事连贯性可能受影响；但当前无证据支持。",
+      "evidence_refs": [
+        "large_source_jump_seg:1_to_seg:2"
+      ]
+    }
+  ],
+  "story_first_trial": {
+    "selections": [
+      {
+        "proposal_id": "interval_03:H4",
+        "event_ids": [
+          "event_000237",
+          "event_000238",
+          "event_000240",
+          "event_000241"
+        ],
+        "relation_ids": [
+          "r1"
+        ]
+      }
+    ],
+    "rationale": "interval_03:H4 覆盖 seg:3 到 seg:4 之间、紧邻疑似缺失进球动作的窗口（3715.83–3756.63s），事件均为非回放/非慢动作的界外球与争顶，可能构成扳平进球前的边路进攻铺垫。选择该试验可同时为 goal_coverage_10_to_11 提供进球前上下文观察，且不涉及已确认缺陷或可执行编辑。",
+    "revised_relations": [
+      {
+        "source_event_id": "event_000237",
+        "target_event_id": "event_000241",
+        "relation_type": "narrative_association",
+        "claim": "连续界外球与争顶或构成边路进攻铺垫，最终导向扳平进球阶段"
+      }
+    ]
+  },
+  "exploratory_intents": [],
+  "rationale": "两个诊断问题均为 HYPOTHESIS_NEEDS_VIDEO 状态，story_defect_confirmed=false。goal_coverage_10_to_11 的候选事件 first_live_status=NOT_VERIFIED 且 narrative_fit_status=NEEDS_VIDEO_REVIEW，不满足 search_add 前置条件（需 FIRST_LIVE_VERIFIED 且 REVIEW_SUPPORTED）。large_source_jump 仅为时间压缩，约束明确禁止仅因 source-time gap 插入。video_critic_observations 状态为 UNAVAILABLE，无任何已确认缺陷或可执行编辑依据。",
+  "est_cost_usd": 0.00254025,
+  "usage": {
+    "prompt_tokens": 13627,
+    "completion_tokens": 827,
+    "total_tokens": 14454,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "两个诊断问题均为 HYPOTHESIS_NEEDS_VIDEO 状态，story_defect_confirmed=false。goal_coverage_10_to_11 的候选事件 first_live_status=NOT_VERIFIED 且 narrative_fit_status=NEEDS_VIDEO_REVIEW，不满足 search_add 前置条件（需 FIRST_LIVE_VERIFIED 且 REVIEW_SUPPORTED）。large_source_jump 仅为时间压缩，约束明确禁止仅因 source-time gap 插入。video_critic_observations 状态为 UNAVAILABLE，无任何已确认缺陷或可执行编辑依据。",
+    "revision_intents": [
+      {
+        "intent_id": "mark_unresolved_goal_coverage_10_to_11",
+        "action": "mark_unresolved",
+        "target_segment_id": "seg:3",
+        "narrative_purpose": "标记疑似缺失的扳平进球动作片段，等待视频验证后再决定是否插入。",
+        "rationale": "观察到比分从 1:0 变为 1:1，但无已确认的非回放 goal_action 片段覆盖该区间；候选事件均未通过 first_live 验证，且 critic 视频证据状态为 INCOMPLETE_SOURCE_VIDEO_OBSERVATION，不能据此执行插入。",
+        "expected_improvement": "避免在无视频证据支持下插入错误片段，保留后续验证路径。",
+        "risk": "若实际存在缺失进球动作，故事完整性暂时受损；但错误插入风险更高。",
+        "evidence_refs": [
+          "goal_coverage_10_to_11"
+        ],
+        "anchor_id": "score:2"
+      },
+      {
+        "intent_id": "mark_unresolved_large_source_jump_seg1_to_seg2",
+        "action": "mark_unresolved",
+        "target_segment_id": "seg:2",
+        "narrative_purpose": "标记 seg:1 到 seg:2 之间的大幅源时间跳跃，等待视频语义观察确认是否影响故事理解。",
+        "rationale": "约束明确：never_insert_for_source_time_gap_alone；该问题 severity=info，story_defect_confirmed=false，且无 required_missing_information_evidence。",
+        "expected_improvement": "保持现有剪辑，避免无依据插入破坏节奏。",
+        "risk": "若跳跃确实遗漏关键因果信息，故事连贯性可能受影响；但当前无证据支持。",
+        "evidence_refs": [
+          "large_source_jump_seg:1_to_seg:2"
+        ]
+      }
+    ],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_03:H4",
+          "event_ids": [
+            "event_000237",
+            "event_000238",
+            "event_000240",
+            "event_000241"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "interval_03:H4 覆盖 seg:3 到 seg:4 之间、紧邻疑似缺失进球动作的窗口（3715.83–3756.63s），事件均为非回放/非慢动作的界外球与争顶，可能构成扳平进球前的边路进攻铺垫。选择该试验可同时为 goal_coverage_10_to_11 提供进球前上下文观察，且不涉及已确认缺陷或可执行编辑。",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000237",
+          "target_event_id": "event_000241",
+          "relation_type": "narrative_association",
+          "claim": "连续界外球与争顶或构成边路进攻铺垫，最终导向扳平进球阶段"
+        }
+      ]
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 13627,
+    "completion_tokens": 827,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 2172,
+    "est_cost_usd": 0.00254025,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 2172,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 827,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

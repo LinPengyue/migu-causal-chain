@@ -1,0 +1,1098 @@
+{
+  "initial_edl_sha256": "65f9e16cb2b6bcdbc95116e5e2f7326ecbca0663c89cc95c1faca7ef37a51109",
+  "intervals": [
+    {
+      "candidate_count": 5,
+      "from_segment_id": "seg:1",
+      "interval_id": "interval_01",
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      },
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "status": "GENERATED",
+      "to_segment_id": "seg:2"
+    },
+    {
+      "candidate_count": 3,
+      "from_segment_id": "seg:2",
+      "interval_id": "interval_02",
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_scoring_threat",
+        "from_segment_id": "seg:2",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          2376.47,
+          3297.07
+        ],
+        "to_role": "pursuit_cancelled_attempt",
+        "to_segment_id": "seg:3"
+      },
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "status": "GENERATED",
+      "to_segment_id": "seg:3"
+    },
+    {
+      "candidate_count": 5,
+      "from_segment_id": "seg:3",
+      "interval_id": "interval_03",
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "score_status": "OFFLINE_RESEARCH_ONLY",
+      "status": "GENERATED",
+      "to_segment_id": "seg:4"
+    }
+  ],
+  "proposals": [
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员手抛界外球"
+          },
+          "event_id": "event_000023",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 854.86
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员手抛界外球"
+          },
+          "event_id": "event_000028",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1022.96
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员对2队球员造成犯规"
+          },
+          "event_id": "event_000030",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1058.17
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队20号发任意球"
+          },
+          "event_id": "event_000032",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1089.16
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若这些事件间无同一队连续控球则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规与界外球时间邻近",
+          "question": "该犯规是否紧接界外球发生？",
+          "target_id": "event:event_000030"
+        }
+      ],
+      "proposal_id": "interval_01:H1",
+      "relations": [
+        {
+          "claim": "界外球到任意球或为同一段中断序列",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000023",
+          "target_event_id": "event_000032"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      },
+      "summary": "开球后连续界外球与犯规中断，可能构成追平前的节奏铺垫。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000068",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1611.76
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员对2队球员造成犯规"
+          },
+          "event_id": "event_000070",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1616.57
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员争顶成功"
+          },
+          "event_id": "event_000079",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1725.86
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员争顶成功"
+          },
+          "event_id": "event_000087",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1877.26
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶事件分属不同队且无连续定位球则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后紧接任意球",
+          "question": "该争顶是否导致任意球？",
+          "target_id": "event:event_000079"
+        }
+      ],
+      "proposal_id": "interval_01:H2",
+      "relations": [
+        {
+          "claim": "多次争顶或属同一对抗阶段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000068",
+          "target_event_id": "event_000087"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      },
+      "summary": "追平威胁前出现多次争顶与犯规，或为定位球前的对抗积累。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员把球踢到1队球员身上弹出界外造成角球"
+          },
+          "event_id": "event_000100",
+          "event_type": "Corner_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2081.43
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队19号发角球"
+          },
+          "event_id": "event_000103",
+          "event_type": "Corner_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2140.86
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队8号发角球"
+          },
+          "event_id": "event_000111",
+          "event_type": "Corner_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2268.39
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员头球争顶成功"
+          },
+          "event_id": "event_000112",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2270.03
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球后无射门或争顶则压迫假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球后出现射门动作",
+          "question": "角球后是否形成攻门？",
+          "target_id": "event:event_000111"
+        }
+      ],
+      "proposal_id": "interval_01:H3",
+      "relations": [
+        {
+          "claim": "连续角球或构成未果的压迫阶段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000100",
+          "target_event_id": "event_000112"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      },
+      "summary": "追平威胁前连续角球与争顶，可能形成阶段性压迫但未得分。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员对1队球员造成犯规"
+          },
+          "event_id": "event_000114",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2315.26
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员发任意球"
+          },
+          "event_id": "event_000116",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2329.82
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员与2队球员发生合理身体接触未判罚"
+          },
+          "event_id": "event_000117",
+          "event_type": "No_event_type",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2353.8
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员倒地但未判罚"
+          },
+          "event_id": "event_000118",
+          "event_type": "No_event_type",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2360.9
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球未形成攻门或传中则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "任意球后出现射门或传中",
+          "question": "任意球是否形成攻门？",
+          "target_id": "event:event_000116"
+        }
+      ],
+      "proposal_id": "interval_01:H4",
+      "relations": [
+        {
+          "claim": "犯规到任意球或为同一进攻序列",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000114",
+          "target_event_id": "event_000118"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      },
+      "summary": "追平威胁前犯规与任意球交替出现，或为定位球机会的反复尝试。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员手抛界外球"
+          },
+          "event_id": "event_000064",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1523.93
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队22号手抛界外球"
+          },
+          "event_id": "event_000065",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1555.94
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队22号手抛界外球"
+          },
+          "event_id": "event_000066",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1578.25
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队22号手抛界外球"
+          },
+          "event_id": "event_000067",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 1600.72
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球分属不同半场且无连续控球则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球位置相近且时间连续",
+          "question": "界外球是否在同一区域连续发生？",
+          "target_id": "event:event_000066"
+        }
+      ],
+      "proposal_id": "interval_01:H5",
+      "relations": [
+        {
+          "claim": "连续界外球或属同一拉锯阶段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000064",
+          "target_event_id": "event_000067"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      },
+      "summary": "中段多次界外球交替，或反映双方在中场区域的拉锯。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队7号发角球"
+          },
+          "event_id": "event_000129",
+          "event_type": "Corner_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2409.21
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员发任意球"
+          },
+          "event_id": "event_000154",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2702.04
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队7号发任意球"
+          },
+          "event_id": "event_000197",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3268.15
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员争顶成功"
+          },
+          "event_id": "event_000198",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3270.03
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000197前无任何定位球进攻画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "前场犯规位置与进攻方向",
+          "question": "该任意球是否源于前场进攻犯规？",
+          "target_id": "event:event_000197"
+        }
+      ],
+      "proposal_id": "interval_02:H1",
+      "relations": [
+        {
+          "claim": "早期角球与后期任意球或同属定位球序列，未证实因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000129",
+          "target_event_id": "event_000197"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_scoring_threat",
+        "from_segment_id": "seg:2",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          2376.47,
+          3297.07
+        ],
+        "to_role": "pursuit_cancelled_attempt",
+        "to_segment_id": "seg:3"
+      },
+      "summary": "角球与任意球等定位球反复出现，可能构成被取消进攻前的持续施压线索。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员对2队球员造成犯规"
+          },
+          "event_id": "event_000151",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2667.9
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员对1队球员造成犯规"
+          },
+          "event_id": "event_000163",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2765.26
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员队2队球员造成犯规"
+          },
+          "event_id": "event_000182",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3041.3
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员对2队球员造成犯规"
+          },
+          "event_id": "event_000196",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3224.41
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若各次犯规间无对抗强度递增画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规地点与持球方向",
+          "question": "此次被犯规是否发生在进攻推进中？",
+          "target_id": "event:event_000196"
+        }
+      ],
+      "proposal_id": "interval_02:H2",
+      "relations": [
+        {
+          "claim": "犯规频次上升或与后续进攻中断相关，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000151",
+          "target_event_id": "event_000196"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_scoring_threat",
+        "from_segment_id": "seg:2",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          2376.47,
+          3297.07
+        ],
+        "to_role": "pursuit_cancelled_attempt",
+        "to_segment_id": "seg:3"
+      },
+      "summary": "多次犯规与裁判判罚逐步累积，可能在被取消进攻前形成对抗升级的叙事节奏。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员争顶成功"
+          },
+          "event_id": "event_000130",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2410.98
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000140",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2550.84
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队7号手抛界外球"
+          },
+          "event_id": "event_000170",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 2899.76
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员争顶成功"
+          },
+          "event_id": "event_000198",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3270.03
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次空中对抗发生在不同半场区域则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "对抗发生区域",
+          "question": "该空中对抗是否发生在进攻三区？",
+          "target_id": "event:event_000198"
+        }
+      ],
+      "proposal_id": "interval_02:H3",
+      "relations": [
+        {
+          "claim": "两次空中对抗或反映同一侧翼争夺，未证实连续",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000140",
+          "target_event_id": "event_000198"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_scoring_threat",
+        "from_segment_id": "seg:2",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          2376.47,
+          3297.07
+        ],
+        "to_role": "pursuit_cancelled_attempt",
+        "to_segment_id": "seg:3"
+      },
+      "summary": "空中对抗与界外球交替出现，可能铺垫了被取消进攻前的边路争夺态势。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员开球，下半场比赛开始"
+          },
+          "event_id": "event_000223",
+          "event_type": "Kick_off",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3545.75
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队7号发任意球"
+          },
+          "event_id": "event_000233",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3666.31
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队17号手抛界外球"
+          },
+          "event_id": "event_000237",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3715.83
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队17号手抛界外球"
+          },
+          "event_id": "event_000240",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3745.36
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球至界外球间无任何进攻推进画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球后球权方向与推进",
+          "question": "开球后是否形成向前推进？",
+          "target_id": "event:event_000223"
+        }
+      ],
+      "proposal_id": "interval_03:H1",
+      "relations": [
+        {
+          "claim": "开球后多次死球重启或与进球阶段相关",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000223",
+          "target_event_id": "event_000240"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "比赛中断后重新开球，随后定位球与界外球连续出现，最终导向扳平进球。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员对2队球员造成犯规"
+          },
+          "event_id": "event_000229",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3612.8
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队7号发任意球"
+          },
+          "event_id": "event_000233",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3666.31
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000234",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3668.15
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000238",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3721.14
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球与争顶之间无同一进攻回合画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "任意球落点与争顶者",
+          "question": "任意球是否直接形成争顶？",
+          "target_id": "event:event_000233"
+        }
+      ],
+      "proposal_id": "interval_03:H2",
+      "relations": [
+        {
+          "claim": "犯规后定位球与争顶或构成连续进攻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000229",
+          "target_event_id": "event_000238"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "犯规判罚带来任意球，随后争顶成功，构成一次定位球进攻链条。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队10号换下1队7号"
+          },
+          "event_id": "event_000222",
+          "event_type": "Substitution",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3515.67
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员开球，下半场比赛开始"
+          },
+          "event_id": "event_000223",
+          "event_type": "Kick_off",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3545.75
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "1队球员对2队球员造成犯规"
+          },
+          "event_id": "event_000229",
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3612.8
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队7号发任意球"
+          },
+          "event_id": "event_000233",
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3666.31
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后至任意球间无进攻组织画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前后推进方式对比",
+          "question": "换人后进攻组织是否变化？",
+          "target_id": "event:event_000222"
+        }
+      ],
+      "proposal_id": "interval_03:H3",
+      "relations": [
+        {
+          "claim": "换人后重启阶段出现犯规与定位球，关联不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000222",
+          "target_event_id": "event_000233"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "换人调整后比赛重新开球，随后出现犯规与定位球，可能改变进攻节奏。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队17号手抛界外球"
+          },
+          "event_id": "event_000237",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3715.83
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000238",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3721.14
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队17号手抛界外球"
+          },
+          "event_id": "event_000240",
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3745.36
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员倒地但未判罚"
+          },
+          "event_id": "event_000241",
+          "event_type": "No_event_type",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3756.63
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球后无向前传递或争顶画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球方向与接球位置",
+          "question": "界外球是否形成向前进攻？",
+          "target_id": "event:event_000240"
+        }
+      ],
+      "proposal_id": "interval_03:H4",
+      "relations": [
+        {
+          "claim": "连续界外球与争顶或构成边路进攻铺垫",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000237",
+          "target_event_id": "event_000241"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "连续界外球与争顶交替出现，可能形成边路持续施压的进攻铺垫。"
+    },
+    {
+      "events": [
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000234",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3668.15
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员争顶成功"
+          },
+          "event_id": "event_000238",
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3721.14
+        },
+        {
+          "annotation": {
+            "description": "",
+            "notes": "2队球员倒地但未判罚"
+          },
+          "event_id": "event_000241",
+          "event_type": "No_event_type",
+          "known_replay_or_slowmo": false,
+          "source_pts_sec": 3756.63
+        }
+      ],
+      "evidence_status": "UNVERIFIED",
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶后无向禁区推进画面则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后球权与推进方向",
+          "question": "争顶后是否向禁区推进？",
+          "target_id": "event:event_000241"
+        }
+      ],
+      "proposal_id": "interval_03:H5",
+      "relations": [
+        {
+          "claim": "争顶后进入进球前阶段，关联仅为推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_id": "r1",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000238",
+          "target_event_id": "event_000241"
+        }
+      ],
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      },
+      "summary": "争顶成功后进入进球前窗口，可能为扳平进球前的最后进攻环节。"
+    }
+  ],
+  "source_sha256": "81d11f228b766b000ca4f674dcf0da4a85cf542c8e81e6884f4f245b508cc022"
+}

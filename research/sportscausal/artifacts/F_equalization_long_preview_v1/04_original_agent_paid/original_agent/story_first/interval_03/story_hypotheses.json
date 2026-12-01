@@ -1,0 +1,190 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球至界外球间无任何进攻推进画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "restart_sequence_to_goal",
+      "narrative_summary": "比赛中断后重新开球，随后定位球与界外球连续出现，最终导向扳平进球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球后球权方向与推进",
+          "question": "开球后是否形成向前推进？",
+          "target_id": "event:event_000223"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "开球后多次死球重启或与进球阶段相关",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000223",
+          "target_event_id": "event_000240"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000223",
+        "event_000233",
+        "event_000237",
+        "event_000240"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球与争顶之间无同一进攻回合画面则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_free_kick_aerial_chain",
+      "narrative_summary": "犯规判罚带来任意球，随后争顶成功，构成一次定位球进攻链条。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "任意球落点与争顶者",
+          "question": "任意球是否直接形成争顶？",
+          "target_id": "event:event_000233"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后定位球与争顶或构成连续进攻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000229",
+          "target_event_id": "event_000238"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000229",
+        "event_000233",
+        "event_000234",
+        "event_000238"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后至任意球间无进攻组织画面则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitution_then_restart_pressure",
+      "narrative_summary": "换人调整后比赛重新开球，随后出现犯规与定位球，可能改变进攻节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前后推进方式对比",
+          "question": "换人后进攻组织是否变化？",
+          "target_id": "event:event_000222"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后重启阶段出现犯规与定位球，关联不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000222",
+          "target_event_id": "event_000233"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000222",
+        "event_000223",
+        "event_000229",
+        "event_000233"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球后无向前传递或争顶画面则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "throw_in_sequence_buildup",
+      "narrative_summary": "连续界外球与争顶交替出现，可能形成边路持续施压的进攻铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球方向与接球位置",
+          "question": "界外球是否形成向前进攻？",
+          "target_id": "event:event_000240"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续界外球与争顶或构成边路进攻铺垫",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000237",
+          "target_event_id": "event_000241"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000237",
+        "event_000238",
+        "event_000240",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶后无向禁区推进画面则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "aerial_duel_to_goal_window",
+      "narrative_summary": "争顶成功后进入进球前窗口，可能为扳平进球前的最后进攻环节。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后球权与推进方向",
+          "question": "争顶后是否向禁区推进？",
+          "target_id": "event:event_000241"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后进入进球前阶段，关联仅为推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000238",
+          "target_event_id": "event_000241"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000234",
+        "event_000238",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
