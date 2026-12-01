@@ -353,6 +353,12 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]]}
             for n in nodes.values() if n["required"]]
         essential["context_policy"]="Develop both observed attack phases and the intervening story, not continuous dominance. Preserve contrary evidence; a score beneficiary is not an attacking actor. A search interval is not footage. Do not assume a transition is causal."
+    if graph["template_id"]=="lead_preservation" and graph.get("composition_policy")=="lead_pressure_response_closure":
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
+        essential["context_policy"]="Tell how the leading team establishes and preserves the advantage through opponent pressure, actual defensive responses and the annotated full-time closure. A score beneficiary is not a goal executor or attacking actor. Do not infer continuous defense, clearances or causal links from score or aerial contests alone. Terminal score and first-live footage still require independent verification."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
