@@ -8,6 +8,46 @@ from episode_semantics import Roles
 from semantic_normalization import resolve, values
 
 
+# The scoreboard can be absent throughout a long celebration/replay gap.
+# Do not globally widen the default search. Recover only an explicitly
+# witnessed previous-score Goal when the normal candidate interval is empty.
+MAX_WITNESSED_DELAY_SEC = 300.0
+
+
+def _witnessed_delayed_goal(semantics, goals, old, node, beneficiary):
+    prev = node.get("previous_score_observed_t_sec")
+    t = node["t_sec"]
+    if not (number(prev) and old["t_sec"] < prev < t
+            and t-prev <= MAX_WITNESSED_DELAY_SEC):
+        return None
+    native = [a for a in semantics["atoms"] if a["broadcast_phase"] == "LIVE"
+              and not a.get("enrichment_provenance")]
+    carriers = [a for a in native if a["event_id"] == node.get("carrier_event_id")
+                and a["t"] == t
+                and a.get("score_observation") == list(_score(node))]
+    if len(carriers) != 1:
+        return None
+    # The prior scoreboard observation itself must coincide with the goal
+    # annotation. No nearest-time snapping or inferred clip windows.
+    # Reject other valid goal annotations anywhere between the previous
+    # confirmed score and this confirmation, even when their team differs.
+    bracket = [a for a in goals if old["t_sec"] < a["t"] <= t]
+    if len(bracket) != 1:
+        return None
+    a = bracket[0]
+    if (a not in native or a["t"] != prev
+            or a.get("score_observation") != list(_score(old))):
+        return None
+    # Independently role-bound execution must agree with the score beneficiary
+    # (opposite for an explicitly annotated own goal). Unknown roles fail closed.
+    role = goal_roles(a, Roles(semantics.get("teams")),
+                      {"score_beneficiary": beneficiary})
+    if (role["role_conflict"] or role["goal_executor"] is None
+            or role["goal_kind"] not in {"ordinary_goal_annotation", "own_goal_explicit"}):
+        return None
+    return a
+
+
 def bind_score_outcomes(semantics, score_doc, *, before=180.0, after=15.0):
     if score_doc is None:
         return {"bindings": [], "unresolved": [], "status": "score_path_not_supplied"}
@@ -37,12 +77,19 @@ def bind_score_outcomes(semantics, score_doc, *, before=180.0, after=15.0):
         beneficiary = mapping[side]
         lo, hi = max(0, t-before), t+after
         rows = [a for a in goals if lo <= a["t"] <= hi]
+        delayed = None
+        if not rows and before > 0:
+            delayed = _witnessed_delayed_goal(semantics, goals, old, node, beneficiary)
+            if delayed is not None:
+                rows = [delayed]
+                lo = delayed["t"]
         options.append({"path_index": i, "score_beneficiary": beneficiary, "score_before": old["score"],
                         "score_after": node["score"], "confirmation_t_sec": t,
                         "carrier_event_id": node.get("carrier_event_id"),
                         "previous_score_observed_t_sec": node.get("previous_score_observed_t_sec"),
                         "candidate_ids": [a["event_id"] for a in rows],
-                        "search_interval": [lo,hi]})
+                        "search_interval": [lo,hi],
+                        **({"localization_mode": "witnessed_delayed_score_confirmation"} if delayed is not None else {})})
     uses = Counter(e for x in options for e in x["candidate_ids"])
     by = {a["event_id"]: a for a in goals}
     tentative = [x for x in options if len(x["candidate_ids"]) == 1
@@ -59,14 +106,15 @@ def bind_score_outcomes(semantics, score_doc, *, before=180.0, after=15.0):
             continue
         a = by[x["candidate_ids"][0]]
         bindings.append({**x, "event_id": a["event_id"], "action_t_sec": a["t"],
-                         "media_window": a["window"], "basis": "unique_live_goal_and_v3r_score_increment",
+                         "media_window": a["window"], "basis": ("unique_native_goal_at_previous_score_observation"
+                                   if x.get("localization_mode") else "unique_live_goal_and_v3r_score_increment"),
                          "causal_verified": False, "first_live_verified": False})
     return {"bindings": bindings, "unresolved": unresolved, "status": "score_path_supplied",
             "score_side_mapping": mapping, "before_sec": before, "after_sec": after}
 
 
 OWN=re.compile(r"乌龙|own[_ -]?goal",re.I)
-CANCELLED=re.compile(r"进球无效|无效进球|进球被取消|取消进球|判罚进球无效|越位在先|goal[_ -]?(?:disallowed|cancelled|canceled|invalid)",re.I)
+CANCELLED=re.compile(r"进球无效|无效进球|进球(?:被)?取消|取消进球|判罚进球无效|越位在先|goal[_ -]?(?:disallowed|cancelled|canceled|invalid)",re.I)
 GOAL_RESULT_KEYS=("Goal_Type","Goal_Result","Shot_Result","Event_Type","Related_Event")
 
 def is_goal(a):
