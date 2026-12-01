@@ -1,0 +1,194 @@
+{
+  "schema": "sportscausal_F_equalization_source_preflight_v1",
+  "created_at": "2026-12-01T09:49:19.228027+00:00",
+  "code_head": "3fa4a7fc44770d5a2391025c304dbea14bb226d0",
+  "fanedit_commit": "140e5ef751b0f64b4c249136639b9278e3a86d8a",
+  "match_id": "FH-1263FB6D",
+  "fanedit_video_id": "FH-1263FB6D-V96b8dd664b20",
+  "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+  "input_source": "FANEDIT_V1_2_ATOMIC_INPUT",
+  "pipeline_input_tier_label": "RAW_EVENTS_ONLY",
+  "provenance_note": "Fresh pipeline labels atom-only native restore as RAW_EVENTS_ONLY; archive provenance FANEDIT_V1_2_ATOMIC_INPUT distinguishes cleaned FanEdit v1.2 atoms from uncleaned delivery RAW.",
+  "checks": {
+    "fanedit_356_atoms": true,
+    "fanedit_6_causal_unused": true,
+    "input_source_FANEDIT_V1_2_ATOMIC_INPUT": true,
+    "pipeline_input_tier_raw_label_but_source_not_uncleaned_raw": true,
+    "015_valid_goal_present": true,
+    "210_invalid_goal_present": true,
+    "210_not_score_path_carrier": true,
+    "247_valid_equalizer_present": true,
+    "score_path_0_0_1_0_1_1": true,
+    "subject_ecuador_team_2": true,
+    "catchup_context_includes_210_or_247": true,
+    "fresh_general_complete_http0": true,
+    "r3_structurally_incomplete_missing_actions": true,
+    "adapter_p1_blocked_no_edl": true,
+    "algo_unmodified": true,
+    "no_reference_story_in_inference": true,
+    "no_render_no_api": true
+  },
+  "pass_source_checks": true,
+  "r3_adapter_ready": false,
+  "score_path": [
+    {
+      "t_sec": 499.47,
+      "score": "0:0",
+      "opening": true,
+      "delta_side": null,
+      "carrier_event_id": "event_000005"
+    },
+    {
+      "t_sec": 1022.96,
+      "score": "1:0",
+      "opening": false,
+      "delta_side": "left",
+      "carrier_event_id": "event_000028",
+      "previous_score_observed_t_sec": 765.03
+    },
+    {
+      "t_sec": 4022.8,
+      "score": "1:1",
+      "opening": false,
+      "delta_side": "right",
+      "carrier_event_id": "event_000274",
+      "previous_score_observed_t_sec": 3770.86
+    }
+  ],
+  "equalization_candidate": {
+    "candidate_id": "equalization:1",
+    "subjects": [
+      "team_2"
+    ],
+    "nodes": [
+      {
+        "node_id": "score:1",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": -1,
+        "score": "1:0",
+        "score_path_index": 1,
+        "confirmation_t_sec": 1022.96,
+        "event_ids": [],
+        "media_windows": [],
+        "story_anchor": true,
+        "score_beneficiary": "team_1",
+        "action_time_interval": [
+          842.96,
+          1037.96
+        ],
+        "observation_task_ids": [
+          "observe:1"
+        ],
+        "localization_status": "missing_action",
+        "anchor_t": null
+      },
+      {
+        "node_id": "score:2",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": 0,
+        "score": "1:1",
+        "score_path_index": 2,
+        "confirmation_t_sec": 4022.8,
+        "event_ids": [],
+        "media_windows": [],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          3842.8,
+          4037.8
+        ],
+        "observation_task_ids": [
+          "observe:2"
+        ],
+        "localization_status": "missing_action",
+        "anchor_t": null
+      }
+    ],
+    "catchup_event_ids": [
+      "event_000122",
+      "event_000123",
+      "event_000210",
+      "event_000244",
+      "event_000245",
+      "event_000247"
+    ]
+  },
+  "goal_atoms": {
+    "event_000015": {
+      "t": 765.03,
+      "window": [
+        755.66,
+        767.59
+      ],
+      "notes": "1队8号射门打进",
+      "type": "Goal"
+    },
+    "event_000210": {
+      "t": 3331.2,
+      "window": [
+        3297.07,
+        3358.7
+      ],
+      "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+      "type": "Goal"
+    },
+    "event_000247": {
+      "t": 3770.86,
+      "window": [
+        3758.55,
+        3772.74
+      ],
+      "notes": "1队守门员扑救成功后球脱离手中，2队球员补射打进球门",
+      "type": "Goal"
+    }
+  },
+  "goal_recovery_summary": {
+    "n_candidates": 4,
+    "n_with_goal_action_sec": 1,
+    "n_unresolved_single_goals": 2,
+    "all_single_goal_actions_located": false
+  },
+  "r3_diagnostics": {
+    "missing_required_nodes": [
+      "score:1",
+      "score:2"
+    ],
+    "diagnostics": [
+      {
+        "kind": "missing_required_action",
+        "node_id": "score:1",
+        "observation_task_ids": [
+          "observe:1"
+        ]
+      },
+      {
+        "kind": "missing_required_action",
+        "node_id": "score:2",
+        "observation_task_ids": [
+          "observe:2"
+        ]
+      },
+      {
+        "kind": "terminal_score_not_final_whistle",
+        "basis": "last_confirmed_score_not_independent_final_whistle"
+      }
+    ],
+    "n_segments": 0,
+    "duration_sec": 0,
+    "structurally_complete": false,
+    "n_context_candidates": 6,
+    "quality_verified": false,
+    "first_live_verified": false,
+    "release_authorized": false
+  },
+  "n_edl": 0,
+  "adapter_p1": {
+    "status": "BLOCKED",
+    "reason": "empty R3 EDL / missing_required_action"
+  },
+  "http_calls": 0
+}
