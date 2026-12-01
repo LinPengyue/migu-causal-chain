@@ -102,7 +102,27 @@ def _alternating_goal_ids(n,evidence):
             and not cancelled_goal(evidence["atoms"][eid])]
 
 
+def _layered_phase(graph):
+    return graph["template_id"]=="threat_phase_change" and graph.get("composition_policy")=="layered_phase_anchors"
+
+
+def _phase_goal_ids(n,evidence):
+    if not (n.get("required") and n.get("node_type")=="anchor"):
+        return []
+    from goal_role_semantics import is_goal, cancelled_goal
+    ids=n.get("phase_goal_event_ids",[])
+    check(len(ids)<=1 and all(eid in n["event_ids"] and
+          is_goal(evidence["atoms"][eid]) and not cancelled_goal(evidence["atoms"][eid])
+          and evidence["atoms"][eid]["broadcast_phase"]=="LIVE" for eid in ids),
+          "invalid layered phase goal identity")
+    return ids
+
+
 def _native_node_role(n,graph,evidence):
+    if _layered_phase(graph):
+        ids=_phase_goal_ids(n,evidence)
+        if ids:
+            return "phase_"+ids[0]+"_goal_action"
     if graph["template_id"]=="alternating_threats":
         ids=_alternating_goal_ids(n,evidence)
         if len(ids)==1:
@@ -134,7 +154,7 @@ def compact_story_context(graph,rows,tasks,evidence):
         # Tactical alternation has no required scoreboard transitions.
         # Keep goal-action identities separately; do not promote a tentative
         # score binding (or a missing whole-match score) into a required goal.
-        for role in ([] if graph["template_id"]=="alternating_threats" else n.get("goal_roles",[])):
+        for role in ([] if graph["template_id"]=="alternating_threats" or _layered_phase(graph) else n.get("goal_roles",[])):
             b=role.get("score_binding") or {}
             if b.get("score_before") and b.get("score_after"):
                 goals.append({"node_id":n["node_id"],"score_before":b["score_before"],
@@ -160,7 +180,7 @@ def compact_story_context(graph,rows,tasks,evidence):
              "chain_ids":list(dict.fromkeys(c for r in rows for c in r.get("short_chain_ids",[]))),
              "observation_task_ids":[t["task_id"] for t in tasks],
              "causal_relations_are_hypotheses":True}
-    if graph["template_id"]=="alternating_threats":
+    if graph["template_id"]=="alternating_threats" or _layered_phase(graph):
         context["goal_actions"]=[{"event_id":r["goal_event_id"],"segment_id":r["segment_id"],
             "action_t_sec":r["goal_anchor_t_sec"],"role":r["role"],
             "first_live_verified":False} for r in rows if r.get("goal_identity_basis")]
@@ -220,6 +240,13 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             check(len(goal_atom_ids)<=1,"multiple distinct goal annotations in one threat row")
             if goal_atom_ids:
                 role="threat_"+goal_atom_ids[0]+"_goal_action"
+        if not use_legacy and _layered_phase(graph):
+            goal_atom_ids=list(dict.fromkeys(eid for nid in anchors
+                for eid in _phase_goal_ids(nodes[nid],evidence)
+                if eid in event_ids and w[0]<=evidence["atoms"][eid]["t"]<=w[1]))
+            check(len(goal_atom_ids)<=1,"multiple distinct goal annotations in one phase row")
+            if goal_atom_ids:
+                role="phase_"+goal_atom_ids[0]+"_goal_action"
         # Only the physical row containing the bound goal may carry its
         # goal role. Other disjoint members retain context and protection.
         if not use_legacy and graph.get("operator")=="long_relation_narrative":
@@ -240,7 +267,10 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "source_media_order":w[0],"adapter_seed_basis":basis}
         if goal_atom_ids:
             row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
-                       goal_event_id=goal_atom_ids[0],tactical_role="attacking_threat",
+                       goal_event_id=goal_atom_ids[0],tactical_role=(
+                           "scoring_outcome" if _layered_phase(graph) and any(
+                               nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)
+                           else "attacking_threat"),
                        goal_identity_basis="live_goal_annotation_not_visual_verification",
                        beat=role)
         if use_legacy:
@@ -309,6 +339,20 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             for n in nodes.values() if n["required"]]
         essential["goal_actions"]=deepcopy(agent_context["goal_actions"])
         essential["context_policy"]="Search for useful attacking development, defensive responses and changes of threat actor between anchors. Observed threat runs do not prove continuous possession or dominance. Keep goal actions distinct from unlocalized scoreboard changes."
+    if _layered_phase(graph):
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["goal_actions"]=deepcopy(agent_context["goal_actions"])
+        essential["phases"]=deepcopy(c["phases"])
+        essential["switch_search_interval"]=deepcopy(c["switch_search_interval"])
+        essential["counter_event_ids"]=sorted({eid for b in c["counter_evidence"] for eid in b["event_ids"]})
+        essential["initial_story_structure"]=[
+            {"node_id":n["node_id"],"actor":n.get("actor"),"phase_index":n.get("phase_index"),
+             "score_beneficiary":n.get("score_beneficiary"),"goal_executor":n.get("goal_executor"),
+             "role":_native_node_role(n,graph,evidence),
+             "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]]}
+            for n in nodes.values() if n["required"]]
+        essential["context_policy"]="Develop both observed attack phases and the intervening story, not continuous dominance. Preserve contrary evidence; a score beneficiary is not an attacking actor. A search interval is not footage. Do not assume a transition is causal."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
