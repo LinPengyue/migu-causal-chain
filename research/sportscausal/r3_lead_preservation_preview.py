@@ -76,7 +76,7 @@ def _terminal(e, c, score, *, max_gap):
     # Do not silently treat an unbound native valid goal as no score change.
     unresolved=[a["event_id"] for a in e["atoms"].values()
                 if _native(a) and is_goal(a) and not cancelled_goal(a)
-                and opening<=a["t"]<=f["t"] and a["event_id"] not in ids]
+                and opening<=a["t"] and a["event_id"] not in ids]
     if unresolved:
         return None,"unbound_live_goal_in_story_scope"
     return {"full_time_event_id":f["event_id"],"full_time_t_sec":f["t"],
@@ -105,7 +105,7 @@ def _pressure_groups(e,graph,bundle,c,terminal):
     lead=c["subjects"][0]
     opponent="team_1" if lead=="team_2" else "team_2"
     score_nodes=[n for n in c["nodes"] if n["event_ids"]]
-    first,last=score_nodes[0],terminal["full_time_window"][0]
+    first,last=next(n for n in score_nodes if n["state_sign"]==1),terminal["full_time_window"][0]
     start=first["media_windows"][-1][1]
     score_ws=[w for n in score_nodes for w in n["media_windows"]]
     rows=[]
@@ -308,7 +308,8 @@ def build(result,evidence,graph,bundle,score,candidate_id,*,max_terminal_score_g
     out["legacy_seed"]=g["legacy_seed"]
     report={**base,"status":"ANCHOR_PREVIEW_READY","terminal":terminal,
             "pressure_groups":groups,"selected_groups":selection,
-            "selected_event_ids":_ids(evidence,used),"unselected_context_count":len(evidence["atoms"])-len(used),
+            "selected_event_ids":_ids(evidence,used),
+            "unselected_context_count":len(optional)+sum(len(x["context_candidates"]) for x in gaps),
             "n_segments":len(out["initial_edl"]),
             "duration_sec":out["story_diagnostics"]["duration_sec"]}
     out["selection_report"]=report
