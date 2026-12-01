@@ -1,0 +1,103 @@
+{
+  "schema": "sportscausal_template_human_acceptance_v1",
+  "template_id": "equalization",
+  "candidate_id": "equalization:1:long",
+  "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+  "input_tier": "RAW_EVENTS_ONLY",
+  "input_source": "FANEDIT_V1_2_ATOMIC_INPUT",
+  "evaluated_artifact_commit": "465003208868a5a9aae4f153d01ece816205b8d7",
+  "human_review": {
+    "status": "PASS_RESEARCH_PREVIEWS",
+    "versions": [
+      "v0",
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "user_statement": "回到主线，v0,v1,v2,v3我看完了，没啥问题",
+    "scope": "User accepts four research videos. No independent per-window first-live certification, no relative ranking by user, no native release authorization."
+  },
+  "representative_preview": {
+    "version": "v2",
+    "basis": "Diagnostic selection only: highest F1@0.5 and Event F1 against post-development F review candidate; user accepted all four but did not rank them.",
+    "not_replacement_for_native_final_edl": true
+  },
+  "native_final_edl": "v0",
+  "versions": {
+    "v0": {
+      "duration_sec": 100.798,
+      "segments": 4,
+      "sha256": "fcc5d658941e7e477d2ec9c7f56c57cf7fd58ac2e0a5d222388524f2568db513"
+    },
+    "v1": {
+      "duration_sec": 143.36,
+      "segments": 6,
+      "sha256": "e30ba13b6e5ec75852775efe11e1f1f293d46f4d8702b6fdb510ddba9acf9c93"
+    },
+    "v2": {
+      "duration_sec": 177.285,
+      "segments": 8,
+      "sha256": "fa731996ba29237f46b9b68109f357f2c427156b3ef2786d72357994fb608a10"
+    },
+    "v3": {
+      "duration_sec": 209.375,
+      "segments": 10,
+      "sha256": "78a9ff32dcef15c11943a949e36484076570f4f9be90b857a9ee8241ec323d76"
+    }
+  },
+  "budget": {
+    "http_total": 22,
+    "estimated_usd_total": 0.0605,
+    "wall_sec": 1059.08
+  },
+  "limitations": [
+    "All exploratory accepted previews are not VERIFIED_IMPROVED.",
+    "All three rounds added material only between cancelled attempt and equalizer; no local trims.",
+    "Third round substitution and kickoff have weak demonstrated causal contribution.",
+    "F3 cross-match cases do not establish successful transfer; 7 existing candidates NOT_READY and two matches NO_CANDIDATE.",
+    "Post-development reference repair is provisional and is not independent generalization evidence."
+  ],
+  "reference_diagnostic": {
+    "story_id": "ST-114-1263FB6D",
+    "frozen_v12": {
+      "commit": "140e5ef751b0f64b4c249136639b9278e3a86d8a",
+      "f1_at_05": [
+        0.6666666666666666,
+        0.5454545454545454,
+        0.46153846153846156,
+        0.4
+      ],
+      "miou": [
+        0.25100832403672785,
+        0.22380065801219015,
+        0.20601976850656115,
+        0.19162317384753033
+      ]
+    },
+    "review_candidate": {
+      "commit": "bf1f04ac146655b595bebfe5c6ea9c291b5c0209",
+      "f1_at_05": [
+        0.7272727272727273,
+        0.7692307692307693,
+        0.8,
+        0.7058823529411765
+      ],
+      "miou": [
+        0.7462553759454245,
+        0.6860747210092183,
+        0.6578415736310452,
+        0.5621990004543368
+      ],
+      "event_f1": [
+        0.7804878048780488,
+        0.8,
+        0.8333333333333334,
+        0.8
+      ]
+    },
+    "note": "Single-story retrospective calculations using frozen evaluator matching rules, not full release scoring."
+  },
+  "first_live_verified": false,
+  "quality_verified_by_agent": false,
+  "release_authorized": false
+}
