@@ -50,3 +50,11 @@ Zero-HTTP validation of isolated R3 layered-phase preview + legacy adapter over 
 - E3.3: **PASS**
 
 **Overall: PASS**
+
+## Stage E4 Standard V0 Render
+- RAW_EVENTS_ONLY via `run_r3_original_agent.py` → original `_render_edl`
+- 6 segments / 76.81s theory; MP4 77.044s aligned; goals 267/269/271 retained
+- HTTP=0; FIRST_LIVE/quality/release=false
+- story_clean SHA256 `7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85`
+- Human path: `/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/E_RAW_layered_phase_standard_v0_story_clean.mp4`
+
