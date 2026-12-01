@@ -1,0 +1,147 @@
+{
+  "schema": "sportscausal_E_layered_phase_discovery_v1_verdict",
+  "created_at": "2026-12-01T04:17:32.926654+00:00",
+  "code_head": "e621268",
+  "stage_E2_0": {
+    "isolation_pass": true,
+    "new_tests": "10 passed in 0.03s",
+    "full_pytest": "212 passed in 0.73s",
+    "pass": true
+  },
+  "stage_E2_1": {
+    "pass": true,
+    "checks": {
+      "morocco_phase_independent_beats": 6,
+      "canada_phase_independent_beats": 3,
+      "morocco_is_6": true,
+      "canada_is_3": true,
+      "morocco_phase_beat_ids": [
+        "phase_beat:1",
+        "phase_beat:2",
+        "phase_beat:3",
+        "phase_beat:4",
+        "phase_beat:5",
+        "phase_beat:6"
+      ],
+      "canada_phase_beat_ids": [
+        "phase_beat:7",
+        "phase_beat:9",
+        "phase_beat:10"
+      ],
+      "canada_counter_beat_ids": [
+        "phase_beat:8"
+      ],
+      "ordinary_goal_shot_dedup": {
+        "267_with_266": true,
+        "269_with_268": true
+      },
+      "own_goal_only_transition_score_context": {
+        "present_in_transition_score_context": true,
+        "attacking_actor_inferred": false,
+        "not_in_physical_beats": true,
+        "goal_kind": "own_goal_explicit",
+        "score_beneficiary": "team_1"
+      },
+      "disallowed_shot_retained_as_counter": {
+        "phase_beat_8_in_canada_counter": true,
+        "beat_8_event_ids": [
+          "event_000272"
+        ]
+      },
+      "modes": {
+        "physical_beats_identical": true,
+        "candidate_phases_identical": true,
+        "strict_threat_metric_eligible_identical_false": true,
+        "transition_score_context_event_ids": {
+          "RAW": [
+            [
+              "event_000270",
+              "event_000271"
+            ]
+          ],
+          "HUMAN": [
+            [
+              "event_000271"
+            ]
+          ],
+          "note": "Same own-goal score outcome; RAW episode also lists preceding shot 270 in score_outcome event_ids. Not a phase/actor disagreement."
+        },
+        "discovery_consistent": true
+      },
+      "strict_threat_metric_eligible": false,
+      "strict_threat_metric_eligible_is_false": true,
+      "modes_discovery_consistent": true
+    },
+    "n_candidates": 1
+  },
+  "stage_E2_2": {
+    "A": {
+      "n_physical_beats": 20,
+      "n_strict_threat_beats": 10,
+      "n_attempt_only_beats": 10,
+      "physical_dedup_delta_episodes_minus_beats": 4,
+      "n_candidates": 2,
+      "no_candidate_reason": null,
+      "n_beats_team_1": 12,
+      "n_beats_team_2": 8
+    },
+    "B": {
+      "n_physical_beats": 13,
+      "n_strict_threat_beats": 3,
+      "n_attempt_only_beats": 10,
+      "physical_dedup_delta_episodes_minus_beats": 1,
+      "n_candidates": 0,
+      "no_candidate_reason": "no_phase_change_candidate_formed",
+      "n_beats_team_1": 9,
+      "n_beats_team_2": 4
+    },
+    "C": {
+      "n_physical_beats": 4,
+      "n_strict_threat_beats": 0,
+      "n_attempt_only_beats": 4,
+      "physical_dedup_delta_episodes_minus_beats": 0,
+      "n_candidates": 0,
+      "no_candidate_reason": "no_phase_change_candidate_formed",
+      "n_beats_team_1": 3,
+      "n_beats_team_2": 1
+    },
+    "D": {
+      "n_physical_beats": 12,
+      "n_strict_threat_beats": 11,
+      "n_attempt_only_beats": 1,
+      "physical_dedup_delta_episodes_minus_beats": 14,
+      "n_candidates": 0,
+      "no_candidate_reason": "no_phase_change_candidate_formed",
+      "n_beats_team_1": 4,
+      "n_beats_team_2": 8
+    },
+    "FRA": {
+      "n_physical_beats": 14,
+      "n_strict_threat_beats": 5,
+      "n_attempt_only_beats": 9,
+      "physical_dedup_delta_episodes_minus_beats": 5,
+      "n_candidates": 0,
+      "no_candidate_reason": "no_phase_change_candidate_formed",
+      "n_beats_team_1": 12,
+      "n_beats_team_2": 2
+    },
+    "CRO": {
+      "n_physical_beats": 8,
+      "n_strict_threat_beats": 5,
+      "n_attempt_only_beats": 3,
+      "physical_dedup_delta_episodes_minus_beats": 4,
+      "n_candidates": 0,
+      "no_candidate_reason": "no_phase_change_candidate_formed",
+      "n_beats_team_1": 6,
+      "n_beats_team_2": 2
+    }
+  },
+  "constraints": {
+    "http_calls": 0,
+    "story_agent": false,
+    "video_render": false,
+    "algo_modified": false,
+    "fanedit_reasoning": false
+  },
+  "pass": true
+}
