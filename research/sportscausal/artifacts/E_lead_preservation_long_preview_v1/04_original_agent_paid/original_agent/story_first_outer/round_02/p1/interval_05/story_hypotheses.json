@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球均无禁区内触球或射门，则重复施压不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "repeated_setpiece_pressure_after_opponent_shot",
+      "narrative_summary": "对手射门后连续角球与传中形成重复施压，领先方在禁区内多次争顶应对。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "禁区内触球或射门出现",
+          "question": "该角球是否产生禁区内争顶或射门？",
+          "target_id": "event:event_000228"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "射门后角球序列或延续同一施压段落",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000203",
+          "target_event_id": "event_000228"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000203",
+        "event_000204",
+        "event_000206",
+        "event_000228"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球前无犯规或牌，则升级链条不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "fouls_and_card_escalation_before_restart",
+      "narrative_summary": "连续犯规与黄牌打断比赛节奏，随后任意球成为领先方重新组织防守的节点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规-牌-任意球顺序可见",
+          "question": "任意球是否紧接犯规与黄牌之后？",
+          "target_id": "event:event_000238"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "黄牌后比赛或转入任意球重新组织阶段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000234",
+          "target_event_id": "event_000238"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000233",
+        "event_000234",
+        "event_000238",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶后均无后续控球或推进，则链条不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "aerial_duel_chain_through_late_phase",
+      "narrative_summary": "下半场后段多次争顶交替出现，领先方与对手在空中对抗中反复交换球权。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后控球或推进出现",
+          "question": "该争顶后是否出现控球或推进？",
+          "target_id": "event:event_000252"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶序列或反映持续空中对抗而非单次事件",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000229",
+          "target_event_id": "event_000252"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000223",
+        "event_000229",
+        "event_000242",
+        "event_000252"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后无防守站位变化或任意球无组织，则不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "substitution_then_setpiece_restart",
+      "narrative_summary": "换人调整后不久出现直接任意球，可能标志领先方重新布置防守站位。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后站位变化可见",
+          "question": "任意球前是否可见换人后的站位调整？",
+          "target_id": "event:event_000238"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人或与随后任意球防守布置相关，尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000237",
+          "target_event_id": "event_000238"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000236",
+        "event_000237",
+        "event_000238",
+        "event_000240"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

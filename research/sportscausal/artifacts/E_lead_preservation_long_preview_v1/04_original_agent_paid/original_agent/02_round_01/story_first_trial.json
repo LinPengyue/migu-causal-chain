@@ -1,0 +1,280 @@
+{
+  "trial": {
+    "trial_id": "cdf7fe26d1b6e01fb75a4dd4",
+    "proposal_ids": [
+      "interval_04:H3"
+    ],
+    "events": [
+      {
+        "event_id": "event_000167",
+        "source_pts_sec": 5241.64,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000168",
+        "source_pts_sec": 5247.77,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000169",
+        "source_pts_sec": 5250.9,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000170",
+        "source_pts_sec": 5267.43,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员射门打偏"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_04:H3:r1",
+        "source_event_id": "event_000169",
+        "target_event_id": "event_000170",
+        "relation_type": "causal_hypothesis",
+        "claim": "争顶成功或为随后射门提供条件，但未验证",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_04:H3",
+        "summary": "多次争顶成功后出现射门，可能构成空中对抗到射门的重复序列。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若射门前无争顶画面或争顶属对方则序列不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000167",
+          "event_000168",
+          "event_000169"
+        ],
+        "source_pts_start": 5233.64,
+        "source_pts_end": 5258.9,
+        "insert_after_segment_id": "seg:4",
+        "before_segment_id": "seg:5",
+        "candidate_id": "story_first_cdf7fe26d1b6e01fb75a4dd4_01",
+        "issue_id": "story_first:cdf7fe26d1b6e01fb75a4dd4"
+      },
+      {
+        "event_ids": [
+          "event_000170"
+        ],
+        "source_pts_start": 5259.43,
+        "source_pts_end": 5275.43,
+        "insert_after_segment_id": "seg:4",
+        "before_segment_id": "seg:5",
+        "candidate_id": "story_first_cdf7fe26d1b6e01fb75a4dd4_02",
+        "issue_id": "story_first:cdf7fe26d1b6e01fb75a4dd4"
+      }
+    ],
+    "narrative_purpose": "该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。"
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000167",
+      "event_000168",
+      "event_000169",
+      "event_000170"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000167",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in white (Team 2/Morocco) winning an aerial duel against a player in red at the exact timestamp.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000168",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 shows a player in red (Team 1/Canada) heading the ball, consistent with winning an aerial duel.",
+        "frame_ids": [
+          "f3"
+        ]
+      },
+      {
+        "event_id": "event_000169",
+        "status": "SUPPORTED",
+        "reason": "Frame f4 shows a player in white (Team 2/Morocco) challenging and contacting the ball in the air against a red player.",
+        "frame_ids": [
+          "f4"
+        ]
+      },
+      {
+        "event_id": "event_000170",
+        "status": "SUPPORTED",
+        "reason": "Frame f7 captures a player in red (Team 1/Canada) striking the ball towards the goal, matching the shot event description.",
+        "frame_ids": [
+          "f7"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000167",
+          "event_000168",
+          "event_000169"
+        ],
+        "source_pts_start": 5233.64,
+        "source_pts_end": 5258.9,
+        "insert_after_segment_id": "seg:4",
+        "before_segment_id": "seg:5",
+        "candidate_id": "story_first_cdf7fe26d1b6e01fb75a4dd4_01",
+        "issue_id": "story_first:cdf7fe26d1b6e01fb75a4dd4",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "cdf7fe26d1b6e01fb75a4dd4",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000170"
+        ],
+        "source_pts_start": 5259.43,
+        "source_pts_end": 5275.43,
+        "insert_after_segment_id": "seg:4",
+        "before_segment_id": "seg:5",
+        "candidate_id": "story_first_cdf7fe26d1b6e01fb75a4dd4_02",
+        "issue_id": "story_first:cdf7fe26d1b6e01fb75a4dd4",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "cdf7fe26d1b6e01fb75a4dd4",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_cdf7fe26d1b6e01fb75a4dd4_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:cdf7fe26d1b6e01fb75a4dd4",
+        "story_first_trial_id": "cdf7fe26d1b6e01fb75a4dd4",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_cdf7fe26d1b6e01fb75a4dd4_02",
+        "new_segment_id": "seg_story_first_cdf7fe26d1b6e01fb75a4dd4_02",
+        "insert_after_segment_id": "seg:4",
+        "before_segment_id": "seg:5",
+        "bound_source_window": {
+          "start": 5259.43,
+          "end": 5275.43
+        },
+        "event_ids": [
+          "event_000170"
+        ],
+        "narrative_purpose": "该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000170",
+            "status": "SUPPORTED",
+            "reason": "Frame f7 captures a player in red (Team 1/Canada) striking the ball towards the goal, matching the shot event description.",
+            "frame_ids": [
+              "f7"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_cdf7fe26d1b6e01fb75a4dd4_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_cdf7fe26d1b6e01fb75a4dd4_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:cdf7fe26d1b6e01fb75a4dd4",
+        "story_first_trial_id": "cdf7fe26d1b6e01fb75a4dd4",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_cdf7fe26d1b6e01fb75a4dd4_01",
+        "new_segment_id": "seg_story_first_cdf7fe26d1b6e01fb75a4dd4_01",
+        "insert_after_segment_id": "seg:4",
+        "before_segment_id": "seg:5",
+        "bound_source_window": {
+          "start": 5233.64,
+          "end": 5258.9
+        },
+        "event_ids": [
+          "event_000167",
+          "event_000168",
+          "event_000169"
+        ],
+        "narrative_purpose": "该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000167",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in white (Team 2/Morocco) winning an aerial duel against a player in red at the exact timestamp.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "event_000168",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 shows a player in red (Team 1/Canada) heading the ball, consistent with winning an aerial duel.",
+            "frame_ids": [
+              "f3"
+            ]
+          },
+          {
+            "event_id": "event_000169",
+            "status": "SUPPORTED",
+            "reason": "Frame f4 shows a player in white (Team 2/Morocco) challenging and contacting the ball in the air against a red player.",
+            "frame_ids": [
+              "f4"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_cdf7fe26d1b6e01fb75a4dd4_01"
+          }
+        ]
+      }
+    ]
+  }
+}

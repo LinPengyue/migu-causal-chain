@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶与射门间无球权延续则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "aerial_duel_chain_to_shot",
+      "narrative_summary": "定位球后连续争顶成功，随后形成一次射门，构成一次进攻序列的叙事关联。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权是否连续未中断",
+          "question": "该射门是否源自此前争顶序列？",
+          "target_id": "event:event_000170"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续争顶后是否导向该射门尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000167",
+          "target_event_id": "event_000170"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000165",
+        "event_000167",
+        "event_000170",
+        "event_000194"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球并非由前次犯规直接产生则假设弱化"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_free_kick_repeat_cycle",
+      "narrative_summary": "多次犯规与任意球交替出现，可能形成重复的定位球施压循环。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规与任意球间隔是否极短",
+          "question": "该任意球是否紧接一次犯规？",
+          "target_id": "event:event_000194"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规到任意球的重复模式是否持续存疑",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000157",
+          "target_event_id": "event_000194"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000157",
+        "event_000165",
+        "event_000192",
+        "event_000194"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人前后争顶频率无差异则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitution_then_aerial_shift",
+      "narrative_summary": "换人调整后出现多次争顶，可能反映人员变化带来的空中对抗增多。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后争顶是否更密集",
+          "question": "该争顶是否发生在换人之后？",
+          "target_id": "event:event_000184"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后争顶增多是否相关尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000173",
+          "target_event_id": "event_000184"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000173",
+        "event_000176",
+        "event_000178",
+        "event_000184"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若越位后无球权或争顶变化则假设弱化"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "offside_breaks_attack_rhythm",
+      "narrative_summary": "两次越位判罚可能打断进攻节奏，与随后的争顶和球权变化形成叙事关联。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "越位到争顶的间隔是否短",
+          "question": "越位判罚后是否立即出现争顶？",
+          "target_id": "event:event_000189"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "越位后进攻是否转为争顶存疑",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000183",
+          "target_event_id": "event_000189"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000183",
+        "event_000188",
+        "event_000189",
+        "event_000191"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

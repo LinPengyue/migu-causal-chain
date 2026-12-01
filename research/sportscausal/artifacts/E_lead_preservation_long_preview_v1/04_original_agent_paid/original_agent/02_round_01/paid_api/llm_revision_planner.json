@@ -1,0 +1,125 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"两个诊断问题均为 temporal_discontinuity_only，severity=info，story_defect_confirmed=false，diagnosis_status=HYPOTHESIS_NEEDS_VIDEO。VLM critic 无任何确认缺陷或观察证据（observation_status=UNAVAILABLE）。所有 search_candidates 的 narrative_fit_status 均为 NEEDS_VIDEO_REVIEW，first_live_status=NOT_VERIFIED，不满足 search_add 前置条件。约束明确禁止仅因 source-time gap 插入素材。无确认冗余问题，无 preferred_drop_segment_id。因此不执行任何编辑，标记为 UNRESOLVED 以请求视频观察。\",\n  \"revision_intents\": [\n    {\n      \"intent_id\": \"mark_unresolved_large_source_jump_seg4_to_seg5\",\n      \"action\": \"mark_unresolved\",\n      \"target_segment_id\": \"seg:4\",\n      \"role\": \"lead_defensive_response\",\n      \"narrative_purpose\": \"确认 seg:4 到 seg:5 之间的大幅 source PTS 跳变是否造成观众可感知的故事状态断裂。\",\n      \"rationale\": \"诊断仅基于时间戳结构，未提供视频语义证据；约束要求 needs_video_verify 的缺陷不得直接编辑。\",\n      \"expected_improvement\": \"获得视频观察后决定是否需要插入或保持现状。\",\n      \"risk\": \"无编辑风险；仅标记待观察。\",\n      \"evidence_refs\": [\"large_source_jump_seg:4_to_seg:5\"]\n    },\n    {\n      \"intent_id\": \"mark_unresolved_large_source_jump_seg5_to_seg6\",\n      \"action\": \"mark_unresolved\",\n      \"target_segment_id\": \"seg:5\",\n      \"role\": \"opponent_attacking_attempt\",\n      \"narrative_purpose\": \"确认 seg:5 到 seg:6 之间的大幅 source PTS 跳变是否造成观众可感知的故事状态断裂。\",\n      \"rationale\": \"诊断仅基于时间戳结构，未提供视频语义证据；约束要求 needs_video_verify 的缺陷不得直接编辑。\",\n      \"expected_improvement\": \"获得视频观察后决定是否需要插入或保持现状。\",\n      \"risk\": \"无编辑风险；仅标记待观察。\",\n      \"evidence_refs\": [\"large_source_jump_seg:5_to_seg:6\"]\n    }\n  ],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_04:H3\",\n        \"event_ids\": [\"event_000167\", \"event_000168\", \"event_000169\", \"event_000170\"],\n        \"relation_ids\": [\"r1\"]\n      }\n    ],\n    \"rationale\": \"该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"event_000169\",\n        \"target_event_id\": \"event_000170\",\n        \"relation_type\": \"causal_hypothesis\",\n        \"claim\": \"争顶成功或为随后射门提供条件，但未验证\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "两个诊断问题均为 temporal_discontinuity_only，severity=info，story_defect_confirmed=false，diagnosis_status=HYPOTHESIS_NEEDS_VIDEO。VLM critic 无任何确认缺陷或观察证据（observation_status=UNAVAILABLE）。所有 search_candidates 的 narrative_fit_status 均为 NEEDS_VIDEO_REVIEW，first_live_status=NOT_VERIFIED，不满足 search_add 前置条件。约束明确禁止仅因 source-time gap 插入素材。无确认冗余问题，无 preferred_drop_segment_id。因此不执行任何编辑，标记为 UNRESOLVED 以请求视频观察。",
+    "revision_intents": [
+      {
+        "intent_id": "mark_unresolved_large_source_jump_seg4_to_seg5",
+        "action": "mark_unresolved",
+        "target_segment_id": "seg:4",
+        "role": "lead_defensive_response",
+        "narrative_purpose": "确认 seg:4 到 seg:5 之间的大幅 source PTS 跳变是否造成观众可感知的故事状态断裂。",
+        "rationale": "诊断仅基于时间戳结构，未提供视频语义证据；约束要求 needs_video_verify 的缺陷不得直接编辑。",
+        "expected_improvement": "获得视频观察后决定是否需要插入或保持现状。",
+        "risk": "无编辑风险；仅标记待观察。",
+        "evidence_refs": [
+          "large_source_jump_seg:4_to_seg:5"
+        ]
+      },
+      {
+        "intent_id": "mark_unresolved_large_source_jump_seg5_to_seg6",
+        "action": "mark_unresolved",
+        "target_segment_id": "seg:5",
+        "role": "opponent_attacking_attempt",
+        "narrative_purpose": "确认 seg:5 到 seg:6 之间的大幅 source PTS 跳变是否造成观众可感知的故事状态断裂。",
+        "rationale": "诊断仅基于时间戳结构，未提供视频语义证据；约束要求 needs_video_verify 的缺陷不得直接编辑。",
+        "expected_improvement": "获得视频观察后决定是否需要插入或保持现状。",
+        "risk": "无编辑风险；仅标记待观察。",
+        "evidence_refs": [
+          "large_source_jump_seg:5_to_seg:6"
+        ]
+      }
+    ],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_04:H3",
+          "event_ids": [
+            "event_000167",
+            "event_000168",
+            "event_000169",
+            "event_000170"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "该提案位于 seg:4 与 seg:5 之间的大幅 source gap 内，包含争顶与射门的局部连续序列，且 event_000170 同时出现在 search_candidates 中。观察该序列可同时验证 gap 内是否存在可理解的比赛状态过渡，以及候选素材是否具有叙事价值。所有事件均无已知 replay/slow-mo。",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000169",
+          "target_event_id": "event_000170",
+          "relation_type": "causal_hypothesis",
+          "claim": "争顶成功或为随后射门提供条件，但未验证"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 19415,
+    "completion_tokens": 774,
+    "total_tokens": 20189,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 19415,
+    "completion_tokens": 774,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 2114,
+    "est_cost_usd": 0.00337665,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 2114,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 774,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,283 @@
+{
+  "schema": "sportscausal_E_lead_preservation_paid_env_request_preflight_v1",
+  "created_at": "2026-12-01T08:14:42.366223+00:00",
+  "http_calls": 0,
+  "required_exports": {
+    "STORY_API_ENABLE": "1",
+    "STORY_FIRST_LLM_MODEL": "DeepSeek-V4.1-Flash",
+    "STORY_LLM_MODEL": "DeepSeek-V4-Pro-0813",
+    "STORY_VLM_MODEL": "Qwen3.7-Plus"
+  },
+  "required_exports_ok": {
+    "STORY_API_ENABLE": true,
+    "STORY_FIRST_LLM_MODEL": true,
+    "STORY_LLM_MODEL": true,
+    "STORY_VLM_MODEL": true
+  },
+  "paratera_env_models": {
+    "STORY_LLM_MODEL": "DeepSeek-V4-Pro-0813",
+    "STORY_VLM_MODEL": "Qwen3.7-Plus",
+    "STORY_VLM_MODEL_36": "Qwen3.6-Plus",
+    "STORY_VLM_MODEL_37": "Qwen3.7-Plus",
+    "STORY_API_TOKEN_PARAM": "max_tokens"
+  },
+  "paratera_has_keys": {
+    "STORY_LLM_BASE_URL": true,
+    "STORY_LLM_API_KEY": true,
+    "STORY_VLM_API_KEY": true
+  },
+  "provider_status": {
+    "planner_ready": true,
+    "vision_ready": true
+  },
+  "request_body_preflight": {
+    "planner": {
+      "model": "DeepSeek-V4-Pro-0813",
+      "thinking_in_body": {
+        "type": "disabled"
+      },
+      "max_tokens_in_body": 1200,
+      "max_completion_tokens_in_body": null,
+      "enable_thinking_in_body": null,
+      "thinking_budget_in_body": null,
+      "request_audit": {
+        "role": "planner",
+        "model": "DeepSeek-V4-Pro-0813",
+        "request_profile": "default",
+        "token_param_configured": "max_tokens",
+        "token_param_sent": "max_tokens",
+        "token_limit_sent": 1200,
+        "temperature_sent": 0.0,
+        "stream_sent": false,
+        "thinking_params_sent": false,
+        "thinking_object_disabled_sent": true,
+        "enable_thinking_sent": null,
+        "thinking_budget_sent": null,
+        "sends_both_token_params": false,
+        "sends_both_thinking_formats": false,
+        "message_count": 1,
+        "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+        "paratera_thinking_object_documented": false
+      },
+      "thinking_object_disabled_cfg": true,
+      "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+    },
+    "vision": {
+      "model": "Qwen3.7-Plus",
+      "thinking_in_body": {
+        "type": "disabled"
+      },
+      "max_tokens_in_body": 1200,
+      "max_completion_tokens_in_body": null,
+      "enable_thinking_in_body": null,
+      "thinking_budget_in_body": null,
+      "request_audit": {
+        "role": "vision",
+        "model": "Qwen3.7-Plus",
+        "request_profile": "video_rsi",
+        "token_param_configured": "max_tokens",
+        "token_param_sent": "max_tokens",
+        "token_limit_sent": 1200,
+        "temperature_sent": 0.0,
+        "stream_sent": false,
+        "thinking_params_sent": false,
+        "thinking_object_disabled_sent": true,
+        "enable_thinking_sent": null,
+        "thinking_budget_sent": null,
+        "sends_both_token_params": false,
+        "sends_both_thinking_formats": false,
+        "message_count": 1,
+        "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+        "paratera_thinking_object_documented": false
+      },
+      "thinking_object_disabled_cfg": true,
+      "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+    },
+    "generator": {
+      "model": "DeepSeek-V4.1-Flash",
+      "thinking_in_body": {
+        "type": "disabled"
+      },
+      "max_tokens_in_body": 1200,
+      "max_completion_tokens_in_body": null,
+      "enable_thinking_in_body": null,
+      "thinking_budget_in_body": null,
+      "request_audit": {
+        "role": "story_first_generator",
+        "model": "DeepSeek-V4.1-Flash",
+        "request_profile": "default",
+        "token_param_configured": "max_tokens",
+        "token_param_sent": "max_tokens",
+        "token_limit_sent": 1200,
+        "temperature_sent": 0.0,
+        "stream_sent": false,
+        "thinking_params_sent": false,
+        "thinking_object_disabled_sent": true,
+        "enable_thinking_sent": null,
+        "thinking_budget_sent": null,
+        "sends_both_token_params": false,
+        "sends_both_thinking_formats": false,
+        "message_count": 1,
+        "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+        "paratera_thinking_object_documented": false
+      },
+      "note": "Flash generator body via shared gateway EndpointConfig; HTTP not sent"
+    }
+  },
+  "gates": {
+    "planner_ok": true,
+    "vision_ok": true,
+    "generator_ok": true,
+    "env_ok": true,
+    "keys_ok": true,
+    "http_zero": true
+  },
+  "env_thinking_overrides": {
+    "before": {
+      "STORY_API_MAX_CALLS": "2",
+      "STORY_API_MAX_COST_USD": "0.10",
+      "STORY_API_MAX_COMPLETION_TOKENS": "512",
+      "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+      "STORY_VLM_REQUEST_PROFILE": null,
+      "STORY_VLM_SEND_THINKING": null,
+      "STORY_VLM_ENABLE_THINKING": null,
+      "STORY_VLM_THINKING_OBJECT_DISABLED": null,
+      "STORY_VLM_TOKEN_PARAM": null,
+      "STORY_API_TOKEN_PARAM": "max_tokens"
+    },
+    "after": {
+      "STORY_API_MAX_CALLS": "24",
+      "STORY_API_MAX_COST_USD": "0.1",
+      "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+      "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+      "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+      "STORY_VLM_SEND_THINKING": null,
+      "STORY_VLM_ENABLE_THINKING": null,
+      "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+      "STORY_VLM_TOKEN_PARAM": "max_tokens",
+      "STORY_API_TOKEN_PARAM": "max_tokens",
+      "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+      "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+      "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+    },
+    "disable_thinking": true
+  },
+  "usage_snapshot": {
+    "http_attempts": 0,
+    "max_calls": 24,
+    "max_cost_usd": 0.1,
+    "est_cost_usd_real": 0,
+    "by_role": {
+      "planner": {
+        "http_attempts": 0,
+        "tokens": 0,
+        "est_cost_usd": 0,
+        "output_budget_exceeded": false
+      },
+      "vision": {
+        "http_attempts": 0,
+        "tokens": 0,
+        "est_cost_usd": 0,
+        "output_budget_exceeded": false
+      }
+    },
+    "cost_is_estimate_not_invoice_cap": true,
+    "max_retries": 0,
+    "request_preflight": {
+      "planner": {
+        "model": "DeepSeek-V4-Pro-0813",
+        "thinking_in_body": {
+          "type": "disabled"
+        },
+        "max_tokens_in_body": 1200,
+        "max_completion_tokens_in_body": null,
+        "enable_thinking_in_body": null,
+        "thinking_budget_in_body": null,
+        "request_audit": {
+          "role": "planner",
+          "model": "DeepSeek-V4-Pro-0813",
+          "request_profile": "default",
+          "token_param_configured": "max_tokens",
+          "token_param_sent": "max_tokens",
+          "token_limit_sent": 1200,
+          "temperature_sent": 0.0,
+          "stream_sent": false,
+          "thinking_params_sent": false,
+          "thinking_object_disabled_sent": true,
+          "enable_thinking_sent": null,
+          "thinking_budget_sent": null,
+          "sends_both_token_params": false,
+          "sends_both_thinking_formats": false,
+          "message_count": 1,
+          "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+          "paratera_thinking_object_documented": false
+        },
+        "thinking_object_disabled_cfg": true,
+        "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+      },
+      "vision": {
+        "model": "Qwen3.7-Plus",
+        "thinking_in_body": {
+          "type": "disabled"
+        },
+        "max_tokens_in_body": 1200,
+        "max_completion_tokens_in_body": null,
+        "enable_thinking_in_body": null,
+        "thinking_budget_in_body": null,
+        "request_audit": {
+          "role": "vision",
+          "model": "Qwen3.7-Plus",
+          "request_profile": "video_rsi",
+          "token_param_configured": "max_tokens",
+          "token_param_sent": "max_tokens",
+          "token_limit_sent": 1200,
+          "temperature_sent": 0.0,
+          "stream_sent": false,
+          "thinking_params_sent": false,
+          "thinking_object_disabled_sent": true,
+          "enable_thinking_sent": null,
+          "thinking_budget_sent": null,
+          "sends_both_token_params": false,
+          "sends_both_thinking_formats": false,
+          "message_count": 1,
+          "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+          "paratera_thinking_object_documented": false
+        },
+        "thinking_object_disabled_cfg": true,
+        "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+      }
+    },
+    "env_thinking_overrides": {
+      "before": {
+        "STORY_API_MAX_CALLS": "2",
+        "STORY_API_MAX_COST_USD": "0.10",
+        "STORY_API_MAX_COMPLETION_TOKENS": "512",
+        "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+        "STORY_VLM_REQUEST_PROFILE": null,
+        "STORY_VLM_SEND_THINKING": null,
+        "STORY_VLM_ENABLE_THINKING": null,
+        "STORY_VLM_THINKING_OBJECT_DISABLED": null,
+        "STORY_VLM_TOKEN_PARAM": null,
+        "STORY_API_TOKEN_PARAM": "max_tokens"
+      },
+      "after": {
+        "STORY_API_MAX_CALLS": "24",
+        "STORY_API_MAX_COST_USD": "0.1",
+        "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+        "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+        "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+        "STORY_VLM_SEND_THINKING": null,
+        "STORY_VLM_ENABLE_THINKING": null,
+        "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+        "STORY_VLM_TOKEN_PARAM": "max_tokens",
+        "STORY_API_TOKEN_PARAM": "max_tokens",
+        "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+        "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+        "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+      },
+      "disable_thinking": true
+    }
+  },
+  "errors": [],
+  "pass": true
+}

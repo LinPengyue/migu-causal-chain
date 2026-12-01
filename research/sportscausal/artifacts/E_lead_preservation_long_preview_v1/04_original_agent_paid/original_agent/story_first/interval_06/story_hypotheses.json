@@ -1,0 +1,117 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若三次空中对抗非同一队或非连续，则关联不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "aerial_duel_sequence_before_restart",
+      "narrative_summary": "领先方在终场前连续赢下三次空中对抗，随后进入控球与终场收束。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "赢下方球衣颜色",
+          "question": "该空中对抗是否由领先方赢下？",
+          "target_id": "event:event_000261"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "空中对抗连胜或与随后控球收束相关，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000260",
+          "target_event_id": "event_000264"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000260",
+        "event_000261",
+        "event_000262",
+        "event_000264"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若三次控球事件属同一队且无交替，则假设被驳"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "possession_alternation_toward_whistle",
+      "narrative_summary": "终场前控球权在双方间交替，随后以领先方控球过渡到终场。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球方球衣颜色",
+          "question": "该控球事件由哪一队掌握？",
+          "target_id": "event:event_000263"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球权交替或逐步转向领先方，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000259",
+          "target_event_id": "event_000264"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000259",
+        "event_000263",
+        "event_000264"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若对抗与控球之间无时间邻近或同队归属，则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "duel_cluster_then_possession_shift",
+      "narrative_summary": "空中对抗密集出现后转为控球事件，或反映比赛节奏由争抢转向控球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "事件间隔与归属队",
+          "question": "该对抗是否紧接控球事件之前？",
+          "target_id": "event:event_000262"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "对抗密集后出现控球，节奏或转变，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000262",
+          "target_event_id": "event_000263"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000260",
+        "event_000262",
+        "event_000263"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
