@@ -113,6 +113,13 @@ def compile_preview(discovery, evidence, bundle, candidate_id):
            for a,b in zip(nodes,nodes[1:])]
     selected={eid for n in nodes for eid in n["event_ids"]}
     counter={eid for b in c["counter_evidence"] for eid in b["event_ids"]}
+    # Preserve a co-window cancelled goal as counterevidence as well as
+    # its projected shot. It is never a valid goal action or score target.
+    counter_windows=[w for b in c["counter_evidence"] for w in b["media_windows"]]
+    counter.update(eid for eid in c["unselected_context_event_ids"]
+                   if is_goal(evidence["atoms"][eid]) and cancelled_goal(evidence["atoms"][eid])
+                   and any(x<=evidence["atoms"][eid]["window"][0]<
+                           evidence["atoms"][eid]["window"][1]<=y for x,y in counter_windows))
     all_context={eid for eid in c["unselected_context_event_ids"] if eid not in selected}
     all_context.update(eid for p in c["phases"] for bid in p["beat_ids"]
                        for eid in beats[bid]["event_ids"] if eid not in selected)
@@ -157,6 +164,7 @@ def compile_preview(discovery, evidence, bundle, candidate_id):
             "narrative_goal":["发现有证据支持的前后攻势变化及中间转折情节"],
             "strict_threat_metric_eligible":c["strict_threat_metric_eligible"]}
     candidate={**c,"candidate_id":sid,"nodes":nodes,"edges":edges,
+               "counter_context_event_ids":_ids(evidence,counter),
                "interval_context":intervals,"observation_task_ids":[task_id]}
     g=compile_story(result,candidate,"phase_change",tasks)
     g["context_candidates"].extend(unmatched)
