@@ -84,6 +84,35 @@ def _role(n, template_id=None):
             if actor==beneficiary:
                 return f"lead_extend_{i}_goal_action"
             return f"opponent_reduce_lead_{i}_goal_action"
+        if (template_id=="equalization" and n.get("catchup_long_score")
+                and n.get("node_type")=="anchor"):
+            from score_state_patterns import _score
+            roles=n.get("goal_roles") or []
+            check(len(roles)==1,"pursuit anchor requires one score binding")
+            b=roles[0].get("score_binding") or {}
+            i=b.get("path_index")
+            check(type(i) is int and i>0 and i==n.get("score_path_index")
+                  and b.get("score_after")==n.get("score")
+                  and b.get("event_id") in n.get("event_ids",[]),
+                  "pursuit anchor score identity mismatch")
+            actor=n.get("actor")
+            beneficiary=b.get("score_beneficiary")
+            check(actor in {"team_1","team_2"} and beneficiary in {"team_1","team_2"},
+                  "pursuit anchor requires bound teams")
+            before,after=_score({"score":b.get("score_before")}),_score({"score":b.get("score_after")})
+            delta=tuple(a-z for a,z in zip(after,before))
+            check(delta in {(1,0),(0,1)},"invalid pursuit score transition")
+            scoring_side=delta.index(1)
+            subject_side=scoring_side if actor==beneficiary else 1-scoring_side
+            pre=before[subject_side]-before[1-subject_side]
+            post=after[subject_side]-after[1-subject_side]
+            if pre==0 and post<0 and actor!=beneficiary:
+                return "opponent_opening_goal_action"
+            if pre<0 and post==0 and actor==beneficiary:
+                return "equalizer_goal_action"
+            check(pre<0 and post<0,"pursuit anchor outside deficit run")
+            return (f"chase_reduce_{i}_goal_action" if actor==beneficiary
+                    else f"opponent_extend_{i}_goal_action")
         return {-1:"opponent_opening_goal_action",0:"equalizer_goal_action",
                 1:"go_ahead_goal_action"}.get(n.get("state_sign"),"scoring_goal_action")
     return n.get("predicate") or "required_path_context"
@@ -359,6 +388,16 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
         essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
         essential["context_policy"]="Tell how the leading team establishes and preserves the advantage through opponent pressure, actual defensive responses and the annotated full-time closure. A score beneficiary is not a goal executor or attacking actor. Do not infer continuous defense, clearances or causal links from score or aerial contests alone. Terminal score and first-live footage still require independent verification."
+    if graph["template_id"]=="equalization" and graph.get("composition_policy")=="equalization_pursuit_anchors":
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["cancelled_attempts"]=[
+            {"node_id":n["node_id"],"event_ids":n["cancelled_goal_context_ids"],
+             "score_increment":False,"segment_ids":[r["segment_id"] for r in rows
+                  if n["node_id"] in r["required_story_node_ids"]]}
+            for n in nodes.values() if n.get("cancelled_goal_context_ids")]
+        essential["context_policy"]="Develop the trailing team's pursuit from the actual opening deficit to the actual equalizer. Include meaningful attempts, opponent responses and setbacks. A cancelled attempt is not a scoring goal; preserve cancellation context. Stop the story at the equalizer, not necessarily full time. Do not infer continuous pressure or causal influence merely from temporal order. Verify first-live footage and long annotated windows independently."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
