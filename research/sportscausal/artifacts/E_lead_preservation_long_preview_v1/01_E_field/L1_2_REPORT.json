@@ -1,0 +1,665 @@
+{
+  "schema": "sportscausal_L1_2_lead_adapter_p1_v1",
+  "pass": true,
+  "checks": {
+    "three_score_change_roles": true,
+    "preservation_defense_opponent_ft_roles": true,
+    "adapter_media_events_unchanged": true,
+    "p1_covers_last_score_to_full_time": true,
+    "context_under_9000": true,
+    "http_zero": true,
+    "flags_false": true
+  },
+  "modes": {
+    "RAW_EVENTS_ONLY": {
+      "roles": [
+        "go_ahead_goal_action",
+        "lead_extend_2_goal_action",
+        "opponent_reduce_lead_3_goal_action",
+        "lead_defensive_response",
+        "opponent_attacking_attempt",
+        "lead_restart_contest",
+        "match_full_time"
+      ],
+      "goal_roles_found": [
+        "go_ahead_goal_action",
+        "lead_extend_2_goal_action",
+        "opponent_reduce_lead_3_goal_action"
+      ],
+      "expected_goal_roles_ok": true,
+      "other_roles": [
+        "lead_defensive_response",
+        "lead_restart_contest",
+        "match_full_time",
+        "opponent_attacking_attempt"
+      ],
+      "has_lead_defensive_response": true,
+      "has_opponent_attacking_attempt": true,
+      "has_lead_restart_contest": true,
+      "has_match_full_time": true,
+      "media_unchanged": true,
+      "events_unchanged": true,
+      "ctx_chars": 2677,
+      "under_9000": true,
+      "http_zero": true,
+      "p1_pairs": [
+        [
+          "seg:1",
+          "seg:2"
+        ],
+        [
+          "seg:2",
+          "seg:3"
+        ],
+        [
+          "seg:3",
+          "seg:4"
+        ],
+        [
+          "seg:4",
+          "seg:5"
+        ],
+        [
+          "seg:5",
+          "seg:6"
+        ],
+        [
+          "seg:6",
+          "seg:7"
+        ]
+      ],
+      "seg_score3": "seg:3",
+      "seg_full_time": "seg:7",
+      "p1_covers_last_score_to_ft": true,
+      "interval_details": [
+        {
+          "interval_id": "interval_01",
+          "from": "seg:1",
+          "to": "seg:2",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 56,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "go_ahead_goal_action",
+            "from_segment_id": "seg:1",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              818.0,
+              1956.56
+            ],
+            "to_role": "lead_extend_2_goal_action",
+            "to_segment_id": "seg:2"
+          }
+        },
+        {
+          "interval_id": "interval_02",
+          "from": "seg:2",
+          "to": "seg:3",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 47,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_extend_2_goal_action",
+            "from_segment_id": "seg:2",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              1969.77,
+              2988.25
+            ],
+            "to_role": "opponent_reduce_lead_3_goal_action",
+            "to_segment_id": "seg:3"
+          }
+        },
+        {
+          "interval_id": "interval_03",
+          "from": "seg:3",
+          "to": "seg:4",
+          "status": "INSUFFICIENT_EVENTS",
+          "n_retrievable_events": 0,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_reduce_lead_3_goal_action",
+            "from_segment_id": "seg:3",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3003.06,
+              3099.7
+            ],
+            "to_role": "lead_defensive_response",
+            "to_segment_id": "seg:4"
+          }
+        },
+        {
+          "interval_id": "interval_04",
+          "from": "seg:4",
+          "to": "seg:5",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 77,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_defensive_response",
+            "from_segment_id": "seg:4",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3111.73,
+              6089.41
+            ],
+            "to_role": "opponent_attacking_attempt",
+            "to_segment_id": "seg:5"
+          }
+        },
+        {
+          "interval_id": "interval_05",
+          "from": "seg:5",
+          "to": "seg:6",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 60,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_attacking_attempt",
+            "from_segment_id": "seg:5",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              6102.05,
+              7344.19
+            ],
+            "to_role": "lead_restart_contest",
+            "to_segment_id": "seg:6"
+          }
+        },
+        {
+          "interval_id": "interval_06",
+          "from": "seg:6",
+          "to": "seg:7",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 6,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_restart_contest",
+            "from_segment_id": "seg:6",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              7360.97,
+              7472.39
+            ],
+            "to_role": "match_full_time",
+            "to_segment_id": "seg:7"
+          }
+        }
+      ],
+      "flags_false": true,
+      "ctx_keys": [
+        "category",
+        "context_policy",
+        "goal_targets",
+        "initial_story_structure",
+        "narrative_goal",
+        "schema",
+        "subjects",
+        "subtype",
+        "teams",
+        "template_id",
+        "terminal_evidence"
+      ],
+      "goal_targets": [
+        {
+          "node_id": "score:1",
+          "score_before": "0:0",
+          "score_after": "0:1",
+          "confirmation_t_sec": 952.52,
+          "action_t_sec": 816.735,
+          "event_id": "event_000267"
+        },
+        {
+          "node_id": "score:2",
+          "score_before": "0:1",
+          "score_after": "0:2",
+          "confirmation_t_sec": 2052.43,
+          "action_t_sec": 1962.436,
+          "event_id": "event_000269"
+        },
+        {
+          "node_id": "score:3",
+          "score_before": "0:2",
+          "score_after": "1:2",
+          "confirmation_t_sec": 3106.55,
+          "action_t_sec": 2995.44,
+          "event_id": "event_000271"
+        }
+      ],
+      "role_to_seg": {
+        "go_ahead_goal_action": "seg:1",
+        "lead_extend_2_goal_action": "seg:2",
+        "opponent_reduce_lead_3_goal_action": "seg:3",
+        "lead_defensive_response": "seg:4",
+        "opponent_attacking_attempt": "seg:5",
+        "lead_restart_contest": "seg:6",
+        "match_full_time": "seg:7"
+      },
+      "last_score_seg": "seg:3",
+      "ft_seg": "seg:7",
+      "needed_pairs_last_score_to_ft": [
+        [
+          "seg:3",
+          "seg:4"
+        ],
+        [
+          "seg:4",
+          "seg:5"
+        ],
+        [
+          "seg:5",
+          "seg:6"
+        ],
+        [
+          "seg:6",
+          "seg:7"
+        ]
+      ],
+      "intervals_after_last_score": [
+        {
+          "interval_id": "interval_03",
+          "from": "seg:3",
+          "to": "seg:4",
+          "status": "INSUFFICIENT_EVENTS",
+          "n_retrievable_events": 0,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_reduce_lead_3_goal_action",
+            "from_segment_id": "seg:3",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3003.06,
+              3099.7
+            ],
+            "to_role": "lead_defensive_response",
+            "to_segment_id": "seg:4"
+          }
+        },
+        {
+          "interval_id": "interval_04",
+          "from": "seg:4",
+          "to": "seg:5",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 77,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_defensive_response",
+            "from_segment_id": "seg:4",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3111.73,
+              6089.41
+            ],
+            "to_role": "opponent_attacking_attempt",
+            "to_segment_id": "seg:5"
+          }
+        },
+        {
+          "interval_id": "interval_05",
+          "from": "seg:5",
+          "to": "seg:6",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 60,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_attacking_attempt",
+            "from_segment_id": "seg:5",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              6102.05,
+              7344.19
+            ],
+            "to_role": "lead_restart_contest",
+            "to_segment_id": "seg:6"
+          }
+        },
+        {
+          "interval_id": "interval_06",
+          "from": "seg:6",
+          "to": "seg:7",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 6,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_restart_contest",
+            "from_segment_id": "seg:6",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              7360.97,
+              7472.39
+            ],
+            "to_role": "match_full_time",
+            "to_segment_id": "seg:7"
+          }
+        }
+      ],
+      "retrievable_after_last_score": 143
+    },
+    "HUMAN_ATOM_ENRICHED_DEV": {
+      "roles": [
+        "go_ahead_goal_action",
+        "lead_extend_2_goal_action",
+        "opponent_reduce_lead_3_goal_action",
+        "lead_defensive_response",
+        "opponent_attacking_attempt",
+        "lead_restart_contest",
+        "match_full_time"
+      ],
+      "goal_roles_found": [
+        "go_ahead_goal_action",
+        "lead_extend_2_goal_action",
+        "opponent_reduce_lead_3_goal_action"
+      ],
+      "expected_goal_roles_ok": true,
+      "other_roles": [
+        "lead_defensive_response",
+        "lead_restart_contest",
+        "match_full_time",
+        "opponent_attacking_attempt"
+      ],
+      "has_lead_defensive_response": true,
+      "has_opponent_attacking_attempt": true,
+      "has_lead_restart_contest": true,
+      "has_match_full_time": true,
+      "media_unchanged": true,
+      "events_unchanged": true,
+      "ctx_chars": 2677,
+      "under_9000": true,
+      "http_zero": true,
+      "p1_pairs": [
+        [
+          "seg:1",
+          "seg:2"
+        ],
+        [
+          "seg:2",
+          "seg:3"
+        ],
+        [
+          "seg:3",
+          "seg:4"
+        ],
+        [
+          "seg:4",
+          "seg:5"
+        ],
+        [
+          "seg:5",
+          "seg:6"
+        ],
+        [
+          "seg:6",
+          "seg:7"
+        ]
+      ],
+      "seg_score3": "seg:3",
+      "seg_full_time": "seg:7",
+      "p1_covers_last_score_to_ft": true,
+      "interval_details": [
+        {
+          "interval_id": "interval_01",
+          "from": "seg:1",
+          "to": "seg:2",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 72,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "go_ahead_goal_action",
+            "from_segment_id": "seg:1",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              818.0,
+              1956.56
+            ],
+            "to_role": "lead_extend_2_goal_action",
+            "to_segment_id": "seg:2"
+          }
+        },
+        {
+          "interval_id": "interval_02",
+          "from": "seg:2",
+          "to": "seg:3",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 61,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_extend_2_goal_action",
+            "from_segment_id": "seg:2",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              1969.77,
+              2988.25
+            ],
+            "to_role": "opponent_reduce_lead_3_goal_action",
+            "to_segment_id": "seg:3"
+          }
+        },
+        {
+          "interval_id": "interval_03",
+          "from": "seg:3",
+          "to": "seg:4",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 13,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_reduce_lead_3_goal_action",
+            "from_segment_id": "seg:3",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3003.06,
+              3099.7
+            ],
+            "to_role": "lead_defensive_response",
+            "to_segment_id": "seg:4"
+          }
+        },
+        {
+          "interval_id": "interval_04",
+          "from": "seg:4",
+          "to": "seg:5",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 240,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_defensive_response",
+            "from_segment_id": "seg:4",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3111.73,
+              6089.41
+            ],
+            "to_role": "opponent_attacking_attempt",
+            "to_segment_id": "seg:5"
+          }
+        },
+        {
+          "interval_id": "interval_05",
+          "from": "seg:5",
+          "to": "seg:6",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 60,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_attacking_attempt",
+            "from_segment_id": "seg:5",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              6102.05,
+              7344.19
+            ],
+            "to_role": "lead_restart_contest",
+            "to_segment_id": "seg:6"
+          }
+        },
+        {
+          "interval_id": "interval_06",
+          "from": "seg:6",
+          "to": "seg:7",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 6,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_restart_contest",
+            "from_segment_id": "seg:6",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              7360.97,
+              7472.39
+            ],
+            "to_role": "match_full_time",
+            "to_segment_id": "seg:7"
+          }
+        }
+      ],
+      "flags_false": true,
+      "ctx_keys": [
+        "category",
+        "context_policy",
+        "goal_targets",
+        "initial_story_structure",
+        "narrative_goal",
+        "schema",
+        "subjects",
+        "subtype",
+        "teams",
+        "template_id",
+        "terminal_evidence"
+      ],
+      "goal_targets": [
+        {
+          "node_id": "score:1",
+          "score_before": "0:0",
+          "score_after": "0:1",
+          "confirmation_t_sec": 952.52,
+          "action_t_sec": 816.735,
+          "event_id": "event_000267"
+        },
+        {
+          "node_id": "score:2",
+          "score_before": "0:1",
+          "score_after": "0:2",
+          "confirmation_t_sec": 2052.43,
+          "action_t_sec": 1962.436,
+          "event_id": "event_000269"
+        },
+        {
+          "node_id": "score:3",
+          "score_before": "0:2",
+          "score_after": "1:2",
+          "confirmation_t_sec": 3106.55,
+          "action_t_sec": 2995.44,
+          "event_id": "event_000271"
+        }
+      ],
+      "role_to_seg": {
+        "go_ahead_goal_action": "seg:1",
+        "lead_extend_2_goal_action": "seg:2",
+        "opponent_reduce_lead_3_goal_action": "seg:3",
+        "lead_defensive_response": "seg:4",
+        "opponent_attacking_attempt": "seg:5",
+        "lead_restart_contest": "seg:6",
+        "match_full_time": "seg:7"
+      },
+      "last_score_seg": "seg:3",
+      "ft_seg": "seg:7",
+      "needed_pairs_last_score_to_ft": [
+        [
+          "seg:3",
+          "seg:4"
+        ],
+        [
+          "seg:4",
+          "seg:5"
+        ],
+        [
+          "seg:5",
+          "seg:6"
+        ],
+        [
+          "seg:6",
+          "seg:7"
+        ]
+      ],
+      "intervals_after_last_score": [
+        {
+          "interval_id": "interval_03",
+          "from": "seg:3",
+          "to": "seg:4",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 13,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_reduce_lead_3_goal_action",
+            "from_segment_id": "seg:3",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3003.06,
+              3099.7
+            ],
+            "to_role": "lead_defensive_response",
+            "to_segment_id": "seg:4"
+          }
+        },
+        {
+          "interval_id": "interval_04",
+          "from": "seg:4",
+          "to": "seg:5",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 240,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_defensive_response",
+            "from_segment_id": "seg:4",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              3111.73,
+              6089.41
+            ],
+            "to_role": "opponent_attacking_attempt",
+            "to_segment_id": "seg:5"
+          }
+        },
+        {
+          "interval_id": "interval_05",
+          "from": "seg:5",
+          "to": "seg:6",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 60,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "opponent_attacking_attempt",
+            "from_segment_id": "seg:5",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              6102.05,
+              7344.19
+            ],
+            "to_role": "lead_restart_contest",
+            "to_segment_id": "seg:6"
+          }
+        },
+        {
+          "interval_id": "interval_06",
+          "from": "seg:6",
+          "to": "seg:7",
+          "status": "PREPARED_ONLY",
+          "n_retrievable_events": 6,
+          "scope": {
+            "anchor_source": "existing_v3r_edl",
+            "from_role": "lead_restart_contest",
+            "from_segment_id": "seg:6",
+            "no_assumed_causality": true,
+            "source_interval_sec": [
+              7360.97,
+              7472.39
+            ],
+            "to_role": "match_full_time",
+            "to_segment_id": "seg:7"
+          }
+        }
+      ],
+      "retrievable_after_last_score": 319
+    }
+  }
+}

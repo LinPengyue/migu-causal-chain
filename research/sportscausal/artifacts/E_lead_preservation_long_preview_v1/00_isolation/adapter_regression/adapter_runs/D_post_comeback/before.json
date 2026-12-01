@@ -1,0 +1,2266 @@
+{
+  "schema": "sportscausal_r3_legacy_adapter_v1",
+  "plan": {
+    "a_story_template_context": {
+      "schema": "r3_agent_story_context_v1",
+      "template_id": "comeback",
+      "category": "战局故事链",
+      "subtype": "逆风翻盘",
+      "narrative_goal": [
+        "表现从落后、追平到反超的战局变化",
+        "后续用首次直播动作及情节支撑故事"
+      ],
+      "subjects": [
+        "team_2"
+      ],
+      "teams": {
+        "team_1": {
+          "name": "塞尔维亚",
+          "color": "红色"
+        },
+        "team_2": {
+          "name": "瑞士",
+          "color": "白色"
+        }
+      }
+    },
+    "agent_story_context": {
+      "schema": "r3_agent_story_context_v1",
+      "template_id": "comeback",
+      "category": "战局故事链",
+      "subtype": "逆风翻盘",
+      "narrative_goal": [
+        "表现从落后、追平到反超的战局变化",
+        "后续用首次直播动作及情节支撑故事"
+      ],
+      "subjects": [
+        "team_2"
+      ],
+      "teams": {
+        "team_1": {
+          "name": "塞尔维亚",
+          "color": "红色"
+        },
+        "team_2": {
+          "name": "瑞士",
+          "color": "白色"
+        }
+      },
+      "goal_targets": [
+        {
+          "node_id": "score:3",
+          "score_before": "1:1",
+          "score_after": "2:1",
+          "confirmation_t_sec": 3058.16,
+          "search_interval": [
+            2878.16,
+            3073.16
+          ],
+          "task_id": "observe:2"
+        },
+        {
+          "node_id": "score:4",
+          "score_before": "2:1",
+          "score_after": "2:2",
+          "confirmation_t_sec": 4627.93,
+          "action_t_sec": 4629,
+          "event_id": "event_000111"
+        },
+        {
+          "node_id": "score:5",
+          "score_before": "2:2",
+          "score_after": "2:3",
+          "confirmation_t_sec": 5548.98,
+          "search_interval": [
+            5368.98,
+            5563.98
+          ],
+          "task_id": "observe:3"
+        }
+      ],
+      "required_nodes": [
+        {
+          "node_id": "score:3",
+          "type": "missing",
+          "role": "opponent_opening_goal_action",
+          "actor": "team_2",
+          "score": "2:1",
+          "segment_ids": []
+        },
+        {
+          "node_id": "score:4",
+          "type": "anchor",
+          "role": "equalizer_goal_action",
+          "actor": "team_2",
+          "score": "2:2",
+          "segment_ids": [
+            "seg:1"
+          ]
+        },
+        {
+          "node_id": "score:5",
+          "type": "missing",
+          "role": "go_ahead_goal_action",
+          "actor": "team_2",
+          "score": "2:3",
+          "segment_ids": []
+        }
+      ],
+      "chain_ids": [
+        "pred_0022",
+        "v3_outcome_0037"
+      ],
+      "observation_task_ids": [
+        "observe:2",
+        "observe:3",
+        "observe:r2bc:threat_phase_change:2"
+      ],
+      "causal_relations_are_hypotheses": true
+    },
+    "schema_version": "r3_legacy_agent_input_v1",
+    "algorithm": "R3",
+    "template_id": "comeback",
+    "template_name": "逆风翻盘",
+    "template": {
+      "category": "战局故事链",
+      "subtype": "逆风翻盘",
+      "narrative_goal": [
+        "表现从落后、追平到反超的战局变化",
+        "后续用首次直播动作及情节支撑故事"
+      ],
+      "subjects": [
+        "team_2"
+      ],
+      "narrative_edges": [
+        {
+          "from": "score:3",
+          "to": "score:4",
+          "edge_type": "confirmed_score_state_transition",
+          "relation": "confirmed_score_state_transition",
+          "causal_verified": false
+        },
+        {
+          "from": "score:4",
+          "to": "score:5",
+          "edge_type": "confirmed_score_state_transition",
+          "relation": "confirmed_score_state_transition",
+          "causal_verified": false
+        }
+      ]
+    },
+    "title": "逆风翻盘",
+    "match_id": "2022-12-03 塞尔维亚vs瑞士",
+    "protagonist": {
+      "side": "right",
+      "team_name": "瑞士",
+      "teams": {
+        "left": "塞尔维亚",
+        "right": "瑞士"
+      }
+    },
+    "beats": [
+      {
+        "node_id": "score:3",
+        "node_type": "missing",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "2:1",
+        "state_sign": -1,
+        "score_beneficiary": "team_1",
+        "event_ids": [],
+        "media_windows": [],
+        "action_time_interval": [
+          2878.16,
+          3073.16
+        ],
+        "observation_task_ids": [
+          "observe:2"
+        ],
+        "localization_status": "missing_action",
+        "role": "opponent_opening_goal_action"
+      },
+      {
+        "node_id": "score:4",
+        "node_type": "anchor",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "2:2",
+        "state_sign": 0,
+        "score_beneficiary": "team_2",
+        "event_ids": [
+          "event_000092",
+          "event_000111"
+        ],
+        "media_windows": [
+          [
+            4627.18,
+            4636.2
+          ]
+        ],
+        "action_time_interval": [
+          4629,
+          4629
+        ],
+        "observation_task_ids": [],
+        "localization_status": "localized_annotation_candidate",
+        "role": "equalizer_goal_action"
+      },
+      {
+        "node_id": "score:5",
+        "node_type": "missing",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "2:3",
+        "state_sign": 1,
+        "score_beneficiary": "team_2",
+        "event_ids": [],
+        "media_windows": [],
+        "action_time_interval": [
+          5368.98,
+          5563.98
+        ],
+        "observation_task_ids": [
+          "observe:3"
+        ],
+        "localization_status": "missing_action",
+        "role": "go_ahead_goal_action"
+      }
+    ],
+    "story_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "missing_evidence": [
+      {
+        "node": {
+          "node_id": "score:3",
+          "node_type": "missing",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "required": true,
+          "score": "2:1",
+          "state_sign": -1,
+          "score_beneficiary": "team_1",
+          "event_ids": [],
+          "media_windows": [],
+          "action_time_interval": [
+            2878.16,
+            3073.16
+          ],
+          "observation_task_ids": [
+            "observe:2"
+          ],
+          "localization_status": "missing_action"
+        },
+        "tasks": [
+          {
+            "task_type": "missing_goal_localization",
+            "event_ids": [],
+            "score_beneficiary": "team_1",
+            "score_path_index": 3,
+            "score_before": "1:1",
+            "score_after": "2:1",
+            "search_interval": [
+              2878.16,
+              3073.16
+            ],
+            "confirmation_t_sec": 3058.16,
+            "carrier_event_id": "event_000078",
+            "media_windows": [],
+            "reason": "missing_or_nonunique_goal_localization",
+            "questions": [
+              "locate actual goal action and its buildup",
+              "verify first live footage",
+              "identify execution and attack roles"
+            ],
+            "resolved": false,
+            "task_id": "observe:2",
+            "video_id": "2022-12-03 塞尔维亚vs瑞士",
+            "preview_only": true
+          }
+        ]
+      },
+      {
+        "node": {
+          "node_id": "score:5",
+          "node_type": "missing",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "required": true,
+          "score": "2:3",
+          "state_sign": 1,
+          "score_beneficiary": "team_2",
+          "event_ids": [],
+          "media_windows": [],
+          "action_time_interval": [
+            5368.98,
+            5563.98
+          ],
+          "observation_task_ids": [
+            "observe:3"
+          ],
+          "localization_status": "missing_action"
+        },
+        "tasks": [
+          {
+            "task_type": "missing_goal_localization",
+            "event_ids": [],
+            "score_beneficiary": "team_2",
+            "score_path_index": 5,
+            "score_before": "2:2",
+            "score_after": "2:3",
+            "search_interval": [
+              5368.98,
+              5563.98
+            ],
+            "confirmation_t_sec": 5548.98,
+            "carrier_event_id": "event_000093",
+            "media_windows": [],
+            "reason": "missing_or_nonunique_goal_localization",
+            "questions": [
+              "locate actual goal action and its buildup",
+              "verify first live footage",
+              "identify execution and attack roles"
+            ],
+            "resolved": false,
+            "task_id": "observe:3",
+            "video_id": "2022-12-03 塞尔维亚vs瑞士",
+            "preview_only": true
+          }
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "segment_id": "seg:1",
+        "source_material_id": "material:1",
+        "video_id": "2022-12-03 塞尔维亚vs瑞士",
+        "media_in": 4627.18,
+        "media_out": 4636.2,
+        "event_ids": [
+          "event_000092",
+          "event_000111"
+        ],
+        "short_chain_ids": [
+          "pred_0022",
+          "v3_outcome_0037"
+        ],
+        "story_node_ids": [
+          "score:4"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 1,
+        "narrative_order": 1,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:4"
+        ],
+        "role": "equalizer_goal_action",
+        "beat": "equalizer_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 4627.18,
+        "adapter_seed_basis": "r3_anchor_materials"
+      }
+    ],
+    "edl": [
+      {
+        "segment_id": "seg:1",
+        "source_material_id": "material:1",
+        "video_id": "2022-12-03 塞尔维亚vs瑞士",
+        "media_in": 4627.18,
+        "media_out": 4636.2,
+        "event_ids": [
+          "event_000092",
+          "event_000111"
+        ],
+        "short_chain_ids": [
+          "pred_0022",
+          "v3_outcome_0037"
+        ],
+        "story_node_ids": [
+          "score:4"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 1,
+        "narrative_order": 1,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:4"
+        ],
+        "role": "equalizer_goal_action",
+        "beat": "equalizer_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 4627.18,
+        "adapter_seed_basis": "r3_anchor_materials"
+      }
+    ],
+    "candidate_edl": [
+      {
+        "segment_id": "seg:1",
+        "source_material_id": "material:1",
+        "video_id": "2022-12-03 塞尔维亚vs瑞士",
+        "media_in": 4627.18,
+        "media_out": 4636.2,
+        "event_ids": [
+          "event_000092",
+          "event_000111"
+        ],
+        "short_chain_ids": [
+          "pred_0022",
+          "v3_outcome_0037"
+        ],
+        "story_node_ids": [
+          "score:4"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 1,
+        "narrative_order": 1,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:4"
+        ],
+        "role": "equalizer_goal_action",
+        "beat": "equalizer_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 4627.18,
+        "adapter_seed_basis": "r3_anchor_materials"
+      }
+    ],
+    "render_ready_edl": [],
+    "render_ready": false,
+    "first_live_verified": false,
+    "release_authorized": false,
+    "verification_status": "not_render_ready",
+    "r3_adapter": {
+      "schema": "sportscausal_r3_legacy_adapter_v1",
+      "story_id": "comeback:1",
+      "seed_basis": "r3_anchor_materials",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "anchor_bindings": [
+        {
+          "node_id": "score:4",
+          "segment_id": "seg:1",
+          "all_segment_ids": [
+            "seg:1"
+          ]
+        }
+      ],
+      "missing_node_ids": [
+        "score:3",
+        "score:5"
+      ]
+    }
+  },
+  "edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "media_in": 4627.18,
+      "media_out": 4636.2,
+      "event_ids": [
+        "event_000092",
+        "event_000111"
+      ],
+      "short_chain_ids": [
+        "pred_0022",
+        "v3_outcome_0037"
+      ],
+      "story_node_ids": [
+        "score:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:4"
+      ],
+      "role": "equalizer_goal_action",
+      "beat": "equalizer_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4627.18,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "anchor_bindings": [
+    {
+      "node_id": "score:4",
+      "segment_id": "seg:1",
+      "all_segment_ids": [
+        "seg:1"
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "node": {
+        "node_id": "score:3",
+        "node_type": "missing",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "2:1",
+        "state_sign": -1,
+        "score_beneficiary": "team_1",
+        "event_ids": [],
+        "media_windows": [],
+        "action_time_interval": [
+          2878.16,
+          3073.16
+        ],
+        "observation_task_ids": [
+          "observe:2"
+        ],
+        "localization_status": "missing_action"
+      },
+      "tasks": [
+        {
+          "task_type": "missing_goal_localization",
+          "event_ids": [],
+          "score_beneficiary": "team_1",
+          "score_path_index": 3,
+          "score_before": "1:1",
+          "score_after": "2:1",
+          "search_interval": [
+            2878.16,
+            3073.16
+          ],
+          "confirmation_t_sec": 3058.16,
+          "carrier_event_id": "event_000078",
+          "media_windows": [],
+          "reason": "missing_or_nonunique_goal_localization",
+          "questions": [
+            "locate actual goal action and its buildup",
+            "verify first live footage",
+            "identify execution and attack roles"
+          ],
+          "resolved": false,
+          "task_id": "observe:2",
+          "video_id": "2022-12-03 塞尔维亚vs瑞士",
+          "preview_only": true
+        }
+      ]
+    },
+    {
+      "node": {
+        "node_id": "score:5",
+        "node_type": "missing",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "2:3",
+        "state_sign": 1,
+        "score_beneficiary": "team_2",
+        "event_ids": [],
+        "media_windows": [],
+        "action_time_interval": [
+          5368.98,
+          5563.98
+        ],
+        "observation_task_ids": [
+          "observe:3"
+        ],
+        "localization_status": "missing_action"
+      },
+      "tasks": [
+        {
+          "task_type": "missing_goal_localization",
+          "event_ids": [],
+          "score_beneficiary": "team_2",
+          "score_path_index": 5,
+          "score_before": "2:2",
+          "score_after": "2:3",
+          "search_interval": [
+            5368.98,
+            5563.98
+          ],
+          "confirmation_t_sec": 5548.98,
+          "carrier_event_id": "event_000093",
+          "media_windows": [],
+          "reason": "missing_or_nonunique_goal_localization",
+          "questions": [
+            "locate actual goal action and its buildup",
+            "verify first live footage",
+            "identify execution and attack roles"
+          ],
+          "resolved": false,
+          "task_id": "observe:3",
+          "video_id": "2022-12-03 塞尔维亚vs瑞士",
+          "preview_only": true
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "schema": "sportscausal_story_graph_v1",
+    "video_id": "2022-12-03 塞尔维亚vs瑞士",
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "story_id": "comeback:1",
+    "template_id": "comeback",
+    "category": "战局故事链",
+    "subtype": "逆风翻盘",
+    "narrative_goal": [
+      "表现从落后、追平到反超的战局变化",
+      "后续用首次直播动作及情节支撑故事"
+    ],
+    "operator": "state_transition",
+    "subjects": [
+      "team_2"
+    ],
+    "nodes": [
+      {
+        "node_id": "score:3",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": -1,
+        "score": "2:1",
+        "score_path_index": 3,
+        "confirmation_t_sec": 3058.16,
+        "event_ids": [],
+        "media_windows": [],
+        "story_anchor": true,
+        "score_beneficiary": "team_1",
+        "action_time_interval": [
+          2878.16,
+          3073.16
+        ],
+        "observation_task_ids": [
+          "observe:2"
+        ],
+        "localization_status": "missing_action",
+        "anchor_t": null,
+        "node_type": "missing",
+        "source_node_id": "score:3",
+        "required": true,
+        "material_ids": []
+      },
+      {
+        "node_id": "score:4",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": 0,
+        "score": "2:2",
+        "score_path_index": 4,
+        "confirmation_t_sec": 4627.93,
+        "event_ids": [
+          "event_000092",
+          "event_000111"
+        ],
+        "media_windows": [
+          [
+            4627.18,
+            4636.2
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          4629,
+          4629
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:4",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_2",
+            "goal_executor": "team_2",
+            "attacking_team": "team_2",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_2",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "2队球员射门进球"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 4,
+              "score_beneficiary": "team_2",
+              "score_before": "2:1",
+              "score_after": "2:2",
+              "confirmation_t_sec": 4627.93,
+              "carrier_event_id": "event_000091",
+              "previous_score_observed_t_sec": 3240.0,
+              "candidate_ids": [
+                "event_000111"
+              ],
+              "search_interval": [
+                4447.93,
+                4642.93
+              ],
+              "event_id": "event_000111",
+              "action_t_sec": 4629,
+              "media_window": [
+                4627.18,
+                4636.2
+              ],
+              "basis": "unique_live_goal_and_v3r_score_increment",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 4629,
+        "localization_status": "localized_annotation_candidate",
+        "node_type": "anchor",
+        "source_node_id": "score:4",
+        "required": true,
+        "material_ids": [
+          "material:1"
+        ]
+      },
+      {
+        "node_id": "score:5",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": 1,
+        "score": "2:3",
+        "score_path_index": 5,
+        "confirmation_t_sec": 5548.98,
+        "event_ids": [],
+        "media_windows": [],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          5368.98,
+          5563.98
+        ],
+        "observation_task_ids": [
+          "observe:3"
+        ],
+        "localization_status": "missing_action",
+        "anchor_t": null,
+        "node_type": "missing",
+        "source_node_id": "score:5",
+        "required": true,
+        "material_ids": []
+      },
+      {
+        "node_id": "context:1",
+        "node_type": "context",
+        "required": false,
+        "event_ids": [
+          "event_000081",
+          "event_000110"
+        ],
+        "media_windows": [
+          [
+            3238.89,
+            3248.93
+          ]
+        ],
+        "material_ids": [],
+        "selected": false,
+        "perspectives": [
+          {
+            "episode_id": "episode:28",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "context_role": "inter_anchor",
+            "from": "score:3",
+            "to": "score:4"
+          }
+        ],
+        "observation_task_ids": []
+      },
+      {
+        "node_id": "context:2",
+        "node_type": "context",
+        "required": false,
+        "event_ids": [
+          "event_000101",
+          "event_000102"
+        ],
+        "media_windows": [
+          [
+            7093.22,
+            7103.14
+          ]
+        ],
+        "material_ids": [],
+        "selected": false,
+        "perspectives": [
+          {
+            "episode_id": "episode:36",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "context_role": "post_anchor",
+            "from": "score:5",
+            "to": null
+          },
+          {
+            "episode_id": "episode:38",
+            "predicate": "goalkeeper_rescue",
+            "actor": "team_1",
+            "actor_role": "goalkeeper_team",
+            "context_role": "post_anchor",
+            "from": "score:5",
+            "to": null
+          }
+        ],
+        "observation_task_ids": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "score:3",
+        "to": "score:4",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false,
+        "edge_type": "confirmed_score_state_transition"
+      },
+      {
+        "from": "score:4",
+        "to": "score:5",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false,
+        "edge_type": "confirmed_score_state_transition"
+      },
+      {
+        "from": "score:3",
+        "to": "context:1",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      },
+      {
+        "from": "context:1",
+        "to": "score:4",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      },
+      {
+        "from": "score:5",
+        "to": "context:2",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      }
+    ],
+    "context_candidates": [
+      {
+        "episode_id": "episode:28",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000081",
+          "event_000110"
+        ],
+        "media_windows": [
+          [
+            3238.89,
+            3248.93
+          ]
+        ],
+        "context_role": "inter_anchor",
+        "from": "score:3",
+        "to": "score:4"
+      },
+      {
+        "episode_id": "episode:36",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000101",
+          "event_000102"
+        ],
+        "media_windows": [
+          [
+            7093.22,
+            7103.14
+          ]
+        ],
+        "context_role": "post_anchor",
+        "from": "score:5",
+        "to": null
+      },
+      {
+        "episode_id": "episode:38",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "actor_role": "goalkeeper_team",
+        "event_ids": [
+          "event_000101",
+          "event_000102"
+        ],
+        "media_windows": [
+          [
+            7093.22,
+            7103.14
+          ]
+        ],
+        "context_role": "post_anchor",
+        "from": "score:5",
+        "to": null
+      }
+    ],
+    "path_alternatives": [],
+    "direct_observation_task_ids": [
+      "observe:2",
+      "observe:3"
+    ],
+    "source_candidate": {
+      "candidate_id": "comeback:1",
+      "subjects": [
+        "team_2"
+      ],
+      "nodes": [
+        {
+          "node_id": "score:3",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "state_sign": -1,
+          "score": "2:1",
+          "score_path_index": 3,
+          "confirmation_t_sec": 3058.16,
+          "event_ids": [],
+          "media_windows": [],
+          "story_anchor": true,
+          "score_beneficiary": "team_1",
+          "action_time_interval": [
+            2878.16,
+            3073.16
+          ],
+          "observation_task_ids": [
+            "observe:2"
+          ],
+          "localization_status": "missing_action",
+          "anchor_t": null
+        },
+        {
+          "node_id": "score:4",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "state_sign": 0,
+          "score": "2:2",
+          "score_path_index": 4,
+          "confirmation_t_sec": 4627.93,
+          "event_ids": [
+            "event_000092",
+            "event_000111"
+          ],
+          "media_windows": [
+            [
+              4627.18,
+              4636.2
+            ]
+          ],
+          "story_anchor": true,
+          "score_beneficiary": "team_2",
+          "action_time_interval": [
+            4629,
+            4629
+          ],
+          "observation_task_ids": [],
+          "outcome_episode_id": "score_outcome:4",
+          "goal_roles": [
+            {
+              "score_beneficiary": "team_2",
+              "goal_executor": "team_2",
+              "attacking_team": "team_2",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_2",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "2队球员射门进球"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": {
+                "path_index": 4,
+                "score_beneficiary": "team_2",
+                "score_before": "2:1",
+                "score_after": "2:2",
+                "confirmation_t_sec": 4627.93,
+                "carrier_event_id": "event_000091",
+                "previous_score_observed_t_sec": 3240.0,
+                "candidate_ids": [
+                  "event_000111"
+                ],
+                "search_interval": [
+                  4447.93,
+                  4642.93
+                ],
+                "event_id": "event_000111",
+                "action_t_sec": 4629,
+                "media_window": [
+                  4627.18,
+                  4636.2
+                ],
+                "basis": "unique_live_goal_and_v3r_score_increment",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "first_live_verified": false
+            }
+          ],
+          "anchor_t": 4629,
+          "localization_status": "localized_annotation_candidate"
+        },
+        {
+          "node_id": "score:5",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "state_sign": 1,
+          "score": "2:3",
+          "score_path_index": 5,
+          "confirmation_t_sec": 5548.98,
+          "event_ids": [],
+          "media_windows": [],
+          "story_anchor": true,
+          "score_beneficiary": "team_2",
+          "action_time_interval": [
+            5368.98,
+            5563.98
+          ],
+          "observation_task_ids": [
+            "observe:3"
+          ],
+          "localization_status": "missing_action",
+          "anchor_t": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "score:3",
+          "to": "score:4",
+          "relation": "confirmed_score_state_transition",
+          "causal_verified": false
+        },
+        {
+          "from": "score:4",
+          "to": "score:5",
+          "relation": "confirmed_score_state_transition",
+          "causal_verified": false
+        }
+      ],
+      "narrative_goal": [
+        "表现从落后、追平到反超的战局变化",
+        "后续用首次直播动作及情节支撑故事"
+      ],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false,
+      "interval_context": [
+        {
+          "from": "score:3",
+          "to": "score:4",
+          "certain_interior": [
+            3073.16,
+            4629
+          ],
+          "context_candidates": [
+            {
+              "episode_id": "episode:28",
+              "predicate": "attacking_threat",
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "event_ids": [
+                "event_000081",
+                "event_000110"
+              ],
+              "media_windows": [
+                [
+                  3238.89,
+                  3248.93
+                ]
+              ]
+            }
+          ],
+          "causal_verified": false
+        },
+        {
+          "from": "score:4",
+          "to": "score:5",
+          "certain_interior": [
+            4629,
+            5368.98
+          ],
+          "context_candidates": [],
+          "causal_verified": false
+        }
+      ],
+      "terminal_basis": "last_confirmed_score_not_independent_final_whistle",
+      "post_last_anchor_context_candidates": [
+        {
+          "episode_id": "episode:36",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "event_ids": [
+            "event_000101",
+            "event_000102"
+          ],
+          "media_windows": [
+            [
+              7093.22,
+              7103.14
+            ]
+          ]
+        },
+        {
+          "episode_id": "episode:38",
+          "predicate": "goalkeeper_rescue",
+          "actor": "team_1",
+          "actor_role": "goalkeeper_team",
+          "event_ids": [
+            "event_000101",
+            "event_000102"
+          ],
+          "media_windows": [
+            [
+              7093.22,
+              7103.14
+            ]
+          ]
+        }
+      ],
+      "unlocalized_state_indices": [
+        3,
+        5
+      ]
+    },
+    "strict_threat_metric_eligible": true,
+    "diagnostics": [
+      {
+        "kind": "missing_required_action",
+        "node_id": "score:3",
+        "observation_task_ids": [
+          "observe:2"
+        ]
+      },
+      {
+        "kind": "missing_required_action",
+        "node_id": "score:5",
+        "observation_task_ids": [
+          "observe:3"
+        ]
+      },
+      {
+        "kind": "empty_inter_anchor_context",
+        "from": "score:4",
+        "to": "score:5",
+        "search_interval": [
+          4629,
+          5368.98
+        ]
+      },
+      {
+        "kind": "terminal_score_not_final_whistle",
+        "basis": "last_confirmed_score_not_independent_final_whistle"
+      }
+    ],
+    "quality_verified": false,
+    "first_live_verified": false,
+    "release_authorized": false,
+    "observation_task_refs": [
+      {
+        "task_id": "observe:2",
+        "relevance": "direct"
+      },
+      {
+        "task_id": "observe:3",
+        "relevance": "direct"
+      },
+      {
+        "task_id": "observe:r2bc:threat_phase_change:2",
+        "relevance": "shared_event_evidence"
+      }
+    ],
+    "draft_policy": "anchor_first_not_narrative_complete",
+    "legacy_seed": {
+      "status": "legacy_seed_not_supplied",
+      "use_policy": "anchor_only_comparison_not_legacy_replacement"
+    },
+    "agent_seed": {
+      "file": "initial_edl.json",
+      "status": "anchor_preview",
+      "first_live_verified": false,
+      "release_authorized": false
+    }
+  },
+  "context_pool": [
+    {
+      "event_ids": [
+        "event_000081",
+        "event_000110"
+      ],
+      "media_windows": [
+        [
+          3238.89,
+          3248.93
+        ]
+      ],
+      "short_chain_ids": [
+        "pred_0018",
+        "v3_outcome_0034"
+      ],
+      "perspectives": [
+        {
+          "episode_id": "episode:28",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "context_role": "inter_anchor",
+          "from": "score:3",
+          "to": "score:4"
+        }
+      ],
+      "already_selected_event_ids": [],
+      "selected": false,
+      "first_live_verified": false,
+      "context_id": "context:1",
+      "fully_covered_by_anchor_edl": false,
+      "overlaps_anchor_media": false
+    },
+    {
+      "event_ids": [
+        "event_000101",
+        "event_000102"
+      ],
+      "media_windows": [
+        [
+          7093.22,
+          7103.14
+        ]
+      ],
+      "short_chain_ids": [
+        "pred_0026"
+      ],
+      "perspectives": [
+        {
+          "episode_id": "episode:36",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "context_role": "post_anchor",
+          "from": "score:5",
+          "to": null
+        },
+        {
+          "episode_id": "episode:38",
+          "predicate": "goalkeeper_rescue",
+          "actor": "team_1",
+          "actor_role": "goalkeeper_team",
+          "context_role": "post_anchor",
+          "from": "score:5",
+          "to": null
+        }
+      ],
+      "already_selected_event_ids": [],
+      "selected": false,
+      "first_live_verified": false,
+      "context_id": "context:2",
+      "fully_covered_by_anchor_edl": false,
+      "overlaps_anchor_media": false
+    }
+  ],
+  "observation_tasks": [
+    {
+      "task_type": "missing_goal_localization",
+      "event_ids": [],
+      "score_beneficiary": "team_1",
+      "score_path_index": 3,
+      "score_before": "1:1",
+      "score_after": "2:1",
+      "search_interval": [
+        2878.16,
+        3073.16
+      ],
+      "confirmation_t_sec": 3058.16,
+      "carrier_event_id": "event_000078",
+      "media_windows": [],
+      "reason": "missing_or_nonunique_goal_localization",
+      "questions": [
+        "locate actual goal action and its buildup",
+        "verify first live footage",
+        "identify execution and attack roles"
+      ],
+      "resolved": false,
+      "task_id": "observe:2",
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "preview_only": true
+    },
+    {
+      "task_type": "missing_goal_localization",
+      "event_ids": [],
+      "score_beneficiary": "team_2",
+      "score_path_index": 5,
+      "score_before": "2:2",
+      "score_after": "2:3",
+      "search_interval": [
+        5368.98,
+        5563.98
+      ],
+      "confirmation_t_sec": 5548.98,
+      "carrier_event_id": "event_000093",
+      "media_windows": [],
+      "reason": "missing_or_nonunique_goal_localization",
+      "questions": [
+        "locate actual goal action and its buildup",
+        "verify first live footage",
+        "identify execution and attack roles"
+      ],
+      "resolved": false,
+      "task_id": "observe:3",
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "preview_only": true
+    },
+    {
+      "task_id": "observe:r2bc:threat_phase_change:2",
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "candidate_id": "threat_phase_change:2",
+      "preview_only": true,
+      "resolved": false,
+      "media_windows": [],
+      "task_type": "phase_switch_verification",
+      "search_interval": [
+        2693.87,
+        3238.89
+      ],
+      "event_ids": [
+        "event_000061",
+        "event_000075",
+        "event_000081",
+        "event_000092",
+        "event_000109",
+        "event_000110",
+        "event_000111"
+      ],
+      "questions": [
+        "inspect whether the observed threat runs indicate a meaningful attack shift",
+        "identify the transition or intervening story event",
+        "confirm first live footage"
+      ]
+    }
+  ],
+  "predicted_short_chains": {
+    "pred_0000": {
+      "chain_id": "pred_0000",
+      "category": "险情链",
+      "subtype": "shot_save_chain",
+      "event_ids": [
+        "event_000005",
+        "event_000006",
+        "event_000007",
+        "event_000008",
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000013",
+        "event_000014",
+        "event_000015"
+      ],
+      "available_event_ids": [
+        "event_000005",
+        "event_000006",
+        "event_000007",
+        "event_000008",
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000013",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000014",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000015",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0001": {
+      "chain_id": "pred_0001",
+      "category": "险情链",
+      "subtype": "shot_save_chain",
+      "event_ids": [
+        "event_000006",
+        "event_000007",
+        "event_000008",
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000013",
+        "event_000014",
+        "event_000015",
+        "event_000016"
+      ],
+      "available_event_ids": [
+        "event_000006",
+        "event_000007",
+        "event_000008",
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000016"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000013",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000014",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000015",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0002": {
+      "chain_id": "pred_0002",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000016",
+        "event_000017",
+        "event_000018",
+        "event_000019"
+      ],
+      "available_event_ids": [
+        "event_000016",
+        "event_000017",
+        "event_000018",
+        "event_000019"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0003": {
+      "chain_id": "pred_0003",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000017",
+        "event_000018",
+        "event_000019",
+        "event_000020",
+        "event_000021",
+        "event_000022"
+      ],
+      "available_event_ids": [
+        "event_000017",
+        "event_000018",
+        "event_000019",
+        "event_000020",
+        "event_000021"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000022",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0004": {
+      "chain_id": "pred_0004",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000020",
+        "event_000021",
+        "event_000022",
+        "event_000023",
+        "event_000024",
+        "event_000025",
+        "event_000026"
+      ],
+      "available_event_ids": [
+        "event_000020",
+        "event_000021",
+        "event_000023",
+        "event_000024",
+        "event_000025"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000022",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000026",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0005": {
+      "chain_id": "pred_0005",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000025",
+        "event_000026",
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030",
+        "event_000031",
+        "event_000032",
+        "event_000033"
+      ],
+      "available_event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000025",
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030",
+        "event_000031",
+        "event_000032",
+        "event_000033"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000026",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0006": {
+      "chain_id": "pred_0006",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030",
+        "event_000031",
+        "event_000032",
+        "event_000033",
+        "event_000034",
+        "event_000035",
+        "event_000036",
+        "event_000037"
+      ],
+      "available_event_ids": [
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030",
+        "event_000031",
+        "event_000032",
+        "event_000033",
+        "event_000034",
+        "event_000035",
+        "event_000036",
+        "event_000037"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0007": {
+      "chain_id": "pred_0007",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000034",
+        "event_000035",
+        "event_000036",
+        "event_000037",
+        "event_000038"
+      ],
+      "available_event_ids": [
+        "event_000034",
+        "event_000035",
+        "event_000036",
+        "event_000037",
+        "event_000038"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0008": {
+      "chain_id": "pred_0008",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000038",
+        "event_000039",
+        "event_000040"
+      ],
+      "available_event_ids": [
+        "event_000038",
+        "event_000040"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000039",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0009": {
+      "chain_id": "pred_0009",
+      "category": "险情链",
+      "subtype": "shot_post_bar_chain",
+      "event_ids": [
+        "event_000039",
+        "event_000040",
+        "event_000041",
+        "event_000042",
+        "event_000043",
+        "event_000044"
+      ],
+      "available_event_ids": [
+        "event_000040",
+        "event_000041",
+        "event_000042",
+        "event_000043",
+        "event_000044"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000039",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0010": {
+      "chain_id": "pred_0010",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000041",
+        "event_000042",
+        "event_000043",
+        "event_000044",
+        "event_000045",
+        "event_000046",
+        "event_000047",
+        "event_000048",
+        "event_000049"
+      ],
+      "available_event_ids": [
+        "event_000041",
+        "event_000042",
+        "event_000043",
+        "event_000044",
+        "event_000046",
+        "event_000047",
+        "event_000048",
+        "event_000049"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000045",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0011": {
+      "chain_id": "pred_0011",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000045",
+        "event_000046",
+        "event_000047",
+        "event_000048",
+        "event_000049",
+        "event_000050",
+        "event_000051"
+      ],
+      "available_event_ids": [
+        "event_000046",
+        "event_000047",
+        "event_000048",
+        "event_000049",
+        "event_000050",
+        "event_000051"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000045",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0012": {
+      "chain_id": "pred_0012",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000055",
+        "event_000056",
+        "event_000057"
+      ],
+      "available_event_ids": [
+        "event_000055",
+        "event_000056",
+        "event_000057"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0013": {
+      "chain_id": "pred_0013",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000058",
+        "event_000059",
+        "event_000060",
+        "event_000061",
+        "event_000062"
+      ],
+      "available_event_ids": [
+        "event_000058",
+        "event_000059",
+        "event_000060",
+        "event_000061"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000062",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0014": {
+      "chain_id": "pred_0014",
+      "category": "险情链",
+      "subtype": "shot_post_bar_chain",
+      "event_ids": [
+        "event_000063",
+        "event_000064",
+        "event_000065",
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071"
+      ],
+      "available_event_ids": [
+        "event_000068",
+        "event_000069"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000063",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000064",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000065",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000066",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000067",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000070",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000071",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0015": {
+      "chain_id": "pred_0015",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072"
+      ],
+      "available_event_ids": [
+        "event_000068",
+        "event_000069",
+        "event_000072"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000070",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000071",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0016": {
+      "chain_id": "pred_0016",
+      "category": "险情链",
+      "subtype": "shot_post_bar_chain",
+      "event_ids": [
+        "event_000073",
+        "event_000074",
+        "event_000075",
+        "event_000109",
+        "event_000076",
+        "event_000077"
+      ],
+      "available_event_ids": [
+        "event_000073",
+        "event_000074",
+        "event_000075",
+        "event_000109"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000076",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000077",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0017": {
+      "chain_id": "pred_0017",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000078",
+        "event_000079"
+      ],
+      "available_event_ids": [
+        "event_000078",
+        "event_000079"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0018": {
+      "chain_id": "pred_0018",
+      "category": "结果链",
+      "subtype": "team_buildup_goal",
+      "event_ids": [
+        "event_000080",
+        "event_000081",
+        "event_000110",
+        "event_000082",
+        "event_000083"
+      ],
+      "available_event_ids": [
+        "event_000080",
+        "event_000081",
+        "event_000110"
+      ],
+      "unavailable": [
+        {
+          "event_id": "event_000082",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000083",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "pred_0019": {
+      "chain_id": "pred_0019",
+      "category": "险情链",
+      "subtype": "shot_post_bar_chain",
+      "event_ids": [
+        "event_000084",
+        "event_000085",
+        "event_000086",
+        "event_000087",
+        "event_000088"
+      ],
+      "available_event_ids": [],
+      "unavailable": [
+        {
+          "event_id": "event_000084",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000085",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000086",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000087",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000088",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "NONLIVE_CHAIN",
+      "causal_verified": false
+    },
+    "pred_0020": {
+      "chain_id": "pred_0020",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000084",
+        "event_000085",
+        "event_000086"
+      ],
+      "available_event_ids": [],
+      "unavailable": [
+        {
+          "event_id": "event_000084",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000085",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000086",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "NONLIVE_CHAIN",
+      "causal_verified": false
+    },
+    "pred_0021": {
+      "chain_id": "pred_0021",
+      "category": "险情链",
+      "subtype": "shot_post_bar_chain",
+      "event_ids": [
+        "event_000087",
+        "event_000088"
+      ],
+      "available_event_ids": [],
+      "unavailable": [
+        {
+          "event_id": "event_000087",
+          "reason": "annotated_nonlive"
+        },
+        {
+          "event_id": "event_000088",
+          "reason": "annotated_nonlive"
+        }
+      ],
+      "state": "NONLIVE_CHAIN",
+      "causal_verified": false
+    },
+    "pred_0022": {
+      "chain_id": "pred_0022",
+      "category": "结果链",
+      "subtype": "team_buildup_goal",
+      "event_ids": [
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "event_000111"
+      ],
+      "available_event_ids": [
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "event_000111"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0023": {
+      "chain_id": "pred_0023",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000093",
+        "event_000094"
+      ],
+      "available_event_ids": [
+        "event_000093",
+        "event_000094"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0024": {
+      "chain_id": "pred_0024",
+      "category": "修正链",
+      "subtype": "var_penalty_cancelled_chain",
+      "event_ids": [
+        "event_000097",
+        "event_000098",
+        "event_000099"
+      ],
+      "available_event_ids": [
+        "event_000097",
+        "event_000098",
+        "event_000099"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0025": {
+      "chain_id": "pred_0025",
+      "category": "修正链",
+      "subtype": "var_penalty_cancelled_chain",
+      "event_ids": [
+        "event_000098",
+        "event_000099",
+        "event_000100"
+      ],
+      "available_event_ids": [
+        "event_000098",
+        "event_000099",
+        "event_000100"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0026": {
+      "chain_id": "pred_0026",
+      "category": "险情链",
+      "subtype": "goal_line_extreme_save_chain",
+      "event_ids": [
+        "event_000101",
+        "event_000102"
+      ],
+      "available_event_ids": [
+        "event_000101",
+        "event_000102"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0027": {
+      "chain_id": "pred_0027",
+      "category": "结果链",
+      "subtype": "red_card_decision_chain",
+      "event_ids": [
+        "event_000103",
+        "event_000104"
+      ],
+      "available_event_ids": [
+        "event_000103",
+        "event_000104"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0028": {
+      "chain_id": "pred_0028",
+      "category": "修正链",
+      "subtype": "var_penalty_cancelled_chain",
+      "event_ids": [
+        "event_000105",
+        "event_000106"
+      ],
+      "available_event_ids": [
+        "event_000105",
+        "event_000106"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "v3_outcome_0031": {
+      "chain_id": "v3_outcome_0031",
+      "category": "结果链",
+      "subtype": "V3进球恢复链",
+      "event_ids": [
+        "event_000073",
+        "event_000074",
+        "event_000075",
+        "v3_goal_goalcand_02_11_to_21"
+      ],
+      "available_event_ids": [
+        "event_000073",
+        "event_000074",
+        "event_000075"
+      ],
+      "unavailable": [
+        {
+          "event_id": "v3_goal_goalcand_02_11_to_21",
+          "reason": "unbound"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "v3_outcome_0034": {
+      "chain_id": "v3_outcome_0034",
+      "category": "结果链",
+      "subtype": "V3进球恢复链",
+      "event_ids": [
+        "event_000080",
+        "event_000081",
+        "v3_goal_goalcand_05_21_to_22"
+      ],
+      "available_event_ids": [
+        "event_000080",
+        "event_000081"
+      ],
+      "unavailable": [
+        {
+          "event_id": "v3_goal_goalcand_05_21_to_22",
+          "reason": "unbound"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    },
+    "v3_outcome_0037": {
+      "chain_id": "v3_outcome_0037",
+      "category": "结果链",
+      "subtype": "V3进球恢复链",
+      "event_ids": [
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "v3_goal_goalcand_08_22_to_23"
+      ],
+      "available_event_ids": [
+        "event_000090",
+        "event_000091",
+        "event_000092"
+      ],
+      "unavailable": [
+        {
+          "event_id": "v3_goal_goalcand_08_22_to_23",
+          "reason": "unbound"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    }
+  },
+  "seed_basis": "r3_anchor_materials",
+  "annotated_nonlive_overlaps": [],
+  "duration_sec": 9.019999999999527,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "input_hashes": {
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/04_evidence/evidence.json": "22fbd2c835381cb53b1d139c035f646b2c4e8a6055a52ffb62928b6b3cbdaf96",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/01_enrich/events_enriched.json": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/08_r3/comeback__1/story_graph.json": "e7298702e9c9951cc393855f5d6027313c5c0466b18da68c97b941e042366e6c",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/08_r3/comeback__1/initial_edl.json": "986d7a532c8013d81c729967c079008d9a640dd5d73b743b66f875e96d377b4d",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/08_r3/comeback__1/observation_tasks.json": "9dd0a497d625a336e1d2a3b1feeb4ef90e6b6dc228b7d8e357bd47daf9b9019d",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/08_r3/comeback__1/context_pool.json": "e0dec34b8e8085be688cdcf1fed1207c8bcdf21141ad67f5478eed3fd0b8a2b3"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "schema": "sportscausal_E_lead_preservation_long_preview_v1_RUN_SUMMARY",
+  "created_at": "2026-12-01T07:31:28.902756+00:00",
+  "commit_synced": "dc942c1",
+  "archive": "research/sportscausal/artifacts/E_lead_preservation_long_preview_v1/",
+  "constraints": {
+    "http_calls": 0,
+    "paid_models": false,
+    "video_render": false,
+    "algo_modified": false,
+    "fanedit_reference_used": false
+  },
+  "L1_0": {
+    "pass": true,
+    "base": "d301677",
+    "head": "dc942c1",
+    "files_changed_only_expected": true,
+    "files": [
+      "research/sportscausal/artifacts/E_layered_phase_long_preview_v1/05_HUMAN_ACCEPTANCE.json",
+      "research/sportscausal/r3_lead_preservation_preview.py",
+      "research/sportscausal/r3_legacy_agent_adapter.py",
+      "research/sportscausal/test_r3_lead_preservation_preview.py"
+    ],
+    "pytest_module_lead_preservation": {
+      "expected": 10,
+      "note": "test_r3_lead_preservation_preview.py covered in full suite"
+    },
+    "pytest_full": {
+      "expected": 228,
+      "passed": 228,
+      "status": "PASS"
+    },
+    "adapter_regression": {
+      "n_cases": 18,
+      "n_pass": 18,
+      "all_compared_identical": true,
+      "layered_phase_included": true
+    }
+  },
+  "L1_1": {
+    "pass": true,
+    "checks": {
+      "subject_morocco": true,
+      "score_path_0_0_to_1_2": true,
+      "three_goals_once": true,
+      "seven_physical_segments": true,
+      "duration_approx_93": true,
+      "118_119_dedup": true,
+      "196_present": true,
+      "257_258_present_noncausal": true,
+      "265_full_time": true,
+      "264_score_witness": true,
+      "273_not_valid_goal": true,
+      "dual_mode_consistent": true,
+      "edl_from_atoms": true,
+      "nonlive_recorded": true,
+      "flags_false": true
+    },
+    "n_edl": 7,
+    "duration_sec": 92.9600000000006,
+    "subject_morocco_team_2": true,
+    "score_path_unique": [
+      "0:0",
+      "0:1",
+      "0:2",
+      "1:2"
+    ],
+    "goals_267_269_271_once": true,
+    "273_absent": true,
+    "flags_false": true
+  },
+  "L1_2": {
+    "pass": true,
+    "checks": {
+      "three_score_change_roles": true,
+      "preservation_defense_opponent_ft_roles": true,
+      "adapter_media_events_unchanged": true,
+      "p1_covers_last_score_to_full_time": true,
+      "context_under_9000": true,
+      "http_zero": true,
+      "flags_false": true
+    },
+    "roles": [
+      "go_ahead_goal_action",
+      "lead_extend_2_goal_action",
+      "opponent_reduce_lead_3_goal_action",
+      "lead_defensive_response",
+      "opponent_attacking_attempt",
+      "lead_restart_contest",
+      "match_full_time"
+    ],
+    "anchor_pairs": [
+      [
+        "seg:1",
+        "seg:2"
+      ],
+      [
+        "seg:2",
+        "seg:3"
+      ],
+      [
+        "seg:3",
+        "seg:4"
+      ],
+      [
+        "seg:4",
+        "seg:5"
+      ],
+      [
+        "seg:5",
+        "seg:6"
+      ],
+      [
+        "seg:6",
+        "seg:7"
+      ]
+    ],
+    "needed_pairs_last_score_to_ft": [
+      [
+        "seg:3",
+        "seg:4"
+      ],
+      [
+        "seg:4",
+        "seg:5"
+      ],
+      [
+        "seg:5",
+        "seg:6"
+      ],
+      [
+        "seg:6",
+        "seg:7"
+      ]
+    ],
+    "interval_retrievable_events": [
+      {
+        "interval_id": "interval_01",
+        "from": "seg:1",
+        "to": "seg:2",
+        "n": 56
+      },
+      {
+        "interval_id": "interval_02",
+        "from": "seg:2",
+        "to": "seg:3",
+        "n": 47
+      },
+      {
+        "interval_id": "interval_03",
+        "from": "seg:3",
+        "to": "seg:4",
+        "n": 0
+      },
+      {
+        "interval_id": "interval_04",
+        "from": "seg:4",
+        "to": "seg:5",
+        "n": 77
+      },
+      {
+        "interval_id": "interval_05",
+        "from": "seg:5",
+        "to": "seg:6",
+        "n": 60
+      },
+      {
+        "interval_id": "interval_06",
+        "from": "seg:6",
+        "to": "seg:7",
+        "n": 6
+      }
+    ],
+    "ctx_chars_raw": 2677,
+    "ctx_chars_human": 2677,
+    "under_9000": true
+  },
+  "L1_3": {
+    "pass_fields": [
+      "C"
+    ],
+    "fail_fields": [
+      "A",
+      "B",
+      "D",
+      "FRA",
+      "CRO"
+    ],
+    "fail_reason_summary": {
+      "A": [
+        "缺少防守或对手威胁证据"
+      ],
+      "B": [
+        "缺少防守或对手威胁证据"
+      ],
+      "D": [
+        "未定位的有效进球"
+      ],
+      "FRA": [
+        "缺少终场标注"
+      ],
+      "CRO": [
+        "缺少防守或对手威胁证据"
+      ]
+    },
+    "protocol_ok": true,
+    "no_force_generate": true,
+    "no_e_threshold_relax": true
+  },
+  "verdict": {
+    "L1_0": "PASS",
+    "L1_1": "PASS",
+    "L1_2": "PASS",
+    "L1_3_protocol": "PASS",
+    "overall": "PASS"
+  }
+}
