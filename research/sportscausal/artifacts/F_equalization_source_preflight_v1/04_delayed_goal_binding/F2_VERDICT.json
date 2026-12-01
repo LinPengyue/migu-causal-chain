@@ -1,0 +1,237 @@
+{
+  "schema": "sportscausal_F2_delayed_goal_binding_VERDICT_v1",
+  "created_at": "2026-12-01T10:10:04.703012+00:00",
+  "code_head": "f7d8bcc",
+  "overall": "F2_PASS",
+  "http_calls": 0,
+  "render": false,
+  "paid_api": false,
+  "algo_modified": false,
+  "prior_F1_VERDICT_preserved": {
+    "schema": "sportscausal_F_equalization_source_preflight_VERDICT",
+    "source_preflight_pass": true,
+    "r3_playable_edl": false,
+    "adapter_p1": "BLOCKED",
+    "overall": "SOURCE_PASS_R3_NOT_READY",
+    "key_findings": [
+      "FanEdit v1.2 atoms restored (356); 6 short causal chains recorded unused",
+      "score_path 0:0→1:0→1:1; 210 cancelled not a score carrier",
+      "equalization subject team_2 厄瓜多尔; catch-up context includes 210 and 247",
+      "R3 missing_required_action on both score states → empty EDL; Adapter/P1 blocked fail-closed"
+    ]
+  },
+  "F2_0": {
+    "pass": true,
+    "tests_new": 12,
+    "tests_full": 240,
+    "delta_files": [
+      "research/sportscausal/goal_role_semantics.py",
+      "research/sportscausal/semantic_normalization.py",
+      "research/sportscausal/test_delayed_goal_binding.py"
+    ],
+    "frozen": {
+      "story_agent_algo": "11.20sstory_chain/algo (unchanged in delta)",
+      "delivery_ref": "93804fbf9591b54d86fb170385491ed4ced024bd",
+      "fanedit_v1_2": "140e5ef751b0f64b4c249136639b9278e3a86d8a (not modified)",
+      "short_causal_strip": "unchanged in delta"
+    }
+  },
+  "F2_1": {
+    "pass": true,
+    "checks": {
+      "score1_binds_015": true,
+      "score1_anchor_765_03": true,
+      "score2_binds_247": true,
+      "score2_anchor_3770_86": true,
+      "basis_delayed_s1": true,
+      "basis_delayed_s2": true,
+      "210_not_bound": true,
+      "confirmation_1022_96": true,
+      "confirmation_4022_80": true,
+      "edl_real_event_windows": true,
+      "subject_team_2": true,
+      "no_missing_required_action": true,
+      "structurally_complete": true,
+      "n_edl_positive": true,
+      "catchup_has_122_123": true,
+      "catchup_has_210": true,
+      "catchup_mentions_209_or_210_cluster": false,
+      "adapter_p1_ok": true,
+      "ctx_under_9000": true
+    },
+    "bindings": [
+      "event_000014",
+      "event_000015",
+      "event_000246",
+      "event_000247"
+    ],
+    "adapter_p1": {
+      "roles": [
+        "opponent_opening_goal_action",
+        "equalizer_goal_action"
+      ],
+      "n_edl": 2,
+      "ctx_chars": 296,
+      "pairs": [
+        [
+          "seg:1",
+          "seg:2"
+        ]
+      ],
+      "http_calls": 0
+    },
+    "catchup_required_mentions": {
+      "122_123_shot_save": true,
+      "209_210_cancelled_cluster": true
+    }
+  },
+  "F2_2": {
+    "pass": true,
+    "identical_all_fields": true,
+    "summary_table": [
+      {
+        "field": "A",
+        "identical": true,
+        "baseline_n": 3,
+        "new_n": 3,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      },
+      {
+        "field": "B",
+        "identical": true,
+        "baseline_n": 4,
+        "new_n": 4,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      },
+      {
+        "field": "C",
+        "identical": true,
+        "baseline_n": 3,
+        "new_n": 3,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      },
+      {
+        "field": "D",
+        "identical": true,
+        "baseline_n": 1,
+        "new_n": 1,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      },
+      {
+        "field": "E",
+        "identical": true,
+        "baseline_n": 3,
+        "new_n": 3,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      },
+      {
+        "field": "FRA",
+        "identical": true,
+        "baseline_n": 4,
+        "new_n": 4,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      },
+      {
+        "field": "CRO",
+        "identical": true,
+        "baseline_n": 4,
+        "new_n": 4,
+        "removed": [],
+        "added": [],
+        "remapped": [],
+        "newly_delayed": [],
+        "cancelled_wrongly_bound": [],
+        "pass": true
+      }
+    ],
+    "fail_fields": [],
+    "accepted_artifacts_not_overwritten": true,
+    "seven_class_refs": [
+      {
+        "name": "A_keeper_rescue",
+        "path": "artifacts/v3r_critic_adapter_preflight/A_keeper_rescue/candidate_edl.json",
+        "exists": true,
+        "sha256": "bfdbfe963b5cb4f34b50a848b4fd291e4440e387e5119568985d608b9d0388c5",
+        "untouched_by_f2": true
+      },
+      {
+        "name": "B_set_piece",
+        "path": "artifacts/B_set_piece_long_preview_v1/08_r3_long_preview/initial_edl.json",
+        "exists": true,
+        "sha256": "a1cdbb854e0a0999c0267e1b5295e79bd41573744eb4ed9dd43c227c7bd3a24c",
+        "untouched_by_f2": true
+      },
+      {
+        "name": "C_turnover",
+        "path": "artifacts/C_turnover_long_preview_v1/08_r3/initial_edl.json",
+        "exists": true,
+        "sha256": "2eb8d8adb99b87fe755a7e87c0f47f90c09af12d98c2ded5ff45b99961b46b5f",
+        "untouched_by_f2": true
+      },
+      {
+        "name": "D_alternating",
+        "path": "artifacts/D_post_repair_validation_v1/02_long_preview/08_r3/initial_edl.json",
+        "exists": true,
+        "sha256": "8ae5f451240aff4b7d10cd1520d3eabcbf50d51c3545e74f318b029104a2ddc2",
+        "untouched_by_f2": true
+      },
+      {
+        "name": "E_lead_preservation",
+        "path": "artifacts/E_lead_preservation_long_preview_v1/01_E_field/RAW_EVENTS_ONLY/adapter/candidate_edl.json",
+        "exists": true,
+        "sha256": "8947024373745a3f5ac0ff137f95163a70813e46b637ad82da0dbf4573f7a032",
+        "untouched_by_f2": true
+      },
+      {
+        "name": "E_layered_phase",
+        "path": "artifacts/E_layered_phase_long_preview_v1/01_E_field/RAW_EVENTS_ONLY/adapter/candidate_edl.json",
+        "exists": true,
+        "sha256": "d4b7a177084256001db3167b71954d2fd5157d941d8d303d371b2020f91b7b88",
+        "untouched_by_f2": true
+      },
+      {
+        "name": "F_equalization_f1_not_ready_preserved",
+        "path": "artifacts/F_equalization_source_preflight_v1/VERDICT.json",
+        "exists": true,
+        "sha256": "9fbd878490e4862d0d573aa65b586086f9d3857aefabbdb82c07ea0a0b419897",
+        "untouched_by_f2": true
+      }
+    ]
+  },
+  "key_findings": [
+    "Delayed score witness binds F: score:1→event_000015@765.03 and score:2→event_000247@3770.86 with witnessed_delayed_score_confirmation; confirms 1022.96/4022.80 retained",
+    "event_000210 cancelled goal remains unbound; no missing_required_action; Adapter/P1 built (HTTP=0)",
+    "Cross-match A/B/C/D/E/FRA/CRO goal_bindings identical to frozen baselines; no erroneous delayed or cancelled bindings",
+    "Prior F1 VERDICT SOURCE_PASS_R3_NOT_READY retained unchanged under parent archive"
+  ]
+}

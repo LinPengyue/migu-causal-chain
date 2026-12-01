@@ -1,0 +1,443 @@
+{
+  "schema": "sportscausal_r2bc_preflight_v1",
+  "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+  "input_tier": "RAW_EVENTS_ONLY",
+  "http_calls": 0,
+  "frozen_r2a4_reused": true,
+  "results": {
+    "comeback": {
+      "schema": "sportscausal_story_anchors_v2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "template": {
+        "template_id": "comeback",
+        "category": "战局故事链",
+        "subtype": "逆风翻盘",
+        "narrative_goal": [
+          "表现从落后、追平到反超的战局变化",
+          "后续用首次直播动作及情节支撑故事"
+        ],
+        "pattern": {
+          "operator": "state_transition",
+          "signs": [
+            -1,
+            0,
+            1
+          ],
+          "terminal_sign": 1,
+          "selection": "last"
+        }
+      },
+      "operator": "state_transition",
+      "candidates": [],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    },
+    "equalization": {
+      "schema": "sportscausal_story_anchors_v2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "template": {
+        "template_id": "equalization",
+        "category": "战局故事链",
+        "subtype": "落后追平",
+        "narrative_goal": [
+          "落后到追平的阶段性战局变化"
+        ],
+        "pattern": {
+          "operator": "state_transition",
+          "signs": [
+            -1,
+            0
+          ],
+          "terminal_sign": null,
+          "selection": "all"
+        }
+      },
+      "operator": "state_transition",
+      "candidates": [
+        {
+          "candidate_id": "equalization:1",
+          "subjects": [
+            "team_2"
+          ],
+          "nodes": [
+            {
+              "node_id": "score:1",
+              "kind": "score_state",
+              "actor": "team_2",
+              "actor_role": "state_subject",
+              "state_sign": -1,
+              "score": "1:0",
+              "score_path_index": 1,
+              "confirmation_t_sec": 1022.96,
+              "event_ids": [
+                "event_000014",
+                "event_000015"
+              ],
+              "media_windows": [
+                [
+                  755.66,
+                  767.59
+                ]
+              ],
+              "story_anchor": true,
+              "score_beneficiary": "team_1",
+              "action_time_interval": [
+                765.03,
+                765.03
+              ],
+              "observation_task_ids": [],
+              "outcome_episode_id": "score_outcome:1",
+              "goal_roles": [
+                {
+                  "score_beneficiary": "team_1",
+                  "goal_executor": "team_1",
+                  "attacking_team": "team_1",
+                  "goal_kind": "ordinary_goal_annotation",
+                  "execution_status": "EXPLICIT",
+                  "execution_claims": [
+                    {
+                      "team": "team_1",
+                      "player": "8",
+                      "keeper_explicit": false,
+                      "source": "notes.role_action",
+                      "text": "1队8号射门打进"
+                    }
+                  ],
+                  "role_conflict": false,
+                  "score_binding": {
+                    "path_index": 1,
+                    "score_beneficiary": "team_1",
+                    "score_before": "0:0",
+                    "score_after": "1:0",
+                    "confirmation_t_sec": 1022.96,
+                    "carrier_event_id": "event_000028",
+                    "previous_score_observed_t_sec": 765.03,
+                    "candidate_ids": [
+                      "event_000015"
+                    ],
+                    "search_interval": [
+                      765.03,
+                      1037.96
+                    ],
+                    "localization_mode": "witnessed_delayed_score_confirmation",
+                    "event_id": "event_000015",
+                    "action_t_sec": 765.03,
+                    "media_window": [
+                      755.66,
+                      767.59
+                    ],
+                    "basis": "unique_native_goal_at_previous_score_observation",
+                    "causal_verified": false,
+                    "first_live_verified": false
+                  },
+                  "first_live_verified": false
+                }
+              ],
+              "anchor_t": 765.03,
+              "localization_status": "localized_annotation_candidate"
+            },
+            {
+              "node_id": "score:2",
+              "kind": "score_state",
+              "actor": "team_2",
+              "actor_role": "state_subject",
+              "state_sign": 0,
+              "score": "1:1",
+              "score_path_index": 2,
+              "confirmation_t_sec": 4022.8,
+              "event_ids": [
+                "event_000246",
+                "event_000247"
+              ],
+              "media_windows": [
+                [
+                  3758.55,
+                  3772.74
+                ]
+              ],
+              "story_anchor": true,
+              "score_beneficiary": "team_2",
+              "action_time_interval": [
+                3770.86,
+                3770.86
+              ],
+              "observation_task_ids": [],
+              "outcome_episode_id": "score_outcome:2",
+              "goal_roles": [
+                {
+                  "score_beneficiary": "team_2",
+                  "goal_executor": "team_2",
+                  "attacking_team": "team_2",
+                  "goal_kind": "ordinary_goal_annotation",
+                  "execution_status": "EXPLICIT",
+                  "execution_claims": [
+                    {
+                      "team": "team_2",
+                      "player": null,
+                      "keeper_explicit": false,
+                      "source": "notes.role_action",
+                      "text": "2队球员补射打进"
+                    }
+                  ],
+                  "role_conflict": false,
+                  "score_binding": {
+                    "path_index": 2,
+                    "score_beneficiary": "team_2",
+                    "score_before": "1:0",
+                    "score_after": "1:1",
+                    "confirmation_t_sec": 4022.8,
+                    "carrier_event_id": "event_000274",
+                    "previous_score_observed_t_sec": 3770.86,
+                    "candidate_ids": [
+                      "event_000247"
+                    ],
+                    "search_interval": [
+                      3770.86,
+                      4037.8
+                    ],
+                    "localization_mode": "witnessed_delayed_score_confirmation",
+                    "event_id": "event_000247",
+                    "action_t_sec": 3770.86,
+                    "media_window": [
+                      3758.55,
+                      3772.74
+                    ],
+                    "basis": "unique_native_goal_at_previous_score_observation",
+                    "causal_verified": false,
+                    "first_live_verified": false
+                  },
+                  "first_live_verified": false
+                }
+              ],
+              "anchor_t": 3770.86,
+              "localization_status": "localized_annotation_candidate"
+            }
+          ],
+          "edges": [
+            {
+              "from": "score:1",
+              "to": "score:2",
+              "relation": "confirmed_score_state_transition",
+              "causal_verified": false
+            }
+          ],
+          "narrative_goal": [
+            "落后到追平的阶段性战局变化"
+          ],
+          "quality_verified": false,
+          "first_live_verified": false,
+          "release_authorized": false,
+          "interval_context": [
+            {
+              "from": "score:1",
+              "to": "score:2",
+              "certain_interior": [
+                765.03,
+                3770.86
+              ],
+              "context_candidates": [
+                {
+                  "episode_id": "episode:4",
+                  "predicate": "attacking_threat",
+                  "actor": "team_2",
+                  "actor_role": "attacking_team",
+                  "event_ids": [
+                    "event_000122",
+                    "event_000123"
+                  ],
+                  "media_windows": [
+                    [
+                      2363.58,
+                      2376.47
+                    ]
+                  ]
+                },
+                {
+                  "episode_id": "episode:6",
+                  "predicate": "goalkeeper_rescue",
+                  "actor": "team_1",
+                  "actor_role": "goalkeeper_team",
+                  "event_ids": [
+                    "event_000122",
+                    "event_000123"
+                  ],
+                  "media_windows": [
+                    [
+                      2363.58,
+                      2376.47
+                    ]
+                  ]
+                }
+              ],
+              "causal_verified": false
+            }
+          ],
+          "terminal_basis": "last_confirmed_score_not_independent_final_whistle",
+          "post_last_anchor_context_candidates": [
+            {
+              "episode_id": "episode:14",
+              "predicate": "attacking_threat",
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "event_ids": [
+                "event_000304"
+              ],
+              "media_windows": [
+                [
+                  4354.17,
+                  4376.3
+                ]
+              ]
+            },
+            {
+              "episode_id": "episode:16",
+              "predicate": "attacking_threat",
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "event_ids": [
+                "event_000424",
+                "event_000425"
+              ],
+              "media_windows": [
+                [
+                  6355.09,
+                  6367.45
+                ]
+              ]
+            },
+            {
+              "episode_id": "episode:18",
+              "predicate": "goalkeeper_rescue",
+              "actor": "team_1",
+              "actor_role": "goalkeeper_team",
+              "event_ids": [
+                "event_000424",
+                "event_000425"
+              ],
+              "media_windows": [
+                [
+                  6355.09,
+                  6367.45
+                ]
+              ]
+            }
+          ],
+          "unlocalized_state_indices": []
+        }
+      ],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    },
+    "lead_preservation": {
+      "schema": "sportscausal_story_anchors_v2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "template": {
+        "template_id": "lead_preservation",
+        "category": "战局故事链",
+        "subtype": "领先守成",
+        "narrative_goal": [
+          "最后一段领先状态及后续守成素材候选"
+        ],
+        "pattern": {
+          "operator": "state_transition",
+          "signs": [
+            0,
+            1
+          ],
+          "terminal_sign": 1,
+          "selection": "last"
+        }
+      },
+      "operator": "state_transition",
+      "candidates": [],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    },
+    "set_piece_breakthrough": {
+      "schema": "sportscausal_story_anchors_v2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "template": {
+        "template_id": "set_piece_breakthrough",
+        "category": "关键转折故事链",
+        "subtype": "定位球战术执行与破局",
+        "narrative_goal": [
+          "定位球到比分结果的有序关系路径候选"
+        ],
+        "pattern": {
+          "operator": "relation_path",
+          "start_predicate": "set_piece_execution",
+          "end_predicate": "scoring_outcome",
+          "max_span_sec": 45,
+          "max_edge_gap_sec": 15
+        }
+      },
+      "operator": "relation_path",
+      "candidates": [],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    },
+    "turnover_to_goal": {
+      "schema": "sportscausal_story_anchors_v2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "template": {
+        "template_id": "turnover_to_goal",
+        "category": "关键转折故事链",
+        "subtype": "攻守转换与关键破门",
+        "narrative_goal": [
+          "球权夺回到比分结果的关系路径候选"
+        ],
+        "pattern": {
+          "operator": "relation_path",
+          "start_predicate": "turnover_recovery",
+          "end_predicate": "scoring_outcome",
+          "max_span_sec": 45,
+          "max_edge_gap_sec": 15
+        }
+      },
+      "operator": "relation_path",
+      "candidates": [],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    },
+    "threat_phase_change": {
+      "schema": "sportscausal_story_anchors_v2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "template": {
+        "template_id": "threat_phase_change",
+        "category": "攻防故事链",
+        "subtype": "攻势换手",
+        "narrative_goal": [
+          "连续观测到的攻防威胁序列发生主体切换"
+        ],
+        "pattern": {
+          "operator": "phase_change",
+          "predicate": "attacking_threat",
+          "min_episodes_per_phase": 2
+        }
+      },
+      "operator": "phase_change",
+      "candidates": [],
+      "ambiguous_episode_ids": [],
+      "n_observed_episodes": 6,
+      "min_episodes_per_phase": 2,
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    }
+  },
+  "observation_tasks": [],
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false
+}

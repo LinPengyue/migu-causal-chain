@@ -1,0 +1,3115 @@
+{
+  "schema": "sportscausal_r3_legacy_adapter_v1",
+  "plan": {
+    "a_story_template_context": {
+      "schema": "r3_agent_story_context_v1",
+      "template_id": "equalization",
+      "category": "战局故事链",
+      "subtype": "落后追平",
+      "narrative_goal": [
+        "落后到追平的阶段性战局变化"
+      ],
+      "subjects": [
+        "team_2"
+      ],
+      "teams": {
+        "team_1": {
+          "name": "荷兰",
+          "color": "橙色"
+        },
+        "team_2": {
+          "name": "厄瓜多尔",
+          "color": "蓝色"
+        }
+      }
+    },
+    "agent_story_context": {
+      "schema": "r3_agent_story_context_v1",
+      "template_id": "equalization",
+      "category": "战局故事链",
+      "subtype": "落后追平",
+      "narrative_goal": [
+        "落后到追平的阶段性战局变化"
+      ],
+      "subjects": [
+        "team_2"
+      ],
+      "teams": {
+        "team_1": {
+          "name": "荷兰",
+          "color": "橙色"
+        },
+        "team_2": {
+          "name": "厄瓜多尔",
+          "color": "蓝色"
+        }
+      },
+      "goal_targets": [
+        {
+          "node_id": "score:1",
+          "score_before": "0:0",
+          "score_after": "1:0",
+          "confirmation_t_sec": 1022.96,
+          "action_t_sec": 765.03,
+          "event_id": "event_000015"
+        },
+        {
+          "node_id": "score:2",
+          "score_before": "1:0",
+          "score_after": "1:1",
+          "confirmation_t_sec": 4022.8,
+          "action_t_sec": 3770.86,
+          "event_id": "event_000247"
+        }
+      ],
+      "required_nodes": [
+        {
+          "node_id": "score:1",
+          "type": "anchor",
+          "role": "opponent_opening_goal_action",
+          "actor": "team_2",
+          "score": "1:0",
+          "segment_ids": [
+            "seg:1"
+          ]
+        },
+        {
+          "node_id": "score:2",
+          "type": "anchor",
+          "role": "equalizer_goal_action",
+          "actor": "team_2",
+          "score": "1:1",
+          "segment_ids": [
+            "seg:2"
+          ]
+        }
+      ],
+      "chain_ids": [
+        "pred_0003",
+        "v3_outcome_0051",
+        "pred_0027"
+      ],
+      "observation_task_ids": [],
+      "causal_relations_are_hypotheses": true
+    },
+    "schema_version": "r3_legacy_agent_input_v1",
+    "algorithm": "R3",
+    "template_id": "equalization",
+    "template_name": "落后追平",
+    "template": {
+      "category": "战局故事链",
+      "subtype": "落后追平",
+      "narrative_goal": [
+        "落后到追平的阶段性战局变化"
+      ],
+      "subjects": [
+        "team_2"
+      ],
+      "narrative_edges": [
+        {
+          "from": "score:1",
+          "to": "score:2",
+          "edge_type": "confirmed_score_state_transition",
+          "relation": "confirmed_score_state_transition",
+          "causal_verified": false
+        }
+      ]
+    },
+    "title": "落后追平",
+    "match_id": "2022-11-26 荷兰vs厄瓜多尔",
+    "protagonist": {
+      "side": "right",
+      "team_name": "厄瓜多尔",
+      "teams": {
+        "left": "荷兰",
+        "right": "厄瓜多尔"
+      }
+    },
+    "beats": [
+      {
+        "node_id": "score:1",
+        "node_type": "anchor",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "1:0",
+        "state_sign": -1,
+        "score_beneficiary": "team_1",
+        "event_ids": [
+          "event_000014",
+          "event_000015"
+        ],
+        "media_windows": [
+          [
+            755.66,
+            767.59
+          ]
+        ],
+        "action_time_interval": [
+          765.03,
+          765.03
+        ],
+        "observation_task_ids": [],
+        "localization_status": "localized_annotation_candidate",
+        "role": "opponent_opening_goal_action"
+      },
+      {
+        "node_id": "score:2",
+        "node_type": "anchor",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "required": true,
+        "score": "1:1",
+        "state_sign": 0,
+        "score_beneficiary": "team_2",
+        "event_ids": [
+          "event_000246",
+          "event_000247"
+        ],
+        "media_windows": [
+          [
+            3758.55,
+            3772.74
+          ]
+        ],
+        "action_time_interval": [
+          3770.86,
+          3770.86
+        ],
+        "observation_task_ids": [],
+        "localization_status": "localized_annotation_candidate",
+        "role": "equalizer_goal_action"
+      }
+    ],
+    "story_tier": "RAW_EVENTS_ONLY",
+    "missing_evidence": [],
+    "segments": [
+      {
+        "segment_id": "seg:1",
+        "source_material_id": "material:1",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "media_in": 755.66,
+        "media_out": 767.59,
+        "event_ids": [
+          "event_000014",
+          "event_000015"
+        ],
+        "short_chain_ids": [
+          "pred_0003",
+          "v3_outcome_0051"
+        ],
+        "story_node_ids": [
+          "score:1"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 1,
+        "narrative_order": 1,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:1"
+        ],
+        "role": "opponent_opening_goal_action",
+        "beat": "opponent_opening_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 755.66,
+        "adapter_seed_basis": "r3_anchor_materials"
+      },
+      {
+        "segment_id": "seg:2",
+        "source_material_id": "material:2",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "media_in": 3758.55,
+        "media_out": 3772.74,
+        "event_ids": [
+          "event_000246",
+          "event_000247"
+        ],
+        "short_chain_ids": [
+          "pred_0027"
+        ],
+        "story_node_ids": [
+          "score:2"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 2,
+        "narrative_order": 2,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:2"
+        ],
+        "role": "equalizer_goal_action",
+        "beat": "equalizer_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 3758.55,
+        "adapter_seed_basis": "r3_anchor_materials"
+      }
+    ],
+    "edl": [
+      {
+        "segment_id": "seg:1",
+        "source_material_id": "material:1",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "media_in": 755.66,
+        "media_out": 767.59,
+        "event_ids": [
+          "event_000014",
+          "event_000015"
+        ],
+        "short_chain_ids": [
+          "pred_0003",
+          "v3_outcome_0051"
+        ],
+        "story_node_ids": [
+          "score:1"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 1,
+        "narrative_order": 1,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:1"
+        ],
+        "role": "opponent_opening_goal_action",
+        "beat": "opponent_opening_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 755.66,
+        "adapter_seed_basis": "r3_anchor_materials"
+      },
+      {
+        "segment_id": "seg:2",
+        "source_material_id": "material:2",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "media_in": 3758.55,
+        "media_out": 3772.74,
+        "event_ids": [
+          "event_000246",
+          "event_000247"
+        ],
+        "short_chain_ids": [
+          "pred_0027"
+        ],
+        "story_node_ids": [
+          "score:2"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 2,
+        "narrative_order": 2,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:2"
+        ],
+        "role": "equalizer_goal_action",
+        "beat": "equalizer_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 3758.55,
+        "adapter_seed_basis": "r3_anchor_materials"
+      }
+    ],
+    "candidate_edl": [
+      {
+        "segment_id": "seg:1",
+        "source_material_id": "material:1",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "media_in": 755.66,
+        "media_out": 767.59,
+        "event_ids": [
+          "event_000014",
+          "event_000015"
+        ],
+        "short_chain_ids": [
+          "pred_0003",
+          "v3_outcome_0051"
+        ],
+        "story_node_ids": [
+          "score:1"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 1,
+        "narrative_order": 1,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:1"
+        ],
+        "role": "opponent_opening_goal_action",
+        "beat": "opponent_opening_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 755.66,
+        "adapter_seed_basis": "r3_anchor_materials"
+      },
+      {
+        "segment_id": "seg:2",
+        "source_material_id": "material:2",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "media_in": 3758.55,
+        "media_out": 3772.74,
+        "event_ids": [
+          "event_000246",
+          "event_000247"
+        ],
+        "short_chain_ids": [
+          "pred_0027"
+        ],
+        "story_node_ids": [
+          "score:2"
+        ],
+        "story_anchor": true,
+        "include_in_cut": true,
+        "edl_index": 2,
+        "narrative_order": 2,
+        "time_provenance": {
+          "basis": "union_of_source_atomic_windows"
+        },
+        "verification_status": "draft",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_verified": false,
+        "preview_only": true,
+        "required_story_node_ids": [
+          "score:2"
+        ],
+        "role": "equalizer_goal_action",
+        "beat": "equalizer_goal_action",
+        "shot_kind": "live",
+        "is_replay": false,
+        "source_media_order": 3758.55,
+        "adapter_seed_basis": "r3_anchor_materials"
+      }
+    ],
+    "render_ready_edl": [],
+    "render_ready": false,
+    "first_live_verified": false,
+    "release_authorized": false,
+    "verification_status": "not_render_ready",
+    "r3_adapter": {
+      "schema": "sportscausal_r3_legacy_adapter_v1",
+      "story_id": "equalization:1",
+      "seed_basis": "r3_anchor_materials",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "anchor_bindings": [
+        {
+          "node_id": "score:1",
+          "segment_id": "seg:1",
+          "all_segment_ids": [
+            "seg:1"
+          ]
+        },
+        {
+          "node_id": "score:2",
+          "segment_id": "seg:2",
+          "all_segment_ids": [
+            "seg:2"
+          ]
+        }
+      ],
+      "missing_node_ids": []
+    }
+  },
+  "edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "media_in": 755.66,
+      "media_out": 767.59,
+      "event_ids": [
+        "event_000014",
+        "event_000015"
+      ],
+      "short_chain_ids": [
+        "pred_0003",
+        "v3_outcome_0051"
+      ],
+      "story_node_ids": [
+        "score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:1"
+      ],
+      "role": "opponent_opening_goal_action",
+      "beat": "opponent_opening_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 755.66,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "media_in": 3758.55,
+      "media_out": 3772.74,
+      "event_ids": [
+        "event_000246",
+        "event_000247"
+      ],
+      "short_chain_ids": [
+        "pred_0027"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "equalizer_goal_action",
+      "beat": "equalizer_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3758.55,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "anchor_bindings": [
+    {
+      "node_id": "score:1",
+      "segment_id": "seg:1",
+      "all_segment_ids": [
+        "seg:1"
+      ]
+    },
+    {
+      "node_id": "score:2",
+      "segment_id": "seg:2",
+      "all_segment_ids": [
+        "seg:2"
+      ]
+    }
+  ],
+  "missing": [],
+  "graph": {
+    "schema": "sportscausal_story_graph_v1",
+    "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+    "input_tier": "RAW_EVENTS_ONLY",
+    "story_id": "equalization:1",
+    "template_id": "equalization",
+    "category": "战局故事链",
+    "subtype": "落后追平",
+    "narrative_goal": [
+      "落后到追平的阶段性战局变化"
+    ],
+    "operator": "state_transition",
+    "subjects": [
+      "team_2"
+    ],
+    "nodes": [
+      {
+        "node_id": "score:1",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": -1,
+        "score": "1:0",
+        "score_path_index": 1,
+        "confirmation_t_sec": 1022.96,
+        "event_ids": [
+          "event_000014",
+          "event_000015"
+        ],
+        "media_windows": [
+          [
+            755.66,
+            767.59
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_1",
+        "action_time_interval": [
+          765.03,
+          765.03
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:1",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_1",
+            "goal_executor": "team_1",
+            "attacking_team": "team_1",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_1",
+                "player": "8",
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "1队8号射门打进"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 1,
+              "score_beneficiary": "team_1",
+              "score_before": "0:0",
+              "score_after": "1:0",
+              "confirmation_t_sec": 1022.96,
+              "carrier_event_id": "event_000028",
+              "previous_score_observed_t_sec": 765.03,
+              "candidate_ids": [
+                "event_000015"
+              ],
+              "search_interval": [
+                765.03,
+                1037.96
+              ],
+              "localization_mode": "witnessed_delayed_score_confirmation",
+              "event_id": "event_000015",
+              "action_t_sec": 765.03,
+              "media_window": [
+                755.66,
+                767.59
+              ],
+              "basis": "unique_native_goal_at_previous_score_observation",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 765.03,
+        "localization_status": "localized_annotation_candidate",
+        "node_type": "anchor",
+        "source_node_id": "score:1",
+        "required": true,
+        "material_ids": [
+          "material:1"
+        ]
+      },
+      {
+        "node_id": "score:2",
+        "kind": "score_state",
+        "actor": "team_2",
+        "actor_role": "state_subject",
+        "state_sign": 0,
+        "score": "1:1",
+        "score_path_index": 2,
+        "confirmation_t_sec": 4022.8,
+        "event_ids": [
+          "event_000246",
+          "event_000247"
+        ],
+        "media_windows": [
+          [
+            3758.55,
+            3772.74
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          3770.86,
+          3770.86
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:2",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_2",
+            "goal_executor": "team_2",
+            "attacking_team": "team_2",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_2",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "2队球员补射打进"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 2,
+              "score_beneficiary": "team_2",
+              "score_before": "1:0",
+              "score_after": "1:1",
+              "confirmation_t_sec": 4022.8,
+              "carrier_event_id": "event_000274",
+              "previous_score_observed_t_sec": 3770.86,
+              "candidate_ids": [
+                "event_000247"
+              ],
+              "search_interval": [
+                3770.86,
+                4037.8
+              ],
+              "localization_mode": "witnessed_delayed_score_confirmation",
+              "event_id": "event_000247",
+              "action_t_sec": 3770.86,
+              "media_window": [
+                3758.55,
+                3772.74
+              ],
+              "basis": "unique_native_goal_at_previous_score_observation",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 3770.86,
+        "localization_status": "localized_annotation_candidate",
+        "node_type": "anchor",
+        "source_node_id": "score:2",
+        "required": true,
+        "material_ids": [
+          "material:2"
+        ]
+      },
+      {
+        "node_id": "context:1",
+        "node_type": "context",
+        "required": false,
+        "event_ids": [
+          "event_000122",
+          "event_000123"
+        ],
+        "media_windows": [
+          [
+            2363.58,
+            2376.47
+          ]
+        ],
+        "material_ids": [],
+        "selected": false,
+        "perspectives": [
+          {
+            "episode_id": "episode:4",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "context_role": "inter_anchor",
+            "from": "score:1",
+            "to": "score:2"
+          },
+          {
+            "episode_id": "episode:6",
+            "predicate": "goalkeeper_rescue",
+            "actor": "team_1",
+            "actor_role": "goalkeeper_team",
+            "context_role": "inter_anchor",
+            "from": "score:1",
+            "to": "score:2"
+          }
+        ],
+        "observation_task_ids": []
+      },
+      {
+        "node_id": "context:2",
+        "node_type": "context",
+        "required": false,
+        "event_ids": [
+          "event_000304"
+        ],
+        "media_windows": [
+          [
+            4354.17,
+            4376.3
+          ]
+        ],
+        "material_ids": [],
+        "selected": false,
+        "perspectives": [
+          {
+            "episode_id": "episode:14",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "context_role": "post_anchor",
+            "from": "score:2",
+            "to": null
+          }
+        ],
+        "observation_task_ids": []
+      },
+      {
+        "node_id": "context:3",
+        "node_type": "context",
+        "required": false,
+        "event_ids": [
+          "event_000424",
+          "event_000425"
+        ],
+        "media_windows": [
+          [
+            6355.09,
+            6367.45
+          ]
+        ],
+        "material_ids": [],
+        "selected": false,
+        "perspectives": [
+          {
+            "episode_id": "episode:16",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "context_role": "post_anchor",
+            "from": "score:2",
+            "to": null
+          },
+          {
+            "episode_id": "episode:18",
+            "predicate": "goalkeeper_rescue",
+            "actor": "team_1",
+            "actor_role": "goalkeeper_team",
+            "context_role": "post_anchor",
+            "from": "score:2",
+            "to": null
+          }
+        ],
+        "observation_task_ids": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "score:1",
+        "to": "score:2",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false,
+        "edge_type": "confirmed_score_state_transition"
+      },
+      {
+        "from": "score:1",
+        "to": "context:1",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      },
+      {
+        "from": "context:1",
+        "to": "score:2",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      },
+      {
+        "from": "score:2",
+        "to": "context:2",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      },
+      {
+        "from": "score:2",
+        "to": "context:3",
+        "edge_type": "potential_editorial_context",
+        "causal_verified": false,
+        "selected": false
+      }
+    ],
+    "context_candidates": [
+      {
+        "episode_id": "episode:4",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000122",
+          "event_000123"
+        ],
+        "media_windows": [
+          [
+            2363.58,
+            2376.47
+          ]
+        ],
+        "context_role": "inter_anchor",
+        "from": "score:1",
+        "to": "score:2"
+      },
+      {
+        "episode_id": "episode:6",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "actor_role": "goalkeeper_team",
+        "event_ids": [
+          "event_000122",
+          "event_000123"
+        ],
+        "media_windows": [
+          [
+            2363.58,
+            2376.47
+          ]
+        ],
+        "context_role": "inter_anchor",
+        "from": "score:1",
+        "to": "score:2"
+      },
+      {
+        "episode_id": "episode:14",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000304"
+        ],
+        "media_windows": [
+          [
+            4354.17,
+            4376.3
+          ]
+        ],
+        "context_role": "post_anchor",
+        "from": "score:2",
+        "to": null
+      },
+      {
+        "episode_id": "episode:16",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000424",
+          "event_000425"
+        ],
+        "media_windows": [
+          [
+            6355.09,
+            6367.45
+          ]
+        ],
+        "context_role": "post_anchor",
+        "from": "score:2",
+        "to": null
+      },
+      {
+        "episode_id": "episode:18",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "actor_role": "goalkeeper_team",
+        "event_ids": [
+          "event_000424",
+          "event_000425"
+        ],
+        "media_windows": [
+          [
+            6355.09,
+            6367.45
+          ]
+        ],
+        "context_role": "post_anchor",
+        "from": "score:2",
+        "to": null
+      }
+    ],
+    "path_alternatives": [],
+    "direct_observation_task_ids": [],
+    "source_candidate": {
+      "candidate_id": "equalization:1",
+      "subjects": [
+        "team_2"
+      ],
+      "nodes": [
+        {
+          "node_id": "score:1",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "state_sign": -1,
+          "score": "1:0",
+          "score_path_index": 1,
+          "confirmation_t_sec": 1022.96,
+          "event_ids": [
+            "event_000014",
+            "event_000015"
+          ],
+          "media_windows": [
+            [
+              755.66,
+              767.59
+            ]
+          ],
+          "story_anchor": true,
+          "score_beneficiary": "team_1",
+          "action_time_interval": [
+            765.03,
+            765.03
+          ],
+          "observation_task_ids": [],
+          "outcome_episode_id": "score_outcome:1",
+          "goal_roles": [
+            {
+              "score_beneficiary": "team_1",
+              "goal_executor": "team_1",
+              "attacking_team": "team_1",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_1",
+                  "player": "8",
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "1队8号射门打进"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": {
+                "path_index": 1,
+                "score_beneficiary": "team_1",
+                "score_before": "0:0",
+                "score_after": "1:0",
+                "confirmation_t_sec": 1022.96,
+                "carrier_event_id": "event_000028",
+                "previous_score_observed_t_sec": 765.03,
+                "candidate_ids": [
+                  "event_000015"
+                ],
+                "search_interval": [
+                  765.03,
+                  1037.96
+                ],
+                "localization_mode": "witnessed_delayed_score_confirmation",
+                "event_id": "event_000015",
+                "action_t_sec": 765.03,
+                "media_window": [
+                  755.66,
+                  767.59
+                ],
+                "basis": "unique_native_goal_at_previous_score_observation",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "first_live_verified": false
+            }
+          ],
+          "anchor_t": 765.03,
+          "localization_status": "localized_annotation_candidate"
+        },
+        {
+          "node_id": "score:2",
+          "kind": "score_state",
+          "actor": "team_2",
+          "actor_role": "state_subject",
+          "state_sign": 0,
+          "score": "1:1",
+          "score_path_index": 2,
+          "confirmation_t_sec": 4022.8,
+          "event_ids": [
+            "event_000246",
+            "event_000247"
+          ],
+          "media_windows": [
+            [
+              3758.55,
+              3772.74
+            ]
+          ],
+          "story_anchor": true,
+          "score_beneficiary": "team_2",
+          "action_time_interval": [
+            3770.86,
+            3770.86
+          ],
+          "observation_task_ids": [],
+          "outcome_episode_id": "score_outcome:2",
+          "goal_roles": [
+            {
+              "score_beneficiary": "team_2",
+              "goal_executor": "team_2",
+              "attacking_team": "team_2",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_2",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "2队球员补射打进"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": {
+                "path_index": 2,
+                "score_beneficiary": "team_2",
+                "score_before": "1:0",
+                "score_after": "1:1",
+                "confirmation_t_sec": 4022.8,
+                "carrier_event_id": "event_000274",
+                "previous_score_observed_t_sec": 3770.86,
+                "candidate_ids": [
+                  "event_000247"
+                ],
+                "search_interval": [
+                  3770.86,
+                  4037.8
+                ],
+                "localization_mode": "witnessed_delayed_score_confirmation",
+                "event_id": "event_000247",
+                "action_t_sec": 3770.86,
+                "media_window": [
+                  3758.55,
+                  3772.74
+                ],
+                "basis": "unique_native_goal_at_previous_score_observation",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "first_live_verified": false
+            }
+          ],
+          "anchor_t": 3770.86,
+          "localization_status": "localized_annotation_candidate"
+        }
+      ],
+      "edges": [
+        {
+          "from": "score:1",
+          "to": "score:2",
+          "relation": "confirmed_score_state_transition",
+          "causal_verified": false
+        }
+      ],
+      "narrative_goal": [
+        "落后到追平的阶段性战局变化"
+      ],
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false,
+      "interval_context": [
+        {
+          "from": "score:1",
+          "to": "score:2",
+          "certain_interior": [
+            765.03,
+            3770.86
+          ],
+          "context_candidates": [
+            {
+              "episode_id": "episode:4",
+              "predicate": "attacking_threat",
+              "actor": "team_2",
+              "actor_role": "attacking_team",
+              "event_ids": [
+                "event_000122",
+                "event_000123"
+              ],
+              "media_windows": [
+                [
+                  2363.58,
+                  2376.47
+                ]
+              ]
+            },
+            {
+              "episode_id": "episode:6",
+              "predicate": "goalkeeper_rescue",
+              "actor": "team_1",
+              "actor_role": "goalkeeper_team",
+              "event_ids": [
+                "event_000122",
+                "event_000123"
+              ],
+              "media_windows": [
+                [
+                  2363.58,
+                  2376.47
+                ]
+              ]
+            }
+          ],
+          "causal_verified": false
+        }
+      ],
+      "terminal_basis": "last_confirmed_score_not_independent_final_whistle",
+      "post_last_anchor_context_candidates": [
+        {
+          "episode_id": "episode:14",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "event_ids": [
+            "event_000304"
+          ],
+          "media_windows": [
+            [
+              4354.17,
+              4376.3
+            ]
+          ]
+        },
+        {
+          "episode_id": "episode:16",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "event_ids": [
+            "event_000424",
+            "event_000425"
+          ],
+          "media_windows": [
+            [
+              6355.09,
+              6367.45
+            ]
+          ]
+        },
+        {
+          "episode_id": "episode:18",
+          "predicate": "goalkeeper_rescue",
+          "actor": "team_1",
+          "actor_role": "goalkeeper_team",
+          "event_ids": [
+            "event_000424",
+            "event_000425"
+          ],
+          "media_windows": [
+            [
+              6355.09,
+              6367.45
+            ]
+          ]
+        }
+      ],
+      "unlocalized_state_indices": []
+    },
+    "strict_threat_metric_eligible": true,
+    "diagnostics": [
+      {
+        "kind": "terminal_score_not_final_whistle",
+        "basis": "last_confirmed_score_not_independent_final_whistle"
+      },
+      {
+        "kind": "unselected_source_gap",
+        "from": "material:1",
+        "to": "material:2",
+        "interval": [
+          767.59,
+          3758.55
+        ]
+      }
+    ],
+    "quality_verified": false,
+    "first_live_verified": false,
+    "release_authorized": false,
+    "observation_task_refs": [],
+    "draft_policy": "anchor_first_not_narrative_complete",
+    "legacy_seed": {
+      "status": "not_applicable"
+    },
+    "agent_seed": {
+      "file": "initial_edl.json",
+      "status": "anchor_preview",
+      "first_live_verified": false,
+      "release_authorized": false
+    }
+  },
+  "context_pool": [
+    {
+      "event_ids": [
+        "event_000122",
+        "event_000123"
+      ],
+      "media_windows": [
+        [
+          2363.58,
+          2376.47
+        ]
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018"
+      ],
+      "perspectives": [
+        {
+          "episode_id": "episode:4",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "context_role": "inter_anchor",
+          "from": "score:1",
+          "to": "score:2"
+        },
+        {
+          "episode_id": "episode:6",
+          "predicate": "goalkeeper_rescue",
+          "actor": "team_1",
+          "actor_role": "goalkeeper_team",
+          "context_role": "inter_anchor",
+          "from": "score:1",
+          "to": "score:2"
+        }
+      ],
+      "already_selected_event_ids": [],
+      "selected": false,
+      "first_live_verified": false,
+      "context_id": "context:1",
+      "fully_covered_by_anchor_edl": false,
+      "overlaps_anchor_media": false
+    },
+    {
+      "event_ids": [
+        "event_000304"
+      ],
+      "media_windows": [
+        [
+          4354.17,
+          4376.3
+        ]
+      ],
+      "short_chain_ids": [
+        "pred_0032",
+        "pred_0033"
+      ],
+      "perspectives": [
+        {
+          "episode_id": "episode:14",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "context_role": "post_anchor",
+          "from": "score:2",
+          "to": null
+        }
+      ],
+      "already_selected_event_ids": [],
+      "selected": false,
+      "first_live_verified": false,
+      "context_id": "context:2",
+      "fully_covered_by_anchor_edl": false,
+      "overlaps_anchor_media": false
+    },
+    {
+      "event_ids": [
+        "event_000424",
+        "event_000425"
+      ],
+      "media_windows": [
+        [
+          6355.09,
+          6367.45
+        ]
+      ],
+      "short_chain_ids": [
+        "pred_0048",
+        "pred_0049"
+      ],
+      "perspectives": [
+        {
+          "episode_id": "episode:16",
+          "predicate": "attacking_threat",
+          "actor": "team_2",
+          "actor_role": "attacking_team",
+          "context_role": "post_anchor",
+          "from": "score:2",
+          "to": null
+        },
+        {
+          "episode_id": "episode:18",
+          "predicate": "goalkeeper_rescue",
+          "actor": "team_1",
+          "actor_role": "goalkeeper_team",
+          "context_role": "post_anchor",
+          "from": "score:2",
+          "to": null
+        }
+      ],
+      "already_selected_event_ids": [],
+      "selected": false,
+      "first_live_verified": false,
+      "context_id": "context:3",
+      "fully_covered_by_anchor_edl": false,
+      "overlaps_anchor_media": false
+    }
+  ],
+  "observation_tasks": [],
+  "predicted_short_chains": {
+    "pred_0000": {
+      "chain_id": "pred_0000",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000003",
+        "event_000004",
+        "event_000005"
+      ],
+      "available_event_ids": [
+        "event_000003",
+        "event_000004",
+        "event_000005"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0001": {
+      "chain_id": "pred_0001",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000004",
+        "event_000005",
+        "event_000006",
+        "event_000007"
+      ],
+      "available_event_ids": [
+        "event_000004",
+        "event_000005",
+        "event_000006",
+        "event_000007"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0002": {
+      "chain_id": "pred_0002",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000006",
+        "event_000007",
+        "event_000008",
+        "event_000009"
+      ],
+      "available_event_ids": [
+        "event_000006",
+        "event_000007",
+        "event_000008",
+        "event_000009"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0003": {
+      "chain_id": "pred_0003",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000008",
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000013",
+        "event_000014",
+        "event_000015",
+        "event_000016"
+      ],
+      "available_event_ids": [
+        "event_000008",
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000013",
+        "event_000014",
+        "event_000015",
+        "event_000016"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0004": {
+      "chain_id": "pred_0004",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000025",
+        "event_000026"
+      ],
+      "available_event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000025",
+        "event_000026"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0005": {
+      "chain_id": "pred_0005",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000025",
+        "event_000026",
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030"
+      ],
+      "available_event_ids": [
+        "event_000025",
+        "event_000026",
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0006": {
+      "chain_id": "pred_0006",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030",
+        "event_000032",
+        "event_000033",
+        "event_000034",
+        "event_000035",
+        "event_000036",
+        "event_000037"
+      ],
+      "available_event_ids": [
+        "event_000027",
+        "event_000028",
+        "event_000029",
+        "event_000030",
+        "event_000032",
+        "event_000033",
+        "event_000034",
+        "event_000035",
+        "event_000036",
+        "event_000037"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0007": {
+      "chain_id": "pred_0007",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000038",
+        "event_000039",
+        "event_000040",
+        "event_000041",
+        "event_000042",
+        "event_000043",
+        "event_000044",
+        "event_000045",
+        "event_000050",
+        "event_000051",
+        "event_000052",
+        "event_000053",
+        "event_000054"
+      ],
+      "available_event_ids": [
+        "event_000038",
+        "event_000039",
+        "event_000040",
+        "event_000041",
+        "event_000042",
+        "event_000043",
+        "event_000044",
+        "event_000045",
+        "event_000050",
+        "event_000051",
+        "event_000052",
+        "event_000053",
+        "event_000054"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0008": {
+      "chain_id": "pred_0008",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000055",
+        "event_000056",
+        "event_000057",
+        "event_000058",
+        "event_000059",
+        "event_000060",
+        "event_000061",
+        "event_000062",
+        "event_000063",
+        "event_000064"
+      ],
+      "available_event_ids": [
+        "event_000055",
+        "event_000056",
+        "event_000057",
+        "event_000058",
+        "event_000059",
+        "event_000060",
+        "event_000061",
+        "event_000062",
+        "event_000063",
+        "event_000064"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0009": {
+      "chain_id": "pred_0009",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000059",
+        "event_000060",
+        "event_000061",
+        "event_000062",
+        "event_000063",
+        "event_000064",
+        "event_000065",
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070"
+      ],
+      "available_event_ids": [
+        "event_000059",
+        "event_000060",
+        "event_000061",
+        "event_000062",
+        "event_000063",
+        "event_000064",
+        "event_000065",
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0010": {
+      "chain_id": "pred_0010",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000065",
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072",
+        "event_000073",
+        "event_000074",
+        "event_000077",
+        "event_000078"
+      ],
+      "available_event_ids": [
+        "event_000065",
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072",
+        "event_000073",
+        "event_000074",
+        "event_000077",
+        "event_000078"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0011": {
+      "chain_id": "pred_0011",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000079",
+        "event_000080",
+        "event_000081",
+        "event_000082",
+        "event_000083",
+        "event_000084",
+        "event_000085",
+        "event_000086",
+        "event_000087",
+        "event_000088"
+      ],
+      "available_event_ids": [
+        "event_000079",
+        "event_000080",
+        "event_000081",
+        "event_000082",
+        "event_000083",
+        "event_000084",
+        "event_000085",
+        "event_000086",
+        "event_000087",
+        "event_000088"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0012": {
+      "chain_id": "pred_0012",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000085",
+        "event_000086",
+        "event_000087",
+        "event_000088",
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "event_000093"
+      ],
+      "available_event_ids": [
+        "event_000085",
+        "event_000086",
+        "event_000087",
+        "event_000088",
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "event_000093"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0013": {
+      "chain_id": "pred_0013",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "event_000093",
+        "event_000094",
+        "event_000096",
+        "event_000097",
+        "event_000098",
+        "event_000099"
+      ],
+      "available_event_ids": [
+        "event_000090",
+        "event_000091",
+        "event_000092",
+        "event_000093",
+        "event_000094",
+        "event_000096",
+        "event_000097",
+        "event_000098",
+        "event_000099"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0014": {
+      "chain_id": "pred_0014",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000094",
+        "event_000096",
+        "event_000097",
+        "event_000098",
+        "event_000099",
+        "event_000100",
+        "event_000103",
+        "event_000104"
+      ],
+      "available_event_ids": [
+        "event_000094",
+        "event_000096",
+        "event_000097",
+        "event_000098",
+        "event_000099",
+        "event_000100",
+        "event_000103",
+        "event_000104"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0015": {
+      "chain_id": "pred_0015",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000100",
+        "event_000103",
+        "event_000104",
+        "event_000105",
+        "event_000106",
+        "event_000107",
+        "event_000108",
+        "event_000109"
+      ],
+      "available_event_ids": [
+        "event_000100",
+        "event_000103",
+        "event_000104",
+        "event_000105",
+        "event_000106",
+        "event_000107",
+        "event_000108",
+        "event_000109"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0016": {
+      "chain_id": "pred_0016",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000105",
+        "event_000106",
+        "event_000107",
+        "event_000108",
+        "event_000109",
+        "event_000110",
+        "event_000111",
+        "event_000112",
+        "event_000113",
+        "event_000114",
+        "event_000115",
+        "event_000116"
+      ],
+      "available_event_ids": [
+        "event_000105",
+        "event_000106",
+        "event_000107",
+        "event_000108",
+        "event_000109",
+        "event_000110",
+        "event_000111",
+        "event_000112",
+        "event_000113",
+        "event_000114",
+        "event_000115",
+        "event_000116"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0017": {
+      "chain_id": "pred_0017",
+      "category": "险情链",
+      "subtype": "shot_save_chain",
+      "event_ids": [
+        "event_000110",
+        "event_000111",
+        "event_000112",
+        "event_000113",
+        "event_000114",
+        "event_000115",
+        "event_000116",
+        "event_000117",
+        "event_000118",
+        "event_000119",
+        "event_000120",
+        "event_000121",
+        "event_000122",
+        "event_000123",
+        "event_000129",
+        "event_000130",
+        "event_000131",
+        "event_000132"
+      ],
+      "available_event_ids": [
+        "event_000110",
+        "event_000111",
+        "event_000112",
+        "event_000113",
+        "event_000114",
+        "event_000115",
+        "event_000116",
+        "event_000117",
+        "event_000118",
+        "event_000119",
+        "event_000120",
+        "event_000121",
+        "event_000122",
+        "event_000123",
+        "event_000129",
+        "event_000130",
+        "event_000131",
+        "event_000132"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0018": {
+      "chain_id": "pred_0018",
+      "category": "险情链",
+      "subtype": "shot_save_chain",
+      "event_ids": [
+        "event_000117",
+        "event_000118",
+        "event_000119",
+        "event_000120",
+        "event_000121",
+        "event_000122",
+        "event_000123",
+        "event_000129",
+        "event_000130",
+        "event_000131",
+        "event_000132",
+        "event_000133",
+        "event_000134",
+        "event_000135",
+        "event_000136",
+        "event_000137",
+        "event_000138",
+        "event_000139"
+      ],
+      "available_event_ids": [
+        "event_000117",
+        "event_000118",
+        "event_000119",
+        "event_000120",
+        "event_000121",
+        "event_000122",
+        "event_000123",
+        "event_000129",
+        "event_000130",
+        "event_000131",
+        "event_000132",
+        "event_000133",
+        "event_000134",
+        "event_000135",
+        "event_000136",
+        "event_000137",
+        "event_000138",
+        "event_000139"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0019": {
+      "chain_id": "pred_0019",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000133",
+        "event_000134",
+        "event_000135",
+        "event_000136",
+        "event_000137",
+        "event_000138",
+        "event_000139",
+        "event_000140",
+        "event_000141",
+        "event_000142",
+        "event_000143",
+        "event_000144",
+        "event_000145",
+        "event_000146",
+        "event_000147"
+      ],
+      "available_event_ids": [
+        "event_000133",
+        "event_000134",
+        "event_000135",
+        "event_000136",
+        "event_000137",
+        "event_000138",
+        "event_000139",
+        "event_000140",
+        "event_000141",
+        "event_000142",
+        "event_000143",
+        "event_000144",
+        "event_000145",
+        "event_000146",
+        "event_000147"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0020": {
+      "chain_id": "pred_0020",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000140",
+        "event_000141",
+        "event_000142",
+        "event_000143",
+        "event_000144",
+        "event_000145",
+        "event_000146",
+        "event_000147",
+        "event_000148",
+        "event_000149",
+        "event_000150",
+        "event_000151",
+        "event_000152",
+        "event_000153",
+        "event_000154"
+      ],
+      "available_event_ids": [
+        "event_000140",
+        "event_000141",
+        "event_000142",
+        "event_000143",
+        "event_000144",
+        "event_000145",
+        "event_000146",
+        "event_000147",
+        "event_000148",
+        "event_000149",
+        "event_000150",
+        "event_000151",
+        "event_000152",
+        "event_000153",
+        "event_000154"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0021": {
+      "chain_id": "pred_0021",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000148",
+        "event_000149",
+        "event_000150",
+        "event_000151",
+        "event_000152",
+        "event_000153",
+        "event_000154",
+        "event_000155",
+        "event_000156",
+        "event_000157",
+        "event_000158",
+        "event_000159",
+        "event_000160",
+        "event_000161",
+        "event_000162",
+        "event_000163"
+      ],
+      "available_event_ids": [
+        "event_000148",
+        "event_000149",
+        "event_000150",
+        "event_000151",
+        "event_000152",
+        "event_000153",
+        "event_000154",
+        "event_000155",
+        "event_000156",
+        "event_000157",
+        "event_000158",
+        "event_000159",
+        "event_000160",
+        "event_000161",
+        "event_000162",
+        "event_000163"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0022": {
+      "chain_id": "pred_0022",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000155",
+        "event_000156",
+        "event_000157",
+        "event_000158",
+        "event_000159",
+        "event_000160",
+        "event_000161",
+        "event_000162",
+        "event_000163",
+        "event_000165",
+        "event_000166",
+        "event_000167",
+        "event_000168",
+        "event_000169"
+      ],
+      "available_event_ids": [
+        "event_000155",
+        "event_000156",
+        "event_000157",
+        "event_000158",
+        "event_000159",
+        "event_000160",
+        "event_000161",
+        "event_000162",
+        "event_000163",
+        "event_000165",
+        "event_000166",
+        "event_000167",
+        "event_000168",
+        "event_000169"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0023": {
+      "chain_id": "pred_0023",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000165",
+        "event_000166",
+        "event_000167",
+        "event_000168",
+        "event_000169",
+        "event_000170",
+        "event_000171",
+        "event_000172",
+        "event_000173",
+        "event_000174",
+        "event_000175"
+      ],
+      "available_event_ids": [
+        "event_000165",
+        "event_000166",
+        "event_000167",
+        "event_000168",
+        "event_000169",
+        "event_000170",
+        "event_000171",
+        "event_000172",
+        "event_000173",
+        "event_000174",
+        "event_000175"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0024": {
+      "chain_id": "pred_0024",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000170",
+        "event_000171",
+        "event_000172",
+        "event_000173",
+        "event_000174",
+        "event_000175",
+        "event_000176",
+        "event_000177",
+        "event_000178",
+        "event_000179",
+        "event_000180",
+        "event_000181",
+        "event_000182",
+        "event_000183"
+      ],
+      "available_event_ids": [
+        "event_000170",
+        "event_000171",
+        "event_000172",
+        "event_000173",
+        "event_000174",
+        "event_000175",
+        "event_000176",
+        "event_000177",
+        "event_000178",
+        "event_000179",
+        "event_000180",
+        "event_000181",
+        "event_000182",
+        "event_000183"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0025": {
+      "chain_id": "pred_0025",
+      "category": "结果链",
+      "subtype": "outcome_other",
+      "event_ids": [
+        "event_000195",
+        "event_000196",
+        "event_000197",
+        "event_000198",
+        "event_000203",
+        "event_000204",
+        "event_000205",
+        "event_000206",
+        "event_000207",
+        "event_000208",
+        "event_000209",
+        "event_000210"
+      ],
+      "available_event_ids": [
+        "event_000195",
+        "event_000196",
+        "event_000197",
+        "event_000198",
+        "event_000203",
+        "event_000204",
+        "event_000205",
+        "event_000206",
+        "event_000207",
+        "event_000208",
+        "event_000209",
+        "event_000210"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0026": {
+      "chain_id": "pred_0026",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000223",
+        "event_000224",
+        "event_000225",
+        "event_000226",
+        "event_000227",
+        "event_000228",
+        "event_000229",
+        "event_000230",
+        "event_000231",
+        "event_000232",
+        "event_000233",
+        "event_000234",
+        "event_000235"
+      ],
+      "available_event_ids": [
+        "event_000223",
+        "event_000224",
+        "event_000225",
+        "event_000226",
+        "event_000227",
+        "event_000228",
+        "event_000229",
+        "event_000230",
+        "event_000231",
+        "event_000232",
+        "event_000233",
+        "event_000234",
+        "event_000235"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0027": {
+      "chain_id": "pred_0027",
+      "category": "结果链",
+      "subtype": "rebound_follow_up_goal",
+      "event_ids": [
+        "event_000232",
+        "event_000233",
+        "event_000234",
+        "event_000235",
+        "event_000236",
+        "event_000237",
+        "event_000238",
+        "event_000239",
+        "event_000240",
+        "event_000241",
+        "event_000242",
+        "event_000243",
+        "event_000244",
+        "event_000245",
+        "event_000246",
+        "event_000247",
+        "event_000248",
+        "event_000249",
+        "event_000250"
+      ],
+      "available_event_ids": [
+        "event_000232",
+        "event_000233",
+        "event_000234",
+        "event_000235",
+        "event_000236",
+        "event_000237",
+        "event_000238",
+        "event_000239",
+        "event_000240",
+        "event_000241",
+        "event_000242",
+        "event_000243",
+        "event_000244",
+        "event_000245",
+        "event_000246",
+        "event_000247",
+        "event_000248",
+        "event_000249",
+        "event_000250"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0028": {
+      "chain_id": "pred_0028",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000265",
+        "event_000266",
+        "event_000267",
+        "event_000268",
+        "event_000269",
+        "event_000270",
+        "event_000271",
+        "event_000272",
+        "event_000273",
+        "event_000274",
+        "event_000275",
+        "event_000276",
+        "event_000277"
+      ],
+      "available_event_ids": [
+        "event_000265",
+        "event_000266",
+        "event_000267",
+        "event_000268",
+        "event_000269",
+        "event_000270",
+        "event_000271",
+        "event_000272",
+        "event_000273",
+        "event_000274",
+        "event_000275",
+        "event_000276",
+        "event_000277"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0029": {
+      "chain_id": "pred_0029",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000271",
+        "event_000272",
+        "event_000273",
+        "event_000274",
+        "event_000275",
+        "event_000276",
+        "event_000277",
+        "event_000278",
+        "event_000279",
+        "event_000280",
+        "event_000281",
+        "event_000286"
+      ],
+      "available_event_ids": [
+        "event_000271",
+        "event_000272",
+        "event_000273",
+        "event_000274",
+        "event_000275",
+        "event_000276",
+        "event_000277",
+        "event_000278",
+        "event_000279",
+        "event_000280",
+        "event_000281",
+        "event_000286"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0030": {
+      "chain_id": "pred_0030",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000278",
+        "event_000279",
+        "event_000280",
+        "event_000281",
+        "event_000286",
+        "event_000287",
+        "event_000288",
+        "event_000289",
+        "event_000290",
+        "event_000291",
+        "event_000292",
+        "event_000293"
+      ],
+      "available_event_ids": [
+        "event_000278",
+        "event_000279",
+        "event_000280",
+        "event_000281",
+        "event_000286",
+        "event_000287",
+        "event_000288",
+        "event_000289",
+        "event_000290",
+        "event_000291",
+        "event_000292",
+        "event_000293"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0031": {
+      "chain_id": "pred_0031",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000287",
+        "event_000288",
+        "event_000289",
+        "event_000290",
+        "event_000291",
+        "event_000292",
+        "event_000293",
+        "event_000294",
+        "event_000296",
+        "event_000297",
+        "event_000298"
+      ],
+      "available_event_ids": [
+        "event_000287",
+        "event_000288",
+        "event_000289",
+        "event_000290",
+        "event_000291",
+        "event_000292",
+        "event_000293",
+        "event_000294",
+        "event_000296",
+        "event_000297",
+        "event_000298"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0032": {
+      "chain_id": "pred_0032",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000294",
+        "event_000296",
+        "event_000297",
+        "event_000298",
+        "event_000299",
+        "event_000300",
+        "event_000301",
+        "event_000302",
+        "event_000303",
+        "event_000304",
+        "event_000305",
+        "event_000306",
+        "event_000307"
+      ],
+      "available_event_ids": [
+        "event_000294",
+        "event_000296",
+        "event_000297",
+        "event_000298",
+        "event_000299",
+        "event_000300",
+        "event_000301",
+        "event_000302",
+        "event_000303",
+        "event_000304",
+        "event_000305",
+        "event_000306",
+        "event_000307"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0033": {
+      "chain_id": "pred_0033",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000299",
+        "event_000300",
+        "event_000301",
+        "event_000302",
+        "event_000303",
+        "event_000304",
+        "event_000305",
+        "event_000306",
+        "event_000307",
+        "event_000313",
+        "event_000314",
+        "event_000315"
+      ],
+      "available_event_ids": [
+        "event_000299",
+        "event_000300",
+        "event_000301",
+        "event_000302",
+        "event_000303",
+        "event_000304",
+        "event_000305",
+        "event_000306",
+        "event_000307",
+        "event_000313",
+        "event_000314",
+        "event_000315"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0034": {
+      "chain_id": "pred_0034",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000313",
+        "event_000314",
+        "event_000315",
+        "event_000316",
+        "event_000317",
+        "event_000318"
+      ],
+      "available_event_ids": [
+        "event_000313",
+        "event_000314",
+        "event_000315",
+        "event_000316",
+        "event_000317",
+        "event_000318"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0035": {
+      "chain_id": "pred_0035",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000322",
+        "event_000323",
+        "event_000324",
+        "event_000325",
+        "event_000326",
+        "event_000327",
+        "event_000328"
+      ],
+      "available_event_ids": [
+        "event_000322",
+        "event_000323",
+        "event_000324",
+        "event_000325",
+        "event_000326",
+        "event_000327",
+        "event_000328"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0036": {
+      "chain_id": "pred_0036",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000325",
+        "event_000326",
+        "event_000327",
+        "event_000328",
+        "event_000329",
+        "event_000330",
+        "event_000331",
+        "event_000332",
+        "event_000333",
+        "event_000334",
+        "event_000335"
+      ],
+      "available_event_ids": [
+        "event_000325",
+        "event_000326",
+        "event_000327",
+        "event_000328",
+        "event_000329",
+        "event_000330",
+        "event_000331",
+        "event_000332",
+        "event_000333",
+        "event_000334",
+        "event_000335"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0037": {
+      "chain_id": "pred_0037",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000329",
+        "event_000330",
+        "event_000331",
+        "event_000332",
+        "event_000333",
+        "event_000334",
+        "event_000335",
+        "event_000336",
+        "event_000337",
+        "event_000338",
+        "event_000339",
+        "event_000340"
+      ],
+      "available_event_ids": [
+        "event_000329",
+        "event_000330",
+        "event_000331",
+        "event_000332",
+        "event_000333",
+        "event_000334",
+        "event_000335",
+        "event_000336",
+        "event_000337",
+        "event_000338",
+        "event_000339",
+        "event_000340"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0038": {
+      "chain_id": "pred_0038",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000336",
+        "event_000337",
+        "event_000338",
+        "event_000339",
+        "event_000340",
+        "event_000341",
+        "event_000342"
+      ],
+      "available_event_ids": [
+        "event_000336",
+        "event_000337",
+        "event_000338",
+        "event_000339",
+        "event_000340",
+        "event_000341",
+        "event_000342"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0039": {
+      "chain_id": "pred_0039",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000341",
+        "event_000342",
+        "event_000343",
+        "event_000344",
+        "event_000345",
+        "event_000354",
+        "event_000355"
+      ],
+      "available_event_ids": [
+        "event_000341",
+        "event_000342",
+        "event_000343",
+        "event_000344",
+        "event_000345",
+        "event_000354",
+        "event_000355"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0040": {
+      "chain_id": "pred_0040",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000343",
+        "event_000344",
+        "event_000345",
+        "event_000354",
+        "event_000355",
+        "event_000356",
+        "event_000357",
+        "event_000358"
+      ],
+      "available_event_ids": [
+        "event_000343",
+        "event_000344",
+        "event_000345",
+        "event_000354",
+        "event_000355",
+        "event_000356",
+        "event_000357",
+        "event_000358"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0041": {
+      "chain_id": "pred_0041",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000359",
+        "event_000360",
+        "event_000361",
+        "event_000362",
+        "event_000363",
+        "event_000364",
+        "event_000365",
+        "event_000366",
+        "event_000367",
+        "event_000368",
+        "event_000369",
+        "event_000370"
+      ],
+      "available_event_ids": [
+        "event_000359",
+        "event_000360",
+        "event_000361",
+        "event_000362",
+        "event_000363",
+        "event_000364",
+        "event_000365",
+        "event_000366",
+        "event_000367",
+        "event_000368",
+        "event_000369",
+        "event_000370"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0042": {
+      "chain_id": "pred_0042",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000363",
+        "event_000364",
+        "event_000365",
+        "event_000366",
+        "event_000367",
+        "event_000368",
+        "event_000369",
+        "event_000370",
+        "event_000371",
+        "event_000372",
+        "event_000373",
+        "event_000374",
+        "event_000376"
+      ],
+      "available_event_ids": [
+        "event_000363",
+        "event_000364",
+        "event_000365",
+        "event_000366",
+        "event_000367",
+        "event_000368",
+        "event_000369",
+        "event_000370",
+        "event_000371",
+        "event_000372",
+        "event_000373",
+        "event_000374",
+        "event_000376"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0043": {
+      "chain_id": "pred_0043",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000371",
+        "event_000372",
+        "event_000373",
+        "event_000374",
+        "event_000376",
+        "event_000377",
+        "event_000378",
+        "event_000379",
+        "event_000380",
+        "event_000381",
+        "event_000382",
+        "event_000383"
+      ],
+      "available_event_ids": [
+        "event_000371",
+        "event_000372",
+        "event_000373",
+        "event_000374",
+        "event_000376",
+        "event_000377",
+        "event_000378",
+        "event_000379",
+        "event_000380",
+        "event_000381",
+        "event_000382",
+        "event_000383"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0044": {
+      "chain_id": "pred_0044",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000384",
+        "event_000385",
+        "event_000386",
+        "event_000387",
+        "event_000388",
+        "event_000389",
+        "event_000390",
+        "event_000391",
+        "event_000392",
+        "event_000393"
+      ],
+      "available_event_ids": [
+        "event_000384",
+        "event_000385",
+        "event_000386",
+        "event_000387",
+        "event_000388",
+        "event_000389",
+        "event_000390",
+        "event_000391",
+        "event_000392",
+        "event_000393"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0045": {
+      "chain_id": "pred_0045",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000386",
+        "event_000387",
+        "event_000388",
+        "event_000389",
+        "event_000390",
+        "event_000391",
+        "event_000392",
+        "event_000393",
+        "event_000394",
+        "event_000395",
+        "event_000396",
+        "event_000397",
+        "event_000398",
+        "event_000399",
+        "event_000400"
+      ],
+      "available_event_ids": [
+        "event_000386",
+        "event_000387",
+        "event_000388",
+        "event_000389",
+        "event_000390",
+        "event_000391",
+        "event_000392",
+        "event_000393",
+        "event_000394",
+        "event_000395",
+        "event_000396",
+        "event_000397",
+        "event_000398",
+        "event_000399",
+        "event_000400"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0046": {
+      "chain_id": "pred_0046",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000394",
+        "event_000395",
+        "event_000396",
+        "event_000397",
+        "event_000398",
+        "event_000399",
+        "event_000400",
+        "event_000403",
+        "event_000404",
+        "event_000405"
+      ],
+      "available_event_ids": [
+        "event_000394",
+        "event_000395",
+        "event_000396",
+        "event_000397",
+        "event_000398",
+        "event_000399",
+        "event_000400",
+        "event_000403",
+        "event_000404",
+        "event_000405"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0047": {
+      "chain_id": "pred_0047",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000416",
+        "event_000417",
+        "event_000418",
+        "event_000419",
+        "event_000420"
+      ],
+      "available_event_ids": [
+        "event_000416",
+        "event_000417",
+        "event_000418",
+        "event_000419",
+        "event_000420"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0048": {
+      "chain_id": "pred_0048",
+      "category": "险情链",
+      "subtype": "shot_save_chain",
+      "event_ids": [
+        "event_000417",
+        "event_000418",
+        "event_000419",
+        "event_000420",
+        "event_000421",
+        "event_000422",
+        "event_000423",
+        "event_000424",
+        "event_000425",
+        "event_000426"
+      ],
+      "available_event_ids": [
+        "event_000417",
+        "event_000418",
+        "event_000419",
+        "event_000420",
+        "event_000421",
+        "event_000422",
+        "event_000423",
+        "event_000424",
+        "event_000425",
+        "event_000426"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0049": {
+      "chain_id": "pred_0049",
+      "category": "险情链",
+      "subtype": "shot_save_chain",
+      "event_ids": [
+        "event_000421",
+        "event_000422",
+        "event_000423",
+        "event_000424",
+        "event_000425",
+        "event_000426",
+        "event_000427",
+        "event_000428"
+      ],
+      "available_event_ids": [
+        "event_000421",
+        "event_000422",
+        "event_000423",
+        "event_000424",
+        "event_000425",
+        "event_000426",
+        "event_000427",
+        "event_000428"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "pred_0050": {
+      "chain_id": "pred_0050",
+      "category": "特殊链",
+      "subtype": "throw_in_build_up_chain",
+      "event_ids": [
+        "event_000427",
+        "event_000428",
+        "event_000429",
+        "event_000430",
+        "event_000431"
+      ],
+      "available_event_ids": [
+        "event_000427",
+        "event_000428",
+        "event_000429",
+        "event_000430",
+        "event_000431"
+      ],
+      "unavailable": [],
+      "state": "FULL",
+      "causal_verified": false
+    },
+    "v3_outcome_0051": {
+      "chain_id": "v3_outcome_0051",
+      "category": "结果链",
+      "subtype": "V3进球恢复链",
+      "event_ids": [
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000013",
+        "event_000014",
+        "v3_goal_goalcand_00_00_to_10"
+      ],
+      "available_event_ids": [
+        "event_000009",
+        "event_000010",
+        "event_000011",
+        "event_000012",
+        "event_000013",
+        "event_000014"
+      ],
+      "unavailable": [
+        {
+          "event_id": "v3_goal_goalcand_00_00_to_10",
+          "reason": "unbound"
+        }
+      ],
+      "state": "PARTIAL",
+      "causal_verified": false
+    }
+  },
+  "seed_basis": "r3_anchor_materials",
+  "annotated_nonlive_overlaps": [],
+  "duration_sec": 26.119999999999663,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "input_hashes": {
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/evidence.json": "9367e71663470e0d637fdd0c87fa7de9f674365989d2998af2c27247fc6be282",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/events_enriched.json": "064eef8013c6f1c2885c77c05ad523af677b64877df0f72b8f8f956472c5015a",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/08_r3/equalization__1/story_graph.json": "8fcff0d64c2f28d5dbf9a0d304685b8677becad4af48af95cba9ae274e41415e",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/08_r3/equalization__1/initial_edl.json": "9fefb2abfe4080529470a6732a0faa80592a9cac82df24584aa9eaa67b221c95",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/08_r3/equalization__1/observation_tasks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/08_r3/equalization__1/context_pool.json": "2d2f72d3bc80f700cf8166497de2d70fd055b77be7882aaf542d482c2e787b88"
+  }
+}

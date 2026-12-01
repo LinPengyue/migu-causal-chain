@@ -1,0 +1,224 @@
+{
+  "schema": "sportscausal_F2_delayed_goal_binding_REPORT_v1",
+  "created_at": "2026-12-01T10:10:04.734779+00:00",
+  "code_head": "f7d8bcc",
+  "base_f1": "d395c96",
+  "archive": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/",
+  "overall": "F2_PASS",
+  "http_calls": 0,
+  "F2_0_isolation": {
+    "schema": "sportscausal_F2_0_isolation_v1",
+    "created_at": "2026-12-01T10:06:17.817016+00:00",
+    "base": "d395c96",
+    "head": "f7d8bcc",
+    "files": [
+      "research/sportscausal/goal_role_semantics.py",
+      "research/sportscausal/semantic_normalization.py",
+      "research/sportscausal/test_delayed_goal_binding.py"
+    ],
+    "expected": [
+      "research/sportscausal/goal_role_semantics.py",
+      "research/sportscausal/semantic_normalization.py",
+      "research/sportscausal/test_delayed_goal_binding.py"
+    ],
+    "pass": true,
+    "intervening": [
+      "f7d8bcc Test strict delayed score-witness recovery and cancelled-goal rejection",
+      "687896e Exclude explicit cancelled-goal phrasing from R1 goal-action predicates",
+      "2d4fca7 Recover delayed score confirmations only with exact native goal witnesses"
+    ],
+    "frozen": {
+      "story_agent_algo": "11.20sstory_chain/algo (unchanged in delta)",
+      "delivery_ref": "93804fbf9591b54d86fb170385491ed4ced024bd",
+      "fanedit_v1_2": "140e5ef751b0f64b4c249136639b9278e3a86d8a (not modified)",
+      "short_causal_strip": "unchanged in delta"
+    }
+  },
+  "F2_1_pass": true,
+  "F2_1_checks": {
+    "score1_binds_015": true,
+    "score1_anchor_765_03": true,
+    "score2_binds_247": true,
+    "score2_anchor_3770_86": true,
+    "basis_delayed_s1": true,
+    "basis_delayed_s2": true,
+    "210_not_bound": true,
+    "confirmation_1022_96": true,
+    "confirmation_4022_80": true,
+    "edl_real_event_windows": true,
+    "subject_team_2": true,
+    "no_missing_required_action": true,
+    "structurally_complete": true,
+    "n_edl_positive": true,
+    "catchup_has_122_123": true,
+    "catchup_has_210": true,
+    "catchup_mentions_209_or_210_cluster": false,
+    "adapter_p1_ok": true,
+    "ctx_under_9000": true
+  },
+  "F2_1_adapter_p1": {
+    "roles": [
+      "opponent_opening_goal_action",
+      "equalizer_goal_action"
+    ],
+    "n_edl": 2,
+    "ctx_chars": 296,
+    "pairs": [
+      [
+        "seg:1",
+        "seg:2"
+      ]
+    ],
+    "http_calls": 0
+  },
+  "F2_1_bound_score_event_ids": [
+    "event_000014",
+    "event_000015",
+    "event_000246",
+    "event_000247"
+  ],
+  "F2_1_catchup_highlights": {
+    "122_123_shot_save": [
+      {
+        "event_id": "event_000122",
+        "type": "Shot",
+        "t": 2374.47,
+        "window": [
+          2363.58,
+          2376.47
+        ],
+        "notes": "2队球员射门被扑救",
+        "predicates": null
+      },
+      {
+        "event_id": "event_000123",
+        "type": "Save",
+        "t": 2375.14,
+        "window": [
+          2363.58,
+          2376.47
+        ],
+        "notes": "1队守门员扑救成功",
+        "predicates": null
+      }
+    ],
+    "209_210_invalid_goal": [
+      {
+        "event_id": "event_000209",
+        "type": "Shot",
+        "t": 3330.18,
+        "window": [
+          3297.07,
+          3358.7
+        ],
+        "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+        "predicates": null
+      },
+      {
+        "event_id": "event_000210",
+        "type": "Goal",
+        "t": 3331.2,
+        "window": [
+          3297.07,
+          3358.7
+        ],
+        "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+        "predicates": null
+      }
+    ]
+  },
+  "F2_2_pass": true,
+  "F2_2_summary_table": [
+    {
+      "field": "A",
+      "identical": true,
+      "baseline_n": 3,
+      "new_n": 3,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    },
+    {
+      "field": "B",
+      "identical": true,
+      "baseline_n": 4,
+      "new_n": 4,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    },
+    {
+      "field": "C",
+      "identical": true,
+      "baseline_n": 3,
+      "new_n": 3,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    },
+    {
+      "field": "D",
+      "identical": true,
+      "baseline_n": 1,
+      "new_n": 1,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    },
+    {
+      "field": "E",
+      "identical": true,
+      "baseline_n": 3,
+      "new_n": 3,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    },
+    {
+      "field": "FRA",
+      "identical": true,
+      "baseline_n": 4,
+      "new_n": 4,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    },
+    {
+      "field": "CRO",
+      "identical": true,
+      "baseline_n": 4,
+      "new_n": 4,
+      "removed": [],
+      "added": [],
+      "remapped": [],
+      "newly_delayed": [],
+      "cancelled_wrongly_bound": [],
+      "pass": true
+    }
+  ],
+  "prior_F1_overall_preserved": "SOURCE_PASS_R3_NOT_READY",
+  "paths": {
+    "isolation": "04_delayed_goal_binding/00_isolation/",
+    "f_field": "04_delayed_goal_binding/01_F_field_resume_from_r1/",
+    "cross_match": "04_delayed_goal_binding/02_cross_match/",
+    "verdict": "04_delayed_goal_binding/F2_VERDICT.json"
+  }
+}
