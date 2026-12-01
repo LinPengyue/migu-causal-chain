@@ -1,0 +1,223 @@
+{
+  "schema": "sportscausal_F3_2_adapter_p1_v1",
+  "adapter_status": "ADAPTER_PREPARED_ZERO_HTTP",
+  "roles": [
+    "opponent_opening_goal_action",
+    "pursuit_scoring_threat",
+    "pursuit_cancelled_attempt",
+    "equalizer_goal_action"
+  ],
+  "goal_targets": [
+    {
+      "node_id": "score:1",
+      "score_before": "0:0",
+      "score_after": "1:0",
+      "confirmation_t_sec": 1022.96,
+      "action_t_sec": 765.03,
+      "event_id": "event_000015"
+    },
+    {
+      "node_id": "score:2",
+      "score_before": "1:0",
+      "score_after": "1:1",
+      "confirmation_t_sec": 4022.8,
+      "action_t_sec": 3770.86,
+      "event_id": "event_000247"
+    }
+  ],
+  "cancelled_attempts": [
+    {
+      "node_id": "pursuit:2",
+      "event_ids": [
+        "event_000210"
+      ],
+      "score_increment": false,
+      "segment_ids": [
+        "seg:3"
+      ]
+    }
+  ],
+  "essential_ctx_chars": 1797,
+  "p1_pairs": [
+    [
+      "seg:1",
+      "seg:2"
+    ],
+    [
+      "seg:2",
+      "seg:3"
+    ],
+    [
+      "seg:3",
+      "seg:4"
+    ]
+  ],
+  "p1_intervals": [
+    {
+      "interval_id": "interval_01",
+      "from": "seg:1",
+      "to": "seg:2",
+      "scope": {
+        "from_segment_id": "seg:1",
+        "from_role": "opponent_opening_goal_action",
+        "to_segment_id": "seg:2",
+        "to_role": "pursuit_scoring_threat",
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "status": "PREPARED_ONLY"
+    },
+    {
+      "interval_id": "interval_02",
+      "from": "seg:2",
+      "to": "seg:3",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:3",
+        "to_role": "pursuit_cancelled_attempt",
+        "source_interval_sec": [
+          2376.47,
+          3297.07
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "status": "PREPARED_ONLY"
+    },
+    {
+      "interval_id": "interval_03",
+      "from": "seg:3",
+      "to": "seg:4",
+      "scope": {
+        "from_segment_id": "seg:3",
+        "from_role": "pursuit_cancelled_attempt",
+        "to_segment_id": "seg:4",
+        "to_role": "equalizer_goal_action",
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "status": "PREPARED_ONLY"
+    }
+  ],
+  "p1_counts": [
+    {
+      "interval": "interval_01",
+      "counts": {
+        "distinct_events_inside_scope": 86,
+        "events_dropped_by_context_cap": 0,
+        "events_in_full_inventory": 86,
+        "events_in_llm_context": 86,
+        "events_not_in_rich_detail_context": 0,
+        "events_omitted_entirely_from_prompt": 0,
+        "events_with_missing_ids": 0,
+        "gap_probes": 0,
+        "observation_probes": 86,
+        "supplied_event_rows": 356,
+        "timed_events_inside_scope": 86
+      },
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "opponent_opening_goal_action",
+        "from_segment_id": "seg:1",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          767.59,
+          2363.58
+        ],
+        "to_role": "pursuit_scoring_threat",
+        "to_segment_id": "seg:2"
+      }
+    },
+    {
+      "interval": "interval_02",
+      "counts": {
+        "distinct_events_inside_scope": 69,
+        "events_dropped_by_context_cap": 0,
+        "events_in_full_inventory": 69,
+        "events_in_llm_context": 69,
+        "events_not_in_rich_detail_context": 0,
+        "events_omitted_entirely_from_prompt": 0,
+        "events_with_missing_ids": 0,
+        "gap_probes": 0,
+        "observation_probes": 69,
+        "supplied_event_rows": 356,
+        "timed_events_inside_scope": 69
+      },
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_scoring_threat",
+        "from_segment_id": "seg:2",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          2376.47,
+          3297.07
+        ],
+        "to_role": "pursuit_cancelled_attempt",
+        "to_segment_id": "seg:3"
+      }
+    },
+    {
+      "interval": "interval_03",
+      "counts": {
+        "distinct_events_inside_scope": 21,
+        "events_dropped_by_context_cap": 0,
+        "events_in_full_inventory": 21,
+        "events_in_llm_context": 21,
+        "events_not_in_rich_detail_context": 0,
+        "events_omitted_entirely_from_prompt": 0,
+        "events_with_missing_ids": 0,
+        "gap_probes": 0,
+        "observation_probes": 21,
+        "supplied_event_rows": 356,
+        "timed_events_inside_scope": 21
+      },
+      "scope": {
+        "anchor_source": "existing_v3r_edl",
+        "from_role": "pursuit_cancelled_attempt",
+        "from_segment_id": "seg:3",
+        "no_assumed_causality": true,
+        "source_interval_sec": [
+          3358.7,
+          3758.55
+        ],
+        "to_role": "equalizer_goal_action",
+        "to_segment_id": "seg:4"
+      }
+    }
+  ],
+  "cancel_window": {
+    "media_in": 3297.07,
+    "media_out": 3358.7,
+    "duration_sec": 61.629999999999654
+  },
+  "visual_review_required": [
+    {
+      "node_id": "pursuit:2",
+      "window": [
+        3297.07,
+        3358.7
+      ],
+      "duration_sec": 61.629999999999654,
+      "reason": "inspect complete cancelled attempt and replay boundaries"
+    }
+  ],
+  "http_calls": 0,
+  "checks": {
+    "roles_expected": true,
+    "p1_three_intervals": true,
+    "cancel_window_61_63": true,
+    "visual_review_present": true,
+    "adapter_http_0": true,
+    "ctx_under_9000": true,
+    "210_not_goal_target": true
+  }
+}

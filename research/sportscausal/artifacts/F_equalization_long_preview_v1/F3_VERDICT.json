@@ -1,0 +1,123 @@
+{
+  "schema": "sportscausal_F3_equalization_long_preview_VERDICT_v1",
+  "created_at": "2026-12-01T10:37:18.565359+00:00",
+  "code_head": "f0bc195",
+  "base": "3b8449d",
+  "overall": "F3_PASS",
+  "http_calls": 0,
+  "render": false,
+  "paid_api": false,
+  "story_agent_modified": false,
+  "checks": {
+    "iso_3_files": true,
+    "tests_new_10": true,
+    "tests_full_250": true,
+    "adapter_non_pursuit_regression": true,
+    "status_anchor_preview_ready": true,
+    "n_segments_4": true,
+    "duration_100_64": true,
+    "015_score_anchor": true,
+    "247_score_anchor": true,
+    "122_123_single_segment": true,
+    "209_210_cancelled_setback": true,
+    "244_247_in_equalizer": true,
+    "210_not_goal_target": true,
+    "no_post_equalizer_selected": true,
+    "fanedit_v1_2_input_source": true,
+    "roles_expected": true,
+    "p1_three_intervals": true,
+    "cancel_window_61_63": true,
+    "visual_review_present": true,
+    "composition_policy": true,
+    "adapter_http_0": true,
+    "ctx_under_9000": true,
+    "f33_pass": true
+  },
+  "F3_0": {
+    "pass": true,
+    "delta_files": [
+      "research/sportscausal/r3_equalization_long_preview.py",
+      "research/sportscausal/r3_legacy_agent_adapter.py",
+      "research/sportscausal/test_r3_equalization_long_preview.py"
+    ],
+    "tests": "10/250"
+  },
+  "F3_1": {
+    "pass": true,
+    "n_segments": 4,
+    "duration_sec": 100.63999999999919
+  },
+  "F3_2": {
+    "pass": true,
+    "roles": [
+      "opponent_opening_goal_action",
+      "pursuit_scoring_threat",
+      "pursuit_cancelled_attempt",
+      "equalizer_goal_action"
+    ],
+    "p1_pairs": 3
+  },
+  "F3_3": {
+    "pass": true,
+    "summary": {
+      "BUILT": {
+        "A": [],
+        "B": [],
+        "D": [],
+        "FRA": [],
+        "CRO": []
+      },
+      "NOT_READY": {
+        "A": [
+          {
+            "candidate_id": "equalization:1",
+            "reason": "nonlocal_score_anchor"
+          }
+        ],
+        "B": [
+          {
+            "candidate_id": "equalization:1",
+            "reason": "unlocalized_required_score_action"
+          },
+          {
+            "candidate_id": "equalization:2",
+            "reason": "nonlocal_score_anchor"
+          }
+        ],
+        "D": [
+          {
+            "candidate_id": "equalization:1",
+            "reason": "unlocalized_required_score_action"
+          },
+          {
+            "candidate_id": "equalization:2",
+            "reason": "unlocalized_required_score_action"
+          }
+        ],
+        "FRA": [
+          {
+            "candidate_id": "equalization:1",
+            "reason": "unlocalized_required_score_action"
+          }
+        ],
+        "CRO": [
+          {
+            "candidate_id": "equalization:1",
+            "reason": "missing_or_conflicting_score_binding"
+          }
+        ]
+      },
+      "NO_CANDIDATE": [
+        "C",
+        "E"
+      ],
+      "INPUT_MISSING": []
+    }
+  },
+  "key_findings": [
+    "F long equalization: 4 segments / 100.64s with 015/247 score anchors, 122/123 single physical beat, 209/210 cancelled setback at 3297.07–3358.70 (61.63s) with visual review retained",
+    "Adapter roles opponent_opening_goal_action → pursuit_scoring_threat → pursuit_cancelled_attempt → equalizer_goal_action; P1 3 intervals; HTTP 0",
+    "Cross-match A–CRO: no forced builds; C/E NO_CANDIDATE; others NOT_READY (nonlocal/unlocalized/missing binding) without threshold relaxation",
+    "Non-pursuit adapter behavior identical to 3b8449d on F2 short equalization"
+  ]
+}
