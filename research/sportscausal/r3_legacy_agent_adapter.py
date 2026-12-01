@@ -113,6 +113,34 @@ def _role(n, template_id=None):
             check(pre<0 and post<0,"pursuit anchor outside deficit run")
             return (f"chase_reduce_{i}_goal_action" if actor==beneficiary
                     else f"opponent_extend_{i}_goal_action")
+        if (template_id=="big_win" and n.get("big_win_score")
+                and n.get("node_type")=="anchor"):
+            from score_state_patterns import _score
+            roles=n.get("goal_roles") or []
+            check(len(roles)==1,"big-win score anchor requires one bound goal")
+            b=roles[0].get("score_binding") or {}
+            i=b.get("path_index")
+            check(type(i) is int and i>0 and i==n.get("score_path_index")
+                  and b.get("event_id") in n["event_ids"]
+                  and b.get("score_after")==n.get("score"),"big-win score identity mismatch")
+            actor,beneficiary=n.get("actor"),b.get("score_beneficiary")
+            check(actor in {"team_1","team_2"} and beneficiary in {"team_1","team_2"},
+                  "big-win score requires bound teams")
+            before,after=_score({"score":b.get("score_before")}),_score({"score":b.get("score_after")})
+            delta=tuple(a-z for a,z in zip(after,before))
+            check(delta in {(1,0),(0,1)},"invalid big-win score increment")
+            scoring_side=delta.index(1)
+            side=scoring_side if actor==beneficiary else 1-scoring_side
+            pre=before[side]-before[1-side]
+            post=after[side]-after[1-side]
+            check((post>0)-(post<0)==n.get("state_sign"),"big-win score sign mismatch")
+            if actor==beneficiary:
+                kind=("recover_deficit" if post<0 else "equalize" if post==0
+                      else "take_lead" if pre<=0 else "extend_lead")
+                return f"winner_{kind}_{i}_goal_action"
+            kind=("reduce_lead" if post>0 else "equalize" if post==0
+                  else "take_lead" if pre>=0 else "extend_lead")
+            return f"opponent_{kind}_{i}_goal_action"
         return {-1:"opponent_opening_goal_action",0:"equalizer_goal_action",
                 1:"go_ahead_goal_action"}.get(n.get("state_sign"),"scoring_goal_action")
     return n.get("predicate") or "required_path_context"
@@ -286,6 +314,15 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 role=_role(goal_nodes[0],graph["template_id"])
             elif any(nodes[nid].get("long_relation_core") for nid in anchors):
                 role="relation_core_context"
+        if (not use_legacy and graph["template_id"]=="big_win"
+                and graph.get("composition_policy")=="big_win_full_score_development"):
+            goal_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("big_win_score")
+                        and nodes[nid]["goal_roles"][0]["score_binding"]["event_id"] in event_ids]
+            check(len(goal_nodes)<=1,"multiple distinct big-win goals in one physical row")
+            if goal_nodes:
+                role=_role(goal_nodes[0],graph["template_id"])
+            elif any(nodes[nid].get("big_win_score") for nid in anchors):
+                role="big_win_goal_build_up_context"
         check(isinstance(role,str) and role,"missing native role")
         row={**deepcopy(r),"segment_id":sid,"video_id":graph["video_id"],"event_ids":event_ids,
              "story_node_ids":bound,"required_story_node_ids":required,
@@ -398,6 +435,17 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                   if n["node_id"] in r["required_story_node_ids"]]}
             for n in nodes.values() if n.get("cancelled_goal_context_ids")]
         essential["context_policy"]="Develop the trailing team's pursuit from the actual opening deficit to the actual equalizer. Include meaningful attempts, opponent responses and setbacks. A cancelled attempt is not a scoring goal; preserve cancellation context. Stop the story at the equalizer, not necessarily full time. Do not infer continuous pressure or causal influence merely from temporal order. Verify first-live footage and long annotated windows independently."
+    if graph["template_id"]=="big_win" and graph.get("composition_policy")=="big_win_full_score_development":
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
+        essential["final_margin"]=c["final_margin"]
+        essential["cancelled_attempts"]=[
+            {"node_id":n["node_id"],"event_ids":n["cancelled_goal_context_ids"],
+             "score_increment":False,"actor":n.get("actor")}
+            for n in nodes.values() if n.get("cancelled_goal_context_ids")]
+        essential["context_policy"]="Develop the winner's full score progression from opening to full time. Preserve every valid score change including opponent goals, actual attacking development and defensive responses. Cancelled goals do not change score; do not infer an unresolved actor. A large final margin is not proof of continuous dominance. Enriched point-action windows and local support may be incomplete; verify complete goal footage rather than infer causality or use confirmation times as clip boundaries."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
