@@ -345,7 +345,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["goal_actions"]=deepcopy(agent_context["goal_actions"])
         essential["phases"]=deepcopy(c["phases"])
         essential["switch_search_interval"]=deepcopy(c["switch_search_interval"])
-        essential["counter_event_ids"]=sorted({eid for b in c["counter_evidence"] for eid in b["event_ids"]})
+        essential["counter_event_ids"]=deepcopy(c["counter_context_event_ids"])
         essential["initial_story_structure"]=[
             {"node_id":n["node_id"],"actor":n.get("actor"),"phase_index":n.get("phase_index"),
              "score_beneficiary":n.get("score_beneficiary"),"goal_executor":n.get("goal_executor"),
