@@ -1,0 +1,89 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"The only supplied issue (large_source_jump_seg:5_to_seg:6) is explicitly marked as a structural hypothesis with diagnosis_status=HYPOTHESIS_NEEDS_VIDEO and story_defect_confirmed=false. Source-time compression alone is not a story defect. The VLM critic summary is empty and video_critic_observations is UNAVAILABLE, so there is no cited observed fact confirming a story-quality defect. All search candidates have narrative_fit_status=NEEDS_VIDEO_REVIEW and first_live_status=NOT_VERIFIED, so no search_add is permitted under the constraints. No confirmed redundancy issue names a preferred_drop_segment_id. Therefore no evidence-backed edit can be proposed.\",\n  \"revision_intents\": [\n    {\n      \"intent_id\": \"unresolved_observe_seg5_to_seg6\",\n      \"action\": \"mark_unresolved\",\n      \"target_segment_id\": \"seg:6\",\n      \"role\": \"attacking_attempt\",\n      \"narrative_purpose\": \"Determine whether the source-time jump between seg:5 and seg:6 omits specific causal, emotional, or game-state information necessary to understand the next beat.\",\n      \"rationale\": \"The issue is a temporal discontinuity only, with confidence 0.35 and no confirmation basis. The diagnosis itself states that source-time compression alone is not a story defect and requires video semantic observation of both adjacent cuts to confirm any omitted necessary information.\",\n      \"expected_improvement\": \"Avoids inventing an edit based on an unconfirmed structural hypothesis; flags the transition for future video review.\",\n      \"risk\": \"None to the current edit; the story remains unchanged until video evidence confirms a defect.\",\n      \"evidence_refs\": [\"large_source_jump_seg:5_to_seg:6\"],\n      \"anchor_id\": null,\n      \"search_windows\": []\n    }\n  ]\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "The only supplied issue (large_source_jump_seg:5_to_seg:6) is explicitly marked as a structural hypothesis with diagnosis_status=HYPOTHESIS_NEEDS_VIDEO and story_defect_confirmed=false. Source-time compression alone is not a story defect. The VLM critic summary is empty and video_critic_observations is UNAVAILABLE, so there is no cited observed fact confirming a story-quality defect. All search candidates have narrative_fit_status=NEEDS_VIDEO_REVIEW and first_live_status=NOT_VERIFIED, so no search_add is permitted under the constraints. No confirmed redundancy issue names a preferred_drop_segment_id. Therefore no evidence-backed edit can be proposed.",
+    "revision_intents": [
+      {
+        "intent_id": "unresolved_observe_seg5_to_seg6",
+        "action": "mark_unresolved",
+        "target_segment_id": "seg:6",
+        "role": "attacking_attempt",
+        "narrative_purpose": "Determine whether the source-time jump between seg:5 and seg:6 omits specific causal, emotional, or game-state information necessary to understand the next beat.",
+        "rationale": "The issue is a temporal discontinuity only, with confidence 0.35 and no confirmation basis. The diagnosis itself states that source-time compression alone is not a story defect and requires video semantic observation of both adjacent cuts to confirm any omitted necessary information.",
+        "expected_improvement": "Avoids inventing an edit based on an unconfirmed structural hypothesis; flags the transition for future video review.",
+        "risk": "None to the current edit; the story remains unchanged until video evidence confirms a defect.",
+        "evidence_refs": [
+          "large_source_jump_seg:5_to_seg:6"
+        ],
+        "anchor_id": null,
+        "search_windows": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 4815,
+    "completion_tokens": 418,
+    "total_tokens": 5233,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 4815,
+    "completion_tokens": 418,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1782,
+    "est_cost_usd": 0.0009730499999999999,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1782,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 418,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

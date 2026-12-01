@@ -1,0 +1,1490 @@
+{
+  "schema": "sportscausal_E_original_agent_paid_audit_v1",
+  "created_at": "2026-12-01T06:56:49.144253+00:00",
+  "code_head": "5e12880",
+  "claim_boundary": "ACCEPTED_PREVIEW is not quality IMPROVED; release_authorized only from native gates",
+  "config": {
+    "STORY_API_ENABLE": "1",
+    "STORY_FIRST_LLM_MODEL": "DeepSeek-V4.1-Flash",
+    "STORY_LLM_MODEL": "DeepSeek-V4-Pro-0813",
+    "STORY_VLM_MODEL": "Qwen3.7-Plus",
+    "thinking_fields_in_api_preflight": []
+  },
+  "budget": {
+    "cap_http": 24,
+    "cap_cost_usd": 0.1,
+    "misconfig_http": 1,
+    "misconfig_est_cost_usd": 0.000973,
+    "this_run_http": 22,
+    "this_run_est_cost_usd": 0.057592,
+    "cumulative_http": 23,
+    "cumulative_est_cost_usd": 0.058565,
+    "within_cap": true,
+    "misconfig_dir": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid_misconfig_missing_STORY_FIRST_LLM_MODEL"
+  },
+  "runtime": {
+    "wall_sec": 1061.32,
+    "report_elapsed_sec": 1052.324,
+    "requested_main_rounds": 3,
+    "requested_outer_rounds": 3,
+    "actual_main_rounds": 1
+  },
+  "p1": {
+    "n_proposals": 18,
+    "intervals": [
+      {
+        "interval_id": "interval_01",
+        "status": "GENERATED",
+        "reason": null,
+        "from": "seg:1",
+        "to": "seg:2",
+        "n_proposals": 0,
+        "proposals": []
+      },
+      {
+        "interval_id": "interval_02",
+        "status": "GENERATED",
+        "reason": null,
+        "from": "seg:2",
+        "to": "seg:3",
+        "n_proposals": 0,
+        "proposals": []
+      },
+      {
+        "interval_id": "interval_03",
+        "status": "GENERATED",
+        "reason": null,
+        "from": "seg:3",
+        "to": "seg:4",
+        "n_proposals": 0,
+        "proposals": []
+      },
+      {
+        "interval_id": "interval_04",
+        "status": "INSUFFICIENT_EVENTS",
+        "reason": null,
+        "from": "seg:4",
+        "to": "seg:5",
+        "n_proposals": 0,
+        "proposals": []
+      },
+      {
+        "interval_id": "interval_05",
+        "status": "GENERATED",
+        "reason": null,
+        "from": "seg:5",
+        "to": "seg:6",
+        "n_proposals": 0,
+        "proposals": []
+      }
+    ]
+  },
+  "p2_p3_paths": {
+    "observe": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/observe/layered_observe.json",
+    "source_review": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_first_source_review",
+    "p3": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_first_p3",
+    "revision_status": {
+      "schema": "v3a_revision_status_v1",
+      "APPLIED": true,
+      "VERIFIED": false,
+      "IMPROVED": false,
+      "safety_ok": true,
+      "edl_changed": true,
+      "candidate_rendered": true,
+      "candidate_accepted": false,
+      "vision_backed": false,
+      "semantic_passed": false,
+      "quality_delta": "NOT_EVALUATED",
+      "BETTER_not_auto_IMPROVED": true,
+      "note": "APPLIED=EDL mutated under safety; VERIFIED=accepted with vision; IMPROVED=verified+accepted+vision+semantic+safety+quality_delta. One model BETTER never auto-upgrades to IMPROVED. PTS/first-live/goal gates cannot be overridden by BETTER."
+    },
+    "edl_diff": {
+      "baseline_count": 6,
+      "candidate_count": 8,
+      "added_segment_ids": [
+        "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+        "seg_story_first_6cc3cbe77ebc7815a2107211_02"
+      ],
+      "removed_segment_ids": [],
+      "changed_segments": [],
+      "exactly_equal": false
+    },
+    "apply_report": {
+      "applied": [
+        {
+          "intent": "story_first_6cc3cbe77ebc7815a2107211_02",
+          "action": "search_add",
+          "status": "applied_evidence_bound",
+          "segment_id": "seg_story_first_6cc3cbe77ebc7815a2107211_02",
+          "media_in": 3435.408,
+          "media_out": 3452.24,
+          "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+          "first_live_status": "NOT_VERIFIED",
+          "authorization": {
+            "allow": true,
+            "denies": [],
+            "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+            "method": "bound_source_window"
+          },
+          "observation_ref": "search:story_first_6cc3cbe77ebc7815a2107211_02",
+          "insert_after_segment_id": "seg:5"
+        },
+        {
+          "intent": "story_first_6cc3cbe77ebc7815a2107211_01",
+          "action": "search_add",
+          "status": "applied_evidence_bound",
+          "segment_id": "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+          "media_in": 3383.1,
+          "media_out": 3409.99,
+          "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+          "first_live_status": "NOT_VERIFIED",
+          "authorization": {
+            "allow": true,
+            "denies": [],
+            "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+            "method": "bound_source_window"
+          },
+          "observation_ref": "search:story_first_6cc3cbe77ebc7815a2107211_01",
+          "insert_after_segment_id": "seg:5"
+        }
+      ],
+      "rejected": [],
+      "edl_row_count": 8,
+      "evidence_bound_count": 2,
+      "pending_count": 0
+    },
+    "phase8_transition": {
+      "schema": "v3a_phase8_transition_v1",
+      "next_action": "STOP_NO_ACTION",
+      "working_ref": "v0",
+      "best_ref": "v0",
+      "reason_codes": [
+        "story_first_p3_caption_revision_finished"
+      ],
+      "promote": false,
+      "stop_reason": "PLANNER_KEEP",
+      "continue_allowed": false,
+      "current_round_outcome": "REPLAN_FROM_BEST",
+      "record_confirmed_negative": false,
+      "candidate_version_id": "v1",
+      "parent_version_id": "v0",
+      "safety": "UNKNOWN",
+      "quality": "UNCERTAIN",
+      "evidence": "INSUFFICIENT",
+      "accept_candidate_ignored": true,
+      "compared_against_best": true,
+      "note": "candidate_accepted boolean does not drive this policy; formal release remains stricter than exploration. Budget does not discard the just-finished round outcome."
+    }
+  },
+  "goals": {
+    "baseline": {
+      "event_000267": [
+        {
+          "segment_id": "seg:1",
+          "media_in": 805.57,
+          "media_out": 818,
+          "role": "phase_event_000267_goal_action"
+        }
+      ],
+      "event_000269": [
+        {
+          "segment_id": "seg:2",
+          "media_in": 1956.56,
+          "media_out": 1969.77,
+          "role": "phase_event_000269_goal_action"
+        }
+      ],
+      "event_000271": [
+        {
+          "segment_id": "seg:4",
+          "media_in": 2988.25,
+          "media_out": 3003.06,
+          "role": "phase_event_000271_goal_action"
+        }
+      ]
+    },
+    "final": {
+      "event_000267": [
+        {
+          "segment_id": "seg:1",
+          "media_in": 805.57,
+          "media_out": 818,
+          "role": "phase_event_000267_goal_action"
+        }
+      ],
+      "event_000269": [
+        {
+          "segment_id": "seg:2",
+          "media_in": 1956.56,
+          "media_out": 1969.77,
+          "role": "phase_event_000269_goal_action"
+        }
+      ],
+      "event_000271": [
+        {
+          "segment_id": "seg:4",
+          "media_in": 2988.25,
+          "media_out": 3003.06,
+          "role": "phase_event_000271_goal_action"
+        }
+      ]
+    },
+    "all_three_retained_baseline": true,
+    "all_three_retained_final": true,
+    "event_000273_in_final_edl": []
+  },
+  "versions": {
+    "v0": {
+      "status": "V3_R",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+      "mp4_sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "duration_sec": 77.044,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v0_edl.json",
+      "accepted_changes": 0,
+      "outer_rounds": 0,
+      "quality_claim": "not_evaluated_by_this_summary",
+      "edl_path": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v0_edl.json",
+      "local_mp4s": []
+    },
+    "outer_comparison": {
+      "schema": "story_first_outer_comparison_v1",
+      "preview_only": true,
+      "release_authorized": false,
+      "requested_outer_rounds": 3,
+      "attempted_outer_rounds": 3,
+      "accepted_changes": 2,
+      "http_calls_added_by_continuation": 14,
+      "api_usage": {
+        "http_attempts": 22,
+        "max_calls": 24,
+        "max_cost_usd": 0.1,
+        "est_cost_usd_real": 0.057592,
+        "by_role": {
+          "revision_planner": {
+            "http_attempts": 1,
+            "tokens": 15496,
+            "est_cost_usd": 0.002494,
+            "output_budget_exceeded": false
+          },
+          "story_first_generator": {
+            "http_attempts": 12,
+            "tokens": 147634,
+            "est_cost_usd": 0.027291,
+            "output_budget_exceeded": false
+          },
+          "story_first_p35_planner": {
+            "http_attempts": 4,
+            "tokens": 61438,
+            "est_cost_usd": 0.009718,
+            "output_budget_exceeded": false
+          },
+          "story_first_p3_caption": {
+            "http_attempts": 2,
+            "tokens": 49521,
+            "est_cost_usd": 0.008302,
+            "output_budget_exceeded": true
+          },
+          "story_first_p3_planner": {
+            "http_attempts": 1,
+            "tokens": 15140,
+            "est_cost_usd": 0.002475,
+            "output_budget_exceeded": false
+          },
+          "vision": {
+            "http_attempts": 2,
+            "tokens": 46567,
+            "est_cost_usd": 0.007311,
+            "output_budget_exceeded": false
+          }
+        },
+        "cost_is_estimate_not_invoice_cap": true,
+        "max_retries": 0,
+        "request_preflight": {
+          "planner": {
+            "model": "DeepSeek-V4-Pro-0813",
+            "thinking_in_body": {
+              "type": "disabled"
+            },
+            "max_tokens_in_body": 1200,
+            "max_completion_tokens_in_body": null,
+            "enable_thinking_in_body": null,
+            "thinking_budget_in_body": null,
+            "request_audit": {
+              "role": "planner",
+              "model": "DeepSeek-V4-Pro-0813",
+              "request_profile": "default",
+              "token_param_configured": "max_tokens",
+              "token_param_sent": "max_tokens",
+              "token_limit_sent": 1200,
+              "temperature_sent": 0.0,
+              "stream_sent": false,
+              "thinking_params_sent": false,
+              "thinking_object_disabled_sent": true,
+              "enable_thinking_sent": null,
+              "thinking_budget_sent": null,
+              "sends_both_token_params": false,
+              "sends_both_thinking_formats": false,
+              "message_count": 1,
+              "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+              "paratera_thinking_object_documented": false
+            },
+            "thinking_object_disabled_cfg": true,
+            "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+          },
+          "vision": {
+            "model": "Qwen3.7-Plus",
+            "thinking_in_body": {
+              "type": "disabled"
+            },
+            "max_tokens_in_body": 1200,
+            "max_completion_tokens_in_body": null,
+            "enable_thinking_in_body": null,
+            "thinking_budget_in_body": null,
+            "request_audit": {
+              "role": "vision",
+              "model": "Qwen3.7-Plus",
+              "request_profile": "video_rsi",
+              "token_param_configured": "max_tokens",
+              "token_param_sent": "max_tokens",
+              "token_limit_sent": 1200,
+              "temperature_sent": 0.0,
+              "stream_sent": false,
+              "thinking_params_sent": false,
+              "thinking_object_disabled_sent": true,
+              "enable_thinking_sent": null,
+              "thinking_budget_sent": null,
+              "sends_both_token_params": false,
+              "sends_both_thinking_formats": false,
+              "message_count": 1,
+              "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+              "paratera_thinking_object_documented": false
+            },
+            "thinking_object_disabled_cfg": true,
+            "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+          }
+        },
+        "env_thinking_overrides": {
+          "before": {
+            "STORY_API_MAX_CALLS": "24",
+            "STORY_API_MAX_COST_USD": "0.10",
+            "STORY_API_MAX_COMPLETION_TOKENS": "512",
+            "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+            "STORY_VLM_REQUEST_PROFILE": null,
+            "STORY_VLM_SEND_THINKING": null,
+            "STORY_VLM_ENABLE_THINKING": null,
+            "STORY_VLM_THINKING_OBJECT_DISABLED": null,
+            "STORY_VLM_TOKEN_PARAM": null,
+            "STORY_API_TOKEN_PARAM": "max_tokens"
+          },
+          "after": {
+            "STORY_API_MAX_CALLS": "24",
+            "STORY_API_MAX_COST_USD": "0.1",
+            "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+            "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+            "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+            "STORY_VLM_SEND_THINKING": null,
+            "STORY_VLM_ENABLE_THINKING": null,
+            "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+            "STORY_VLM_TOKEN_PARAM": "max_tokens",
+            "STORY_API_TOKEN_PARAM": "max_tokens",
+            "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+            "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+            "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+          },
+          "disable_thinking": true
+        }
+      },
+      "round_history": [
+        {
+          "round": 1,
+          "status": "ACCEPTED_PREVIEW",
+          "source_advisory": [],
+          "p3_stop_reason": "PLANNER_KEEP",
+          "local_trims": 0,
+          "accepted_source_windows_sec": [
+            [
+              3383.1,
+              3409.99
+            ],
+            [
+              3435.408,
+              3452.24
+            ]
+          ],
+          "local_decisions": [
+            {
+              "action": "KEEP",
+              "rationale": "The bridge clip seg_story_first_6cc3cbe77ebc7815a2107211_01 provides visible setup for the later free-kick goal: the working cut caption describes a wide shot of players positioning for a set piece near the penalty area with the scoreboard at Canada 1-2 Morocco. This functions as context and tension before the attacking attempt in seg:6, without claiming an outcome for the MISSING insert phase. No concrete pacing or clarity improvement is available from the described observations, so the default KEEP applies."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "parent_mp4_sha256": "9640227729d3ee08236c4836d929b872d654ecdb64693b06c06bda0ce24622aa",
+          "p1_proposals": 19,
+          "new_proposals": 19,
+          "trial_id": "ec957d6e6a44fbef54765693",
+          "source_windows_sec": [
+            [
+              2137.13,
+              2152.94
+            ],
+            [
+              2187.68,
+              2203.68
+            ],
+            [
+              2532.89,
+              2548.89
+            ],
+            [
+              2562.76,
+              2578.76
+            ]
+          ],
+          "event_ids": [
+            "event_000077",
+            "event_000079",
+            "event_000101",
+            "event_000102"
+          ],
+          "status": "ACCEPTED_PREVIEW",
+          "source_feedback": [],
+          "source_advisory": [],
+          "replay_replacements": [
+            {
+              "proposal_id": "interval_02:H1",
+              "status": "REPLACED",
+              "removed_event_ids": [],
+              "window_edits": [
+                {
+                  "event_ids": [
+                    "event_000077"
+                  ],
+                  "removed_event_ids": [],
+                  "original_source_window_sec": [
+                    2137.13,
+                    2153.13
+                  ],
+                  "removed_source_windows_sec": [
+                    [
+                      2152.94,
+                      2163.42
+                    ]
+                  ],
+                  "retained_source_windows_sec": [
+                    [
+                      2137.13,
+                      2152.94
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "p3_stop_reason": "CAPTION_UNAVAILABLE",
+          "local_trims": 0,
+          "accepted_source_windows_sec": [
+            [
+              2137.13,
+              2152.94
+            ],
+            [
+              2187.68,
+              2203.68
+            ],
+            [
+              2532.89,
+              2548.89
+            ],
+            [
+              2562.76,
+              2578.76
+            ]
+          ],
+          "local_decisions": []
+        },
+        {
+          "round": 3,
+          "parent_mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+          "p1_proposals": 17,
+          "new_proposals": 17,
+          "trial_id": "c434a5232d2211ce5c984658",
+          "source_windows_sec": [
+            [
+              2270.61,
+              2286.61
+            ],
+            [
+              2300.91,
+              2316.91
+            ]
+          ],
+          "event_ids": [
+            "event_000085",
+            "event_000087"
+          ],
+          "status": "NEEDS_REVISION",
+          "source_feedback": [
+            {
+              "window_id": "story_first_c434a5232d2211ce5c984658_01",
+              "event_ids": [
+                "event_000085"
+              ],
+              "status": "REPLAY_CONFIRMED",
+              "reason": "window_overlaps_replay_or_slowmo_annotation",
+              "replay_event_ids": [
+                "event_000086"
+              ]
+            }
+          ],
+          "source_advisory": [],
+          "replay_replacements": [
+            {
+              "proposal_id": "interval_01:H1",
+              "status": "REPLACED",
+              "removed_event_ids": [],
+              "window_edits": [
+                {
+                  "event_ids": [
+                    "event_000023",
+                    "event_000024"
+                  ],
+                  "removed_event_ids": [],
+                  "original_source_window_sec": [
+                    1142.82,
+                    1162.78
+                  ],
+                  "removed_source_windows_sec": [
+                    [
+                      1159.31,
+                      1171.56
+                    ]
+                  ],
+                  "retained_source_windows_sec": [
+                    [
+                      1142.82,
+                      1159.31
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "proposal_id": "interval_02:H1",
+              "status": "REPLACED",
+              "removed_event_ids": [],
+              "window_edits": [
+                {
+                  "event_ids": [
+                    "event_000085"
+                  ],
+                  "removed_event_ids": [],
+                  "original_source_window_sec": [
+                    2270.61,
+                    2286.61
+                  ],
+                  "removed_source_windows_sec": [
+                    [
+                      2285.41,
+                      2296.51
+                    ]
+                  ],
+                  "retained_source_windows_sec": [
+                    [
+                      2270.61,
+                      2285.41
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "comparison": [
+        {
+          "outer_rounds": 0,
+          "status": "V3_R",
+          "accepted_changes": 0,
+          "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v0_edl.json",
+          "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+          "mp4_sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+          "duration_sec": 77.044
+        },
+        {
+          "outer_rounds": 1,
+          "status": "ACCEPTED_PREVIEW",
+          "accepted_changes": 1,
+          "local_trims": 0,
+          "p3_stop_reason": "PLANNER_KEEP",
+          "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v1_edl.json",
+          "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+          "mp4_sha256": "9640227729d3ee08236c4836d929b872d654ecdb64693b06c06bda0ce24622aa",
+          "duration_sec": 120.814
+        },
+        {
+          "outer_rounds": 2,
+          "status": "ACCEPTED_PREVIEW",
+          "accepted_changes": 2,
+          "changed_from_previous_round": true,
+          "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v2_edl.json",
+          "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+          "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+          "duration_sec": 184.785
+        },
+        {
+          "outer_rounds": 3,
+          "status": "NEEDS_REVISION",
+          "accepted_changes": 2,
+          "changed_from_previous_round": false,
+          "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v3_edl.json",
+          "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+          "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+          "duration_sec": 184.785
+        }
+      ],
+      "selected_preview": {
+        "outer_rounds": 3,
+        "status": "NEEDS_REVISION",
+        "accepted_changes": 2,
+        "changed_from_previous_round": false,
+        "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v3_edl.json",
+        "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+        "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+        "duration_sec": 184.785
+      }
+    },
+    "v1": {
+      "status": "ACCEPTED_PREVIEW",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "mp4_sha256": "9640227729d3ee08236c4836d929b872d654ecdb64693b06c06bda0ce24622aa",
+      "duration_sec": 120.814,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v1_edl.json",
+      "accepted_changes": 1,
+      "outer_rounds": 1,
+      "quality_claim": "not_evaluated_by_this_summary",
+      "edl_path": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v1_edl.json",
+      "local_mp4s": []
+    },
+    "v2": {
+      "status": "ACCEPTED_PREVIEW",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+      "duration_sec": 184.785,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v2_edl.json",
+      "accepted_changes": 2,
+      "outer_rounds": 2,
+      "quality_claim": "not_evaluated_by_this_summary",
+      "edl_path": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v2_edl.json",
+      "local_mp4s": []
+    },
+    "v3": {
+      "status": "NEEDS_REVISION",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+      "duration_sec": 184.785,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v3_edl.json",
+      "accepted_changes": 2,
+      "outer_rounds": 3,
+      "quality_claim": "not_evaluated_by_this_summary",
+      "edl_path": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v3_edl.json",
+      "local_mp4s": []
+    }
+  },
+  "edl_unchanged_vs_baseline": true,
+  "delivery": {
+    "release_authorized": false,
+    "delivery_label": "HUMAN_REVIEW_REQUIRED",
+    "delivery_status": "HUMAN_REVIEW_REQUIRED",
+    "blocked_reasons": [],
+    "human_review": {
+      "required": true,
+      "label": "HUMAN_REVIEW_REQUIRED",
+      "safe_playable_preview": true,
+      "human_assisted_preview_only": false,
+      "story_first_preview_only": true,
+      "cut_boundaries_human_verified": null,
+      "automatic_first_live_verified": null,
+      "auto_release_forbidden": true,
+      "dir": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/human_review_candidate",
+      "v3r_baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/human_review_candidate/v3r_baseline.mp4",
+      "v3a_candidate_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/human_review_candidate/v3a_candidate.mp4",
+      "bundle": {
+        "round": 1,
+        "round_dir": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01",
+        "baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+        "baseline_edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/parent_working_edl.json",
+        "parent_version_id": "v0",
+        "candidate_version_id": "v1",
+        "initial_baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+        "initial_baseline_edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/candidate_edl.json",
+        "candidate_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+        "candidate_edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_edl.json",
+        "edl_diff": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/edl_diff.json",
+        "evidence_search": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/evidence_search.json",
+        "revision_plan": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/revision_plan.json",
+        "verifier_report": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/verifier_report.json",
+        "story_diagnosis": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_diagnosis.json",
+        "goal_anchors_intact": true,
+        "hard_vetoes": [],
+        "semantic_status": "NOT_EVALUATED",
+        "candidate_accepted": false,
+        "human_assisted_preview_only": false,
+        "story_first_preview_only": true,
+        "pts_ok": true,
+        "phase8_verdict": {
+          "schema": "v3a_phase8_verdict_v1",
+          "safety": "UNKNOWN",
+          "hard_safety": {
+            "safety": "UNKNOWN",
+            "reasons": [
+              "first_live_per_window_proof_incomplete"
+            ],
+            "accept_candidate_ignored": true,
+            "first_live_status": "NOT_VERIFIED",
+            "first_live_ledger": {
+              "schema": "v3a_first_live_window_ledger_v1",
+              "source_sha": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+              "windows": [
+                {
+                  "key": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f|3383.100:3409.990",
+                  "source_sha": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+                  "source_pts_start": 3383.1,
+                  "source_pts_end": 3409.99,
+                  "status": "NOT_VERIFIED",
+                  "binding_status": "BINDING_INVALID",
+                  "first_live_status": "NOT_VERIFIED",
+                  "method": "unverified_new_window",
+                  "segment_id": "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+                  "claimed_status": "NOT_VERIFIED",
+                  "candidate_class": "unbound_or_invalid",
+                  "validation": {
+                    "ok": false,
+                    "binding_valid": false,
+                    "first_live_verified": false,
+                    "replay_confirmed": false,
+                    "reason": "missing_evidence_record",
+                    "manifest_digest": null,
+                    "frame_sha256": null,
+                    "method": "frame_binding_only"
+                  },
+                  "validated_evidence": null,
+                  "broadcast_timeline_review": null,
+                  "origin": "apply_report"
+                },
+                {
+                  "key": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f|3435.408:3452.240",
+                  "source_sha": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+                  "source_pts_start": 3435.408,
+                  "source_pts_end": 3452.24,
+                  "status": "NOT_VERIFIED",
+                  "binding_status": "BINDING_INVALID",
+                  "first_live_status": "NOT_VERIFIED",
+                  "method": "unverified_new_window",
+                  "segment_id": "seg_story_first_6cc3cbe77ebc7815a2107211_02",
+                  "claimed_status": "NOT_VERIFIED",
+                  "candidate_class": "unbound_or_invalid",
+                  "validation": {
+                    "ok": false,
+                    "binding_valid": false,
+                    "first_live_verified": false,
+                    "replay_confirmed": false,
+                    "reason": "missing_evidence_record",
+                    "manifest_digest": null,
+                    "frame_sha256": null,
+                    "method": "frame_binding_only"
+                  },
+                  "validated_evidence": null,
+                  "broadcast_timeline_review": null,
+                  "origin": "apply_report"
+                }
+              ],
+              "n_windows": 2,
+              "all_windows_verified": false,
+              "any_window_unverified": true,
+              "any_replay_confirmed": false,
+              "any_frame_bound_pending_timeline": false,
+              "aggregate_status": "NOT_VERIFIED",
+              "note": "FRAME_BOUND_VALID ≠ FIRST_LIVE_VERIFIED. Hard-safety PASS needs independent broadcast-timeline review on every new window; binding-only stays UNKNOWN; REPLAY_CONFIRMED ⇒ FAIL."
+            },
+            "candidate_class": "unbound_or_invalid",
+            "note": "FRAME_BOUND_VALID ≠ FIRST_LIVE_VERIFIED. Hard-safety PASS needs independent broadcast-timeline review on every new window; otherwise UNKNOWN."
+          },
+          "quality": "UNCERTAIN",
+          "evidence": "INSUFFICIENT",
+          "issue_effect": "UNOBSERVED",
+          "global_regression": "UNKNOWN",
+          "focus_issue_id": null,
+          "evidence_refs": [],
+          "observed_changes": null,
+          "unresolved_questions": [],
+          "suggested_next_evidence": null,
+          "failure_class": "TECHNICAL_FAILURE",
+          "compared_parent_version_id": null,
+          "verdict_provenance": "OFFLINE_RULE",
+          "source_kind": "OFFLINE_RULE",
+          "accept_candidate_raw": false,
+          "accept_not_synthesized_from_promising": true,
+          "safety_independent_of_accept_candidate": true,
+          "note": "Hard safety is independent of narrative accept_candidate. FIXTURE/OFFLINE_RULE never establish real IMPROVED; REAL_VLM requires recorded successful provider call + frame bindings.",
+          "candidate_accepted": false,
+          "preview_only": true,
+          "best_comparison_status": "COMPARED_PARENT_IS_BEST",
+          "compared_against_best": true
+        },
+        "phase8_transition": {
+          "schema": "v3a_phase8_transition_v1",
+          "next_action": "STOP_NO_ACTION",
+          "working_ref": "v0",
+          "best_ref": "v0",
+          "reason_codes": [
+            "story_first_p3_caption_revision_finished"
+          ],
+          "promote": false,
+          "stop_reason": "PLANNER_KEEP",
+          "continue_allowed": false,
+          "current_round_outcome": "REPLAN_FROM_BEST",
+          "record_confirmed_negative": false,
+          "candidate_version_id": "v1",
+          "parent_version_id": "v0",
+          "safety": "UNKNOWN",
+          "quality": "UNCERTAIN",
+          "evidence": "INSUFFICIENT",
+          "accept_candidate_ignored": true,
+          "compared_against_best": true,
+          "note": "candidate_accepted boolean does not drive this policy; formal release remains stricter than exploration. Budget does not discard the just-finished round outcome."
+        },
+        "revision_status": {
+          "schema": "v3a_revision_status_v1",
+          "APPLIED": true,
+          "VERIFIED": false,
+          "IMPROVED": false,
+          "safety_ok": true,
+          "edl_changed": true,
+          "candidate_rendered": true,
+          "candidate_accepted": false,
+          "vision_backed": false,
+          "semantic_passed": false,
+          "quality_delta": "NOT_EVALUATED",
+          "BETTER_not_auto_IMPROVED": true,
+          "note": "APPLIED=EDL mutated under safety; VERIFIED=accepted with vision; IMPROVED=verified+accepted+vision+semantic+safety+quality_delta. One model BETTER never auto-upgrades to IMPROVED. PTS/first-live/goal gates cannot be overridden by BETTER."
+        },
+        "modified_source_pts": [
+          {
+            "segment_id": "seg_story_first_6cc3cbe77ebc7815a2107211_02",
+            "media_in": 3435.408,
+            "media_out": 3452.24,
+            "action": "search_add"
+          },
+          {
+            "segment_id": "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+            "media_in": 3383.1,
+            "media_out": 3409.99,
+            "action": "search_add"
+          }
+        ]
+      },
+      "note": "Candidate is for human story judgment only. For B1 the proposed clip boundaries and replay-free content still require direct human viewing; no formal release. Uncertainty must not be auto-labeled success or failure."
+    },
+    "final_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/story_final.mp4",
+    "final_edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/final_edl.json",
+    "decision": "REVISE",
+    "release_gate": {
+      "release_authorized": false,
+      "reasons": [
+        "edl_unchanged",
+        "candidate_not_rendered",
+        "candidate_not_accepted",
+        "semantic_verification_not_passed",
+        "decision_not_revise",
+        "fixture_or_offline_source_not_releasable"
+      ],
+      "final_mp4_duration_sec": 77.044,
+      "edl_hard_ok": true,
+      "blocking_issue_ids": [],
+      "note": "workflow_completed/final_mp4_exists/semantic_verification_passed alone never authorize formal release.",
+      "delivery_version_id": "v0",
+      "delivery_snapshot": {
+        "version_id": "v0",
+        "parent_version_id": null,
+        "safety": "UNKNOWN",
+        "quality": "BASELINE_UNVERIFIED",
+        "verdict_provenance": "OFFLINE_RULE",
+        "semantic_verification_passed": false,
+        "candidate_rendered": true,
+        "compared_against_best": null,
+        "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+        "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/candidate_edl.json"
+      },
+      "delivery_source": "OFFLINE_RULE",
+      "last_round_ignored_for_release": true,
+      "last_verifier_version_id": "v1",
+      "note_phase8": "Release authorization is version-specific from delivery snapshot; a later rejected/uncertain round does not revoke or grant release of selected best.",
+      "delivery_digest_check": {
+        "source_sha256_expected": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+        "edl_sha256_expected": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+        "mp4_sha256_expected": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+        "edl_sha256_now": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+        "mp4_sha256_now": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+        "ok": true,
+        "reasons": []
+      }
+    },
+    "metrics": {
+      "revise_proposed": 1,
+      "edl_changed_rounds": 1,
+      "candidate_rendered": 1,
+      "candidate_accepted": 0,
+      "search_success_rounds": 1,
+      "invalid_candidate": 0,
+      "goal_damage_flags": 0,
+      "false_or_unverified_improve_claims": 0
+    },
+    "timeline_mp4_alignment": {
+      "aligned": true,
+      "mp4_duration_sec": 77.044,
+      "story_duration_sec": 76.81,
+      "media_duration_sec": 76.81,
+      "placeholder_duration_sec": 0.0,
+      "delta_sec": 0.234,
+      "root_cause_hint": "media_only"
+    },
+    "first_live_visual": {
+      "authority": "final_delivery_edl",
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/final_goal_evidence_manifest.json",
+      "status_counts": {
+        "FIRST_LIVE_VERIFIED": 0,
+        "POSSIBLE_FIRST_LIVE": 0,
+        "REPLAY_DETECTED": 0,
+        "UNRESOLVED": 3
+      },
+      "n_goal_anchors": 3,
+      "any_first_live_verified": false,
+      "any_replay_on_retained": false,
+      "n_inherited": 0,
+      "n_reverified": 3,
+      "goals": [
+        {
+          "segment_id": "seg:1",
+          "role": "phase_event_000267_goal_action",
+          "first_live_status": "UNRESOLVED",
+          "source_media_in": 805.57,
+          "source_media_out": 818.0,
+          "evidence_binding": "reverified_after_window_or_subject_change",
+          "inherited": false
+        },
+        {
+          "segment_id": "seg:2",
+          "role": "phase_event_000269_goal_action",
+          "first_live_status": "UNRESOLVED",
+          "source_media_in": 1956.56,
+          "source_media_out": 1969.77,
+          "evidence_binding": "reverified_after_window_or_subject_change",
+          "inherited": false
+        },
+        {
+          "segment_id": "seg:4",
+          "role": "phase_event_000271_goal_action",
+          "first_live_status": "UNRESOLVED",
+          "source_media_in": 2988.25,
+          "source_media_out": 3003.06,
+          "evidence_binding": "reverified_after_window_or_subject_change",
+          "inherited": false
+        }
+      ],
+      "candidate_separate": {
+        "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/candidate_goal_evidence_manifest.json",
+        "status_counts": {
+          "FIRST_LIVE_VERIFIED": 0,
+          "POSSIBLE_FIRST_LIVE": 0,
+          "REPLAY_DETECTED": 0,
+          "UNRESOLVED": 3
+        },
+        "n_goal_anchors": 3
+      },
+      "v3r_historical_ref": null
+    },
+    "final_goal_evidence_manifest": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/final_goal_evidence_manifest.json",
+    "goal_lineage_report": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_lineage_report.json",
+    "goal_lineage": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_lineage_report.json",
+      "n_final_goal_segments": 3,
+      "n_strict_complete": 0,
+      "n_inferred": 0,
+      "n_unresolved": 3,
+      "n_structurally_traced_to_mp4": 0,
+      "duplicate_segment_ids": [],
+      "prior_source_trust": {
+        "prior_provided": false,
+        "prior_has_trusted_sha": false,
+        "stamped_current_sha_onto_prior": false
+      },
+      "candidate_delivery_binding": {
+        "schema": "v3a_candidate_delivery_video_binding_v1",
+        "same_source_video_sha256": true,
+        "delivery_sha256": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+        "candidate_sha256": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+        "shared_goal_segments": [
+          "seg:1",
+          "seg:2",
+          "seg:4"
+        ],
+        "window_changed_segments": [],
+        "candidate_only_goal_segments": [],
+        "delivery_only_goal_segments": [],
+        "note": "Candidate and delivery manifests must not share verification conclusions across changed windows; both must bind to the same source video SHA."
+      }
+    },
+    "note": "Formal delivery requires release_authorized=true under full conjunction gates. workflow_completed / final_mp4_exists / semantic_verification_passed alone never authorize. HUMAN_REVIEW_REQUIRED means a safe candidate preview exists for human judgment. RELEASE_READY requires FIRST_LIVE_VERIFIED on every final-delivery EDL goal (final_goal_evidence_manifest), not V3-R historical first-live stats."
+  },
+  "release_gate": {
+    "release_authorized": false,
+    "reasons": [
+      "edl_unchanged",
+      "candidate_not_rendered",
+      "candidate_not_accepted",
+      "semantic_verification_not_passed",
+      "decision_not_revise",
+      "fixture_or_offline_source_not_releasable"
+    ],
+    "final_mp4_duration_sec": 77.044,
+    "edl_hard_ok": true,
+    "blocking_issue_ids": [],
+    "note": "workflow_completed/final_mp4_exists/semantic_verification_passed alone never authorize formal release.",
+    "delivery_version_id": "v0",
+    "delivery_snapshot": {
+      "version_id": "v0",
+      "parent_version_id": null,
+      "safety": "UNKNOWN",
+      "quality": "BASELINE_UNVERIFIED",
+      "verdict_provenance": "OFFLINE_RULE",
+      "semantic_verification_passed": false,
+      "candidate_rendered": true,
+      "compared_against_best": null,
+      "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+      "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/candidate_edl.json"
+    },
+    "delivery_source": "OFFLINE_RULE",
+    "last_round_ignored_for_release": true,
+    "last_verifier_version_id": "v1",
+    "note_phase8": "Release authorization is version-specific from delivery snapshot; a later rejected/uncertain round does not revoke or grant release of selected best.",
+    "delivery_digest_check": {
+      "source_sha256_expected": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+      "edl_sha256_expected": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+      "mp4_sha256_expected": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "edl_sha256_now": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+      "mp4_sha256_now": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "ok": true,
+      "reasons": []
+    }
+  },
+  "status_gates": {
+    "workflow_completed": true,
+    "story_diagnosis_valid": true,
+    "revision_applied": true,
+    "candidate_rendered": true,
+    "semantic_verification_passed": false,
+    "release_authorized": false,
+    "final_mp4_exists": true
+  },
+  "outer_summary": {
+    "status": "NATIVE_OUTER_COMPARISON",
+    "requested": 3,
+    "attempted": 3,
+    "selected_preview_changes": 2,
+    "versions": [
+      {
+        "outer_rounds": 0,
+        "status": "V3_R",
+        "accepted_preview_changes": 0,
+        "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v0_edl.json",
+        "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+        "mp4_sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+        "duration_sec": 77.044,
+        "segments": 6,
+        "segment_ids": [
+          "seg:1",
+          "seg:2",
+          "seg:3",
+          "seg:4",
+          "seg:5",
+          "seg:6"
+        ],
+        "quality_claim": "not_evaluated_by_this_summary"
+      },
+      {
+        "outer_rounds": 1,
+        "status": "ACCEPTED_PREVIEW",
+        "accepted_preview_changes": 1,
+        "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v1_edl.json",
+        "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+        "mp4_sha256": "9640227729d3ee08236c4836d929b872d654ecdb64693b06c06bda0ce24622aa",
+        "duration_sec": 120.814,
+        "segments": 8,
+        "segment_ids": [
+          "seg:1",
+          "seg:2",
+          "seg:3",
+          "seg:4",
+          "seg:5",
+          "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+          "seg_story_first_6cc3cbe77ebc7815a2107211_02",
+          "seg:6"
+        ],
+        "quality_claim": "not_evaluated_by_this_summary"
+      },
+      {
+        "outer_rounds": 2,
+        "status": "ACCEPTED_PREVIEW",
+        "accepted_preview_changes": 2,
+        "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v2_edl.json",
+        "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+        "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+        "duration_sec": 184.785,
+        "segments": 12,
+        "segment_ids": [
+          "seg:1",
+          "seg:2",
+          "seg_story_first_ec957d6e6a44fbef54765693_01",
+          "seg_story_first_ec957d6e6a44fbef54765693_02",
+          "seg_story_first_ec957d6e6a44fbef54765693_03",
+          "seg_story_first_ec957d6e6a44fbef54765693_04",
+          "seg:3",
+          "seg:4",
+          "seg:5",
+          "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+          "seg_story_first_6cc3cbe77ebc7815a2107211_02",
+          "seg:6"
+        ],
+        "quality_claim": "not_evaluated_by_this_summary"
+      },
+      {
+        "outer_rounds": 3,
+        "status": "NEEDS_REVISION",
+        "accepted_preview_changes": 2,
+        "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/v3_edl.json",
+        "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+        "mp4_sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+        "duration_sec": 184.785,
+        "segments": 12,
+        "segment_ids": [
+          "seg:1",
+          "seg:2",
+          "seg_story_first_ec957d6e6a44fbef54765693_01",
+          "seg_story_first_ec957d6e6a44fbef54765693_02",
+          "seg_story_first_ec957d6e6a44fbef54765693_03",
+          "seg_story_first_ec957d6e6a44fbef54765693_04",
+          "seg:3",
+          "seg:4",
+          "seg:5",
+          "seg_story_first_6cc3cbe77ebc7815a2107211_01",
+          "seg_story_first_6cc3cbe77ebc7815a2107211_02",
+          "seg:6"
+        ],
+        "quality_claim": "not_evaluated_by_this_summary"
+      }
+    ],
+    "native_report": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/story_first_outer_comparison.json",
+    "native_preview_only": true
+  },
+  "new_mp4s_persisted": [
+    {
+      "rel": "story_first_outer/round_02/trial_render/story_qc.mp4",
+      "sha256": "ac008837622cb006abd860101b7d97fe4c4b8bf07bb9472916ef19cb36963e0f",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_qc.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/story_clean.mp4",
+      "sha256": "209566ca11fd18452d850f5acee94ece35999510312ca9368680da17a5831426",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/concat_raw.mp4",
+      "sha256": "4968e76a5a71e50e9de609f95ebfa48c5da7037279ceee65808bd62b7f74e0f7",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/concat_raw.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/007_seg:4.mp4",
+      "sha256": "15dad93fd44ef8401aaf0fa62eaddb793ab0d93515bedaed4eba2c04c71f8224",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/007_seg:4.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/003_seg_story_first_ec957d6e6a44fbef54765693_02.mp4",
+      "sha256": "c80e24725c0d153dce099a8f86db3fdf3bc15f688ef3eea3b34260a9985c3238",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/003_seg_story_first_ec957d6e6a44fbef54765693_02.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/004_seg_story_first_ec957d6e6a44fbef54765693_03.mp4",
+      "sha256": "0f0f916f29c2d50fb62a837d8f136278b720560d5b52cf02d51e009a99761e80",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/004_seg_story_first_ec957d6e6a44fbef54765693_03.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/010_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4",
+      "sha256": "89029172a0b32b29ad0e1f263242b838d843ac0c67b6c807eb43f9e3ac81931b",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/010_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/009_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4",
+      "sha256": "d66f7a500627998fde6018773d87e1a300a7e549fe3ea43cf8faf04362f884a5",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/009_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/011_seg:6.mp4",
+      "sha256": "03b53e73e783e7125c409acfda15376027830d612ac8340a5d7b7bc6cd8d79ab",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/011_seg:6.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/002_seg_story_first_ec957d6e6a44fbef54765693_01.mp4",
+      "sha256": "af80b6bdaa907e68c78f20837d313ffffc0e22c0014d49d320adeaef8959733a",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/002_seg_story_first_ec957d6e6a44fbef54765693_01.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/006_seg:3.mp4",
+      "sha256": "5c6a4d1d7235f35dab9d62ffabc824bb392408cbd8daa362756d0446a8a7145f",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/006_seg:3.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/001_seg:2.mp4",
+      "sha256": "7d1abc3419010b67bf8b87dc2c5c841aec45127d54c17bd877f50266a6f75fa4",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/001_seg:2.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/005_seg_story_first_ec957d6e6a44fbef54765693_04.mp4",
+      "sha256": "82b5c50966bdf21a2f99a28c6de0741ffb7930e8f083a64c7dcaa4674a316485",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/005_seg_story_first_ec957d6e6a44fbef54765693_04.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/000_seg:1.mp4",
+      "sha256": "598a37739b8fd888fa1c3ecf0a73991565215e2eea3c8ba885d7d9b47445c1fa",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/000_seg:1.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_qc/clips/008_seg:5.mp4",
+      "sha256": "51a862502544c0edcd4bd899434feb8d3686ca518aa0da19f55787eeff245cc0",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_qc/clips/008_seg:5.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/concat_raw.mp4",
+      "sha256": "2d267b781d699b8d5880c3d1b17e553b4fe717099c34acaf17645710712a6002",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/concat_raw.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/007_seg:4.mp4",
+      "sha256": "6c2c1cbfdf9dc6e8fe7bf2b7c181a1e60a7566771d4e44ff7b9a350893addb37",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/007_seg:4.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/003_seg_story_first_ec957d6e6a44fbef54765693_02.mp4",
+      "sha256": "10fddfaf5f0c9efb3ea90a635831b84d06d9f4999acee42039d32f69fbb7e055",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/003_seg_story_first_ec957d6e6a44fbef54765693_02.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/004_seg_story_first_ec957d6e6a44fbef54765693_03.mp4",
+      "sha256": "5bbb48ea6f02677551908f9c72fc8320ea0f96c8137ac7fcf10eaf249ad38520",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/004_seg_story_first_ec957d6e6a44fbef54765693_03.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/010_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4",
+      "sha256": "abaa489ca03dae9581841108a84dc663e58a13e62760ee77d8f2ff59e79e7822",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/010_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/009_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4",
+      "sha256": "7cc538d718b5cc499eb770594013e5744c3c5ce059885e22435a63aa74629984",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/009_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/011_seg:6.mp4",
+      "sha256": "230a559247c56f3458549f7a5294e1fd02dd521fca37461f326039b824eca859",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/011_seg:6.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/002_seg_story_first_ec957d6e6a44fbef54765693_01.mp4",
+      "sha256": "5b2ec493d7a5da430fb41ffe01ec7c9a0dc4f1c72e8393bb3c789b435a30e3fc",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/002_seg_story_first_ec957d6e6a44fbef54765693_01.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/006_seg:3.mp4",
+      "sha256": "a2dd402521d4fa998cc09e4fc6f531740e1d304b707cb20bcd8b9769a3860f29",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/006_seg:3.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/001_seg:2.mp4",
+      "sha256": "fd5d5dbbe5a137132764d1fd68fe3f0f5f3d06985c4871495b162a97dd586f04",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/001_seg:2.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/005_seg_story_first_ec957d6e6a44fbef54765693_04.mp4",
+      "sha256": "a1d52fe501c777f64ecab4765ca1a2b2d6b617d8f7bc5406cafe732995d3ddca",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/005_seg_story_first_ec957d6e6a44fbef54765693_04.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/000_seg:1.mp4",
+      "sha256": "567ecd622a00a92da2bf21fdeda60b0f6dcbb1ad4e6a4b5a4269dd6175214f0f",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/000_seg:1.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/trial_render/_work_clean/clips/008_seg:5.mp4",
+      "sha256": "da4e11d26750b0922e453f61b41f89344bafd2fd93dd7f246178e18e9ccba327",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/trial_render/_work_clean/clips/008_seg:5.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/p3/round_01/rendered_part_01.mp4",
+      "sha256": "cd088636ca479fd8c52136bbee3232f54ebc1a2a064d1cbdcd78430abe90367a",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/p3/round_01/rendered_part_01.mp4"
+    },
+    {
+      "rel": "story_first_outer/round_02/p3/round_01/rendered_part_02.mp4",
+      "sha256": "7afa692d89a48074d9437be4f7eaa98afca2cf1a6918d8e9db16fb1abc388705",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/story_first_outer/round_02/p3/round_01/rendered_part_02.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/story_qc.mp4",
+      "sha256": "044859b30fdcfebda94de9fb94fbab70bf9a989486aa46a308dae373706308fa",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_qc.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/story_clean.mp4",
+      "sha256": "9640227729d3ee08236c4836d929b872d654ecdb64693b06c06bda0ce24622aa",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/story_clean.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/concat_raw.mp4",
+      "sha256": "0d8bea66508ff8981e412dd8974890dd90cf2a9af639ac93485d6ef8a1f9ddf2",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/concat_raw.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/003_seg:4.mp4",
+      "sha256": "15dad93fd44ef8401aaf0fa62eaddb793ab0d93515bedaed4eba2c04c71f8224",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/003_seg:4.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/007_seg:6.mp4",
+      "sha256": "03b53e73e783e7125c409acfda15376027830d612ac8340a5d7b7bc6cd8d79ab",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/007_seg:6.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/005_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4",
+      "sha256": "d66f7a500627998fde6018773d87e1a300a7e549fe3ea43cf8faf04362f884a5",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/005_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/006_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4",
+      "sha256": "89029172a0b32b29ad0e1f263242b838d843ac0c67b6c807eb43f9e3ac81931b",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/006_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/001_seg:2.mp4",
+      "sha256": "7d1abc3419010b67bf8b87dc2c5c841aec45127d54c17bd877f50266a6f75fa4",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/001_seg:2.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/000_seg:1.mp4",
+      "sha256": "598a37739b8fd888fa1c3ecf0a73991565215e2eea3c8ba885d7d9b47445c1fa",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/000_seg:1.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/004_seg:5.mp4",
+      "sha256": "51a862502544c0edcd4bd899434feb8d3686ca518aa0da19f55787eeff245cc0",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/004_seg:5.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_qc/clips/002_seg:3.mp4",
+      "sha256": "5c6a4d1d7235f35dab9d62ffabc824bb392408cbd8daa362756d0446a8a7145f",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_qc/clips/002_seg:3.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/concat_raw.mp4",
+      "sha256": "b39b7eca64c3a152043147f727acc3ccb952c6e19d25e7175f071625ceddc836",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/concat_raw.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/003_seg:4.mp4",
+      "sha256": "6c2c1cbfdf9dc6e8fe7bf2b7c181a1e60a7566771d4e44ff7b9a350893addb37",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/003_seg:4.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/007_seg:6.mp4",
+      "sha256": "230a559247c56f3458549f7a5294e1fd02dd521fca37461f326039b824eca859",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/007_seg:6.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/005_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4",
+      "sha256": "7cc538d718b5cc499eb770594013e5744c3c5ce059885e22435a63aa74629984",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/005_seg_story_first_6cc3cbe77ebc7815a2107211_01.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/006_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4",
+      "sha256": "abaa489ca03dae9581841108a84dc663e58a13e62760ee77d8f2ff59e79e7822",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/006_seg_story_first_6cc3cbe77ebc7815a2107211_02.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/001_seg:2.mp4",
+      "sha256": "fd5d5dbbe5a137132764d1fd68fe3f0f5f3d06985c4871495b162a97dd586f04",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/001_seg:2.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/000_seg:1.mp4",
+      "sha256": "567ecd622a00a92da2bf21fdeda60b0f6dcbb1ad4e6a4b5a4269dd6175214f0f",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/000_seg:1.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/004_seg:5.mp4",
+      "sha256": "da4e11d26750b0922e453f61b41f89344bafd2fd93dd7f246178e18e9ccba327",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/004_seg:5.mp4"
+    },
+    {
+      "rel": "02_round_01/candidate_render/_work_clean/clips/002_seg:3.mp4",
+      "sha256": "a2dd402521d4fa998cc09e4fc6f531740e1d304b707cb20bcd8b9769a3860f29",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_render/_work_clean/clips/002_seg:3.mp4"
+    },
+    {
+      "rel": "02_round_01/story_first_p3/round_01/rendered_part_01.mp4",
+      "sha256": "bf8112284b9628d2f264028c7b94416970d446ac4b8847b6cded3b7dacc77341",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_first_p3/round_01/rendered_part_01.mp4"
+    },
+    {
+      "rel": "02_round_01/story_first_p3/round_01/rendered_part_02.mp4",
+      "sha256": "781d1ba48e067d75a0c9ad7d5fc30b7923eb181cbb150c08bdb25cf887544c35",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_first_p3/round_01/rendered_part_02.mp4"
+    },
+    {
+      "rel": "02_round_01/story_first_p3/round_01/rendered_part_03.mp4",
+      "sha256": "f8860400f3f977a6c4c94757a0edc292b01ab7a25f87a8c4cd9a4311386a9e78",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/story_first_p3/round_01/rendered_part_03.mp4"
+    },
+    {
+      "rel": "99_final/goal_evidence/candidate/reaudit/roles/phase_event_000271_goal_action/clips/seg:4_2988_continuous_accurate.mp4",
+      "sha256": "121e7060637d10ddc3653ece3dad9c2c03f1d465e8d46b9a581b67c20eb9454d",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_evidence/candidate/reaudit/roles/phase_event_000271_goal_action/clips/seg:4_2988_continuous_accurate.mp4"
+    },
+    {
+      "rel": "99_final/goal_evidence/candidate/reaudit/roles/phase_event_000267_goal_action/clips/seg:1_805_continuous_accurate.mp4",
+      "sha256": "5609712a8a7e4d2f0b59de539ce2c063fe661815394cacb302425291c7589ec6",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_evidence/candidate/reaudit/roles/phase_event_000267_goal_action/clips/seg:1_805_continuous_accurate.mp4"
+    },
+    {
+      "rel": "99_final/goal_evidence/candidate/reaudit/roles/phase_event_000269_goal_action/clips/seg:2_1956_continuous_accurate.mp4",
+      "sha256": "acd42b16f4a081b2c442d4846ca668c99ecc681aeb9ff0ef0f4aa625b6925816",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_evidence/candidate/reaudit/roles/phase_event_000269_goal_action/clips/seg:2_1956_continuous_accurate.mp4"
+    },
+    {
+      "rel": "99_final/goal_evidence/delivery/reaudit/roles/phase_event_000271_goal_action/clips/seg:4_2988_continuous_accurate.mp4",
+      "sha256": "121e7060637d10ddc3653ece3dad9c2c03f1d465e8d46b9a581b67c20eb9454d",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_evidence/delivery/reaudit/roles/phase_event_000271_goal_action/clips/seg:4_2988_continuous_accurate.mp4"
+    },
+    {
+      "rel": "99_final/goal_evidence/delivery/reaudit/roles/phase_event_000267_goal_action/clips/seg:1_805_continuous_accurate.mp4",
+      "sha256": "5609712a8a7e4d2f0b59de539ce2c063fe661815394cacb302425291c7589ec6",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_evidence/delivery/reaudit/roles/phase_event_000267_goal_action/clips/seg:1_805_continuous_accurate.mp4"
+    },
+    {
+      "rel": "99_final/goal_evidence/delivery/reaudit/roles/phase_event_000269_goal_action/clips/seg:2_1956_continuous_accurate.mp4",
+      "sha256": "acd42b16f4a081b2c442d4846ca668c99ecc681aeb9ff0ef0f4aa625b6925816",
+      "canonical": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_evidence/delivery/reaudit/roles/phase_event_000269_goal_action/clips/seg:2_1956_continuous_accurate.mp4"
+    }
+  ],
+  "v0_canonical_mp4": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/E_RAW_layered_phase_standard_v0_story_clean.mp4",
+  "pass_experiment_completed": true
+}

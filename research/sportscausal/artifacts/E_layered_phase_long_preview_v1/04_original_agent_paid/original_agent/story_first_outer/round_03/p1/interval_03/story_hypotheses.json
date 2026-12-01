@@ -1,0 +1,123 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若这些控球事件间无向前推进或射门，则铺垫不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "possession_chain_before_goal",
+      "narrative_summary": "摩洛哥在进球前经历多次控球与界外球交替，可能形成一次持续进攻铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "推进方向与区域",
+          "question": "该控球是否向对方半场推进？",
+          "target_id": "event:event_000110"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次控球与界外球或构成进攻铺垫，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000105",
+          "target_event_id": "event_000117"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000105",
+        "event_000107",
+        "event_000110",
+        "event_000117"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若犯规后球权仍由同一队连续控制，则中断不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_to_foul_setback",
+      "narrative_summary": "一次争顶获胜后紧接危险动作犯规，可能打断摩洛哥的进攻节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权转换方向",
+          "question": "犯规后球权归属哪一方？",
+          "target_id": "event:event_000116"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后犯规或导致进攻中断，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000113",
+          "target_event_id": "event_000116"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000113",
+        "event_000114",
+        "event_000116"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次界外球位置相距很远且无关联，则反复组织不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "throw_in_sequence_pressure",
+      "narrative_summary": "两次界外球之间夹杂多次控球，可能反映摩洛哥在边路反复组织进攻。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球发球位置",
+          "question": "第二次界外球是否在同一侧？",
+          "target_id": "event:event_000109"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球间多次控球或显示边路反复尝试，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000107",
+          "target_event_id": "event_000109"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000107",
+        "event_000108",
+        "event_000109",
+        "event_000112"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 3,
+      "reason": "unverifiable_relation"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

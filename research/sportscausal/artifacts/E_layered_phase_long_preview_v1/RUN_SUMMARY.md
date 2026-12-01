@@ -58,3 +58,14 @@ Zero-HTTP validation of isolated R3 layered-phase preview + legacy adapter over 
 - story_clean SHA256 `7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85`
 - Human path: `/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/E_RAW_layered_phase_standard_v0_story_clean.mp4`
 
+## Stage E4 Paid Original Agent
+- prepared V0 reused (`7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85`)
+- HTTP=1, est_cost_usd=0.000973, wall=121.89s
+- main rounds actual=1; revision_applied=False; no V1/V2/V3 renders
+- delivery=BLOCKED; release_authorized=False
+
+## Stage E4 Paid Original Agent (formal)
+- cumulative HTTP=23/24, est_cost=$0.058565/0.10
+- this_run HTTP=22, wall=1061.32s, outer=NATIVE_OUTER_COMPARISON, delivery=HUMAN_REVIEW_REQUIRED
+- misconfig preserved at `04_original_agent_paid_misconfig_missing_STORY_FIRST_LLM_MODEL` (HTTP=1)
+

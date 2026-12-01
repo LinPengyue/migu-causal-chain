@@ -1,0 +1,98 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"The only diagnosed issue (large_source_jump_seg:5_to_seg:6) is a temporal discontinuity hypothesis with severity info and story_defect_confirmed=false. Video critic observations are UNAVAILABLE, so no visual evidence confirms a story-quality defect. All search candidates have first_live_status=NOT_VERIFIED and narrative_fit_status=NEEDS_VIDEO_REVIEW, so no search_add is permitted. No confirmed redundancy issue names a preferred drop target. Per constraints, a source-time jump alone is normal highlight compression and must not trigger an edit.\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_05:H1\",\n        \"event_ids\": [\n          \"event_000135\",\n          \"event_000136\",\n          \"event_000272\",\n          \"event_000273\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"The large source jump between seg:5 and seg:6 is the only structural anomaly. interval_05:H1 covers the gap region and includes a foul, card, shot, and disallowed goal sequence that could explain a story-state change across the jump. This trial requests video observation to determine whether the gap hides a meaningful attacking-phase transition, without proposing an edit.\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"event_000136\",\n        \"target_event_id\": \"event_000273\",\n        \"relation_type\": \"causal_hypothesis\",\n        \"claim\": \"黄牌后局势或促成了随后的进球，尚未验证\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "The only diagnosed issue (large_source_jump_seg:5_to_seg:6) is a temporal discontinuity hypothesis with severity info and story_defect_confirmed=false. Video critic observations are UNAVAILABLE, so no visual evidence confirms a story-quality defect. All search candidates have first_live_status=NOT_VERIFIED and narrative_fit_status=NEEDS_VIDEO_REVIEW, so no search_add is permitted. No confirmed redundancy issue names a preferred drop target. Per constraints, a source-time jump alone is normal highlight compression and must not trigger an edit.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_05:H1",
+          "event_ids": [
+            "event_000135",
+            "event_000136",
+            "event_000272",
+            "event_000273"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The large source jump between seg:5 and seg:6 is the only structural anomaly. interval_05:H1 covers the gap region and includes a foul, card, shot, and disallowed goal sequence that could explain a story-state change across the jump. This trial requests video observation to determine whether the gap hides a meaningful attacking-phase transition, without proposing an edit.",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000136",
+          "target_event_id": "event_000273",
+          "relation_type": "causal_hypothesis",
+          "claim": "黄牌后局势或促成了随后的进球，尚未验证"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 15120,
+    "completion_tokens": 376,
+    "total_tokens": 15496,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 15120,
+    "completion_tokens": 376,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1540,
+    "est_cost_usd": 0.0024936,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1540,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 376,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

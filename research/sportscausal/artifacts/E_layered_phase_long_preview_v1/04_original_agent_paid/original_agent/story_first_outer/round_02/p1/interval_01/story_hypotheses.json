@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门间无角球或传中衔接，则模式不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "setpiece_sequence_before_second_goal",
+      "narrative_summary": "第一次进球后连续角球与射门未果，随后定位球机会再现，可能铺垫第二次进攻。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门前是否出现角球或传中",
+          "question": "这次射门是否源自角球或传中？",
+          "target_id": "event:event_000044"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次射门间隔多次定位球，或为重复进攻模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000024",
+          "target_event_id": "event_000044"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000041",
+        "event_000044"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若黄牌后无定位球或进攻组织，则重启不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_card_break_then_restart",
+      "narrative_summary": "犯规与黄牌打断节奏后，任意球和角球重新开启进攻，可能形成阶段性重启。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球前是否出现任意球或犯规",
+          "question": "角球前是否紧接任意球或犯规？",
+          "target_id": "event:event_000023"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "黄牌后比赛节奏或由定位球重新启动",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000019",
+          "target_event_id": "event_000023"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000018",
+        "event_000019",
+        "event_000021",
+        "event_000023"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若控球阶段无向前推进或射门，则铺垫不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "possession_phase_before_second_goal",
+      "narrative_summary": "长时间控球与界外球交替后，进攻在第二次进球前重新组织，可能形成控球铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "是否出现向前传球或射门",
+          "question": "控球阶段是否出现向前推进？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球与界外球交替或为后续进攻积累，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000053",
+          "target_event_id": "event_000070"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000030",
+        "event_000053",
+        "event_000068",
+        "event_000070"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若后续无定位球或进攻衔接，则循环不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "foul_restart_cycle_before_goal",
+      "narrative_summary": "犯规与任意球反复出现，可能形成定位球循环，并在第二次进球前再次出现。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球前是否出现任意球或犯规",
+          "question": "界外球前是否紧接任意球或犯规？",
+          "target_id": "event:event_000063"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后任意球循环或延续至后续进攻，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000028",
+          "target_event_id": "event_000063"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000027",
+        "event_000028",
+        "event_000060",
+        "event_000063"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 2,
+      "reason": "causal_relation_reverse_or_missing_pts"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

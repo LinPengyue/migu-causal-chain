@@ -1,0 +1,602 @@
+{
+  "schema": "sportscausal_E4_original_agent_paid_audit_v1",
+  "created_at": "2026-12-01T06:38:09.486888+00:00",
+  "code_head": "5e12880",
+  "claim_boundary": "ACCEPTED_PREVIEW is not quality IMPROVED; formal release_authorized recorded in native gates only",
+  "inputs": {
+    "mode": "RAW_EVENTS_ONLY",
+    "pack": "artifacts/E_layered_phase_long_preview_v1/01_E_field/RAW_EVENTS_ONLY/adapter",
+    "prepared_dir": "artifacts/E_layered_phase_long_preview_v1/03_standard_v0_render_only",
+    "standard_v0_sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+    "standard_v0_segments": 6,
+    "standard_v0_theory_duration_sec": 76.81,
+    "fresh_v3r": false,
+    "v0_rerendered": false,
+    "edl_modified_before_agent": false
+  },
+  "runtime": {
+    "wall_sec": 121.89,
+    "report_elapsed_sec": 113.757,
+    "http_calls": 1,
+    "est_cost_usd": 0.000973,
+    "max_calls": 24,
+    "max_cost_usd": 0.1,
+    "requested_main_rounds": 3,
+    "requested_outer_rounds": 3,
+    "actual_main_rounds": 1
+  },
+  "p1_story_first": {
+    "n_pool_proposals": 0,
+    "intervals": [
+      {
+        "interval_id": "interval_01",
+        "from": "seg:1",
+        "to": "seg:2",
+        "status": "MODEL_CONFIG_MISSING",
+        "n_retrievable_events_approx": 56,
+        "n_proposals": 0,
+        "proposals": [],
+        "generator_request_present": true
+      },
+      {
+        "interval_id": "interval_02",
+        "from": "seg:2",
+        "to": "seg:3",
+        "status": "MODEL_CONFIG_MISSING",
+        "n_retrievable_events_approx": 32,
+        "n_proposals": 0,
+        "proposals": [],
+        "generator_request_present": true
+      },
+      {
+        "interval_id": "interval_03",
+        "from": "seg:3",
+        "to": "seg:4",
+        "status": "MODEL_CONFIG_MISSING",
+        "n_retrievable_events_approx": 13,
+        "n_proposals": 0,
+        "proposals": [],
+        "generator_request_present": true
+      },
+      {
+        "interval_id": "interval_04",
+        "from": "seg:4",
+        "to": "seg:5",
+        "status": "INSUFFICIENT_EVENTS",
+        "n_retrievable_events_approx": 0,
+        "n_proposals": 0,
+        "proposals": [],
+        "generator_request_present": false
+      },
+      {
+        "interval_id": "interval_05",
+        "from": "seg:5",
+        "to": "seg:6",
+        "status": "MODEL_CONFIG_MISSING",
+        "n_retrievable_events_approx": 77,
+        "n_proposals": 0,
+        "proposals": [],
+        "generator_request_present": true
+      }
+    ],
+    "proposal_scores": [],
+    "pool_keys": [
+      "initial_edl_sha256",
+      "intervals",
+      "proposals",
+      "source_sha256"
+    ]
+  },
+  "p2_observe": {
+    "type": "dict",
+    "keys": [
+      "claims_full_video_watch",
+      "derived_issues",
+      "disclaimer",
+      "fixture_or_offline",
+      "layers",
+      "observation_methods",
+      "schema",
+      "semantic_provider_used",
+      "story_to_media_map_sample",
+      "vlm_results"
+    ],
+    "schema": "v3a_layered_story_observe_v1"
+  },
+  "p3_revision": {
+    "revision_status": {
+      "schema": "v3a_revision_status_v1",
+      "APPLIED": false,
+      "VERIFIED": false,
+      "IMPROVED": false,
+      "safety_ok": true,
+      "edl_changed": false,
+      "candidate_rendered": false,
+      "candidate_accepted": false,
+      "vision_backed": false,
+      "semantic_passed": false,
+      "quality_delta": "NOT_EVALUATED",
+      "BETTER_not_auto_IMPROVED": true,
+      "note": "APPLIED=EDL mutated under safety; VERIFIED=accepted with vision; IMPROVED=verified+accepted+vision+semantic+safety+quality_delta. One model BETTER never auto-upgrades to IMPROVED. PTS/first-live/goal gates cannot be overridden by BETTER."
+    },
+    "revision_plan_keys": [
+      "agent_narrative_graph_context",
+      "budget",
+      "constraints",
+      "decision",
+      "event_pts_search_available",
+      "feedback_context",
+      "fullcut_edit_selection",
+      "fullcut_learning_enabled",
+      "goal_coverage_mutation_gate",
+      "llm_overlay_note",
+      "llm_rationale",
+      "narrative_fit_apply_gate",
+      "narrative_fit_confirmation",
+      "narrative_fit_required",
+      "narrative_purposes_supported",
+      "nonadditive_apply_gate",
+      "offline",
+      "one_edit_apply_gate",
+      "phase6_rules",
+      "phase8_rules",
+      "protected_goal_segment_ids",
+      "provider_mode",
+      "rationale",
+      "revision_intents",
+      "schema",
+      "search_confirmation",
+      "search_feedback_filter",
+      "search_revise_suppressed_by_llm",
+      "semantic_confirmation",
+      "suppressed_search_intents"
+    ],
+    "planner": {
+      "top_keys": [
+        "call_audit",
+        "decision",
+        "est_cost_usd",
+        "exploratory_intents",
+        "finish_reason",
+        "ok",
+        "parsed",
+        "provider_mode",
+        "rationale",
+        "request_audit",
+        "response_audit",
+        "revision_intents",
+        "usage"
+      ],
+      "decision": "UNRESOLVED",
+      "parsed": {
+        "decision": "UNRESOLVED",
+        "rationale": "The only supplied issue (large_source_jump_seg:5_to_seg:6) is explicitly marked as a structural hypothesis with diagnosis_status=HYPOTHESIS_NEEDS_VIDEO and story_defect_confirmed=false. Source-time compression alone is not a story defect. The VLM critic summary is empty and video_critic_observations is UNAVAILABLE, so there is no cited observed fact confirming a story-quality defect. All search candidates have narrative_fit_status=NEEDS_VIDEO_REVIEW and first_live_status=NOT_VERIFIED, so no search_add is permitted under the constraints. No confirmed redundancy issue names a preferred_drop_segment_id. Therefore no evidence-backed edit can be proposed.",
+        "revision_intents": [
+          {
+            "intent_id": "unresolved_observe_seg5_to_seg6",
+            "action": "mark_unresolved",
+            "target_segment_id": "seg:6",
+            "role": "attacking_attempt",
+            "narrative_purpose": "Determine whether the source-time jump between seg:5 and seg:6 omits specific causal, emotional, or game-state information necessary to understand the next beat.",
+            "rationale": "The issue is a temporal discontinuity only, with confidence 0.35 and no confirmation basis. The diagnosis itself states that source-time compression alone is not a story defect and requires video semantic observation of both adjacent cuts to confirm any omitted necessary information.",
+            "expected_improvement": "Avoids inventing an edit based on an unconfirmed structural hypothesis; flags the transition for future video review.",
+            "risk": "None to the current edit; the story remains unchanged until video evidence confirms a defect.",
+            "evidence_refs": [
+              "large_source_jump_seg:5_to_seg:6"
+            ],
+            "anchor_id": null,
+            "search_windows": []
+          }
+        ]
+      }
+    },
+    "apply_report": {
+      "skipped": true
+    },
+    "edl_diff": {
+      "changed": false
+    },
+    "candidate_rendered": {
+      "skipped": true,
+      "reason": "edl_unchanged_reuse_working_parent",
+      "baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+      "parent_version_id": "v0"
+    },
+    "diagnosis_issue_count": 1
+  },
+  "goals": {
+    "baseline": {
+      "event_000267": [
+        {
+          "segment_id": "seg:1",
+          "media_in": 805.57,
+          "media_out": 818,
+          "role": "phase_event_000267_goal_action",
+          "goal_event_id": "event_000267"
+        }
+      ],
+      "event_000269": [
+        {
+          "segment_id": "seg:2",
+          "media_in": 1956.56,
+          "media_out": 1969.77,
+          "role": "phase_event_000269_goal_action",
+          "goal_event_id": "event_000269"
+        }
+      ],
+      "event_000271": [
+        {
+          "segment_id": "seg:4",
+          "media_in": 2988.25,
+          "media_out": 3003.06,
+          "role": "phase_event_000271_goal_action",
+          "goal_event_id": "event_000271"
+        }
+      ]
+    },
+    "final": {
+      "event_000267": [
+        {
+          "segment_id": "seg:1",
+          "media_in": 805.57,
+          "media_out": 818,
+          "role": "phase_event_000267_goal_action",
+          "goal_event_id": "event_000267"
+        }
+      ],
+      "event_000269": [
+        {
+          "segment_id": "seg:2",
+          "media_in": 1956.56,
+          "media_out": 1969.77,
+          "role": "phase_event_000269_goal_action",
+          "goal_event_id": "event_000269"
+        }
+      ],
+      "event_000271": [
+        {
+          "segment_id": "seg:4",
+          "media_in": 2988.25,
+          "media_out": 3003.06,
+          "role": "phase_event_000271_goal_action",
+          "goal_event_id": "event_000271"
+        }
+      ]
+    },
+    "all_three_retained_baseline": true,
+    "all_three_retained_final": true,
+    "event_000273_in_edl_segments": [],
+    "event_000273_mentioned_in_round_artifacts": false
+  },
+  "versions": {
+    "v0": {
+      "exists": true,
+      "mp4": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/E_RAW_layered_phase_standard_v0_story_clean.mp4",
+      "sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "reused_prepared": true,
+      "duration_sec": 77.044,
+      "n_segments": 6,
+      "edl": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/00_baseline/candidate_edl.json"
+    },
+    "v1": {
+      "exists_mp4": false,
+      "mp4_paths": [],
+      "note": "not_generated"
+    },
+    "v2": {
+      "exists_mp4": false,
+      "mp4_paths": [],
+      "note": "not_generated"
+    },
+    "v3": {
+      "exists_mp4": false,
+      "mp4_paths": [],
+      "note": "not_generated"
+    },
+    "outer": {
+      "status": "NO_NATIVE_OUTER_COMPARISON",
+      "versions": []
+    }
+  },
+  "edl_unchanged_vs_v0": true,
+  "delivery": {
+    "release_authorized": false,
+    "delivery_label": "BLOCKED",
+    "delivery_status": "BLOCKED",
+    "blocked_reasons": [
+      "unresolved_without_safe_candidate_preview"
+    ],
+    "human_review": {
+      "required": false
+    },
+    "final_mp4": null,
+    "final_edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/final_edl.json",
+    "decision": "UNRESOLVED",
+    "release_gate": {
+      "release_authorized": false,
+      "reasons": [
+        "edl_unchanged",
+        "candidate_not_rendered",
+        "candidate_not_accepted",
+        "semantic_verification_not_passed",
+        "decision_not_revise",
+        "fixture_or_offline_source_not_releasable"
+      ],
+      "final_mp4_duration_sec": 77.044,
+      "edl_hard_ok": true,
+      "blocking_issue_ids": [],
+      "note": "workflow_completed/final_mp4_exists/semantic_verification_passed alone never authorize formal release.",
+      "delivery_version_id": "v0",
+      "delivery_snapshot": {
+        "version_id": "v0",
+        "parent_version_id": null,
+        "safety": "UNKNOWN",
+        "quality": "BASELINE_UNVERIFIED",
+        "verdict_provenance": "OFFLINE_RULE",
+        "semantic_verification_passed": false,
+        "candidate_rendered": true,
+        "compared_against_best": null,
+        "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+        "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/candidate_edl.json"
+      },
+      "delivery_source": "OFFLINE_RULE",
+      "last_round_ignored_for_release": true,
+      "last_verifier_version_id": "v1",
+      "note_phase8": "Release authorization is version-specific from delivery snapshot; a later rejected/uncertain round does not revoke or grant release of selected best.",
+      "delivery_digest_check": {
+        "source_sha256_expected": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+        "edl_sha256_expected": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+        "mp4_sha256_expected": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+        "edl_sha256_now": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+        "mp4_sha256_now": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+        "ok": true,
+        "reasons": []
+      }
+    },
+    "metrics": {
+      "revise_proposed": 0,
+      "edl_changed_rounds": 0,
+      "candidate_rendered": 0,
+      "candidate_accepted": 0,
+      "search_success_rounds": 1,
+      "invalid_candidate": 0,
+      "goal_damage_flags": 0,
+      "false_or_unverified_improve_claims": 0
+    },
+    "timeline_mp4_alignment": {
+      "aligned": true,
+      "mp4_duration_sec": 77.044,
+      "story_duration_sec": 76.81,
+      "media_duration_sec": 76.81,
+      "placeholder_duration_sec": 0.0,
+      "delta_sec": 0.234,
+      "root_cause_hint": "media_only"
+    },
+    "first_live_visual": {
+      "authority": "final_delivery_edl",
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/final_goal_evidence_manifest.json",
+      "status_counts": {
+        "FIRST_LIVE_VERIFIED": 0,
+        "POSSIBLE_FIRST_LIVE": 0,
+        "REPLAY_DETECTED": 0,
+        "UNRESOLVED": 3
+      },
+      "n_goal_anchors": 3,
+      "any_first_live_verified": false,
+      "any_replay_on_retained": false,
+      "n_inherited": 0,
+      "n_reverified": 3,
+      "goals": [
+        {
+          "segment_id": "seg:1",
+          "role": "phase_event_000267_goal_action",
+          "first_live_status": "UNRESOLVED",
+          "source_media_in": 805.57,
+          "source_media_out": 818.0,
+          "evidence_binding": "reverified_after_window_or_subject_change",
+          "inherited": false
+        },
+        {
+          "segment_id": "seg:2",
+          "role": "phase_event_000269_goal_action",
+          "first_live_status": "UNRESOLVED",
+          "source_media_in": 1956.56,
+          "source_media_out": 1969.77,
+          "evidence_binding": "reverified_after_window_or_subject_change",
+          "inherited": false
+        },
+        {
+          "segment_id": "seg:4",
+          "role": "phase_event_000271_goal_action",
+          "first_live_status": "UNRESOLVED",
+          "source_media_in": 2988.25,
+          "source_media_out": 3003.06,
+          "evidence_binding": "reverified_after_window_or_subject_change",
+          "inherited": false
+        }
+      ],
+      "candidate_separate": {
+        "path": null,
+        "status_counts": null,
+        "n_goal_anchors": null
+      },
+      "v3r_historical_ref": null
+    },
+    "final_goal_evidence_manifest": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/final_goal_evidence_manifest.json",
+    "goal_lineage_report": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_lineage_report.json",
+    "goal_lineage": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/99_final/goal_lineage_report.json",
+      "n_final_goal_segments": 3,
+      "n_strict_complete": 0,
+      "n_inferred": 0,
+      "n_unresolved": 3,
+      "n_structurally_traced_to_mp4": 0,
+      "duplicate_segment_ids": [],
+      "prior_source_trust": {
+        "prior_provided": false,
+        "prior_has_trusted_sha": false,
+        "stamped_current_sha_onto_prior": false
+      },
+      "candidate_delivery_binding": {
+        "schema": "v3a_candidate_delivery_video_binding_v1",
+        "same_source_video_sha256": true,
+        "delivery_sha256": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+        "candidate_sha256": null,
+        "shared_goal_segments": [],
+        "window_changed_segments": [],
+        "candidate_only_goal_segments": [],
+        "delivery_only_goal_segments": [
+          "seg:1",
+          "seg:2",
+          "seg:4"
+        ],
+        "note": "Candidate and delivery manifests must not share verification conclusions across changed windows; both must bind to the same source video SHA."
+      }
+    },
+    "note": "Formal delivery requires release_authorized=true under full conjunction gates. workflow_completed / final_mp4_exists / semantic_verification_passed alone never authorize. HUMAN_REVIEW_REQUIRED means a safe candidate preview exists for human judgment. RELEASE_READY requires FIRST_LIVE_VERIFIED on every final-delivery EDL goal (final_goal_evidence_manifest), not V3-R historical first-live stats."
+  },
+  "release_gate": {
+    "release_authorized": false,
+    "reasons": [
+      "edl_unchanged",
+      "candidate_not_rendered",
+      "candidate_not_accepted",
+      "semantic_verification_not_passed",
+      "decision_not_revise",
+      "fixture_or_offline_source_not_releasable"
+    ],
+    "final_mp4_duration_sec": 77.044,
+    "edl_hard_ok": true,
+    "blocking_issue_ids": [],
+    "note": "workflow_completed/final_mp4_exists/semantic_verification_passed alone never authorize formal release.",
+    "delivery_version_id": "v0",
+    "delivery_snapshot": {
+      "version_id": "v0",
+      "parent_version_id": null,
+      "safety": "UNKNOWN",
+      "quality": "BASELINE_UNVERIFIED",
+      "verdict_provenance": "OFFLINE_RULE",
+      "semantic_verification_passed": false,
+      "candidate_rendered": true,
+      "compared_against_best": null,
+      "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+      "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/candidate_edl.json"
+    },
+    "delivery_source": "OFFLINE_RULE",
+    "last_round_ignored_for_release": true,
+    "last_verifier_version_id": "v1",
+    "note_phase8": "Release authorization is version-specific from delivery snapshot; a later rejected/uncertain round does not revoke or grant release of selected best.",
+    "delivery_digest_check": {
+      "source_sha256_expected": "a8279a0cf38bd369b7c9f51ef792b02ba92f34cd08fa7246cc5e4e9ee9bea84f",
+      "edl_sha256_expected": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+      "mp4_sha256_expected": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "edl_sha256_now": "b4fbf4ec7d8373338021aa07849d1f311299955f63dff01ab6ab38b7380fb1ea",
+      "mp4_sha256_now": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "ok": true,
+      "reasons": []
+    }
+  },
+  "status_gates": {
+    "workflow_completed": true,
+    "story_diagnosis_valid": true,
+    "revision_applied": false,
+    "candidate_rendered": false,
+    "semantic_verification_passed": false,
+    "release_authorized": false,
+    "final_mp4_exists": true
+  },
+  "stop_detail": {
+    "phase8_loop_state": {
+      "initial_baseline_version_id": "v0",
+      "best_verified_version_id": "v0",
+      "best_verification_tier": "BASELINE_UNVERIFIED",
+      "working_version_id": "v0",
+      "versions": {
+        "v0": {
+          "parent_version_id": null,
+          "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/candidate_edl.json",
+          "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+          "safety": "UNKNOWN",
+          "quality": "BASELINE_UNVERIFIED",
+          "source": "V3R_BASELINE",
+          "semantic_evidence_refs": []
+        },
+        "v1": {
+          "parent_version_id": "v0",
+          "edl_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/02_round_01/candidate_edl.json",
+          "mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/01_initial_story/story_clean.mp4",
+          "safety": "PASS",
+          "quality": "UNCERTAIN",
+          "source": "OFFLINE_RULE",
+          "semantic_evidence_refs": [],
+          "round_idx": 1
+        }
+      },
+      "round_history": [
+        {
+          "next_action": "STOP_NO_ACTION",
+          "reason_codes": [
+            "no_executable_revision_or_valid_source"
+          ],
+          "candidate_version_id": "v1",
+          "working_ref": "v0",
+          "best_ref": "v0",
+          "quality": "UNCERTAIN",
+          "safety": "PASS"
+        }
+      ],
+      "stop_reason": "STOP_NO_ACTION",
+      "delivery_version_id": "v0"
+    },
+    "phase8_transition": {
+      "schema": "v3a_phase8_transition_v1",
+      "next_action": "STOP_NO_ACTION",
+      "working_ref": "v0",
+      "best_ref": "v0",
+      "reason_codes": [
+        "no_executable_revision_or_valid_source"
+      ],
+      "promote": false,
+      "stop_reason": "STOP_NO_ACTION",
+      "continue_allowed": false,
+      "current_round_outcome": "STOP_NO_ACTION",
+      "record_confirmed_negative": false,
+      "candidate_version_id": "v1",
+      "parent_version_id": "v0",
+      "safety": "PASS",
+      "quality": "UNCERTAIN",
+      "evidence": "INSUFFICIENT",
+      "accept_candidate_ignored": true,
+      "compared_against_best": true,
+      "note": "candidate_accepted boolean does not drive this policy; formal release remains stricter than exploration. Budget does not discard the just-finished round outcome."
+    }
+  },
+  "api_paid_artifacts": [
+    {
+      "file": "llm_revision_planner.json",
+      "model": null,
+      "usage": {
+        "prompt_tokens": 4815,
+        "completion_tokens": 418,
+        "total_tokens": 5233,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "est_cost_usd": null,
+      "http_attempts": null,
+      "top_keys": [
+        "call_audit",
+        "finish_reason",
+        "parsed",
+        "raw_excerpt",
+        "request_audit",
+        "response_audit",
+        "usage"
+      ]
+    }
+  ],
+  "new_mp4s_persisted": [],
+  "v0_canonical_mp4": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/E_RAW_layered_phase_standard_v0_story_clean.mp4",
+  "pass_experiment_completed": true
+}

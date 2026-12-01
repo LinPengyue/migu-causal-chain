@@ -1,0 +1,155 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若末段控球与界外球区域无空间连续性则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "dead_ball_sequence_before_goal",
+      "narrative_summary": "界外球与争顶反复中断节奏，随后出现危险动作，可能构成进球前的碎片化铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球区域与推进方向",
+          "question": "末段控球是否延续界外球后的同一进攻方向？",
+          "target_id": "event:event_000117"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次界外球到末段控球或为同一波未成攻势",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000107",
+          "target_event_id": "event_000117"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000107",
+        "event_000109",
+        "event_000113",
+        "event_000117"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若危险动作与争顶无同一回合关联则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_to_dangerous_play_escalation",
+      "narrative_summary": "争顶成功后紧接危险动作判罚，可能显示对抗强度在进球前逐步升级。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "恢复方式与球权归属",
+          "question": "危险动作后比赛是否立即恢复控球？",
+          "target_id": "event:event_000116"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后对抗强度或升高，但因果未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000113",
+          "target_event_id": "event_000116"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000113",
+        "event_000114",
+        "event_000115",
+        "event_000116"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次控球群分属不同队伍且无衔接则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "possession_cluster_then_throwin_break",
+      "narrative_summary": "连续控球被界外球打断，随后又出现控球群，可能形成断续的推进节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球队伍与推进方向",
+          "question": "界外球后控球是否由同一队重新组织？",
+          "target_id": "event:event_000110"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球群被界外球打断后或重新组织，但连续性未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000106",
+          "target_event_id": "event_000110"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000105",
+        "event_000106",
+        "event_000108",
+        "event_000110"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若末段控球与前一控球群无时间或空间衔接则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "late_interval_possession_chain",
+      "narrative_summary": "末段多次控球与争顶相连，可能是进球前最后一段有球阶段的碎片证据。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "回合连续性与球权归属",
+          "question": "末段控球是否紧接争顶后的同一回合？",
+          "target_id": "event:event_000117"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "末段控球或延续此前控球群，但无直接因果证据",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000112",
+          "target_event_id": "event_000117"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000111",
+        "event_000112",
+        "event_000113",
+        "event_000117"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

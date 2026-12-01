@@ -1,0 +1,159 @@
+{
+  "trial": {
+    "trial_id": "8305e31742f6c49c52e44e48",
+    "proposal_ids": [
+      "interval_01:H1"
+    ],
+    "events": [
+      {
+        "event_id": "event_000023",
+        "source_pts_sec": 1150.82,
+        "event_type": "Corner_kick",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员发角球"
+        }
+      },
+      {
+        "event_id": "event_000024",
+        "source_pts_sec": 1154.78,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员射门打偏"
+        }
+      },
+      {
+        "event_id": "event_000041",
+        "source_pts_sec": 1435.33,
+        "event_type": "Corner_kick",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队11号发角球"
+        }
+      },
+      {
+        "event_id": "event_000044",
+        "source_pts_sec": 1511.95,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员射门打偏"
+        }
+      }
+    ],
+    "relations": [],
+    "story_context": [
+      {
+        "proposal_id": "interval_01:H1",
+        "summary": "角球与任意球连续制造射门，可能构成进球前的定位球施压序列。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若两次射门均非源自定位球二次进攻则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000023",
+          "event_000024"
+        ],
+        "source_pts_start": 1142.82,
+        "source_pts_end": 1162.78,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_8305e31742f6c49c52e44e48_01",
+        "issue_id": "story_first:8305e31742f6c49c52e44e48"
+      },
+      {
+        "event_ids": [
+          "event_000041"
+        ],
+        "source_pts_start": 1427.33,
+        "source_pts_end": 1443.33,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_8305e31742f6c49c52e44e48_02",
+        "issue_id": "story_first:8305e31742f6c49c52e44e48"
+      },
+      {
+        "event_ids": [
+          "event_000044"
+        ],
+        "source_pts_start": 1503.95,
+        "source_pts_end": 1519.95,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_8305e31742f6c49c52e44e48_03",
+        "issue_id": "story_first:8305e31742f6c49c52e44e48"
+      }
+    ],
+    "narrative_purpose": "The accepted cut preserves the existing template beats. The largest narrative gap is between seg:1 (first Morocco goal) and seg:2 (second Morocco goal), where the template needs a bridge showing continued attacking pressure before the next goal. interval_01:H1 provides a coherent local story: a corner kick, a shot off target, another corner kick, and another shot off target. This contributes to the existing template by showing Morocco sustaining attacking threat after their first goal and before their second, reinforcing the 'attacking_threat' predicate. The events are uncovered, non-replay, a"
+  },
+  "review": {
+    "status": "NEEDS_REVISION",
+    "feedback": [
+      {
+        "window_id": "story_first_8305e31742f6c49c52e44e48_01",
+        "event_ids": [
+          "event_000023",
+          "event_000024"
+        ],
+        "status": "REPLAY_CONFIRMED",
+        "reason": "window_overlaps_replay_or_slowmo_annotation",
+        "replay_event_ids": [
+          "event_000025"
+        ]
+      }
+    ],
+    "advisory": [],
+    "annotation_supported_event_ids": [],
+    "event_observations": [],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000041"
+        ],
+        "source_pts_start": 1427.33,
+        "source_pts_end": 1443.33,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_8305e31742f6c49c52e44e48_02",
+        "issue_id": "story_first:8305e31742f6c49c52e44e48",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "8305e31742f6c49c52e44e48",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000044"
+        ],
+        "source_pts_start": 1503.95,
+        "source_pts_end": 1519.95,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_8305e31742f6c49c52e44e48_03",
+        "issue_id": "story_first:8305e31742f6c49c52e44e48",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "8305e31742f6c49c52e44e48",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": []
+  }
+}

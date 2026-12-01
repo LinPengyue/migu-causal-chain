@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000170前无定位球或争顶画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "setpiece_sequence_after_card",
+      "narrative_summary": "黄牌后加拿大连续定位球与争顶形成一段未果的施压序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "定位球/争顶后立即射门",
+          "question": "该射门是否源自定位球或争顶后续？",
+          "target_id": "event:event_000170"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "黄牌后定位球与争顶或延续为射门尝试",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000136",
+          "target_event_id": "event_000170"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000136",
+        "event_000153",
+        "event_000167",
+        "event_000170"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次任意球间无犯规或射门关联则假设弱化"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_free_kick_shot_loop",
+      "narrative_summary": "多次犯规与直接任意球交替出现，可能构成重复的定位球进攻循环。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规-任意球-射门重复模式",
+          "question": "该任意球前是否有犯规与射门序列？",
+          "target_id": "event:event_000194"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "相似任意球情境或重复出现但无必然因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000165",
+          "target_event_id": "event_000194"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000157",
+        "event_000165",
+        "event_000170",
+        "event_000194"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人前后争顶频率无差异则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitution_then_aerial_shift",
+      "narrative_summary": "换人后争顶与界外球增多，可能标志比赛节奏或人员调整后的变化。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后连续争顶事件",
+          "question": "换人后争顶是否明显增多？",
+          "target_id": "event:event_000184"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后争顶与界外球增多或反映节奏变化",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000173",
+          "target_event_id": "event_000184"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000173",
+        "event_000176",
+        "event_000179",
+        "event_000184"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若越位后无进攻中断或转换画面则假设弱化"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "offside_breaks_attack_rhythm",
+      "narrative_summary": "两次越位判罚可能打断加拿大进攻节奏，形成攻防转换的节点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "越位后球权转换或犯规",
+          "question": "越位后是否出现进攻中断或转换？",
+          "target_id": "event:event_000192"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "越位判罚后进攻节奏或被打断但无直接因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000183",
+          "target_event_id": "event_000192"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000183",
+        "event_000188",
+        "event_000189",
+        "event_000192"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

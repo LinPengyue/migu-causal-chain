@@ -1,0 +1,189 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门间无同一队连续控球则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "setpiece_sequence_buildup",
+      "narrative_summary": "角球与任意球连续制造射门，可能构成一次定位球攻势的累积过程。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门前的传球与跑位衔接",
+          "question": "该射门是否源自角球后的连续进攻？",
+          "target_id": "event:event_000044"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球与后续射门或属同一攻势延续，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000023",
+          "target_event_id": "event_000044"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000023",
+        "event_000024",
+        "event_000041",
+        "event_000044"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若黄牌后无新增犯规或任意球则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_card_escalation",
+      "narrative_summary": "危险犯规与黄牌出现后，比赛对抗强度可能上升并影响后续进攻节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规地点与判罚连续性",
+          "question": "该任意球是否由黄牌后的连续犯规导致？",
+          "target_id": "event:event_000028"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "黄牌后犯规判罚增多，或改变对抗尺度，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000019",
+          "target_event_id": "event_000028"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000018",
+        "event_000019",
+        "event_000027",
+        "event_000028"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶后球权未形成进攻延续则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "aerial_duel_chain",
+      "narrative_summary": "多次争顶成功可能反映一方在空中对抗中占优，并衔接后续进攻。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后的球权归属与推进",
+          "question": "该争顶是否延续了此前的空中对抗优势？",
+          "target_id": "event:event_000059"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶优势或延续至后段，但无直接因果证据",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000015",
+          "target_event_id": "event_000059"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000015",
+        "event_000046",
+        "event_000059"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若控球阶段与射门之间无同一队连续传递则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "possession_plateau_then_shot",
+      "narrative_summary": "长时间控球传递后出现射门，可能是一次阵地进攻的缓慢积累。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球序列的连续性",
+          "question": "射门前是否由同一队连续控球推进？",
+          "target_id": "event:event_000044"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续控球或为射门铺垫，但因果关系未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000030",
+          "target_event_id": "event_000044"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000030",
+        "event_000040",
+        "event_000044"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球后无进攻推进或射门则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "throwin_pressure_cycle",
+      "narrative_summary": "多次界外球与控球交替，可能形成边路施压的循环但未转化为射门。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后的推进方向",
+          "question": "该界外球是否延续了边路施压模式？",
+          "target_id": "event:event_000068"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球反复出现或反映边路施压，但无射门证据",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000053",
+          "target_event_id": "event_000068"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000053",
+        "event_000058",
+        "event_000063",
+        "event_000068"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

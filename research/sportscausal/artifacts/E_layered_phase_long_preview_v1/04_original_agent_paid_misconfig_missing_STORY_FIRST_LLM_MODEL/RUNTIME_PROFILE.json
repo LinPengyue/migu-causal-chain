@@ -1,0 +1,99 @@
+{
+  "schema": "sportscausal_E_original_agent_paid_runtime_v1",
+  "story_id": "threat_phase_change:layered:1:long",
+  "created_at": "2026-12-01T06:38:09.487764+00:00",
+  "claim_boundary": "ACCEPTED_PREVIEW is not quality IMPROVED; formal release_authorized recorded in native gates only",
+  "inputs": {
+    "mode": "RAW_EVENTS_ONLY",
+    "pack": "artifacts/E_layered_phase_long_preview_v1/01_E_field/RAW_EVENTS_ONLY/adapter",
+    "prepared_dir": "artifacts/E_layered_phase_long_preview_v1/03_standard_v0_render_only",
+    "standard_v0_sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+    "standard_v0_segments": 6,
+    "standard_v0_theory_duration_sec": 76.81,
+    "fresh_v3r": false,
+    "v0_rerendered": false,
+    "edl_modified_before_agent": false
+  },
+  "command": {
+    "entry": "research/sportscausal/run_r3_original_agent.py",
+    "flags": [
+      "--prepared-dir 03_standard_v0_render_only",
+      "--enable-real-api",
+      "--approve-budget",
+      "--main-rounds 3",
+      "--outer-rounds 3",
+      "--max-calls 24",
+      "--max-cost-usd 0.10"
+    ]
+  },
+  "wall_clock": {
+    "usr_bin_time_elapsed_sec": 121.89,
+    "report_elapsed_sec": 113.757
+  },
+  "api": {
+    "http_calls": 1,
+    "est_cost_usd": 0.000973,
+    "cost_is_estimate_not_invoice": true,
+    "max_calls": 24,
+    "max_cost_usd": 0.1
+  },
+  "versions": {
+    "v0": {
+      "exists": true,
+      "mp4": "/mnt/data4/migu/CasualStoryAgent/E_layered_phase_long_preview_v1/E_RAW_layered_phase_standard_v0_story_clean.mp4",
+      "sha256": "7fb812a4d26333c7b9c47a17a86e97b56e26ff08c6e766863424ca86485ced85",
+      "reused_prepared": true,
+      "duration_sec": 77.044,
+      "n_segments": 6,
+      "edl": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid/original_agent/00_baseline/candidate_edl.json"
+    },
+    "v1": {
+      "exists_mp4": false,
+      "mp4_paths": [],
+      "note": "not_generated"
+    },
+    "v2": {
+      "exists_mp4": false,
+      "mp4_paths": [],
+      "note": "not_generated"
+    },
+    "v3": {
+      "exists_mp4": false,
+      "mp4_paths": [],
+      "note": "not_generated"
+    },
+    "outer": {
+      "status": "NO_NATIVE_OUTER_COMPARISON",
+      "versions": []
+    }
+  },
+  "native": {
+    "delivery_status": "BLOCKED",
+    "release_authorized": false,
+    "revision_applied": false,
+    "candidate_rendered": false,
+    "actual_main_rounds": 1,
+    "stop": {
+      "schema": "v3a_phase8_transition_v1",
+      "next_action": "STOP_NO_ACTION",
+      "working_ref": "v0",
+      "best_ref": "v0",
+      "reason_codes": [
+        "no_executable_revision_or_valid_source"
+      ],
+      "promote": false,
+      "stop_reason": "STOP_NO_ACTION",
+      "continue_allowed": false,
+      "current_round_outcome": "STOP_NO_ACTION",
+      "record_confirmed_negative": false,
+      "candidate_version_id": "v1",
+      "parent_version_id": "v0",
+      "safety": "PASS",
+      "quality": "UNCERTAIN",
+      "evidence": "INSUFFICIENT",
+      "accept_candidate_ignored": true,
+      "compared_against_best": true,
+      "note": "candidate_accepted boolean does not drive this policy; formal release remains stricter than exploration. Budget does not discard the just-finished round outcome."
+    }
+  }
+}

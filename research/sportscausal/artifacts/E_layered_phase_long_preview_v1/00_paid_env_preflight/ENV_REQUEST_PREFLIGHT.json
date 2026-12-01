@@ -1,0 +1,204 @@
+{
+  "schema": "sportscausal_E_paid_env_request_preflight_v1",
+  "created_at": "2026-12-01T06:45:05.249068+00:00",
+  "http_calls": 0,
+  "required_exports": {
+    "STORY_API_ENABLE": "1",
+    "STORY_FIRST_LLM_MODEL": "DeepSeek-V4.1-Flash",
+    "STORY_LLM_MODEL": "DeepSeek-V4-Pro-0813",
+    "STORY_VLM_MODEL": "Qwen3.7-Plus"
+  },
+  "paratera_env_models": {
+    "STORY_LLM_MODEL": "DeepSeek-V4-Pro-0813",
+    "STORY_VLM_MODEL": "Qwen3.7-Plus",
+    "STORY_VLM_MODEL_36": "Qwen3.6-Plus",
+    "STORY_VLM_MODEL_37": "Qwen3.7-Plus",
+    "STORY_API_TOKEN_PARAM": "max_tokens"
+  },
+  "paratera_has_keys": {
+    "STORY_LLM_BASE_URL": true,
+    "STORY_LLM_API_KEY": true,
+    "STORY_VLM_API_KEY": true
+  },
+  "generator_complete_checks": {
+    "STORY_FIRST_LLM_MODEL_required": "DeepSeek-V4.1-Flash",
+    "STORY_API_ENABLE_required": "1",
+    "live_generator_models": [
+      {
+        "interval": "interval_01",
+        "model": "DeepSeek-V4.1-Flash",
+        "usage": null,
+        "est_cost_usd": 0.0024842999999999996
+      },
+      {
+        "interval": "interval_02",
+        "model": "DeepSeek-V4.1-Flash",
+        "usage": null,
+        "est_cost_usd": 0.0019272
+      },
+      {
+        "interval": "interval_03",
+        "model": "DeepSeek-V4.1-Flash",
+        "usage": null,
+        "est_cost_usd": 0.0014394
+      },
+      {
+        "interval": "interval_05",
+        "model": "DeepSeek-V4.1-Flash",
+        "usage": null,
+        "est_cost_usd": 0.0029766
+      }
+    ],
+    "live_generator_model_ok": true,
+    "planner_model_expected": "DeepSeek-V4-Pro-0813",
+    "vision_model_expected": "Qwen3.7-Plus",
+    "paratera_planner_ok": true,
+    "paratera_vision_ok": true
+  },
+  "thinking_flags_live_preflight": {
+    "thinking": "present_in_blob",
+    "enable_thinking": "present_in_blob",
+    "STORY_VLM_THINKING": "present_in_blob",
+    "thinking_object": "present_in_blob"
+  },
+  "thinking_flags_C_preflight": {
+    "thinking": "present_in_blob",
+    "enable_thinking": "present_in_blob",
+    "STORY_VLM_THINKING": "present_in_blob",
+    "thinking_object": "present_in_blob"
+  },
+  "sample_generator_request_keys": null,
+  "budget": {
+    "cap_http": 24,
+    "cap_cost_usd": 0.1,
+    "misconfig_run": {
+      "dir": "artifacts/E_layered_phase_long_preview_v1/04_original_agent_paid_misconfig_missing_STORY_FIRST_LLM_MODEL",
+      "http_calls": 1,
+      "est_cost_usd": 0.000973,
+      "preserved": true
+    },
+    "current_run_audit_http": null,
+    "current_run_audit_cost": null,
+    "current_run_usage_file_http_sum": 8,
+    "current_run_usage_file_cost_sum": 0.014343,
+    "cumulative_http_known": 9,
+    "cumulative_cost_known": 0.015316,
+    "remaining_http_if_using_known": 15,
+    "remaining_cost_if_using_known": 0.084684,
+    "note": "Misconfig launch spent 1 call before STORY_FIRST_LLM_MODEL was set. Current in-flight process was started with max-calls=24/max-cost=0.10 without subtracting that spend; monitor cumulative."
+  },
+  "current_run_progress": {
+    "intervals": [
+      [
+        "interval_01",
+        "GENERATED",
+        null
+      ],
+      [
+        "interval_02",
+        "GENERATED",
+        null
+      ],
+      [
+        "interval_03",
+        "GENERATED",
+        null
+      ],
+      [
+        "interval_04",
+        "INSUFFICIENT_EVENTS",
+        null
+      ],
+      [
+        "interval_05",
+        "GENERATED",
+        null
+      ]
+    ],
+    "n_proposals": 18,
+    "has_round01": true,
+    "has_candidate_render": true,
+    "has_story_first_p3": true,
+    "in_flight": true
+  },
+  "decision": "KEEP_IN_FLIGHT_CORRECT_MODEL_RUN",
+  "decision_reason": "In-flight 04_original_agent_paid already uses Generator=DeepSeek-V4.1-Flash, Planner/Vision from paratera match C; P1 generated and P2/P3 artifacts appearing. Do not kill or re-enter; preserve misconfig dir; enforce cumulative budget in final audit.",
+  "live_api_preflight_models": [
+    [
+      "request_body_preflight.planner.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "request_body_preflight.planner.request_audit.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "request_body_preflight.vision.model",
+      "Qwen3.7-Plus"
+    ],
+    [
+      "request_body_preflight.vision.request_audit.model",
+      "Qwen3.7-Plus"
+    ],
+    [
+      "usage_snapshot.request_preflight.planner.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "usage_snapshot.request_preflight.planner.request_audit.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "usage_snapshot.request_preflight.vision.model",
+      "Qwen3.7-Plus"
+    ],
+    [
+      "usage_snapshot.request_preflight.vision.request_audit.model",
+      "Qwen3.7-Plus"
+    ]
+  ],
+  "live_api_preflight_thinking_fields": [],
+  "C_api_preflight_models": [
+    [
+      "request_body_preflight.planner.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "request_body_preflight.planner.request_audit.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "request_body_preflight.vision.model",
+      "Qwen3.7-Plus"
+    ],
+    [
+      "request_body_preflight.vision.request_audit.model",
+      "Qwen3.7-Plus"
+    ],
+    [
+      "usage_snapshot.request_preflight.planner.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "usage_snapshot.request_preflight.planner.request_audit.model",
+      "DeepSeek-V4-Pro-0813"
+    ],
+    [
+      "usage_snapshot.request_preflight.vision.model",
+      "Qwen3.7-Plus"
+    ],
+    [
+      "usage_snapshot.request_preflight.vision.request_audit.model",
+      "Qwen3.7-Plus"
+    ]
+  ],
+  "C_api_preflight_thinking_fields": [],
+  "operator_exports_for_resume": {
+    "STORY_API_ENABLE": "1",
+    "STORY_FIRST_LLM_MODEL": "DeepSeek-V4.1-Flash",
+    "STORY_LLM_MODEL": "DeepSeek-V4-Pro-0813",
+    "STORY_VLM_MODEL": "Qwen3.7-Plus",
+    "note": "paratera.env already has planner/vision; export STORY_API_ENABLE and STORY_FIRST_LLM_MODEL explicitly as in C"
+  },
+  "updated_at": "2026-12-01T06:45:16.453467+00:00"
+}

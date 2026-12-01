@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查黄牌后至进球前是否无连续进攻组织"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "fouls_cards_escalation_to_goal",
+      "narrative_summary": "加拿大攻势段内犯规与黄牌密集出现，随后出现射门进球，或为情绪升级后的转折。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门前传球与推进次数",
+          "question": "射门前是否有连续进攻组织？",
+          "target_id": "event:event_000272"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "黄牌后局势或促成了随后的进球，尚未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000136",
+          "target_event_id": "event_000273"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000135",
+        "event_000136",
+        "event_000272",
+        "event_000273"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查争顶与射门是否属同一进攻回合"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duels_to_shot_sequence",
+      "narrative_summary": "多次争顶成功后出现射门，或显示高空球争夺向射门机会的过渡。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶落点与射门位置关系",
+          "question": "射门是否源自争顶后的球权？",
+          "target_id": "event:event_000170"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续争顶后紧接射门，关联性待验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000169",
+          "target_event_id": "event_000170"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000167",
+        "event_000168",
+        "event_000169",
+        "event_000170"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查换人前后争顶频率是否无差异"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitutions_then_aerial_pressure",
+      "narrative_summary": "换人调整后出现多次争顶与界外球，或反映换人后的攻防节奏变化。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前后争顶事件密度",
+          "question": "换人后争顶是否明显增多？",
+          "target_id": "event:event_000176"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后争顶增多，是否战术变化待验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000173",
+          "target_event_id": "event_000177"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000173",
+        "event_000176",
+        "event_000177",
+        "event_000179"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查越位是否均发生在进攻推进阶段"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "offsides_interrupting_attacks",
+      "narrative_summary": "越位判罚与争顶交替出现，或表明进攻多次被越位打断。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "越位前传球线路与跑位",
+          "question": "第二次越位前是否有进攻推进？",
+          "target_id": "event:event_000188"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次越位间夹争顶，或为进攻受阻模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000183",
+          "target_event_id": "event_000188"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000183",
+        "event_000184",
+        "event_000188",
+        "event_000189"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
