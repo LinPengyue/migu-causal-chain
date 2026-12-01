@@ -129,7 +129,7 @@ def normalize_atom(a,roles):
     if typ in {"Corner_kick","Free_kick","Penalty"}:
         execution_claims=roles.note_claims(a,roles.set_piece_action,execution=True)
         execution_claims+=roles.claims(a,["BallController_player","BallController_team","Related_Player"])
-    elif typ=="Goal" and not re.search(r"乌龙|进球无效|取消进球|越位在先",note):
+    elif typ=="Goal" and not re.search(r"乌龙|进球无效|无效进球|进球(?:被)?取消|取消进球|越位在先",note):
         execution_claims=roles.note_claims(a,roles.goal_action,execution=True)
         execution_claims+=roles.claims(a,["BallController_player","BallController_team"])
     execution=resolve(execution_claims)
