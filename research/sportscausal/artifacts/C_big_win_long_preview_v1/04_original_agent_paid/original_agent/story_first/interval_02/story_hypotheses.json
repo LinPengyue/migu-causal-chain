@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次角球分属不同队则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "cancelled_goal_then_winner_corners",
+      "narrative_summary": "被取消的进球后，胜方连续角球施压，可能形成从受挫到再进攻的过渡。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球主罚队身份",
+          "question": "第二次角球由哪队获得？",
+          "target_id": "event:event_000168"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次角球或显示胜方连续进攻尝试",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000167",
+          "target_event_id": "event_000168"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000167",
+        "event_000168",
+        "event_000161",
+        "event_000163"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若这些防守动作分属两队则序列不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "defensive_sequence_after_cancelled_goal",
+      "narrative_summary": "取消进球后出现连续拦截与解围，可能是防守方在压力下的应对阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围队身份",
+          "question": "解围由哪队完成？",
+          "target_id": "event:event_000163"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次防守动作或构成一段防守应对序列",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000161",
+          "target_event_id": "event_000165"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000161",
+        "event_000162",
+        "event_000163",
+        "event_000165"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若掷界外球与争议无时间邻近则假设弱"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "throw_in_cluster_after_controversy",
+      "narrative_summary": "争议判罚后出现多次掷界外球，可能是比赛节奏被打断后的重启阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "事件间隔与连续性",
+          "question": "掷界外球是否紧接争议？",
+          "target_id": "event:event_000155"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争议后连续掷界外球或显示节奏中断",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000153",
+          "target_event_id": "event_000158"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000153",
+        "event_000154",
+        "event_000155",
+        "event_000158"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶与角球分属不同队则关联弱"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "aerial_duel_between_defensive_actions",
+      "narrative_summary": "连续防守动作之间出现争顶成功，可能是攻防转换中的一次空中对抗节点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶队身份",
+          "question": "争顶由哪队赢得？",
+          "target_id": "event:event_000164"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后出现角球，或为同一攻防阶段的延续",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000164",
+          "target_event_id": "event_000167"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000163",
+        "event_000164",
+        "event_000165",
+        "event_000167"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 3,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

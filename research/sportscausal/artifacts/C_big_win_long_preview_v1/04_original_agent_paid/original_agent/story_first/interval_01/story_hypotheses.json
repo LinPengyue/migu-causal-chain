@@ -1,0 +1,117 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次犯规分属不同球队且无球权延续，则节奏假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "foul_free_kick_sequence_after_lead",
+      "narrative_summary": "领先后的连续犯规与任意球可能构成一段被中断的进攻节奏，而非直接导致后续事件。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同区域连续对抗",
+          "question": "任意球是否紧接前一次犯规的同一区域？",
+          "target_id": "event:event_000136"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次犯规之间夹任意球，或为同一段对抗节奏",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000135",
+          "target_event_id": "event_000137"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000135",
+        "event_000136",
+        "event_000137"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若传球与助攻之间出现明显球权丢失或中断，则链条不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "pass_chain_to_assist_buildup",
+      "narrative_summary": "三次连续传球后出现助攻，可能是一段未被确认的进攻组织，但缺乏射门证据。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同队连续控球",
+          "question": "助攻前是否由同一队连续完成这三次传球？",
+          "target_id": "event:atom_fill_0013_Assist_1409129"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续传球或为助攻前的组织铺垫，尚未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "atom_fill_0010_Pass_1398607",
+          "target_event_id": "atom_fill_0013_Assist_1409129"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0010_Pass_1398607",
+        "atom_fill_0011_Pass_1400550",
+        "atom_fill_0012_Pass_1402610",
+        "atom_fill_0013_Assist_1409129"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若传球序列与任意球之间有明显死球或换人中断，则关联不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "foul_to_free_kick_to_pass_restart",
+      "narrative_summary": "犯规后任意球再转入传球序列，可能是定位球重启后的组织，但因果关系未验证。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "死球后立即传球",
+          "question": "该传球是否紧接任意球重启？",
+          "target_id": "event:atom_fill_0010_Pass_1398607"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后传球序列或为定位球重启的延续，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000137",
+          "target_event_id": "atom_fill_0010_Pass_1398607"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000137",
+        "atom_fill_0010_Pass_1398607",
+        "atom_fill_0013_Assist_1409129"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

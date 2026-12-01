@@ -1,0 +1,359 @@
+{
+  "trial": {
+    "trial_id": "220b9f2d644e379340422485",
+    "proposal_ids": [
+      "interval_08:H2"
+    ],
+    "events": [
+      {
+        "event_id": "event_000403",
+        "source_pts_sec": 6718.63,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员"
+        }
+      },
+      {
+        "event_id": "event_000404",
+        "source_pts_sec": 6719.65,
+        "event_type": "Save",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员稳稳将1队球员头球没收"
+        }
+      },
+      {
+        "event_id": "event_000417",
+        "source_pts_sec": 6990.11,
+        "event_type": "Save",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队门将稳稳将球拿住"
+        }
+      },
+      {
+        "event_id": "event_000428",
+        "source_pts_sec": 7270.24,
+        "event_type": "Save",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "守门员将球稳稳抱住"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_08:H2:r1",
+        "source_event_id": "event_000403",
+        "target_event_id": "event_000428",
+        "relation_type": "narrative_association",
+        "claim": "多次射门被扑或为客队持续尝试，未证实",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      },
+      {
+        "relation_id": "revised:1",
+        "source_event_id": "event_000403",
+        "target_event_id": "event_000404",
+        "relation_type": "causal_hypothesis",
+        "claim": "客队射门被胜方门将扑出，构成一次未果进攻尝试",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      },
+      {
+        "relation_id": "revised:2",
+        "source_event_id": "event_000404",
+        "target_event_id": "event_000417",
+        "relation_type": "narrative_association",
+        "claim": "多次扑救或构成胜方末段防守稳固的叙事线",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_08:H2",
+        "summary": "第三球后客队多次射门被扑，胜方门前出现反复救险的叙事线。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若射门与扑救非同一进攻序列则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000403",
+          "event_000404"
+        ],
+        "source_pts_start": 6710.63,
+        "source_pts_end": 6727.65,
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "candidate_id": "story_first_220b9f2d644e379340422485_01",
+        "issue_id": "story_first:220b9f2d644e379340422485"
+      },
+      {
+        "event_ids": [
+          "event_000417"
+        ],
+        "source_pts_start": 6982.11,
+        "source_pts_end": 6998.11,
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "candidate_id": "story_first_220b9f2d644e379340422485_02",
+        "issue_id": "story_first:220b9f2d644e379340422485"
+      },
+      {
+        "event_ids": [
+          "event_000428"
+        ],
+        "source_pts_start": 7262.24,
+        "source_pts_end": 7278.24,
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "candidate_id": "story_first_220b9f2d644e379340422485_03",
+        "issue_id": "story_first:220b9f2d644e379340422485"
+      }
+    ],
+    "narrative_purpose": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit."
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000403",
+      "event_000404",
+      "event_000417",
+      "event_000428"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000403",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in dark kit heading the ball towards goal, consistent with a shot attempt by Team 1.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000404",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures the goalkeeper diving to intercept the header, and frame f4 confirms the save with a close-up of him holding the ball.",
+        "frame_ids": [
+          "f3",
+          "f4"
+        ]
+      },
+      {
+        "event_id": "event_000417",
+        "status": "SUPPORTED",
+        "reason": "Frame f6 shows the goalkeeper making a save near the goal line, and frame f7 provides a close-up confirming he has secured the ball.",
+        "frame_ids": [
+          "f6",
+          "f7"
+        ]
+      },
+      {
+        "event_id": "event_000428",
+        "status": "SUPPORTED",
+        "reason": "Frame f9 shows the goalkeeper catching the ball in the air, and frame f10 confirms possession with a close-up of him holding it securely.",
+        "frame_ids": [
+          "f9",
+          "f10"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000403",
+          "event_000404"
+        ],
+        "source_pts_start": 6710.63,
+        "source_pts_end": 6727.65,
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "candidate_id": "story_first_220b9f2d644e379340422485_01",
+        "issue_id": "story_first:220b9f2d644e379340422485",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "220b9f2d644e379340422485",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000417"
+        ],
+        "source_pts_start": 6982.11,
+        "source_pts_end": 6998.11,
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "candidate_id": "story_first_220b9f2d644e379340422485_02",
+        "issue_id": "story_first:220b9f2d644e379340422485",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "220b9f2d644e379340422485",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000428"
+        ],
+        "source_pts_start": 7262.24,
+        "source_pts_end": 7278.24,
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "candidate_id": "story_first_220b9f2d644e379340422485_03",
+        "issue_id": "story_first:220b9f2d644e379340422485",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "220b9f2d644e379340422485",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_220b9f2d644e379340422485_03",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:220b9f2d644e379340422485",
+        "story_first_trial_id": "220b9f2d644e379340422485",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_220b9f2d644e379340422485_03",
+        "new_segment_id": "seg_story_first_220b9f2d644e379340422485_03",
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "bound_source_window": {
+          "start": 7262.24,
+          "end": 7278.24
+        },
+        "event_ids": [
+          "event_000428"
+        ],
+        "narrative_purpose": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000428",
+            "status": "SUPPORTED",
+            "reason": "Frame f9 shows the goalkeeper catching the ball in the air, and frame f10 confirms possession with a close-up of him holding it securely.",
+            "frame_ids": [
+              "f9",
+              "f10"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_220b9f2d644e379340422485_03"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_220b9f2d644e379340422485_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:220b9f2d644e379340422485",
+        "story_first_trial_id": "220b9f2d644e379340422485",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_220b9f2d644e379340422485_02",
+        "new_segment_id": "seg_story_first_220b9f2d644e379340422485_02",
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "bound_source_window": {
+          "start": 6982.11,
+          "end": 6998.11
+        },
+        "event_ids": [
+          "event_000417"
+        ],
+        "narrative_purpose": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000417",
+            "status": "SUPPORTED",
+            "reason": "Frame f6 shows the goalkeeper making a save near the goal line, and frame f7 provides a close-up confirming he has secured the ball.",
+            "frame_ids": [
+              "f6",
+              "f7"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_220b9f2d644e379340422485_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_220b9f2d644e379340422485_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:220b9f2d644e379340422485",
+        "story_first_trial_id": "220b9f2d644e379340422485",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_220b9f2d644e379340422485_01",
+        "new_segment_id": "seg_story_first_220b9f2d644e379340422485_01",
+        "insert_after_segment_id": "seg:12",
+        "before_segment_id": "seg:13",
+        "bound_source_window": {
+          "start": 6710.63,
+          "end": 6727.65
+        },
+        "event_ids": [
+          "event_000403",
+          "event_000404"
+        ],
+        "narrative_purpose": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000403",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in dark kit heading the ball towards goal, consistent with a shot attempt by Team 1.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "event_000404",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures the goalkeeper diving to intercept the header, and frame f4 confirms the save with a close-up of him holding the ball.",
+            "frame_ids": [
+              "f3",
+              "f4"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The largest source gap (seg:12 to seg:13, 1836s) sits between the third goal and the final opponent attempt. interval_08:H2 proposes a compact sub-story of repeated opponent shots and winner saves that could explain the game-state continuity across that gap. All selected events are footage events without known replay/slow-mo. Observing whether these saves form a coherent defensive sequence would directly address the missing-information question for the largest jump without inventing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_220b9f2d644e379340422485_01"
+          }
+        ]
+      }
+    ]
+  }
+}

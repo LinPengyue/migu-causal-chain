@@ -1,0 +1,202 @@
+{
+  "trial": {
+    "trial_id": "38c4ab9ff5817f4da695024d",
+    "proposal_ids": [
+      "interval_01:H2"
+    ],
+    "events": [
+      {
+        "event_id": "atom_fill_0010_Pass_1398607",
+        "source_pts_sec": 1398.607,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      },
+      {
+        "event_id": "atom_fill_0011_Pass_1400550",
+        "source_pts_sec": 1400.55,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      },
+      {
+        "event_id": "atom_fill_0012_Pass_1402610",
+        "source_pts_sec": 1402.61,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      },
+      {
+        "event_id": "atom_fill_0013_Assist_1409129",
+        "source_pts_sec": 1409.129,
+        "event_type": "Assist",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      }
+    ],
+    "relations": [],
+    "story_context": [
+      {
+        "proposal_id": "interval_01:H2",
+        "summary": "连续三次传球后出现助攻，可能构成一次被取消进球前的组织推进链条。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若助攻前最后一传并非来自该传球序列则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "atom_fill_0010_Pass_1398607",
+          "atom_fill_0011_Pass_1400550",
+          "atom_fill_0012_Pass_1402610",
+          "atom_fill_0013_Assist_1409129"
+        ],
+        "source_pts_start": 1390.607,
+        "source_pts_end": 1411.009,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_38c4ab9ff5817f4da695024d_01",
+        "issue_id": "story_first:38c4ab9ff5817f4da695024d"
+      }
+    ],
+    "narrative_purpose": "The accepted cut preserves the big_win template from the first goal through full time. The gap between seg:1 (first goal at 1281s) and seg:2 (cancelled attempt at 1411s) lacks coverage of how the winning side continued to build pressure after taking the lead. interval_01:H2 proposes four uncovered, non-replay events within this gap: three consecutive passes by team_2 followed by an assist, all live footage without known replay/slow-mo annotations. These events directly support the existing template's narrative of sustained attacking pressure by the winning side, bridging the first goal and the"
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "atom_fill_0010_Pass_1398607",
+      "atom_fill_0011_Pass_1400550",
+      "atom_fill_0012_Pass_1402610",
+      "atom_fill_0013_Assist_1409129"
+    ],
+    "event_observations": [
+      {
+        "event_id": "atom_fill_0010_Pass_1398607",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in dark kit executing a pass near the center circle at the exact timestamp.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "atom_fill_0011_Pass_1400550",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures a player in dark kit passing the ball forward from midfield, consistent with the event timing.",
+        "frame_ids": [
+          "f3"
+        ]
+      },
+      {
+        "event_id": "atom_fill_0012_Pass_1402610",
+        "status": "SUPPORTED",
+        "reason": "Frame f4 shows a player in dark kit dribbling and preparing to pass or having just passed in the attacking half.",
+        "frame_ids": [
+          "f4"
+        ]
+      },
+      {
+        "event_id": "atom_fill_0013_Assist_1409129",
+        "status": "SUPPORTED",
+        "reason": "Frame f6 depicts a player in dark kit crossing/passing the ball into the penalty area towards a teammate, fitting the assist definition.",
+        "frame_ids": [
+          "f6"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "atom_fill_0010_Pass_1398607",
+          "atom_fill_0011_Pass_1400550",
+          "atom_fill_0012_Pass_1402610",
+          "atom_fill_0013_Assist_1409129"
+        ],
+        "source_pts_start": 1390.607,
+        "source_pts_end": 1411.009,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_38c4ab9ff5817f4da695024d_01",
+        "issue_id": "story_first:38c4ab9ff5817f4da695024d",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "38c4ab9ff5817f4da695024d",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_38c4ab9ff5817f4da695024d_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:38c4ab9ff5817f4da695024d",
+        "story_first_trial_id": "38c4ab9ff5817f4da695024d",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_38c4ab9ff5817f4da695024d_01",
+        "new_segment_id": "seg_story_first_38c4ab9ff5817f4da695024d_01",
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "bound_source_window": {
+          "start": 1390.607,
+          "end": 1411.009
+        },
+        "event_ids": [
+          "atom_fill_0010_Pass_1398607",
+          "atom_fill_0011_Pass_1400550",
+          "atom_fill_0012_Pass_1402610",
+          "atom_fill_0013_Assist_1409129"
+        ],
+        "narrative_purpose": "The accepted cut preserves the big_win template from the first goal through full time. The gap between seg:1 (first goal at 1281s) and seg:2 (cancelled attempt at 1411s) lacks coverage of how the winning side continued to build pressure after taking the lead. interval_01:H2 proposes four uncovered, non-replay events within this gap: three consecutive passes by team_2 followed by an assist, all live footage without known replay/slow-mo annotations. These events directly support the existing template's narrative of sustained attacking pressure by the winning side, bridging the first goal and the",
+        "source_event_observations": [
+          {
+            "event_id": "atom_fill_0010_Pass_1398607",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in dark kit executing a pass near the center circle at the exact timestamp.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "atom_fill_0011_Pass_1400550",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures a player in dark kit passing the ball forward from midfield, consistent with the event timing.",
+            "frame_ids": [
+              "f3"
+            ]
+          },
+          {
+            "event_id": "atom_fill_0012_Pass_1402610",
+            "status": "SUPPORTED",
+            "reason": "Frame f4 shows a player in dark kit dribbling and preparing to pass or having just passed in the attacking half.",
+            "frame_ids": [
+              "f4"
+            ]
+          },
+          {
+            "event_id": "atom_fill_0013_Assist_1409129",
+            "status": "SUPPORTED",
+            "reason": "Frame f6 depicts a player in dark kit crossing/passing the ball into the penalty area towards a teammate, fitting the assist definition.",
+            "frame_ids": [
+              "f6"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The accepted cut preserves the big_win template from the first goal through full time. The gap between seg:1 (first goal at 1281s) and seg:2 (cancelled attempt at 1411s) lacks coverage of how the winning side continued to build pressure after taking the lead. interval_01:H2 proposes four uncovered, non-replay events within this gap: three consecutive passes by team_2 followed by an assist, all live footage without known replay/slow-mo annotations. These events directly support the existing template's narrative of sustained attacking pressure by the winning side, bridging the first goal and the",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_38c4ab9ff5817f4da695024d_01"
+          }
+        ]
+      }
+    ]
+  }
+}
