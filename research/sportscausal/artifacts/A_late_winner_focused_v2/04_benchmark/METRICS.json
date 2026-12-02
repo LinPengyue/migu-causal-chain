@@ -1,0 +1,606 @@
+{
+  "schema": "sportscausal_late_winner_focused_H6_3_METRICS_v1",
+  "code_head": "54e7c018c9d03915e0bca3dd8fb2f6ba22ba6775",
+  "benchmark_commit": "97d6ec08b5f084d3c216bab85ba8115d1f79d8f8",
+  "evaluator": "benchmark/fanedit/eval_v2/evaluate.py (frozen, immutable in assemble)",
+  "http_calls": 0,
+  "assemble": {
+    "v1.2": {
+      "path": "/data2/lpy1/worktrees/migu-fanedit-v1.2.4-acef-review/benchmark/fanedit/v1.2/FanEdit_Benchmark84_v1.2.zip",
+      "sha256": "bb597e5edb3805c53ee61604bc38eeba014796751964f642621e8429774d5de7"
+    },
+    "v1.2.3-CEF-review": {
+      "path": "/data2/lpy1/worktrees/migu-fanedit-v1.2.4-acef-review/benchmark/fanedit/v1.2.3-cef-review/FanEdit_Benchmark84_v1.2.3-CEF-review.zip",
+      "sha256": "21cdbadea4d239766734629bbb33f819b3b4a5d20e97eb4b29d0504da8f7e346",
+      "eval_v2_regression": "12 PASS"
+    },
+    "v1.2.4-ACEF-review": {
+      "path": "/data2/lpy1/worktrees/migu-fanedit-v1.2.4-acef-review/benchmark/fanedit/v1.2.4-acef-review/FanEdit_Benchmark84_v1.2.4-ACEF-review.zip",
+      "sha256": "b312d39076cb622925d1cd4905791e93748dd23a1624b2766c5203b1c6b346c5",
+      "eval_v2_regression": "12 PASS"
+    }
+  },
+  "mapping_rule": "strict unique FanEdit atom by round(event_time_sec,2); Event F1 only if every native EDL event_id maps",
+  "event_f1_policy": "computed only after every native EDL event_id mapped to a unique FanEdit atom by round(event_time_sec,2)",
+  "attribution": {
+    "reference_change_v123_to_v124": "ST-080 7→9 segments / 94.54→117.60s; equalizer+leadup added; same-window membership enriched. Improves Event F1/mIoU for ALL predictions vs v1.2.4 without algorithm change.",
+    "algorithm_change_old_v0_to_focused_v0": "Business-focused arc omits first deficit goal and earlier montage; same frozen inputs. Compare focused_v0 vs old_v0 under the SAME reference version.",
+    "old_v1_v2_v3": "Paid Story-First expansions on old full-score V0; length increases dilute overlap metrics."
+  },
+  "table": [
+    {
+      "prediction": "old_v0",
+      "reference": "v1.2.3-CEF-review",
+      "n_pred_segments": 21,
+      "pred_duration_sec": 162.77600000000052,
+      "ref_n_segments": 7,
+      "ref_duration_sec": 94.54000000000087,
+      "event_f1": 0.15384615384615385,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.21428571428571427,
+      "f1_at_0.5": 0.21428571428571427,
+      "f1_at_0.7": 0.21428571428571427,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.14285714285714285,
+          "recall": 0.42857142857142855,
+          "f1": 0.21428571428571427,
+          "tp": 3,
+          "pred": 21,
+          "ref": 7
+        },
+        "0.5": {
+          "precision": 0.14285714285714285,
+          "recall": 0.42857142857142855,
+          "f1": 0.21428571428571427,
+          "tp": 3,
+          "pred": 21,
+          "ref": 7
+        },
+        "0.7": {
+          "precision": 0.14285714285714285,
+          "recall": 0.42857142857142855,
+          "f1": 0.21428571428571427,
+          "tp": 3,
+          "pred": 21,
+          "ref": 7
+        }
+      },
+      "miou": 0.2121423389642046,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 3,
+          "0.5": 3,
+          "0.7": 3
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.2121423389642046,
+        "event_sum": 0.15384615384615385,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v0",
+      "reference": "v1.2.4-ACEF-review",
+      "n_pred_segments": 21,
+      "pred_duration_sec": 162.77600000000052,
+      "ref_n_segments": 9,
+      "ref_duration_sec": 117.60000000000127,
+      "event_f1": 0.5333333333333333,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.33333333333333326,
+      "f1_at_0.5": 0.26666666666666666,
+      "f1_at_0.7": 0.26666666666666666,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.23809523809523808,
+          "recall": 0.5555555555555556,
+          "f1": 0.33333333333333326,
+          "tp": 5,
+          "pred": 21,
+          "ref": 9
+        },
+        "0.5": {
+          "precision": 0.19047619047619047,
+          "recall": 0.4444444444444444,
+          "f1": 0.26666666666666666,
+          "tp": 4,
+          "pred": 21,
+          "ref": 9
+        },
+        "0.7": {
+          "precision": 0.19047619047619047,
+          "recall": 0.4444444444444444,
+          "f1": 0.26666666666666666,
+          "tp": 4,
+          "pred": 21,
+          "ref": 9
+        }
+      },
+      "miou": 0.29505720633541965,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 5,
+          "0.5": 4,
+          "0.7": 4
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.29505720633541965,
+        "event_sum": 0.5333333333333333,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v1",
+      "reference": "v1.2.3-CEF-review",
+      "n_pred_segments": 25,
+      "pred_duration_sec": 224.97600000000034,
+      "ref_n_segments": 7,
+      "ref_duration_sec": 94.54000000000087,
+      "event_f1": 0.13953488372093023,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.1875,
+      "f1_at_0.5": 0.1875,
+      "f1_at_0.7": 0.1875,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.12,
+          "recall": 0.42857142857142855,
+          "f1": 0.1875,
+          "tp": 3,
+          "pred": 25,
+          "ref": 7
+        },
+        "0.5": {
+          "precision": 0.12,
+          "recall": 0.42857142857142855,
+          "f1": 0.1875,
+          "tp": 3,
+          "pred": 25,
+          "ref": 7
+        },
+        "0.7": {
+          "precision": 0.12,
+          "recall": 0.42857142857142855,
+          "f1": 0.1875,
+          "tp": 3,
+          "pred": 25,
+          "ref": 7
+        }
+      },
+      "miou": 0.1640690464219854,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 3,
+          "0.5": 3,
+          "0.7": 3
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.1640690464219854,
+        "event_sum": 0.13953488372093023,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v1",
+      "reference": "v1.2.4-ACEF-review",
+      "n_pred_segments": 25,
+      "pred_duration_sec": 224.97600000000034,
+      "ref_n_segments": 9,
+      "ref_duration_sec": 117.60000000000127,
+      "event_f1": 0.5,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.29411764705882354,
+      "f1_at_0.5": 0.23529411764705882,
+      "f1_at_0.7": 0.23529411764705882,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.2,
+          "recall": 0.5555555555555556,
+          "f1": 0.29411764705882354,
+          "tp": 5,
+          "pred": 25,
+          "ref": 9
+        },
+        "0.5": {
+          "precision": 0.16,
+          "recall": 0.4444444444444444,
+          "f1": 0.23529411764705882,
+          "tp": 4,
+          "pred": 25,
+          "ref": 9
+        },
+        "0.7": {
+          "precision": 0.16,
+          "recall": 0.4444444444444444,
+          "f1": 0.23529411764705882,
+          "tp": 4,
+          "pred": 25,
+          "ref": 9
+        }
+      },
+      "miou": 0.22920591179668068,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 5,
+          "0.5": 4,
+          "0.7": 4
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.22920591179668068,
+        "event_sum": 0.5,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v2",
+      "reference": "v1.2.3-CEF-review",
+      "n_pred_segments": 28,
+      "pred_duration_sec": 270.1760000000004,
+      "ref_n_segments": 7,
+      "ref_duration_sec": 94.54000000000087,
+      "event_f1": 0.13043478260869565,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.17142857142857143,
+      "f1_at_0.5": 0.17142857142857143,
+      "f1_at_0.7": 0.17142857142857143,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.10714285714285714,
+          "recall": 0.42857142857142855,
+          "f1": 0.17142857142857143,
+          "tp": 3,
+          "pred": 28,
+          "ref": 7
+        },
+        "0.5": {
+          "precision": 0.10714285714285714,
+          "recall": 0.42857142857142855,
+          "f1": 0.17142857142857143,
+          "tp": 3,
+          "pred": 28,
+          "ref": 7
+        },
+        "0.7": {
+          "precision": 0.10714285714285714,
+          "recall": 0.42857142857142855,
+          "f1": 0.17142857142857143,
+          "tp": 3,
+          "pred": 28,
+          "ref": 7
+        }
+      },
+      "miou": 0.14087124079553875,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 3,
+          "0.5": 3,
+          "0.7": 3
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.14087124079553875,
+        "event_sum": 0.13043478260869565,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v2",
+      "reference": "v1.2.4-ACEF-review",
+      "n_pred_segments": 28,
+      "pred_duration_sec": 270.1760000000004,
+      "ref_n_segments": 9,
+      "ref_duration_sec": 117.60000000000127,
+      "event_f1": 0.47761194029850745,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.2702702702702703,
+      "f1_at_0.5": 0.21621621621621623,
+      "f1_at_0.7": 0.21621621621621623,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.17857142857142858,
+          "recall": 0.5555555555555556,
+          "f1": 0.2702702702702703,
+          "tp": 5,
+          "pred": 28,
+          "ref": 9
+        },
+        "0.5": {
+          "precision": 0.14285714285714285,
+          "recall": 0.4444444444444444,
+          "f1": 0.21621621621621623,
+          "tp": 4,
+          "pred": 28,
+          "ref": 9
+        },
+        "0.7": {
+          "precision": 0.14285714285714285,
+          "recall": 0.4444444444444444,
+          "f1": 0.21621621621621623,
+          "tp": 4,
+          "pred": 28,
+          "ref": 9
+        }
+      },
+      "miou": 0.19722010392192443,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 5,
+          "0.5": 4,
+          "0.7": 4
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.19722010392192443,
+        "event_sum": 0.47761194029850745,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v3",
+      "reference": "v1.2.3-CEF-review",
+      "n_pred_segments": 31,
+      "pred_duration_sec": 309.2860000000004,
+      "ref_n_segments": 7,
+      "ref_duration_sec": 94.54000000000087,
+      "event_f1": 0.12244897959183673,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.15789473684210525,
+      "f1_at_0.5": 0.15789473684210525,
+      "f1_at_0.7": 0.15789473684210525,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.0967741935483871,
+          "recall": 0.42857142857142855,
+          "f1": 0.15789473684210525,
+          "tp": 3,
+          "pred": 31,
+          "ref": 7
+        },
+        "0.5": {
+          "precision": 0.0967741935483871,
+          "recall": 0.42857142857142855,
+          "f1": 0.15789473684210525,
+          "tp": 3,
+          "pred": 31,
+          "ref": 7
+        },
+        "0.7": {
+          "precision": 0.0967741935483871,
+          "recall": 0.42857142857142855,
+          "f1": 0.15789473684210525,
+          "tp": 3,
+          "pred": 31,
+          "ref": 7
+        }
+      },
+      "miou": 0.1255156190773469,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 3,
+          "0.5": 3,
+          "0.7": 3
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.1255156190773469,
+        "event_sum": 0.12244897959183673,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "old_v3",
+      "reference": "v1.2.4-ACEF-review",
+      "n_pred_segments": 31,
+      "pred_duration_sec": 309.2860000000004,
+      "ref_n_segments": 9,
+      "ref_duration_sec": 117.60000000000127,
+      "event_f1": 0.45714285714285713,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.25,
+      "f1_at_0.5": 0.19999999999999998,
+      "f1_at_0.7": 0.19999999999999998,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.16129032258064516,
+          "recall": 0.5555555555555556,
+          "f1": 0.25,
+          "tp": 5,
+          "pred": 31,
+          "ref": 9
+        },
+        "0.5": {
+          "precision": 0.12903225806451613,
+          "recall": 0.4444444444444444,
+          "f1": 0.19999999999999998,
+          "tp": 4,
+          "pred": 31,
+          "ref": 9
+        },
+        "0.7": {
+          "precision": 0.12903225806451613,
+          "recall": 0.4444444444444444,
+          "f1": 0.19999999999999998,
+          "tp": 4,
+          "pred": 31,
+          "ref": 9
+        }
+      },
+      "miou": 0.175971813215722,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 5,
+          "0.5": 4,
+          "0.7": 4
+        },
+        "story_tp": {
+          "0.3": 0,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.175971813215722,
+        "event_sum": 0.45714285714285713,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "focused_v0",
+      "reference": "v1.2.3-CEF-review",
+      "n_pred_segments": 12,
+      "pred_duration_sec": 87.39699999999993,
+      "ref_n_segments": 7,
+      "ref_duration_sec": 94.54000000000087,
+      "event_f1": 0.24,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.3157894736842105,
+      "f1_at_0.5": 0.3157894736842105,
+      "f1_at_0.7": 0.3157894736842105,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.25,
+          "recall": 0.42857142857142855,
+          "f1": 0.3157894736842105,
+          "tp": 3,
+          "pred": 12,
+          "ref": 7
+        },
+        "0.5": {
+          "precision": 0.25,
+          "recall": 0.42857142857142855,
+          "f1": 0.3157894736842105,
+          "tp": 3,
+          "pred": 12,
+          "ref": 7
+        },
+        "0.7": {
+          "precision": 0.25,
+          "recall": 0.42857142857142855,
+          "f1": 0.3157894736842105,
+          "tp": 3,
+          "pred": 12,
+          "ref": 7
+        }
+      },
+      "miou": 0.3289482334207378,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 3,
+          "0.5": 3,
+          "0.7": 3
+        },
+        "story_tp": {
+          "0.3": 1,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.3289482334207378,
+        "event_sum": 0.24,
+        "paired_stories": 1
+      }
+    },
+    {
+      "prediction": "focused_v0",
+      "reference": "v1.2.4-ACEF-review",
+      "n_pred_segments": 12,
+      "pred_duration_sec": 87.39699999999993,
+      "ref_n_segments": 9,
+      "ref_duration_sec": 117.60000000000127,
+      "event_f1": 0.6956521739130435,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "f1_at_0.3": 0.4761904761904762,
+      "f1_at_0.5": 0.380952380952381,
+      "f1_at_0.7": 0.380952380952381,
+      "segment_prf": {
+        "0.3": {
+          "precision": 0.4166666666666667,
+          "recall": 0.5555555555555556,
+          "f1": 0.4761904761904762,
+          "tp": 5,
+          "pred": 12,
+          "ref": 9
+        },
+        "0.5": {
+          "precision": 0.3333333333333333,
+          "recall": 0.4444444444444444,
+          "f1": 0.380952380952381,
+          "tp": 4,
+          "pred": 12,
+          "ref": 9
+        },
+        "0.7": {
+          "precision": 0.3333333333333333,
+          "recall": 0.4444444444444444,
+          "f1": 0.380952380952381,
+          "tp": 4,
+          "pred": 12,
+          "ref": 9
+        }
+      },
+      "miou": 0.452663728227436,
+      "raw_score_group": {
+        "segment_tp": {
+          "0.3": 5,
+          "0.5": 4,
+          "0.7": 4
+        },
+        "story_tp": {
+          "0.3": 1,
+          "0.5": 0,
+          "0.7": 0
+        },
+        "iou_sum": 0.452663728227436,
+        "event_sum": 0.6956521739130435,
+        "paired_stories": 1
+      }
+    }
+  ],
+  "refs": {
+    "v1.2.3-CEF-review": {
+      "zip_sha256": "21cdbadea4d239766734629bbb33f819b3b4a5d20e97eb4b29d0504da8f7e346",
+      "n_segments": 7,
+      "duration_sec": 94.54000000000087,
+      "story_title": "1:1僵局下阿联酋门将化险，18号破门后守住优势"
+    },
+    "v1.2.4-ACEF-review": {
+      "zip_sha256": "b312d39076cb622925d1cd4905791e93748dd23a1624b2766c5203b1c6b346c5",
+      "n_segments": 9,
+      "duration_sec": 117.60000000000127,
+      "story_title": "阿联酋扳平后攻防拉锯，18号末段破门并守住胜局"
+    }
+  }
+}
