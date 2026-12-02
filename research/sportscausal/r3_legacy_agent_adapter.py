@@ -113,6 +113,35 @@ def _role(n, template_id=None):
             check(pre<0 and post<0,"pursuit anchor outside deficit run")
             return (f"chase_reduce_{i}_goal_action" if actor==beneficiary
                     else f"opponent_extend_{i}_goal_action")
+        if (template_id=="late_winner" and n.get("late_winner_score")
+                and n.get("node_type")=="anchor"):
+            from score_state_patterns import _score
+            roles=n.get("goal_roles") or []
+            check(len(roles)==1,"late-winner score anchor requires one bound goal")
+            b=roles[0].get("score_binding") or {}
+            i=b.get("path_index")
+            check(type(i) is int and i>0 and i==n.get("score_path_index")
+                  and b.get("event_id") in n["event_ids"]
+                  and b.get("score_after")==n.get("score"),"late-winner score identity mismatch")
+            actor,beneficiary=n.get("actor"),b.get("score_beneficiary")
+            check(actor in {"team_1","team_2"} and beneficiary in {"team_1","team_2"},
+                  "late-winner score requires bound teams")
+            before,after=_score({"score":b["score_before"]}),_score({"score":b["score_after"]})
+            delta=tuple(a-z for a,z in zip(after,before))
+            check(delta in {(1,0),(0,1)},"invalid late-winner score increment")
+            side=delta.index(1) if actor==beneficiary else 1-delta.index(1)
+            pre,post=before[side]-before[1-side],after[side]-after[1-side]
+            check((post>0)-(post<0)==n.get("state_sign"),"late-winner score sign mismatch")
+            if n.get("decisive_goal"):
+                check(actor==beneficiary and pre==0 and post==1,"invalid decisive goal")
+                return "decisive_late_winner_goal_action"
+            if actor==beneficiary:
+                kind=("recover_deficit" if post<0 else "equalize" if post==0
+                      else "take_lead" if pre<=0 else "extend_lead")
+                return f"winner_{kind}_{i}_goal_action"
+            kind=("reduce_lead" if post>0 else "equalize" if post==0
+                  else "take_lead" if pre>=0 else "extend_lead")
+            return f"opponent_{kind}_{i}_goal_action"
         if (template_id=="big_win" and n.get("big_win_score")
                 and n.get("node_type")=="anchor"):
             from score_state_patterns import _score
@@ -323,6 +352,15 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 role=_role(goal_nodes[0],graph["template_id"])
             elif any(nodes[nid].get("big_win_score") for nid in anchors):
                 role="big_win_goal_build_up_context"
+        if (not use_legacy and graph["template_id"]=="late_winner"
+                and graph.get("composition_policy")=="late_winner_decisive_transition_closure"):
+            goal_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("late_winner_score")
+                        and nodes[nid]["goal_roles"][0]["score_binding"]["event_id"] in event_ids]
+            check(len(goal_nodes)<=1,"multiple distinct late-winner goals in one physical row")
+            if goal_nodes:
+                role=_role(goal_nodes[0],graph["template_id"])
+            elif any(nodes[nid].get("late_winner_score") for nid in anchors):
+                role="late_winner_goal_build_up_context"
         check(isinstance(role,str) and role,"missing native role")
         row={**deepcopy(r),"segment_id":sid,"video_id":graph["video_id"],"event_ids":event_ids,
              "story_node_ids":bound,"required_story_node_ids":required,
@@ -446,6 +484,15 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "score_increment":False,"actor":n.get("actor")}
             for n in nodes.values() if n.get("cancelled_goal_context_ids")]
         essential["context_policy"]="Develop the winner's full score progression from opening to full time. Preserve every valid score change including opponent goals, actual attacking development and defensive responses. Cancelled goals do not change score; do not infer an unresolved actor. A large final margin is not proof of continuous dominance. Enriched point-action windows and local support may be incomplete; verify complete goal footage rather than infer causality or use confirmation times as clip boundaries."
+    if graph["template_id"]=="late_winner" and graph.get("composition_policy")=="late_winner_decisive_transition_closure":
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
+        essential["decisive_goal_event_id"]=c["decisive_goal"]["event_id"]
+        essential["decisive_clock"]={k:deepcopy(c["clock_witness"][k])
+            for k in ("basis","elapsed_match_sec_interval")}
+        essential["context_policy"]="Tell the preceding match state, meaningful attacking and defensive development, the decisive late go-ahead action, and the final result. Do not confuse a later insurance goal with the winner. Preserve every valid score change; cancelled goals do not change score. Distinguish score beneficiary from execution. Search actual source intervals for missing material, not presumed continuous causality. Clock provenance is not a clipping boundary; verify first-live and complete action separately."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
