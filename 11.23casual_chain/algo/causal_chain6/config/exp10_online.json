@@ -1,0 +1,62 @@
+{
+  "name": "production",
+  "description": "8.31 \u51bb\u7ed3\u62c6\u6761 baseline\uff1asliding_merge_mode=none + sliding_post_nms=off\uff1bPhase1 \u56de\u5f52\u9ed8\u8ba4 profile",
+  "rules_mode": "annotation",
+  "mapping": "params_first+annotation_compat",
+  "robust_classify": {
+    "enabled": true,
+    "short_core": true,
+    "core_min_len": 7,
+    "core_max": 8,
+    "morphology": true
+  },
+  "experience": {
+    "fewshot_enabled": true,
+    "fewshot_k": 3,
+    "fewshot_path": ""
+  },
+  "classify": {
+    "backend": "chain4_agent",
+    "eval_filter": "none",
+    "agent_margin": 0.12,
+    "soft_other": true,
+    "rule_confidence_v2": true
+  },
+  "strip": {
+    "backend": "chain4_agent",
+    "agent_margin": 0.12,
+    "min_margin": 0.08,
+    "max_events": 20,
+    "iou_dedupe": 0.5,
+    "iou_recall": 0.45,
+    "pre_ms": 60000,
+    "post_ms": 15000,
+    "window_ms": 90000,
+    "step_ms": 45000,
+    "sliding_merge_mode": "none",
+    "sliding_post_nms": "on",
+    "identity_nms_d3": true,
+    "keeper_save_anchor_v1": true,
+    "key_event_support_v1": true,
+    "adaptive_confirm_v1": {
+      "anchor_wait_ms": {
+        "*": 8000
+      },
+      "cache_selection": true
+    }
+  },
+  "extract": {
+    "enabled": true,
+    "use_gold_hint": false,
+    "max_window": 12,
+    "llm_refine": false
+  },
+  "llm": {
+    "enabled": false,
+    "ambiguous_margin": 0.12
+  },
+  "vlm": {
+    "enabled": false,
+    "max_frames": 3
+  }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import threading
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -14,7 +15,7 @@ from api.adapters import (
     select_new_strip_callbacks,
 )
 from api.callback import post_callbacks
-from api.highlight_build import build_highlight_clips_from_events
+from api.highlight_build import build_highlight_clips_from_events, build_exp11_highlight_clips_from_events
 from api.task_manager import TASK_MANAGER, TaskManager, TaskState
 
 logger = logging.getLogger("api.service")
@@ -37,6 +38,8 @@ class HighlightService:
         task_manager: TaskManager = TASK_MANAGER,
         adapter_cfg: Optional[AdapterConfig] = None,
         profile_name: str = "production",
+        strip_profile_name: Optional[str] = None,
+        highlight_mode: str = "legacy",
         use_llm: bool = False,
         device: str = "cpu",
         callback_timeout_s: float = 5.0,
@@ -51,13 +54,19 @@ class HighlightService:
         self.tm = task_manager
         self.adapter_cfg = adapter_cfg or DEFAULT_ADAPTER_CONFIG
         self.profile_name = profile_name
+        if highlight_mode not in ("legacy", "exp11_a10"):
+            raise ValueError("invalid highlight_mode")
+        if highlight_mode == "exp11_a10" and (use_llm or profile_name != "production"):
+            raise ValueError("Exp11 requires production highlight profile and rule-only inference")
+        self.highlight_mode = highlight_mode
+        self.strip_profile_name = strip_profile_name or profile_name
         self.use_llm = use_llm
         self.device = device
         self.callback_timeout_s = callback_timeout_s
         self.callback_max_attempts = callback_max_attempts
         self.callback_backoff_s = callback_backoff_s
 
-        self._c6_profile = dict(load_c6_profile(profile_name))
+        self._c6_profile = dict(load_c6_profile(self.strip_profile_name))
         self._c6_profile.setdefault("llm", {})
         self._c6_profile["llm"] = dict(self._c6_profile.get("llm") or {})
         self._c6_profile["llm"]["enabled"] = bool(use_llm)
@@ -396,6 +405,9 @@ class HighlightService:
         _ensure_algo_path()
         if not events:
             return []
+        if self.highlight_mode == "exp11_a10":
+            clips, _stats = build_exp11_highlight_clips_from_events(events, match_id=match_id, profile=self._c8_profile)
+            return list(clips or [])
         clips, _stats = build_highlight_clips_from_events(
             events,
             match_id=match_id,
@@ -447,4 +459,7 @@ class HighlightService:
         return t.snapshot() if t else None
 
 
-SERVICE = HighlightService()
+SERVICE = HighlightService(
+    strip_profile_name=os.environ.get("MIGU_STRIP_PROFILE") or None,
+    highlight_mode=os.environ.get("MIGU_HIGHLIGHT_MODE", "legacy"),
+)

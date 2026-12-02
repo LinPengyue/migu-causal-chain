@@ -87,3 +87,22 @@ def build_highlight_clips_from_events(
         "source": "api.highlight_build → causal_chain8 (no gold)",
     }
     return final, stats
+
+
+def build_exp11_highlight_clips_from_events(events, *, match_id, profile):
+    """A10 post-match only; recompute offline Exp10 from the entire event stream."""
+    from causal_chain8.exp11.pipeline import offline_strips, fuse, to_chain, merge_material_spans
+    evs = [dict(e) for e in events]
+    if profile.get('llm', {}).get('enabled'):
+        raise ValueError('Exp11 only supports rule inference')
+    if not evs:
+        return [], {'source': 'exp11_a10', 'clips_final': 0}
+    base, stats = build_highlight_clips_from_events(evs, match_id=match_id, profile=profile, drop_t2=True)
+    strips = offline_strips(evs, match_id)
+    phase = [e.get('video_context', {}).get('broadcast_phase') if isinstance(e.get('video_context'), dict) else None for e in evs]
+    if not any(ph in ('LIVE', 'REPLAY') for ph in phase):
+        phase = None
+    ps = fuse(evs, [c.to_dict() for c in base], strips, profile, phase)
+    return [to_chain(p) for p in ps], {**stats, 'source': 'exp11_a10', 'clips_final': len(ps),
+        'offline_strip_count': len(strips), 'phase_available': phase is not None,
+        'material_spans_diagnostic': merge_material_spans(ps)}

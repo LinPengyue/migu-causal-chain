@@ -1,0 +1,785 @@
+diff --git a/11.23casual_chain/algo/causal_chain6/config/exp10_offline.json b/11.23casual_chain/algo/causal_chain6/config/exp10_offline.json
+new file mode 100644
+index 0000000..7d7ad46
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain6/config/exp10_offline.json
+@@ -0,0 +1,54 @@
++{
++  "name": "production",
++  "description": "8.31 \u51bb\u7ed3\u62c6\u6761 baseline\uff1asliding_merge_mode=none + sliding_post_nms=off\uff1bPhase1 \u56de\u5f52\u9ed8\u8ba4 profile",
++  "rules_mode": "annotation",
++  "mapping": "params_first+annotation_compat",
++  "robust_classify": {
++    "enabled": true,
++    "short_core": true,
++    "core_min_len": 7,
++    "core_max": 8,
++    "morphology": true
++  },
++  "experience": {
++    "fewshot_enabled": true,
++    "fewshot_k": 3,
++    "fewshot_path": ""
++  },
++  "classify": {
++    "backend": "chain4_agent",
++    "eval_filter": "none",
++    "agent_margin": 0.12,
++    "soft_other": true,
++    "rule_confidence_v2": true
++  },
++  "strip": {
++    "backend": "chain4_agent",
++    "agent_margin": 0.12,
++    "min_margin": 0.08,
++    "max_events": 20,
++    "iou_dedupe": 0.5,
++    "iou_recall": 0.45,
++    "pre_ms": 120000,
++    "post_ms": 60000,
++    "window_ms": 180000,
++    "step_ms": 90000,
++    "sliding_merge_mode": "none",
++    "sliding_post_nms": "off",
++    "key_event_support_v1": true
++  },
++  "extract": {
++    "enabled": true,
++    "use_gold_hint": false,
++    "max_window": 12,
++    "llm_refine": false
++  },
++  "llm": {
++    "enabled": false,
++    "ambiguous_margin": 0.12
++  },
++  "vlm": {
++    "enabled": false,
++    "max_frames": 3
++  }
++}
+\ No newline at end of file
+diff --git a/11.23casual_chain/algo/causal_chain6/config/exp10_online.json b/11.23casual_chain/algo/causal_chain6/config/exp10_online.json
+new file mode 100644
+index 0000000..338c625
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain6/config/exp10_online.json
+@@ -0,0 +1,62 @@
++{
++  "name": "production",
++  "description": "8.31 \u51bb\u7ed3\u62c6\u6761 baseline\uff1asliding_merge_mode=none + sliding_post_nms=off\uff1bPhase1 \u56de\u5f52\u9ed8\u8ba4 profile",
++  "rules_mode": "annotation",
++  "mapping": "params_first+annotation_compat",
++  "robust_classify": {
++    "enabled": true,
++    "short_core": true,
++    "core_min_len": 7,
++    "core_max": 8,
++    "morphology": true
++  },
++  "experience": {
++    "fewshot_enabled": true,
++    "fewshot_k": 3,
++    "fewshot_path": ""
++  },
++  "classify": {
++    "backend": "chain4_agent",
++    "eval_filter": "none",
++    "agent_margin": 0.12,
++    "soft_other": true,
++    "rule_confidence_v2": true
++  },
++  "strip": {
++    "backend": "chain4_agent",
++    "agent_margin": 0.12,
++    "min_margin": 0.08,
++    "max_events": 20,
++    "iou_dedupe": 0.5,
++    "iou_recall": 0.45,
++    "pre_ms": 60000,
++    "post_ms": 15000,
++    "window_ms": 90000,
++    "step_ms": 45000,
++    "sliding_merge_mode": "none",
++    "sliding_post_nms": "on",
++    "identity_nms_d3": true,
++    "keeper_save_anchor_v1": true,
++    "key_event_support_v1": true,
++    "adaptive_confirm_v1": {
++      "anchor_wait_ms": {
++        "*": 8000
++      },
++      "cache_selection": true
++    }
++  },
++  "extract": {
++    "enabled": true,
++    "use_gold_hint": false,
++    "max_window": 12,
++    "llm_refine": false
++  },
++  "llm": {
++    "enabled": false,
++    "ambiguous_margin": 0.12
++  },
++  "vlm": {
++    "enabled": false,
++    "max_frames": 3
++  }
++}
+\ No newline at end of file
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/__init__.py b/11.23casual_chain/algo/causal_chain8/exp11/__init__.py
+new file mode 100644
+index 0000000..b0027da
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/__init__.py
+@@ -0,0 +1 @@
++"""Offline Exp11 A10 inference only; no evaluation dependencies."""
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/a10.py b/11.23casual_chain/algo/causal_chain8/exp11/a10.py
+new file mode 100644
+index 0000000..891a49a
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/a10.py
+@@ -0,0 +1,56 @@
++"""A10: offline episode boundary correction, no reference or evaluator access.
++Uses real adjacent events and original template constraints; no forced output count.
++"""
++from . import a7
++a6=a7.a6
++G=a6.G;R=a6.R;SH=a6.SH;SV=a6.SV
++CR={'var','offside','disallowed_goal','controversy'}
++BUILD={'pass','assist','cross','dribble_past','aerial_won','successful_tackle','interception','possession_lost'}
++
++def revise(ev,p,ctx,mode,phase=None):
++ es=p['events'];a=a6.anchor(es)
++ if not a or len(es)<2:return p
++ tier,j=a;ii=[e['global_index'] for e in es];ai=ii[j];tid=p['chain_template_id'];orig=ii[:];oldcat=p['chain_category']
++ def same(i):return phase is None or phase[i]==phase[ai]
++ def make(ids,template=tid):
++  if not ids or any(not same(i) for i in ids):return None
++  ts=[ev[i]['type'] for i in ids]
++  if not a7.supported(template,ts,ctx):return None
++  aa=a6.anchor([ev[i] for i in ids]);
++  if aa is None or ids[aa[1]]!=ai:return None
++  if {i for i in orig if ev[i]['type'] in G|R}-{i for i in ids}:return None
++  q=a6.build(ev,ids,ai,tier,template,ctx,'a10_episode_boundary',p['confidence'],p['margin'])
++  if q:
++   q['clip_id']=p['clip_id'];q['validation']['a10']={'old_template':tid,'old_indices':orig,'mode':mode}
++  return q
++ if 'trim' in mode and ev[ai]['type'] in G and j<len(ii)-1:
++  after=[ev[i]['type'] for i in ii[j+1:]]
++  # A subsequent shot or new build-up after a goal is a different episode, unless correction evidence exists.
++  if not set(after)&CR and (set(after)&SH or (len(after)>=2 and set(after)<=BUILD)):
++   q=make(ii[:j+1]);
++   if q:return q
++ if 'restart' in mode and ev[ii[0]]['type'] not in a6.RESTART:
++  k=ii[0]-1;limit=12000 if '12s' in mode else 8000
++  if k>=0 and same(k) and ev[k]['type'] in a6.RESTART and ev[ii[0]]['t_ms']-ev[k]['t_ms']<=limit and ev[k]['type'] not in {ev[i]['type'] for i in ii} and not any(ev[i]['type'] in a6.RESTART for i in ii):
++   q=make([k]+ii)
++   if q:return q
++   # Restart-specific classification only if same broad category, observed terminal and legal transition.
++   ts=[ev[i]['type'] for i in [k]+ii];choices=[t for t,m in ctx.skeletons.items() if m['category']==oldcat and a7.supported(t,ts,ctx)]
++   for t in sorted(choices,key=lambda t:ctx.soft_match_score(t,ts),reverse=True):
++    q=make([k]+ii,t)
++    if q:return q
++ if 'outcome' in mode and ev[ai]['type'] in G and oldcat=='outcome' and ev[ii[0]]['type'] not in a6.RESTART:
++  k=ii[0]-1;new=ii[:]
++  while k>=0 and same(k) and len(new)<10 and ev[k]['type'] in BUILD and ev[new[0]]['t_ms']-ev[k]['t_ms']<= (12000 if '12s' in mode else 5000) and ev[ai]['t_ms']-ev[k]['t_ms']<=25000:
++   if not ctx.check_transitions(tid,[ev[k]['type']]+[ev[i]['type'] for i in new])['allowed']:break
++   new.insert(0,k);k-=1
++  if new!=ii:
++   q=make(new)
++   if q:return q
++ if 'suffix' in mode and tier=='T1' and ev[ai]['type'] in SV and ii[-1]==ai:
++  # Explicit defensive outcome following a save; never append arbitrary passes or a later attack.
++  k=ai+1
++  if k<len(ev) and same(k) and ev[k]['type'] in {'throw_in','foul','successful_tackle'} and ev[k]['t_ms']-ev[ai]['t_ms']<=5000:
++   q=make(ii+[k])
++   if q:return q
++ return p
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/a5.py b/11.23casual_chain/algo/causal_chain8/exp11/a5.py
+new file mode 100644
+index 0000000..a0f06d6
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/a5.py
+@@ -0,0 +1,69 @@
++"""Offline-only research adapter. Gold-free; input events + Exp10 strip candidates.
++Keep the original highlighter selection. Guard category using terminal evidence; optionally
++extend existing core backwards only inside an identity-linked supporting strip. No API changes.
++"""
++from copy import deepcopy
++from causal_chain8.schema.skeletons import CHAIN4_SKELETONS
++from causal_chain8.extract_chain import _role_for_event
++from causal_chain8.schema.rules import RulesContext
++from causal_chain8.highlight_schema import ChainEvent
++
++GOALS={'goal','header_goal'}; HARD=GOALS|{'own_goal','disallowed_goal','red_card','second_yellow_red','match_start','full_time','offside','var','penalty','foul','substitution'}
++BUILD={'pass','assist','cross','dribble_past','dribble_breakthrough','successful_tackle','interception','aerial_won','possession_lost','corner','throw_in','free_kick'}
++SHOT={'shot','header_shot'}
++
++def ident(e):return (str(e['event_id']),int(e['t_ms']),e['type'])
++def choose_template(events,b,strips):
++ core=b['events'];types=[e['type'] for e in core];a=b['anchor_event']['type'];tid=b['chain_template_id'];cat=b['chain_category'];candidate=None
++ # Do not infer deflection or own goal without corresponding explicit type. Do not override corrections.
++ if a in GOALS and any(t in GOALS for t in types) and not set(types)&{'var','disallowed_goal','offside','own_goal'} and tid in {'throw_in_build_up_chain','quick_restart_set_piece_chain'}:
++  candidate='outcome_other'
++ elif a in SHOT|{'keeper_save','goal_line_clearance'} and not set(types)&(GOALS|{'own_goal','disallowed_goal','var','red_card','second_yellow_red'}) and cat=='outcome':
++  if any(t in SHOT and 'keeper_save' in types[i+1:] for i,t in enumerate(types)):candidate='shot_save_chain'
++  elif any(t in SHOT and 'goal_line_clearance' in types[i+1:] for i,t in enumerate(types)):candidate='goal_line_extreme_save_chain'
++ # For other categories preserve legacy; the lack of evidence is not grounds for guessing a new label.
++ return candidate or tid
++
++def supporting_strip(events,b,strips,tid):
++ core=b['events'];a=b['validation']['selection']['event_i'];anchor=ident(events[a]);first=core[0]['global_index'];last=core[-1]['global_index'];end=ident(events[last]);options=[]
++ for s in strips:
++  if not (s['i0']<=a<=s['i1'] and s['i0']<=first<=last<=s['i1']):continue
++  if s['pred_chain_template_id'] not in CHAIN4_SKELETONS:continue
++  if CHAIN4_SKELETONS[s['pred_chain_template_id']]['category']!=CHAIN4_SKELETONS[tid]['category']:continue
++  if s['margin']<0.08:continue
++  ids={ident(e) for e in s['events']};
++  if anchor not in ids or end not in ids or not all(ident(e) in ids for e in core):continue
++  options.append(s)
++ return max(options,key=lambda s:(s['pred_chain_template_id']==tid,s['margin'],-(s['i1']-s['i0'])),default=None)
++
++def refine(events,base,strips,profile,mode):
++ b=deepcopy(base);core=b['events'];
++ if not core:return b
++ tid=choose_template(events,b,strips);oldtid=b['chain_template_id'];meta=CHAIN4_SKELETONS[tid];new_indices=[e['global_index'] for e in core]
++ support=supporting_strip(events,b,strips,tid) if mode in ('guard_strip_expand','guard_strip_expand_safe') else None
++ if support and core[-1]['type'] in GOALS|{'keeper_save','goal_line_clearance','shot','header_shot','corner'}:
++  # Adjacent buildup only, <=5s inter-event gap, <=25s from terminal, no crossing terminal or restart.
++  # Do not add unrelated arbitrary strip events. Maintain <=10 core events; fixed global constraints.
++  i=new_indices[0]-1;limit=min(10,max(8,meta['max_len']))
++  while i>=support['i0'] and len(new_indices)<limit:
++   e=events[i];n=events[new_indices[0]]
++   if e['type'] not in BUILD or e['type'] in HARD or n['t_ms']-e['t_ms']>5000 or events[new_indices[-1]]['t_ms']-e['t_ms']>25000:break
++   if e['type'] in {'corner','throw_in','free_kick'} and any(events[k]['type'] in {'corner','throw_in','free_kick'} for k in new_indices):break
++   new_indices.insert(0,i);i-=1
++   if e['type'] in {'corner','throw_in','free_kick'}:break
++ if tid==oldtid and new_indices==[e['global_index'] for e in core]:return base
++ # Keep the original anchor/selected moment. Rebuild graph only from observed events.
++ b['chain_template_id']=tid;b['chain_category']=meta['category'];b['chain_label_zh']=meta['label_zh'];b['events']=[ChainEvent(order=j,type=events[i]['type'],t_ms=events[i]['t_ms'],event_id=events[i]['event_id'],role=_role_for_event(events[i]['type'],j,len(new_indices)),global_index=i).to_dict() for j,i in enumerate(new_indices)]
++ b['edges']=[{'src':j,'dst':j+1,'rel':rel} for j in range(len(new_indices)-1) for rel in ('temporal_next','causal_leads_to')]
++ b['t0_ms']=min(b['t0_ms'],b['events'][0]['t_ms']);b['t1_ms']=max(b['t1_ms'],b['events'][-1]['t_ms']);core_set=set(new_indices)
++ b['context_events']=[e for e in b['context_events'] if e['global_index'] not in core_set]
++ b['narrative_zh']=meta['label_zh']+'（'+' → '.join(e['type'] for e in b['events'])+'）'
++ # Legacy alignment/transition diagnostics are stale after changes: recompute rather than reuse.
++ from causal_chain8.extract_chain import _best_canonical_alignment
++ types=[e['type'] for e in b['events']];pat,idx,sc=_best_canonical_alignment(types,tid);ctx=RulesContext.from_profile(profile);check=ctx.check_transitions(tid,types)
++ b['validation'].update(canonical_pattern=' → '.join(pat),align_score=sc,core_expanded=True,core_size=len(types),align_size=len(idx),exact_canonical=types==pat,transitions_ok=check['allowed'],illegal_pairs=check['illegal_pairs'],aligned_in_core=idx)
++ if mode=='guard_strip_expand_safe' and base['validation'].get('transitions_ok') and not check['allowed']:
++  return base
++ # Explicitly store prior and new evidence; confidence/margin only legacy score, not calibrated new output.
++ b['validation']['exp11']={'mode':mode,'legacy_template':oldtid,'support_strip':support['proposal_id'] if support else None,'added_event_ids':[events[i]['event_id'] for i in new_indices if i not in {e['global_index'] for e in core}],'confidence_semantics':'legacy_score_not_recalibrated'}
++ return b
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/a6.py b/11.23casual_chain/algo/causal_chain8/exp11/a6.py
+new file mode 100644
+index 0000000..b83e8d8
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/a6.py
+@@ -0,0 +1,131 @@
++"""Offline candidate fusion. No reference/evaluator imports; accepts only events and predictions."""
++from copy import deepcopy
++from causal_chain8.schema.skeletons import CHAIN4_SKELETONS as S
++from causal_chain8.schema.rules import RulesContext
++from causal_chain8.extract_chain import _role_for_event, _best_canonical_alignment
++from causal_chain8.highlight_schema import ChainEvent
++G={'goal','header_goal','own_goal'}; R={'red_card','second_yellow_red'}; SH={'shot','header_shot'}; SV={'keeper_save','goal_line_clearance'}; CR={'var','offside','disallowed_goal','controversy'}
++RESTART={'corner','throw_in','free_kick','penalty'}
++def ident(e):return (str(e['event_id']),int(e['t_ms']),e['type'])
++def anchor(es):
++ ts=[e['type'] for e in es];term=[i for i,t in enumerate(ts) if t in G|R]
++ if term:return 'T0',term[-1]
++ if set(ts)&SH and set(ts)&(SV|{'corner'}):return 'T1',max(i for i,t in enumerate(ts) if t in SH|SV|{'corner'})
++ if 'free_kick' in ts and set(ts)&SH:return 'T1',max(i for i,t in enumerate(ts) if t in SH)
++ return None
++
++def build(ev,ii,ai,tier,tid,ctx,source,confidence=0.,margin=0.):
++ if not ii or ai not in ii or tid not in S:return None
++ ts=[ev[i]['type'] for i in ii];m=S[tid];check=ctx.check_transitions(tid,ts)
++ if not check['allowed']:return None
++ if not set(ts)&set(m['terminal_events']):return None
++ if len(ii)>12 or ev[ii[-1]]['t_ms']-ev[ii[0]]['t_ms']>35000:return None
++ if any(ev[j]['t_ms']-ev[i]['t_ms']>12000 for i,j in zip(ii,ii[1:])):return None
++ if sum(t in G|R for t in ts)>1:return None
++ # One actual observed terminal per new logical clip; no synthetic atoms.
++ es=[ChainEvent(order=j,type=ev[i]['type'],t_ms=ev[i]['t_ms'],event_id=ev[i]['event_id'],role=_role_for_event(ev[i]['type'],j,len(ii)),global_index=i).to_dict() for j,i in enumerate(ii)]
++ t=ev[ai]['t_ms'];typ=ev[ai]['type'];lo=es[0]['t_ms'];hi=es[-1]['t_ms'];pat,idx,sc=_best_canonical_alignment(ts,tid)
++ return {'clip_id':'','chain_template_id':tid,'chain_label_zh':m['label_zh'],'chain_category':m['category'],'t0_ms':lo,'t1_ms':hi,'anchor_event':{'type':typ,'t_ms':t},'events':es,'context_events':[],'edges':[{'src':j,'dst':j+1,'rel':rel} for j in range(len(ii)-1) for rel in ('temporal_next','causal_leads_to')],'narrative_zh':m['label_zh']+'（'+' → '.join(ts)+'）','confidence':confidence,'margin':margin,'fast_path':True,'validation':{'selection':{'tier':tier,'event_type':typ,'event_i':ai,'t_ms':t,'t0_ms':lo,'t1_ms':hi,'reason':source},'canonical_pattern':' → '.join(pat),'align_score':sc,'transitions_ok':True,'illegal_pairs':[],'core_size':len(es),'align_size':len(idx),'aligned_in_core':idx,'exact_canonical':ts==pat,'exp11_v3':{'source':source,'confidence_semantics':'uncalibrated_rule_score'}}}
++
++def classify(ts,ctx,preferred=None):
++ # Anchor semantics, correction evidence has precedence over goal. Preserve explicit own-goal category.
++ if 'own_goal' in ts: cats={'special'};force='own_goal_causal_chain'
++ elif set(ts)&G and set(ts)&{'disallowed_goal','var','offside'}:cats={'correction','outcome'};force=None
++ elif set(ts)&G:cats={'outcome','special'};force=None
++ elif set(ts)&R:cats={'outcome'};force='red_card_decision_chain'
++ else:cats={'danger','special'};force=None
++ if force and ctx.check_transitions(force,ts)['allowed']:return force
++ ranked=[(ctx.soft_match_score(t,ts)+(0.04 if t==preferred else 0),t) for t,m in S.items() if m['category'] in cats and set(ts)&set(m['terminal_events']) and ctx.check_transitions(t,ts)['allowed']]
++ if not ranked:return None
++ return max(ranked,key=lambda x:x[0])[1]
++
++def strip_candidates(ev,strips,ctx,mode):
++ ids={ident(e):i for i,e in enumerate(ev)};out=[]
++ for s in strips:
++  if s['margin']<.08:continue
++  ii=[ids.get(ident(e)) for e in s['events']]
++  if None in ii or ii!=sorted(set(ii)):continue
++  a=anchor([ev[i] for i in ii])
++  if a is None:continue
++  tier,j=a;ai=ii[j];ts=[ev[i]['type'] for i in ii];tid=s['pred_chain_template_id']
++  if mode=='rerank' or not ctx.check_transitions(tid,ts)['allowed'] or not set(ts)&set(S[tid]['terminal_events']):tid=classify(ts,ctx,tid)
++  if tid:
++   p=build(ev,ii,ai,tier,tid,ctx,'exp10_strip',s['prob_top1'],s['margin'])
++   if p:out.append(p)
++ return out
++
++def local_candidates(ev,ctx):
++ # For uncovered explicit terminal events, recover a local adjacent causal episode.
++ out=[]
++ for ai,e in enumerate(ev):
++  typ=e['type']
++  if typ not in G|R|SV:continue
++  tier='T0' if typ in G|R else 'T1'
++  lo=ai
++  while lo>0 and ai-lo<9:
++   t=ev[lo-1]['type'];dt=ev[lo]['t_ms']-ev[lo-1]['t_ms']
++   if dt>5000 or ev[ai]['t_ms']-ev[lo-1]['t_ms']>25000 or t in G|R|{'match_start','full_time','substitution','disallowed_goal'}:break
++   if t not in set().union(*(set(m['event_whitelist']) for m in S.values())):break
++   if t in SV and typ in SV:break
++   lo-=1
++   if t in RESTART:break
++  ii=list(range(lo,ai+1));ts=[ev[i]['type'] for i in ii]
++  if tier=='T1' and not set(ts)&SH:continue
++  if len(ii)<2:continue
++  tid=classify(ts,ctx)
++  if tid:
++   p=build(ev,ii,ai,tier,tid,ctx,'terminal_local')
++   if p:out.append(p)
++ return out
++
++def anchor_key(p):
++ a=p['anchor_event'];return a['t_ms'],a['type']
++
++def base_anchor(p):
++ a=anchor(p['events']);q=deepcopy(p)
++ if a:
++  tier,j=a;e=q['events'][j];old=deepcopy(q['validation']['selection']);q['anchor_event']={'type':e['type'],'t_ms':e['t_ms']};q['validation']['selection'].update(tier=tier,event_type=e['type'],event_i=e['global_index'],t_ms=e['t_ms'],t0_ms=q['t0_ms'],t1_ms=q['t1_ms']);q['validation']['exp11_v3_previous_selection']=old
++ return q
++
++def select(ev,base,strips,profile,mode):
++ ctx=RulesContext.from_profile(profile);bs=[base_anchor(p) for p in base];ss=strip_candidates(ev,strips,ctx,'rerank' if 'rerank' in mode else 'legacy');ls=local_candidates(ev,ctx) if 'local' in mode else []
++ # Preserve existing high-quality candidate when in doubt. For T1 with independently predicted strip, prefer explicit coherent support.
++ candidates={anchor_key(p):p for p in bs}
++ for p in ss+ls:
++  k=anchor_key(p);b=candidates.get(k);is_strip=p['validation']['exp11_v3']['source']=='exp10_strip'
++  if b is None:candidates[k]=p;continue
++  if not is_strip:continue
++  if 'replace' not in mode:continue
++  bkeys={ident(e) for e in b['events']};pkeys={ident(e) for e in p['events']};tier=p['validation']['selection']['tier']
++  if tier=='T1' or not b['validation'].get('transitions_ok') or bkeys<=pkeys or ('rerank' in mode and b['chain_category']!=p['chain_category'] and p['chain_category']=='outcome'):
++   candidates[k]=p
++ # Remove nested same-episode T1 predictions before allocating slots. A T0 always wins.
++ if 'dedupe' in mode:
++  ordered=sorted(candidates.values(),key=lambda p:(p['validation']['selection']['tier']!='T0',-len(p['events']),anchor_key(p)))
++  kept=[]
++  for p in ordered:
++   keys={ident(e) for e in p['events']};terminal=anchor_key(p)
++   redundant=False
++   if p['validation']['selection']['tier']=='T1':
++    for q in kept:
++     qkeys={ident(e) for e in q['events']}
++     if keys<=qkeys and abs(terminal[0]-anchor_key(q)[0])<=5000:redundant=True;break
++   if not redundant:kept.append(p)
++  candidates={anchor_key(p):p for p in kept}
++ # Separate anchor-level chains instead of merging all nearby clip windows; fixed six-highlight budget, all T0 mandatory.
++ t0=[p for p in candidates.values() if p['validation']['selection']['tier']=='T0'];t1=[p for p in candidates.values() if p['validation']['selection']['tier']=='T1'];chosen=list(t0)
++ # Remove duplicate T1 anchors of the same shot episode if its events are already in T0 chain.
++ # Preserve only genuinely distinct episodes, not identical anchor identities.
++ if 'diverse' in mode:
++  from collections import Counter
++  while t1 and len(chosen)<6:
++   slots=Counter(anchor_key(p)[0]//900000 for p in chosen)
++   p=min(t1,key=lambda p:(slots[anchor_key(p)[0]//900000],anchor_key(p)[0],anchor_key(p)[1]));chosen.append(p);t1.remove(p)
++ elif 'supplement' in mode:
++  chosen.extend(p for p in t1 if anchor_key(p) in {anchor_key(x) for x in bs});rest=[p for p in t1 if p not in chosen];rest.sort(key=lambda p:(-p['margin'],anchor_key(p)))
++  chosen.extend(rest[:max(0,6-len(chosen))])
++ else:chosen.extend(t1)
++ chosen.sort(key=lambda p:(p['t0_ms'],anchor_key(p)));out=[]
++ for i,p in enumerate(chosen):
++  p=deepcopy(p);p['clip_id']=f'clip{i:02d}';out.append(p)
++ return out
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/a7.py b/11.23casual_chain/algo/causal_chain8/exp11/a7.py
+new file mode 100644
+index 0000000..e96513a
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/a7.py
+@@ -0,0 +1,69 @@
++"""A7 offline-only. No evaluator/reference imports, no fixed clip count.
++Retain source atoms, repair invalid legacy templates only when evidence supports it.
++"""
++from copy import deepcopy
++from causal_chain8.schema.rules import RulesContext
++from . import a6
++G=a6.G; R=a6.R; SH=a6.SH; SV=a6.SV
++
++def supported(tid,ts,ctx):
++ m=ctx.skeletons[tid];s=set(ts)
++ if not ctx.check_transitions(tid,ts)['allowed'] or not s&set(m['terminal_events']) or not s&set(m['key_events']):return False
++ if not 2<=len(ts)<=12:return False
++ # Explicit evidence for specific mechanisms; don't infer ricochet or goalkeeper spill from a generic goal/save.
++ if tid=='rebound_follow_up_goal' and not (s&SV and s&G):return False
++ if tid=='deflection_goal_chain':return False
++ if tid=='keeper_spill_danger_chain' and not (ts.count('keeper_save')>=2 or sum(t in SH for t in ts)>=2):return False
++ if tid=='corner_cross_goal' and not {'corner','cross'}<=s:return False
++ if tid=='goal_line_extreme_save_chain' and 'goal_line_clearance' not in s:return False
++ if tid=='penalty_scored_chain' and 'penalty' not in s:return False
++ if tid=='shot_post_bar_chain' and sum(t in SH for t in ts)<2:return False
++ if tid=='var_overturn_chain' and 'var' not in s:return False
++ if tid=='goal_disallowed_chain' and 'disallowed_goal' not in s:return False
++ if tid=='shot_save_chain' and not (s&SH and 'keeper_save' in s):return False
++ return True
++
++def relabel(ev,p,ctx):
++ es=p['events'];ts=[e['type'] for e in es];tid=p['chain_template_id'];old=p['chain_category'];a=a6.anchor(es)
++ if a is None or len(es)<2 or ctx.check_transitions(tid,ts)['allowed']:return deepcopy(p)
++ # Preserve category unless explicit goal or save evidence contradicts it; avoid special fallback without specific evidence.
++ s=set(ts);cats={old}
++ if s&G and not s&{'var','disallowed_goal','offside','own_goal'}:cats={'outcome'}
++ if s&SV and not s&(G|R|{'disallowed_goal','var'}):cats={'danger'}
++ candidates=[t for t,m in ctx.skeletons.items() if m['category'] in cats and supported(t,ts,ctx)]
++ if not candidates:return deepcopy(p)
++ best=max(candidates,key=lambda t:ctx.soft_match_score(t,ts));ii=[e['global_index'] for e in es];tier,j=a
++ q=a6.build(ev,ii,ii[j],tier,best,ctx,'a7_relabel',p['confidence'],p['margin'])
++ if q:
++  q['clip_id']=p['clip_id'];q['validation']['a7_previous_template']=tid;return q
++ return deepcopy(p)
++
++def extend_prefix(ev,p,ctx,limit):
++ # Local continuity only. Stop at a restart or unrelated terminal. Do not use labels.
++ es=p['events'];tid=p['chain_template_id'];ts=[e['type'] for e in es];a=a6.anchor(es)
++ if not a or len(es)<2 or not ctx.check_transitions(tid,ts)['allowed']:return p
++ if ts[0] not in {'pass','shot','header_shot','goal_line_clearance','keeper_save','dribble_past','assist','aerial_won','successful_tackle'}:return p
++ ii=[e['global_index'] for e in es];ai=ii[a[1]];i=ii[0]-1
++ while i>=0 and len(ii)<10:
++  typ=ev[i]['type'];gap=ev[ii[0]]['t_ms']-ev[i]['t_ms']
++  if typ not in {'pass','assist','dribble_past','aerial_won','successful_tackle','cross','corner','throw_in','free_kick'} or gap>limit or ev[ii[-1]]['t_ms']-ev[i]['t_ms']>35000:break
++  if not ctx.check_transitions(tid,[typ]+[ev[j]['type'] for j in ii])['allowed']:break
++  ii.insert(0,i);i-=1
++  if typ in {'corner','throw_in','free_kick'}:break
++ if len(ii)==len(es):return p
++ q=a6.build(ev,ii,ai,a[0],tid,ctx,'a7_prefix_continuity',p['confidence'],p['margin'])
++ if q:q['clip_id']=p['clip_id'];return q
++ return p
++
++def select(ev,base,strips,profile,mode):
++ ctx=RulesContext.from_profile(profile)
++ # No target number, quota or time bins. Candidate count decided by evidence + nested suppression.
++ ps=a6.select(ev,base,strips,profile,'replace_rerank_local_dedupe_all')
++ if 'repair' in mode:ps=[relabel(ev,p,ctx) for p in ps]
++ if 'prefix' in mode:ps=[extend_prefix(ev,p,ctx,8000 if '8s' in mode else 5000) if 't1' not in mode or p['validation']['selection']['tier']=='T1' else p for p in ps]
++ if 'evidence' in mode:
++  # T1 requires explicit outcome evidence and coherent chain; don't discard T0 even if incomplete.
++  # retain a legacy T1 if unresolved, to avoid hiding quality problems; only remove low-evidence shot-only proposals.
++  ps=[p for p in ps if p['validation']['selection']['tier']=='T0' or ({e['type'] for e in p['events']}&SV) or (sum(e['type'] in SH for e in p['events'])>=2) or ('corner' in {e['type'] for e in p['events']} and any(e['type'] in SH for e in p['events']))]
++ for i,p in enumerate(ps):p['clip_id']=f'clip{i:02d}'
++ return ps
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/a9.py b/11.23casual_chain/algo/causal_chain8/exp11/a9.py
+new file mode 100644
+index 0000000..ff5785b
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/a9.py
+@@ -0,0 +1,49 @@
++"""A9 structural repair, inference-only checks."""
++from . import a6, a7
++supported=a7.supported
++critical=a6.G|a6.R
++def key(e): return int(e['t_ms']),str(e['type'])
++def check(p,events,ctx):
++ es=p['events'];ks=[key(e) for e in es];ii=[e.get('global_index') for e in es];tid=p['chain_template_id'];m=ctx.skeletons.get(tid);issues=[]
++ if not es or not all(isinstance(i,int) and 0<=i<len(events) for i in ii) or ii!=sorted(set(ii)) or any(key(e)!=key(events[i]) or e['event_id']!=events[i]['event_id'] for e,i in zip(es,ii)):issues.append('source')
++ if not all(p['t0_ms']<=t<=p['t1_ms'] for t,_ in ks):issues.append('bounds')
++ if len(es)<2:issues.append('length_minimum')
++ if not m or p['chain_category']!=m['category']:issues.append('category_schema')
++ if not m or not ctx.check_transitions(tid,[e['type'] for e in es])['allowed']:issues.append('transition')
++ return issues
++
++def repair(ev,x,ctx,allowed=None):
++ # Only repair invalid/singleton chains. Keep their real anchor, restrict to contiguous source context,
++ # stop at previous terminal/restart. No gold access. Preserve distinct critical atoms separately.
++ if not check(x,ev,ctx):return x
++ es=x['events'];a=a6.anchor(es)
++ if not a:return x
++ tier,j=a;ai=es[j]['global_index'];
++ if allowed is not None and ai not in allowed:return x
++ oldids={e['global_index'] for e in es}; candidates=[]
++ lo=ai
++ while lo>0 and ai-lo<9:
++  i=lo-1;t=ev[i]['type'];dt=ev[lo]['t_ms']-ev[i]['t_ms']
++  if (allowed is not None and i not in allowed) or dt>8000 or ev[ai]['t_ms']-ev[i]['t_ms']>35000 or t in critical|{'match_start','full_time','substitution','disallowed_goal'}:break
++  lo=i
++  if t in a6.RESTART:break
++ for start in range(lo,ai):
++  ii=list(range(start,ai+1));ts=[ev[i]['type'] for i in ii]
++  # Require explicit shot/assist for ordinary goals; no invented missing shot.
++  if ev[ai]['type'] in a6.G and not set(ts)&(a6.SH|{'assist','penalty'}):continue
++  if tier=='T1' and not set(ts)&a6.SH:continue
++  for tid,m in ctx.skeletons.items():
++   if not supported(tid,ts,ctx):continue
++   if tier=='T0' and ev[ai]['type'] in a6.G and m['category'] not in {'outcome','special'}:continue
++   if tier=='T1' and m['category'] not in {'danger','special'}:continue
++   if ts[-1] not in m['terminal_events']:continue
++   q=a6.build(ev,ii,ai,tier,tid,ctx,'a9_contiguous_repair')
++   if q and not check(q,ev,ctx):
++    # preserve evidence in original chain, then favor canonical match, minimal changes
++    rank=(len(oldids&set(ii))/len(oldids),ctx.soft_match_score(tid,ts),-len(set(ii)-oldids))
++    candidates.append((rank,q))
++ if not candidates:return x
++ q=max(candidates,key=lambda z:z[0])[1]
++ if {a6.ident(e) for e in es if e['type'] in critical} - {a6.ident(e) for e in q['events'] if e['type'] in critical}:return x
++ q['clip_id']=x['clip_id'];return q
++
+diff --git a/11.23casual_chain/algo/causal_chain8/exp11/pipeline.py b/11.23casual_chain/algo/causal_chain8/exp11/pipeline.py
+new file mode 100644
+index 0000000..54ac742
+--- /dev/null
++++ b/11.23casual_chain/algo/causal_chain8/exp11/pipeline.py
+@@ -0,0 +1,71 @@
++"""Frozen A10 offline inference. Input is the complete received event stream.
++No gold, eval imports, cached predictions or match-specific decisions.
++"""
++from causal_chain6.config import load_profile
++from causal_chain6.strip_pipeline import run_strip_highlights_events
++from causal_chain8.schema.rules import RulesContext
++from causal_chain8.highlight_schema import HighlightChain, ChainEvent, ChainEdge
++from . import a5, a7, a9, a10
++
++
++def offline_strips(events, match_id):
++    if not events:
++        return []
++    profile = load_profile('exp10_offline')
++    profile['llm']['enabled'] = False
++    s = profile['strip']
++    out = run_strip_highlights_events(
++        events=events, match_id=match_id[:32], profile=profile,
++        model=None, processor=None, device='cpu', max_new_tokens=512,
++        pre_ms=int(s['pre_ms']), post_ms=int(s['post_ms']),
++        window_ms=int(s['window_ms']), step_ms=int(s['step_ms']),
++        min_margin=float(s['min_margin']), min_prob_top1=0.0,
++        iou_dedupe_thresh=float(s['iou_dedupe']), iou_recall_thresh=float(s['iou_recall']),
++        max_events=int(s['max_events']), use_sliding_recall=True,
++        template_whitelist=None, sliding_merge_mode=str(s['sliding_merge_mode']),
++        sliding_post_nms=str(s['sliding_post_nms']),
++    )
++    return list(out.get('clips') or [])
++
++
++def fuse(events, base, strips, profile, phase=None):
++    if phase is not None and len(phase) != len(events):
++        raise ValueError('phase length must match events')
++    ctx = RulesContext.from_profile(profile)
++    base = [a5.refine(events, p, strips, profile, 'guard_strip_expand_safe') for p in base]
++    ps = a7.select(events, base, strips, profile, 'all_repair_prefix8s_t1')
++    out = []
++    for p in ps:
++        allowed = None
++        if phase is not None:
++            a = a10.a6.anchor(p['events'])
++            if a:
++                ai = p['events'][a[1]]['global_index']
++                allowed = {i for i, ph in enumerate(phase) if ph == phase[ai] and ph in ('LIVE', 'REPLAY')}
++            else:
++                allowed = set()
++        q = a9.repair(events, p, ctx, allowed)
++        out.append(a10.revise(events, q, ctx, 'trim_suffix', phase))
++    return out
++
++
++def to_chain(p):
++    return HighlightChain(clip_id=p['clip_id'], chain_template_id=p['chain_template_id'],
++        chain_label_zh=p['chain_label_zh'], chain_category=p['chain_category'],
++        t0_ms=p['t0_ms'], t1_ms=p['t1_ms'], anchor_type=p['anchor_event']['type'],
++        anchor_t_ms=p['anchor_event']['t_ms'], events=[ChainEvent(**e) for e in p['events']],
++        context_events=[ChainEvent(**e) for e in p['context_events']],
++        edges=[ChainEdge(**e) for e in p['edges']], narrative_zh=p['narrative_zh'],
++        confidence=p['confidence'], margin=p['margin'], fast_path=p['fast_path'], validation=p['validation'])
++
++
++def merge_material_spans(clips):
++    """Playback interval union for diagnostics only; not a change to Type 5 contract."""
++    spans = []
++    for p in sorted(clips, key=lambda p: (p['t0_ms'], p['t1_ms'])):
++        if spans and p['t0_ms'] <= spans[-1]['end_ms']:
++            spans[-1]['end_ms'] = max(spans[-1]['end_ms'], p['t1_ms'])
++            spans[-1]['clip_ids'].append(p['clip_id'])
++        else:
++            spans.append({'start_ms': p['t0_ms'], 'end_ms': p['t1_ms'], 'clip_ids': [p['clip_id']]})
++    return spans
+diff --git a/11.23casual_chain/api/highlight_build.py b/11.23casual_chain/api/highlight_build.py
+index 78be3bb..b2d5ccf 100644
+--- a/11.23casual_chain/api/highlight_build.py
++++ b/11.23casual_chain/api/highlight_build.py
+@@ -87,3 +87,22 @@ def build_highlight_clips_from_events(
+         "source": "api.highlight_build → causal_chain8 (no gold)",
+     }
+     return final, stats
++
++
++def build_exp11_highlight_clips_from_events(events, *, match_id, profile):
++    """A10 post-match only; recompute offline Exp10 from the entire event stream."""
++    from causal_chain8.exp11.pipeline import offline_strips, fuse, to_chain, merge_material_spans
++    evs = [dict(e) for e in events]
++    if profile.get('llm', {}).get('enabled'):
++        raise ValueError('Exp11 only supports rule inference')
++    if not evs:
++        return [], {'source': 'exp11_a10', 'clips_final': 0}
++    base, stats = build_highlight_clips_from_events(evs, match_id=match_id, profile=profile, drop_t2=True)
++    strips = offline_strips(evs, match_id)
++    phase = [e.get('video_context', {}).get('broadcast_phase') if isinstance(e.get('video_context'), dict) else None for e in evs]
++    if not any(ph in ('LIVE', 'REPLAY') for ph in phase):
++        phase = None
++    ps = fuse(evs, [c.to_dict() for c in base], strips, profile, phase)
++    return [to_chain(p) for p in ps], {**stats, 'source': 'exp11_a10', 'clips_final': len(ps),
++        'offline_strip_count': len(strips), 'phase_available': phase is not None,
++        'material_spans_diagnostic': merge_material_spans(ps)}
+diff --git a/11.23casual_chain/api/service.py b/11.23casual_chain/api/service.py
+index 8db866f..342314a 100644
+--- a/11.23casual_chain/api/service.py
++++ b/11.23casual_chain/api/service.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import logging
++import os
+ import threading
+ from typing import Any, Dict, List, Optional, Tuple
+ 
+@@ -14,7 +15,7 @@ from api.adapters import (
+     select_new_strip_callbacks,
+ )
+ from api.callback import post_callbacks
+-from api.highlight_build import build_highlight_clips_from_events
++from api.highlight_build import build_highlight_clips_from_events, build_exp11_highlight_clips_from_events
+ from api.task_manager import TASK_MANAGER, TaskManager, TaskState
+ 
+ logger = logging.getLogger("api.service")
+@@ -37,6 +38,8 @@ class HighlightService:
+         task_manager: TaskManager = TASK_MANAGER,
+         adapter_cfg: Optional[AdapterConfig] = None,
+         profile_name: str = "production",
++        strip_profile_name: Optional[str] = None,
++        highlight_mode: str = "legacy",
+         use_llm: bool = False,
+         device: str = "cpu",
+         callback_timeout_s: float = 5.0,
+@@ -51,13 +54,19 @@ class HighlightService:
+         self.tm = task_manager
+         self.adapter_cfg = adapter_cfg or DEFAULT_ADAPTER_CONFIG
+         self.profile_name = profile_name
++        if highlight_mode not in ("legacy", "exp11_a10"):
++            raise ValueError("invalid highlight_mode")
++        if highlight_mode == "exp11_a10" and (use_llm or profile_name != "production"):
++            raise ValueError("Exp11 requires production highlight profile and rule-only inference")
++        self.highlight_mode = highlight_mode
++        self.strip_profile_name = strip_profile_name or profile_name
+         self.use_llm = use_llm
+         self.device = device
+         self.callback_timeout_s = callback_timeout_s
+         self.callback_max_attempts = callback_max_attempts
+         self.callback_backoff_s = callback_backoff_s
+ 
+-        self._c6_profile = dict(load_c6_profile(profile_name))
++        self._c6_profile = dict(load_c6_profile(self.strip_profile_name))
+         self._c6_profile.setdefault("llm", {})
+         self._c6_profile["llm"] = dict(self._c6_profile.get("llm") or {})
+         self._c6_profile["llm"]["enabled"] = bool(use_llm)
+@@ -396,6 +405,9 @@ class HighlightService:
+         _ensure_algo_path()
+         if not events:
+             return []
++        if self.highlight_mode == "exp11_a10":
++            clips, _stats = build_exp11_highlight_clips_from_events(events, match_id=match_id, profile=self._c8_profile)
++            return list(clips or [])
+         clips, _stats = build_highlight_clips_from_events(
+             events,
+             match_id=match_id,
+@@ -447,4 +459,7 @@ class HighlightService:
+         return t.snapshot() if t else None
+ 
+ 
+-SERVICE = HighlightService()
++SERVICE = HighlightService(
++    strip_profile_name=os.environ.get("MIGU_STRIP_PROFILE") or None,
++    highlight_mode=os.environ.get("MIGU_HIGHLIGHT_MODE", "legacy"),
++)
+diff --git a/11.23casual_chain/api/tests/test_exp11_integration.py b/11.23casual_chain/api/tests/test_exp11_integration.py
+new file mode 100644
+index 0000000..83fa387
+--- /dev/null
++++ b/11.23casual_chain/api/tests/test_exp11_integration.py
+@@ -0,0 +1,64 @@
++"""New post-match path, independent online profile and wire compatibility."""
++import importlib
++import time
++from copy import deepcopy
++import pytest
++from fastapi.testclient import TestClient
++from api.adapters import AdapterConfig
++from api.service import HighlightService
++from api.task_manager import TaskManager
++from api.tests.test_smoke import _CallbackCapture, _clip, _start_sync
++
++
++def service(mode, profile='exp10_online'):
++    return HighlightService(task_manager=TaskManager(), adapter_cfg=AdapterConfig(enable_deadline_timer=False),
++                            strip_profile_name=profile, highlight_mode=mode, callback_timeout_s=1, callback_max_attempts=1)
++
++
++def test_independent_profiles():
++    old, new = service('legacy'), service('exp11_a10')
++    assert old._engine_kwargs == new._engine_kwargs
++    assert old._c8_profile == new._c8_profile
++    assert new._c6_profile['strip']['identity_nms_d3'] is True
++    assert new._engine_kwargs['post_ms'] == 15000
++    assert new._c6_profile['strip']['adaptive_confirm_v1']['anchor_wait_ms']['*'] == 8000
++    assert HighlightService(task_manager=TaskManager()).highlight_mode == 'legacy'
++    with pytest.raises(ValueError): service('wrong')
++    with pytest.raises(ValueError): HighlightService(highlight_mode='exp11_a10',use_llm=True)
++
++
++def test_api_type5_and_strip_isolation(monkeypatch):
++    appmod=importlib.import_module('api.app')
++    evs=[_clip('c','角球',100.0,'corner'),_clip('x','传中',103.0,'cross'),_clip('h','头球',106.0,'header_shot'),_clip('g','进球',108.351,'goal'),_clip('s','射门',300.0,'shot'),_clip('k','扑救',301.0,'keeper_save')]
++    outcomes={}
++    for mode in ('legacy','exp11_a10'):
++        svc=service(mode);monkeypatch.setattr(appmod,'SERVICE',svc);cap=_CallbackCapture();url=cap.start()
++        try:
++            client=TestClient(appmod.app)
++            _start_sync(client,'t','m',url,evs)
++            task=svc.tm.get('t');assert task and not task.generated_results
++            assert not any(b['highlightType']==5 for b in cap.bodies)
++            before=deepcopy(task.strip_preds)
++            assert client.post('/highlight/end',json={'taskId':'t','matchId':'m'}).json()['code']=='0'
++            post=cap.wait_type(5,timeout=5);assert post and post['chainType']==19
++            assert set(post)=={'taskId','matchId','highlightType','chainType','highlights'}
++            assert post['highlights'] and all(h['clipId'] in {e['clipId'] for e in evs} and 0<=h['start']<=h['end']<=301.0 for h in post['highlights'])
++            assert any(h['clipId']=='g' and h['end']>=108.351 for h in post['highlights'])
++            assert task.status=='finished' and task.generated_results
++            assert client.post('/highlight/end',json={'taskId':'t','matchId':'m'}).json()['code']=='0'
++            assert sum(b['highlightType']==5 for b in cap.bodies)==1
++            # Callback worker may finish asynchronously; compare deterministic engine predictions before/after end.
++            outcomes[mode]=(before,deepcopy(task.strip_preds),post)
++        finally:
++            svc.tm.clear();cap.stop()
++    assert outcomes['legacy'][:2]==outcomes['exp11_a10'][:2]
++
++
++def test_empty_and_provenance():
++    from api.highlight_build import build_exp11_highlight_clips_from_events
++    svc=service('exp11_a10');assert svc._build_highlights([],match_id='empty')==[]
++    evs=[{'event_id':'s','type':'shot','t_ms':1000,'order':0},{'event_id':'g','type':'goal','t_ms':2000,'order':1}]
++    clips,stats=build_exp11_highlight_clips_from_events(evs,match_id='m',profile=svc._c8_profile)
++    assert stats['source']=='exp11_a10' and stats['phase_available'] is False
++    assert any(e.event_id=='g' for c in clips for e in c.events)
++    assert all(e.event_id==evs[e.global_index]['event_id'] for c in clips for e in c.events)

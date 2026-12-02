@@ -1,0 +1,117 @@
+{
+  "status": "LOCAL_INTEGRATION_CANDIDATE_NOT_DEPLOYED",
+  "original_files_checked": 1213,
+  "intentional_changes": [
+    "api/service.py",
+    "api/highlight_build.py"
+  ],
+  "unplanned_original_changes": 0,
+  "frozen_files_verified": [
+    "research/exp11_v2/frozen_reference.json",
+    "research/exp11_v4/evaluator.py",
+    "research/exp11_v6/results.json"
+  ],
+  "exp10_profiles_exact_copies": true,
+  "controlled": {
+    "gold": 337,
+    "pred": 335,
+    "t0_gold": 164,
+    "schema_valid": 326,
+    "anchor_tp": 327,
+    "strict_tp": 274,
+    "sequence_category_tp": 278,
+    "category_tp": 311,
+    "duplicate_matched": 0,
+    "t0_anchor_tp": 164,
+    "t0_strict_tp": 133,
+    "unmatched_predictions": 8,
+    "issue_transition": 5,
+    "issue_length_minimum": 4
+  },
+  "controlled_semantic_parity": 63,
+  "full_known_phase": {
+    "clips": 359,
+    "matches": 63,
+    "critical_atoms": 202,
+    "render_spans": 237,
+    "overlap_pairs": 121,
+    "lost_critical": 0,
+    "exact_parity": 63,
+    "length_minimum": 13,
+    "transition": 14
+  },
+  "full_unknown_phase": {
+    "clips": 359,
+    "matches": 63,
+    "critical_atoms": 202,
+    "render_spans": 237,
+    "overlap_pairs": 121,
+    "lost_critical": 0,
+    "length_minimum": 13,
+    "transition": 13
+  },
+  "strip_online": {
+    "task": "online_strip",
+    "config": {
+      "profile": "/mnt/data/exp11_final/11.23casual_chain/research/exp10/online.json",
+      "adapter": "OnlineStripAdapter",
+      "stream_source": "gold_events",
+      "use_llm": false,
+      "prefix_stride": 1,
+      "min_prefix": 2,
+      "limit_matches": 0
+    },
+    "total_gold": 437,
+    "strict_matched": 346,
+    "logic_complete_rate": 79.18,
+    "precision": 81.6,
+    "latency_p50": 8000.0,
+    "latency_p90": 45882.0,
+    "over_45s_rate": 10.4,
+    "structural": null,
+    "n_matches": 63,
+    "data_sources": {
+      "gold": "strip_gold.json",
+      "stream": "gold_events merged"
+    },
+    "note": "P3 online feed/advance_time; no future events; bipartite one-to-one",
+    "n_matched": 346,
+    "n_tracks": 424
+  },
+  "strip_offline": {
+    "task": "offline_strip",
+    "config": {
+      "profile": "/mnt/data/exp11_final/11.23casual_chain/research/exp10/offline.json",
+      "adapter": "AlgoStripAdapter",
+      "mode": "per_gold_clip_strip_B",
+      "event_source": "gold_events",
+      "use_llm": false,
+      "limit_matches": 0
+    },
+    "total_gold": 437,
+    "strict_matched": 367,
+    "logic_complete_rate": 83.98,
+    "precision": 93.86,
+    "latency_p50": null,
+    "latency_p90": null,
+    "over_45s_rate": null,
+    "structural": null,
+    "n_matches": 63,
+    "data_sources": {
+      "gold": "strip_gold.json",
+      "event_source": "gold_events",
+      "clip_events": "gold.events → strip (module eval; not classify)",
+      "n_scorable": 437,
+      "n_unscorable": 0
+    },
+    "note": "B-style oracle clip strip; not offline classify; no silent timeline→gold.events fallback",
+    "n_pred_total": 391,
+    "n_scorable": 437,
+    "n_unscorable": 0
+  },
+  "api_suite_passed": 61,
+  "new_plus_exp10_tests_passed": 20,
+  "paid_api_calls": 0,
+  "production_default": "legacy",
+  "release_authorized": false
+}
