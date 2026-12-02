@@ -37,10 +37,11 @@ def frozen_input(pack,evidence_path,events_path):
           "expected unverified preview seed")
     return plan,rows,report,evidence,events
 
-def check_overlay(algo_dir,manifest_path):
+def check_overlay(algo_dir,manifest_path,*,focused_search=False):
     algo=Path(algo_dir).resolve()
     m=read(manifest_path)
     check(Path(m["staged_algo"]).resolve()==algo,"overlay path mismatch")
+    check(bool(m.get("focused_search_adapter"))==focused_search,"coverage adapter opt-in mismatch")
     check(m["original_blobs"]==PINNED and set(m["patched_existing_files"])==PATCHED,
           "overlay pin mismatch")
     for f,expected in m["staged_blobs"].items():
@@ -88,12 +89,16 @@ def main():
     p.add_argument("--max-cost-usd",type=float,default=0.10)
     p.add_argument("--enable-native-broadcast-observation",action="store_true")
     p.add_argument("--prepared-dir",help="reuse this runner's exact rendered seed; no repeat render")
+    p.add_argument("--focused-search-adapter",action="store_true",help="opt-in focused Late Winner source-coverage compatibility repair")
     a=p.parse_args()
     check(not a.enable_real_api or (a.approve_budget and 1<=a.max_calls<=24 and
           0<a.max_cost_usd<=0.10),"explicit approved original provider budget required")
     check(not a.enable_native_broadcast_observation or a.enable_real_api,
           "native broadcast opt-in requires real API")
     plan,rows,report,evidence,events=frozen_input(a.pack,a.evidence,a.events)
+    if a.focused_search_adapter:
+        from r3_critic_adapter import focused_search_enabled
+        check(focused_search_enabled(plan),"coverage adapter requires focused Late Winner plan")
     check(a.allow_dev or evidence["input_tier"] in {"RAW_EVENTS_ONLY","INDEPENDENT_ATOMIC_ANNOTATED"},
           "development evidence requires explicit opt-in")
     source=Path(a.source).resolve()
@@ -106,8 +111,8 @@ def main():
     check(match.is_file(),"original match JSON missing")
     out=Path(a.out_dir).resolve()
     out.mkdir(parents=True,exist_ok=False)
-    algo=stage(a.original_algo,out/"overlay")
-    overlay=check_overlay(algo,out/"overlay"/"overlay_manifest.json")
+    algo=stage(a.original_algo,out/"overlay",focused_search=a.focused_search_adapter)
+    overlay=check_overlay(algo,out/"overlay"/"overlay_manifest.json",focused_search=a.focused_search_adapter)
     sys.path.insert(0,str(algo))
     from story_video_agent_v3.story_e2e_agent import StoryE2EInputs,run_story_e2e,_render_edl
     from story_video_agent_v3.story_video_verifier import timeline_mp4_aligned
@@ -132,7 +137,8 @@ def main():
         "legacy_single_loop":False,"research_preview_only":True,
         "requested_main_rounds":a.main_rounds,"requested_outer_rounds":a.outer_rounds,
         "phase8_paid_multi_round":bool(a.enable_real_api and a.main_rounds>1),
-        "reuse_prior_story_first_hypotheses":False}
+        "reuse_prior_story_first_hypotheses":False,
+        **({"focused_search_adapter":True} if a.focused_search_adapter else {})}
     write(out/"input_provenance.json",provenance)
     write(out/"story_plan.json",plan)
     write(out/"candidate_edl.json",rows)

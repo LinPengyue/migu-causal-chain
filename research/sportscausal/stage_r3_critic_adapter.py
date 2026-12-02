@@ -34,7 +34,7 @@ def replace_once(s,old,new):
     check(s.count(old)==1,"original source hook mismatch: "+old[:100])
     return s.replace(old,new,1)
 
-def patch_entry(s):
+def patch_entry(s, focused_search=False):
     s=replace_once(s,
         "        # P10-B: rederive an inference-only, source/EDL-bound narrative graph.",
         "        from .r3_critic_adapter import scope_diagnosis, planner_view, protect_planner_intents\n"
@@ -64,9 +64,31 @@ def patch_entry(s):
         old_block = old + '\n' + ' ' * indent + 'else "EVENT_DERIVED_FROM_PERMITTED_INPUT"),'
         new_block = new + '\n' + ' ' * indent + 'else "EVENT_DERIVED_FROM_PERMITTED_INPUT")),'
         s = replace_once(s, old_block, new_block)
+    if focused_search:
+        s=replace_once(s,
+            '        story_first_proposals = (story_first_pool or {}).get("proposals") or []',
+            '        story_first_proposals = (story_first_pool or {}).get("proposals") or []\n'
+            '        r3_binding_audit = None\n'
+            '        if story_first_proposals:\n'
+            '            from .r3_critic_adapter import planner_proposal_view, check_fresh_selection\n'
+            '            story_first_proposals, r3_binding_audit = planner_proposal_view(\n'
+            '                plan, story_first_proposals, working_edl, story_first_feedback, bind_story_first_trial)\n'
+            '            if r3_binding_audit is not None:\n'
+            '                write_json(round_dir / "r3_story_first_coverage.json", r3_binding_audit)')
+        s=replace_once(s,
+            '                    story_first_trial = bind_story_first_trial(\n',
+            '                    if r3_binding_audit is not None:\n'
+            '                        check_fresh_selection(selection, story_first_feedback, r3_binding_audit["binding_signature"])\n'
+            '                    story_first_trial = bind_story_first_trial(\n')
+        s=replace_once(s,
+            '                    "round": round_idx, "selection": dict(selection),\n                    "stage": "SOURCE_REVIEW",',
+            '                    "round": round_idx, "selection": dict(selection),\n'
+            '                    **({"r3_binding_signature": r3_binding_audit["binding_signature"]}\n'
+            '                       if r3_binding_audit is not None else {}),\n'
+            '                    "stage": "SOURCE_REVIEW",')
     return s
 
-def patch_paid(s):
+def patch_paid(s, focused_search=False):
     # Only Critic and Planner prompts; no shared SYSTEM_VERIFIER or
     # verifier function changes. Absent explicit R3 context = old prompt.
     s=replace_once(s,
@@ -83,13 +105,26 @@ def patch_paid(s):
         '        payload["r3_story_context"] = diagnosis["r3_story_context"]\n'
         '        payload["protected_story_segment_ids"] = diagnosis.get("protected_story_segment_ids", [])\n'
         '    user = (\n        "Given diagnosis + VLM critic summary, propose a story revision plan.\\n"')
+    if focused_search:
+        s=replace_once(s,
+            '    if allow_exploratory_proposals:\n        user += (',
+            '    if any(p.get("r3_source_coverage") for p in story_first_proposals):\n'
+            '        user += ("\\nR3 SOURCE COVERAGE: Existing context events already appear in the accepted cut. "\n'
+            '                 "Each selected trial must include at least one event listed in new_window_events, "\n'
+            '                 "and may include existing_context_events only as relation context. "\n'
+            '                 "Never select unselectable_events. New windows are only source-binding feasibility, "\n'
+            '                 "not verified first-live or narrative quality. Preserve existing footage and "\n'
+            '                 "choose no trial if no genuine new narrative value. Do not repeat a PLAN_NOT_BOUND "\n'
+            '                 "selection when its input and evidence are unchanged; choose a different subset "\n'
+            '                 "or another proposal, or null. Do not add clips merely to trigger a trial.")\n'
+            '    if allow_exploratory_proposals:\n        user += (')
     return s
 
 def function_ast(s):
     return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body
             if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
 
-def stage(algo_dir,out):
+def stage(algo_dir,out,*,focused_search=False):
     source=Path(algo_dir).resolve()
     out=Path(out).resolve()
     check(source!=out and source not in out.parents,"stage must be outside original algo")
@@ -101,8 +136,8 @@ def stage(algo_dir,out):
     # Compile patches and verify paid evaluator changes are limited to
     # exactly the two intended functions before copying anything.
     originals={f:(package/f).read_text(encoding="utf-8") for f in PATCHED}
-    patched={"story_e2e_agent.py":patch_entry(originals["story_e2e_agent.py"]),
-             "story_paid_eval.py":patch_paid(originals["story_paid_eval.py"])}
+    patched={"story_e2e_agent.py":patch_entry(originals["story_e2e_agent.py"],focused_search=focused_search),
+             "story_paid_eval.py":patch_paid(originals["story_paid_eval.py"],focused_search=focused_search)}
     for f,s in patched.items():
         compile(s,f,"exec")
     a,b=map(function_ast,(originals["story_paid_eval.py"],patched["story_paid_eval.py"]))
@@ -122,7 +157,8 @@ def stage(algo_dir,out):
         "original_blobs":before,"staged_blobs":after,"patched_existing_files":sorted(PATCHED),
         "added_module":"r3_critic_adapter.py","original_tree_unchanged":True,
         "paid_eval_changed_functions":sorted(k for k in a if a[k]!=b[k]),
-        "verifier_and_story_first_modules_unchanged":True,"http_calls":0})
+        "verifier_and_story_first_modules_unchanged":True,"http_calls":0,
+        **({"focused_search_adapter":True} if focused_search else {})})
     return out/"algo"
 
 if __name__=="__main__":

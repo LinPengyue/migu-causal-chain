@@ -114,3 +114,116 @@ def protect_planner_intents(revision,diagnosis,protect_filter):
         # Same legacy keep-only normalization; not a new quality verdict.
         out["decision"]="UNRESOLVED"
     return out
+
+
+# Opt-in focused R3 coverage bridge. No source review or model decision here.
+import hashlib
+import json
+
+COVERAGE_POLICY="focused_story_first_source_coverage_v1"
+
+def focused_search_enabled(plan):
+    c=(plan or {}).get("a_story_template_context") or {}
+    return c.get("template_id")=="late_winner" and "scope_start_path_index" in c
+
+def binding_signature(rows,proposals):
+    return hashlib.sha256(json.dumps([rows,proposals],sort_keys=True,
+                                     ensure_ascii=False).encode()).hexdigest()
+
+def _selection_key(selection):
+    return json.dumps([
+        sorted((str(x["proposal_id"]),sorted(x["event_ids"]),sorted(x.get("relation_ids",[])))
+               for x in selection["selections"]),
+        sorted((x["source_event_id"],x["target_event_id"],x["relation_type"])
+               for x in selection.get("revised_relations",[]))
+    ],sort_keys=True,ensure_ascii=False)
+
+def check_fresh_selection(selection,feedback,sig):
+    try:
+        key=_selection_key(selection)
+    except (KeyError,TypeError,ValueError):
+        return  # native binder validates malformed selections
+    for f in feedback:
+        if f.get("status")=="PLAN_NOT_BOUND" and f.get("r3_binding_signature")==sig:
+            try:
+                same=_selection_key(f["selection"])==key
+            except (KeyError,TypeError,ValueError):
+                same=False
+            if same:
+                raise ValueError("r3_same_failed_binding_without_new_evidence")
+
+def source_partition(edl,scope):
+    lo,hi=scope["source_interval_sec"]
+    occupied=[]
+    for r in edl:
+        if not r.get("include_in_cut",True) or r.get("media_in") is None or r.get("media_out") is None:
+            continue
+        a,b=max(lo,float(r["media_in"])),min(hi,float(r["media_out"]))
+        if a<b:
+            occupied.append({"segment_id":r["segment_id"],"source_window":[a,b],
+                             "story_node_ids":list(r.get("story_node_ids",[])),
+                             "semantic_anchor":r.get("story_anchor") is True})
+    occupied.sort(key=lambda x:x["source_window"])
+    gaps=[]; cursor=lo
+    for r in occupied:
+        a,b=r["source_window"]
+        if a>cursor:gaps.append([cursor,a])
+        cursor=max(cursor,b)
+    if cursor<hi:gaps.append([cursor,hi])
+    return occupied,gaps
+
+def planner_proposal_view(plan,proposals,edl,feedback,binder):
+    """Keep proposals with at least one native-bindable new event.
+
+    Singleton checks establish feasibility only, not joint binding, first-live,
+    narrative value or a chosen edit. Preserve generator order and full
+    relational context, including invalid events marked unselectable.
+    """
+    if not focused_search_enabled(plan):
+        return proposals,None
+    sig=binding_signature(edl,proposals)
+    view=[]; records=[]
+    active=[r for r in edl if r.get("include_in_cut",True)
+            and r.get("media_in") is not None and r.get("media_out") is not None]
+    for p in proposals:
+        existing=[]; new=[]; invalid=[]
+        occupied,gaps=source_partition(edl,p["scope"])
+        for e in p["events"]:
+            eid=e["event_id"]; t=e["source_pts_sec"]
+            if e.get("known_replay_or_slowmo"):
+                invalid.append({"event_id":eid,"reason":"annotated_replay_or_slowmo"})
+                continue
+            row=next((r for r in active if float(r["media_in"])<=t<float(r["media_out"])),None)
+            if row is not None:
+                if row.get("is_replay") or row.get("is_slow_motion"):
+                    invalid.append({"event_id":eid,"reason":"existing_replay_or_slowmo"})
+                else:
+                    existing.append({"event_id":eid,"segment_id":row["segment_id"]})
+                continue
+            selection={"selections":[{"proposal_id":p["proposal_id"],"event_ids":[eid],
+                                      "relation_ids":[]}],"rationale":"offline source-binding feasibility"}
+            try:
+                trial=binder(selection,[p],edl,set())
+                windows=[{"start":w["source_pts_start"],"end":w["source_pts_end"],
+                          "event_ids":w["event_ids"]} for w in trial["windows"]
+                         if not w.get("existing_segment_id")]
+                if not windows:raise ValueError("no_new_source_window")
+                new.append({"event_id":eid,"candidate_windows":windows})
+            except ValueError as exc:
+                invalid.append({"event_id":eid,"reason":str(exc)})
+        rec={"proposal_id":p["proposal_id"],"existing_context_events":existing,
+             "new_window_events":new,"unselectable_events":invalid,
+             "occupied_segments":occupied,"uncovered_source_gaps":gaps,
+             "status":"AVAILABLE_FOR_MODEL_SELECTION" if new else "NO_BINDABLE_NEW_EVENT"}
+        records.append(rec)
+        if new:
+            q=deepcopy(p)
+            q["r3_source_coverage"]={k:v for k,v in rec.items() if k not in {"proposal_id","status"}}
+            q["r3_source_coverage"]["policy"]=COVERAGE_POLICY
+            view.append(q)
+    audit={"schema":COVERAGE_POLICY,"binding_signature":sig,"raw_count":len(proposals),
+           "planner_count":len(view),"records":records,
+           "prior_same_input_binding_failures":[deepcopy(f) for f in feedback
+                if f.get("status")=="PLAN_NOT_BOUND" and f.get("r3_binding_signature")==sig],
+           "http_calls":0,"first_live_verified":False,"release_authorized":False}
+    return view,audit
