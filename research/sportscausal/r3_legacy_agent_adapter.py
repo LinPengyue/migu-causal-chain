@@ -353,7 +353,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             elif any(nodes[nid].get("big_win_score") for nid in anchors):
                 role="big_win_goal_build_up_context"
         if (not use_legacy and graph["template_id"]=="late_winner"
-                and graph.get("composition_policy")=="late_winner_decisive_transition_closure"):
+                and graph.get("composition_policy") in {"late_winner_decisive_transition_closure","late_winner_focused_decisive_arc"}):
             goal_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("late_winner_score")
                         and nodes[nid]["goal_roles"][0]["score_binding"]["event_id"] in event_ids]
             check(len(goal_nodes)<=1,"multiple distinct late-winner goals in one physical row")
@@ -484,7 +484,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "score_increment":False,"actor":n.get("actor")}
             for n in nodes.values() if n.get("cancelled_goal_context_ids")]
         essential["context_policy"]="Develop the winner's full score progression from opening to full time. Preserve every valid score change including opponent goals, actual attacking development and defensive responses. Cancelled goals do not change score; do not infer an unresolved actor. A large final margin is not proof of continuous dominance. Enriched point-action windows and local support may be incomplete; verify complete goal footage rather than infer causality or use confirmation times as clip boundaries."
-    if graph["template_id"]=="late_winner" and graph.get("composition_policy")=="late_winner_decisive_transition_closure":
+    if graph["template_id"]=="late_winner" and graph.get("composition_policy") in {"late_winner_decisive_transition_closure","late_winner_focused_decisive_arc"}:
         c=graph["source_candidate"]
         essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
         essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
@@ -493,6 +493,10 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["decisive_clock"]={k:deepcopy(c["clock_witness"][k])
             for k in ("basis","elapsed_match_sec_interval")}
         essential["context_policy"]="Tell the preceding match state, meaningful attacking and defensive development, the decisive late go-ahead action, and the final result. Do not confuse a later insurance goal with the winner. Preserve every valid score change; cancelled goals do not change score. Distinguish score beneficiary from execution. Search actual source intervals for missing material, not presumed continuous causality. Clock provenance is not a clipping boundary; verify first-live and complete action separately."
+    if graph["template_id"]=="late_winner" and graph.get("composition_policy")=="late_winner_focused_decisive_arc":
+        essential["scope_start_score"]=c["scope_start_score"]
+        essential["scope_start_path_index"]=c["scope_start_path_index"]
+        essential["context_policy"]="Focus on late time pressure, the unresolved match state, meaningful attempts and responses, the decisive scoring action, and the final result. Earlier goals are background evidence, not required clips. Only add earlier episodes if they explain the decisive arc; do not recreate a full comeback or fill time. Preserve selected score anchors and the terminal result, distinguish insurance goals, and verify first-live complete scoring actions independently. Chronology does not prove causality."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."

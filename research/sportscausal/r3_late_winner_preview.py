@@ -19,6 +19,7 @@ from story_materializer import materialize
 from template_graph import check, read, write
 
 POLICY = "late_winner_decisive_transition_closure"
+FOCUSED_POLICY = "late_winner_focused_decisive_arc"
 
 def _defender(e,a,subject):
     if (a.get("type")!="Defensive_action" or a.get("broadcast_phase")!="LIVE"
@@ -85,7 +86,29 @@ def _select(groups,post):
             chosen.setdefault(g["group_id"],[]).append(label)
     return chosen
 
-def build(result,e,graph,bundle,score,*,allow_dev=False):
+def _select_focused(groups,post):
+    """Choose phase representatives, not one set of roles per score change.
+
+    Prefer supported threats to attempts; keep observed keeper and field
+    responses separately. No match-specific IDs or media-time thresholds.
+    """
+    chosen={}
+    categories=[
+        ("winner_attack",("winner_strict_threat","winner_attempt_only","winner_restart_opportunity")),
+        ("opponent_attack",("opponent_strict_threat","opponent_attempt_only")),
+        ("keeper_response",("winner_defensive_response",)),
+        ("field_response",("winner_field_defense",)),
+        ("cancelled_attempt",("cancelled_attempt",))]
+    for label,kinds in categories:
+        if post and label=="winner_attack":
+            continue
+        xs=next((ys for k in kinds if (ys:=[g for g in groups if k in g["kinds"]])),[])
+        if xs:
+            g=xs[0] if post and label=="opponent_attack" else xs[-1]
+            chosen.setdefault(g["group_id"],[]).append(label)
+    return chosen
+
+def build(result,e,graph,bundle,score,*,allow_dev=False,focused=False):
     check(allow_dev or e["input_tier"] in {"RAW_EVENTS_ONLY","INDEPENDENT_ATOMIC_ANNOTATED"},
           "development input requires --allow-dev")
     check(result==discover(e,graph,bundle,score,result.get("clock_witness"),
@@ -129,15 +152,23 @@ def build(result,e,graph,bundle,score,*,allow_dev=False):
              "predicate":"match_full_time","actor":None,"score":terminal["terminal_score"],
              "event_ids":[full],"media_windows":_ws(e,[full]),
              "anchor_t":terminal["full_time_t_sec"],"terminal_evidence":terminal}
-    anchors=score_nodes+[closure]
-    if any(a["media_windows"][-1][1]>b["media_windows"][0][0] for a,b in zip(anchors,anchors[1:])):
+    all_anchors=score_nodes+[closure]
+    # Full score path is validated for discovery, but need not be shown.
+    # Retain the last level-state transition, decisive goal, and subsequent
+    # score changes that explain the terminal result.
+    scope_index=max(0,decisive-1) if focused else 0
+    anchors=[n for n in score_nodes if n["score_path_index"]>=scope_index]+[closure]
+    omitted=[deepcopy(n) for n in score_nodes if n["score_path_index"]<scope_index]
+    scope_open=anchors[0]["media_windows"][0][0] if focused and scope_index else opening
+    selected_support=[r for r in support if r["score_path_index"]>=scope_index]
+    if any(a["media_windows"][-1][1]>b["media_windows"][0][0] for a,b in zip(all_anchors,all_anchors[1:])):
         return blocked("overlapping_score_support")
-    used={i for n in anchors for i in n["event_ids"]}
+    used={i for n in all_anchors for i in n["event_ids"]}
     # Establish the preceding score state, then sample representative evidence
     # in each actual score interval, including the decisive-goal lead-up.
-    bounds=[(opening,anchors[0]["media_windows"][0][0],c["nodes"][0],anchors[0])]
+    bounds=[(opening,all_anchors[0]["media_windows"][0][0],c["nodes"][0],all_anchors[0])]
     bounds += [(a["media_windows"][-1][1],b["media_windows"][0][0],a,b)
-               for a,b in zip(anchors,anchors[1:])]
+               for a,b in zip(all_anchors,all_anchors[1:])]
     groups=[]; selected={}; added=[]
     for lo,hi,left,right in bounds:
         post=left.get("score_path_index",0)>=decisive
@@ -149,25 +180,45 @@ def build(result,e,graph,bundle,score,*,allow_dev=False):
             g["stage"]=stage
             g["score_interval"]=[left["node_id"],right["node_id"]]
             groups.append(g)
-        sel=_select(gs,post)
-        selected.update(sel)
-        for g in gs:
-            gid=g["group_id"]
-            if gid not in sel:
-                continue
-            cancel=[i for i in g["event_ids"] if is_goal(e["atoms"][i]) and cancelled_goal(e["atoms"][i])]
-            # Keep cancellation separate from actual scoring and unknown actors.
-            priority=("cancelled_attempt","winner_defensive_response","winner_field_defense",
-                      "winner_strict_threat","winner_attempt_only","opponent_strict_threat",
-                      "opponent_attempt_only","winner_restart_opportunity")
-            k=next(k for k in priority if k in g["kinds"])
-            actor=None if cancel else next(p["actor"] for p in g["perspectives"] if p["kind"]==k)
-            added.append({"node_id":gid,"kind":"late_winner_development",
-                          "predicate":"late_winner_"+stage+"_"+k,"actor":actor,
-                          "event_ids":g["event_ids"],"media_windows":g["media_windows"],
-                          "anchor_t":g["anchor_t"],"stage":stage,"selection_reason":sel[gid],
-                          "cancelled_goal_context_ids":cancel,
-                          "source_episode_ids":g["source_episode_ids"],"causal_verified":False})
+        if not focused:
+            selected.update(_select(gs,post))
+    if focused:
+        before=[g for g in groups if g["stage"]=="decisive_leadup"]
+        after=[g for g in groups if g["stage"]=="after_decisive"]
+        selected.update(_select_focused(before,False))
+        selected.update(_select_focused(after,True))
+        # If the final level interval lacks independent development, one
+        # earlier supported episode may establish stakes. It is background,
+        # not a verified causal predecessor of the winner.
+        if not any(g["group_id"] in selected for g in before):
+            earlier=[g for g in groups if g["stage"]=="earlier_development"]
+            fallback=_select_focused(earlier,False)
+            candidates=[g for g in earlier if g["group_id"] in fallback]
+            if candidates:
+                best=max(candidates,key=lambda g:(
+                    "winner_strict_threat" in g["kinds"],
+                    "winner_attempt_only" in g["kinds"],
+                    "winner_defensive_response" in g["kinds"],
+                    g["anchor_t"]))
+                selected[best["group_id"]]=["background_stakes"]
+    for g in groups:
+        stage=g["stage"]
+        gid=g["group_id"]
+        if gid not in selected:
+            continue
+        cancel=[i for i in g["event_ids"] if is_goal(e["atoms"][i]) and cancelled_goal(e["atoms"][i])]
+        # Keep cancellation separate from actual scoring and unknown actors.
+        priority=("cancelled_attempt","winner_defensive_response","winner_field_defense",
+                  "winner_strict_threat","winner_attempt_only","opponent_strict_threat",
+                  "opponent_attempt_only","winner_restart_opportunity")
+        k=next(k for k in priority if k in g["kinds"])
+        actor=None if cancel else next(p["actor"] for p in g["perspectives"] if p["kind"]==k)
+        added.append({"node_id":gid,"kind":"late_winner_development",
+                      "predicate":"late_winner_"+stage+"_"+k,"actor":actor,
+                      "event_ids":g["event_ids"],"media_windows":g["media_windows"],
+                      "anchor_t":g["anchor_t"],"stage":stage,"selection_reason":selected[gid],
+                      "cancelled_goal_context_ids":cancel,
+                      "source_episode_ids":g["source_episode_ids"],"causal_verified":False})
     # A goal at the final whistle can legitimately have no post-goal action.
     # Do not fabricate an episode. But require independent pre-goal evidence
     # for a long-form narrative, not simply a score montage.
@@ -176,7 +227,7 @@ def build(result,e,graph,bundle,score,*,allow_dev=False):
     media=sorted(anchors+added,key=lambda n:(n["media_windows"][0][0],n["node_id"]))
     check(all(a["media_windows"][-1][1]<=b["media_windows"][0][0]
               for a,b in zip(media,media[1:])),"overlapping late-winner anchors")
-    nodes=[c["nodes"][0]]+media
+    nodes=([c["nodes"][0]] if not focused or scope_index==0 else [])+media
     used={i for n in media for i in n["event_ids"]}
     gaps=[{"from":a["node_id"],"to":b["node_id"],
            "certain_interior":[a["media_windows"][-1][1],b["media_windows"][0][0]],
@@ -208,12 +259,19 @@ def build(result,e,graph,bundle,score,*,allow_dev=False):
                "terminal_basis":terminal["basis"],"terminal_evidence":terminal,
                "decisive_path_index":decisive,"decisive_goal":deepcopy(result["decisive_goal"]),
                "clock_witness":deepcopy(result["clock_witness"]),
-               "goal_support_reports":support,"observation_task_ids":[tid]}
+               "goal_support_reports":selected_support,"observation_task_ids":[tid]}
+    if focused:
+        candidate.update(full_score_path_provenance=deepcopy(score["score_path"]),
+                         omitted_score_anchors=omitted,
+                         scope_start_path_index=scope_index,
+                         scope_start_score=c["nodes"][scope_index]["score"],
+                         focus_start_media_sec=scope_open,
+                         selection_policy=FOCUSED_POLICY)
     g=compile_story(result,candidate,"state_transition",tasks)
     g["context_candidates"].extend(optional)
     g["diagnostics"]=[d for d in g["diagnostics"] if d["kind"]!="terminal_score_not_final_whistle"]
     g["diagnostics"].append({"kind":"goal_action_completeness_unverified","goals":support})
-    g.update(composition_policy=POLICY,draft_policy="decisive_anchor_first_not_narrative_complete",
+    g.update(composition_policy=FOCUSED_POLICY if focused else POLICY,draft_policy="decisive_anchor_first_not_narrative_complete",
              agent_seed={"file":"initial_edl.json","status":"anchor_preview",
                          "first_live_verified":False,"release_authorized":False},
              legacy_seed={"status":"not_applicable"})
@@ -225,6 +283,13 @@ def build(result,e,graph,bundle,score,*,allow_dev=False):
                  for stage in ("earlier_development","decisive_leadup","after_decisive")},
             "n_segments":len(out["initial_edl"]),"duration_sec":out["story_diagnostics"]["duration_sec"],
             "goal_action_completeness_verified":False}
+    if focused:
+        report.update(selection_policy=FOCUSED_POLICY,
+                      scope_start_path_index=scope_index,scope_start_score=c["nodes"][scope_index]["score"],
+                      full_score_path_goal_ids=[r["goal_event_id"] for r in support],
+                      selected_score_goal_ids=[r["goal_event_id"] for r in selected_support],
+                      omitted_score_goal_ids=[r["goal_event_id"] for r in support if r not in selected_support],
+                      goal_support_reports=selected_support)
     out["selection_report"]=report
     return report,out
 
@@ -233,9 +298,10 @@ def main():
     for k in ("result","evidence","graph","episodes","score","out-dir"):
         p.add_argument("--"+k,required=True)
     p.add_argument("--allow-dev",action="store_true")
+    p.add_argument("--focused",action="store_true",help="business-defined decisive arc, not full score montage")
     a=p.parse_args()
     report,pack=build(read(a.result),read(a.evidence),read(a.graph),read(a.episodes),
-                      read(a.score),allow_dev=a.allow_dev)
+                      read(a.score),allow_dev=a.allow_dev,focused=a.focused)
     out=Path(a.out_dir);out.mkdir(parents=True,exist_ok=False)
     write(out/"selection_report.json",report)
     if pack:
