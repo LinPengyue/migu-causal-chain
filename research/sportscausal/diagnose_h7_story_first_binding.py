@@ -18,6 +18,7 @@ def main():
     p.add_argument("--paid-dir",required=True,type=Path)
     p.add_argument("--original-algo",required=True)
     p.add_argument("--out-dir",required=True,type=Path)
+    p.add_argument("--coverage-adapter",action="store_true")
     a=p.parse_args()
     paid=a.paid_dir.resolve()/"original_agent"
     pool=read(paid/"story_first"/"story_first_pool.json")["proposals"]
@@ -59,5 +60,50 @@ def main():
             "release_authorized":False}
     write(out/"BINDING_REPORT.json",report)
     print(dict(counts))
+    if a.coverage_adapter:
+        from story_video_agent_v3.r3_critic_adapter import planner_proposal_view, check_fresh_selection
+        frozen=read(a.paid_dir/"overlay"/"overlay_manifest.json")
+        legacy=read(out/"overlay"/"overlay_manifest.json")
+        check(legacy["staged_blobs"]==frozen["staged_blobs"],
+              "default native overlay differs from H7")
+        focused_algo=stage(a.original_algo,out/"coverage_overlay",focused_search=True)
+        check_overlay(focused_algo,out/"coverage_overlay"/"overlay_manifest.json",focused_search=True)
+        plan=read(a.paid_dir/"story_plan.json")
+        before=deepcopy((plan,pool,edl))
+        view,audit=planner_proposal_view(plan,pool,edl,[],bind_story_first_trial)
+        check((plan,pool,edl)==before,"frozen input or raw proposal mutation")
+        check(audit is not None and bool(view),"coverage bridge inactive or empty")
+        offered={p["proposal_id"] for p in view}
+        rejected={x["proposal_id"] for x in full if x.get("reason")=="selected_story_adds_no_source_window"}
+        bound={x["proposal_id"] for x in full if x["status"]=="BOUND_FOR_SOURCE_REVIEW"}
+        check(bool(bound) and bound<=offered,"lost native-bindable full proposal")
+        check(not rejected & offered,"existing-only proposal still offered")
+        original_selected={e["proposal_id"] for x in rounds for e in x["selection"]["selections"]}
+        check(not original_selected & offered,"original failed selection remains offered")
+        sig=audit["binding_signature"]
+        selection=rounds[0]["selection"]
+        feedback=[{"status":"PLAN_NOT_BOUND","selection":selection,"r3_binding_signature":sig}]
+        try:
+            check_fresh_selection(rounds[1]["selection"],feedback,sig)
+        except ValueError as exc:
+            check(str(exc)=="r3_same_failed_binding_without_new_evidence","wrong repeat rejection")
+        else:
+            # Revised relation wording may change; the archived exact failed
+            # selection must still be blocked without new evidence.
+            try:
+                check_fresh_selection(selection,feedback,sig)
+            except ValueError as exc:
+                check(str(exc)=="r3_same_failed_binding_without_new_evidence","wrong repeat rejection")
+            else:
+                raise ValueError("repeat failure not blocked")
+        check_fresh_selection(selection,feedback,"changed_input_signature")
+        audit.update(status="PASS_SOURCE_COVERAGE_PREFLIGHT",default_overlay_matches_H7=True,
+                     raw_plan_edl_pool_unchanged=True,original_failed_proposals_excluded=sorted(original_selected),
+                     native_bound_full_proposals_retained=sorted(bound),
+                     planner_proposal_ids=sorted(offered),repeat_failure_gate_pass=True,
+                     joint_selection_requires_native_binding=True)
+        write(out/"COVERAGE_REPORT.json",audit)
+        write(out/"planner_proposal_view.json",view)
+        print(audit["status"],"raw",len(pool),"offered",len(view))
 if __name__=="__main__":
     main()
