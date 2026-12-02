@@ -1,0 +1,158 @@
+{
+  "schema": "sportscausal_late_winner_H2_RUN_SUMMARY_v1",
+  "created_at": "2026-12-02T07:25:54.243423+00:00",
+  "code_head": "a9b02962363e9969c1c5b45ad3a16c316be6bf44",
+  "base": "637aa9d84de1c182874ea212138a3245e1eb94b5",
+  "status": "PASS",
+  "http_calls": 0,
+  "paid_api": false,
+  "render": false,
+  "story_agent": false,
+  "inputs": {
+    "discovery": "artifacts/A_late_winner_source_preflight_v1/03_public_clock_dev/discovery.json",
+    "evidence": "artifacts/stage1_2_evidence_preflight_20261125/A_uae_oman/keeper_rescue/evidence.json",
+    "graph": "artifacts/v3r_general_r2a4_preflight/A/relation_graph.json",
+    "episodes": "artifacts/v3r_general_r2a4_preflight/A/causal_episodes.json",
+    "score": "artifacts/v3r_general_r2a3_preflight/inputs_prepared/A_score_path_from_t01.json",
+    "events": "/data2/lpy1/_story_va_outputs/v3/plan2/full_e2e_A_strict_lin_20261108_095704/01_to_04_fresh_v3r/01_enrich/events_enriched.json"
+  },
+  "input_hashes": {
+    "discovery": "ad4475d740348f357332c3117df4e6eb9815deef84e689c1abb1def676ee43d2",
+    "evidence": "9322933a9c3ef15a990c9377ed498e97b73cb20350bbfe279114bf2f3b4043fc",
+    "graph": "05dd0cfcc61556d2e0b9aeb8f89d52b2c4bdc80f8cca15f59423b7b7e925f05d",
+    "episodes": "9f54e404a18c0c4d95f5b9ffd2fcd3af193f9784d5aa003f6e48d7cdf1bd3b62",
+    "score": "0c55b3a03dabda4ec14eeed150bf6ef22342f14503a82c5ef369770d2b5782ac",
+    "events": "33958b106f3daddd8830e8735f7583527b3aa3f39ca4b6a805b6b3cfe0fb0299"
+  },
+  "H2_0": {
+    "isolation": {
+      "schema": "sportscausal_late_winner_H2_0_isolation_v1",
+      "base": "637aa9d84de1c182874ea212138a3245e1eb94b5",
+      "head": "a9b02962363e9969c1c5b45ad3a16c316be6bf44",
+      "expected_files": [
+        "research/sportscausal/r3_late_winner_preview.py",
+        "research/sportscausal/test_r3_late_winner_preview.py",
+        "research/sportscausal/r3_legacy_agent_adapter.py"
+      ],
+      "files": [
+        "research/sportscausal/r3_late_winner_preview.py",
+        "research/sportscausal/r3_legacy_agent_adapter.py",
+        "research/sportscausal/test_r3_late_winner_preview.py"
+      ],
+      "n_files": 3,
+      "isolation_ok": true,
+      "pytest_late_winner_preview": "9 passed",
+      "pytest_toplevel": "291 passed",
+      "dual_branch_equal": true
+    },
+    "pytest": "9 + 291 passed",
+    "adapter_regression": {
+      "pass": true,
+      "n_pass": 9,
+      "n_cases": 9,
+      "all_identical": true
+    }
+  },
+  "H2_1": {
+    "status": "ANCHOR_PREVIEW_READY",
+    "subjects": [
+      "team_1"
+    ],
+    "decisive_goal": "atom_fill_0104_Goal_6843088",
+    "terminal": "event_000749",
+    "terminal_score": "2:1",
+    "stage_counts": {
+      "earlier_development": 6,
+      "decisive_leadup": 3,
+      "after_decisive": 2
+    },
+    "n_edl": 21,
+    "goal_ids": [
+      "atom_fill_0004_Goal_1337123",
+      "atom_fill_0075_Goal_6449644",
+      "atom_fill_0104_Goal_6843088"
+    ]
+  },
+  "H2_2": {
+    "status": "ADAPTER_PREPARED_ZERO_HTTP",
+    "decisive_role_once": true,
+    "build_up_context": 6,
+    "context_chars": 4601,
+    "annotated_nonlive_overlaps": [],
+    "p1_http": 0
+  },
+  "H2_3": {
+    "n_ready": 0,
+    "n_not_ready": 6,
+    "n_no_candidate": 1,
+    "taxonomy": {
+      "real_cross_match_build_success": [],
+      "safe_reject": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "FRA",
+        "CRO"
+      ],
+      "synthetic_unit_tests": "test_r3_late_winner_preview.py + test_late_winner_discovery.py (9+14) PASS",
+      "A_field_with_dev_clock": "H0/H1 CANDIDATE_READY under PUBLIC_CLOCK_DEV + allow-dev only; not counted as unpaid cross-match success without clock"
+    },
+    "cases": [
+      {
+        "match": "B",
+        "status": "NOT_READY",
+        "reason": "unlocalized_required_score_action"
+      },
+      {
+        "match": "C",
+        "status": "NOT_READY",
+        "reason": "missing_action_clock"
+      },
+      {
+        "match": "D",
+        "status": "NOT_READY",
+        "reason": "unlocalized_required_score_action"
+      },
+      {
+        "match": "E",
+        "status": "NOT_READY",
+        "reason": "missing_action_clock"
+      },
+      {
+        "match": "F",
+        "status": "NO_CANDIDATE",
+        "reason": "draw_at_full_time"
+      },
+      {
+        "match": "FRA",
+        "status": "NOT_READY",
+        "reason": "unlocalized_required_score_action"
+      },
+      {
+        "match": "CRO",
+        "status": "NOT_READY",
+        "reason": "complete_opening_score_required"
+      }
+    ]
+  },
+  "checks": {
+    "isolation_3_files": true,
+    "pytest_preview_9": true,
+    "pytest_toplevel_291": true,
+    "adapter_9_identical": true,
+    "h21_ready": true,
+    "h21_three_goals": true,
+    "h21_decisive": true,
+    "h21_terminal": true,
+    "h21_stages": true,
+    "h21_http0": true,
+    "h22_pass": true,
+    "h22_essential_lt_9000": true,
+    "h23_no_fabricated_ready": true,
+    "h23_safe_rejects": true,
+    "http_zero": true
+  },
+  "pass": true
+}
