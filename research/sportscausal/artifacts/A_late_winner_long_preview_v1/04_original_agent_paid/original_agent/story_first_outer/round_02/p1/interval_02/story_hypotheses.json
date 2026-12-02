@@ -1,0 +1,188 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查两次拦截间白色是否形成连续射门或威胁进攻"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "interception_chain_breaks_white_buildup",
+      "narrative_summary": "白色一方多次组织推进均被拦截或抢断打断，进攻难以延续。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "拦截前传球链长度与方向",
+          "question": "这次拦截前白色是否连续控球推进？",
+          "target_id": "event:event_000169"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次拦截或暗示白色推进反复受阻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000100",
+          "target_event_id": "event_000169"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000100",
+        "event_000103",
+        "event_000112",
+        "event_000169"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "核对突破与抢断是否属同一方连续进攻回合"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "dribble_break_then_tackle_escalation",
+      "narrative_summary": "一次突破过人后紧接抢断，显示该阶段对抗强度在短时间内上升。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "抢断前球权归属与位置",
+          "question": "这次抢断是否紧接突破后的同一回合？",
+          "target_id": "event:event_000121"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "突破与后续抢断或反映对抗升级，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000104",
+          "target_event_id": "event_000121"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000104",
+        "event_000105",
+        "event_000121"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查失误后长传是否由同一方主动发起"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "long_pass_switch_after_mistake",
+      "narrative_summary": "一次传球失误后出现长传转移，可能显示白色尝试改变推进方式。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "长传前球权转换次数",
+          "question": "这次长传是否紧接失误后的重新组织？",
+          "target_id": "event:event_000139"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "失误后长传增多或为调整，尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000110",
+          "target_event_id": "event_000139"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000110",
+        "event_000131",
+        "event_000139"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "核对界外球后是否形成射门或进入禁区"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "throw_in_restart_physical_sequence",
+      "narrative_summary": "界外球重启后连续出现身体对抗与传球，构成一次局部重启序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球到挑传的传球次数",
+          "question": "这次挑传是否来自界外球后的连续进攻？",
+          "target_id": "event:event_000142"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球后对抗与挑传或构成一次进攻尝试",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000135",
+          "target_event_id": "event_000142"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000135",
+        "event_000136",
+        "event_000142"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "统计该区间控球权转换频率与单方连续控球时长"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "late_phase_possession_alternation",
+      "narrative_summary": "末段双方控球权多次交替，白色未能建立持续压制。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "前60秒内球权转换次数",
+          "question": "这次控球前是否出现多次球权交替？",
+          "target_id": "event:event_000168"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次控球交替或显示该阶段缺乏持续压制",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000147",
+          "target_event_id": "event_000168"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000147",
+        "event_000157",
+        "event_000163",
+        "event_000168"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

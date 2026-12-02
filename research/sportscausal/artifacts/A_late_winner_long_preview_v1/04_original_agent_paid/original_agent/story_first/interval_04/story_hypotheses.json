@@ -1,0 +1,191 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若1410-1482秒间无白队连续控球推进画面则证伪"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "post_goal_restart_control_phase",
+      "narrative_summary": "对手进球后，白队通过连续短传与控球重新组织，逐步把比赛拉回中场争夺。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "抢断前连续短传次数",
+          "question": "这次抢断前是否出现白队连续短传组织？",
+          "target_id": "event:event_000191"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "进球后短传组织或延续至中场抢断，尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000173",
+          "target_event_id": "event_000191"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000173",
+        "event_000178",
+        "event_000185",
+        "event_000191"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若这些拦截抢断分属不同队且无白队防守连续性则证伪"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "repeated_winner_defensive_breaks",
+      "narrative_summary": "白队多次以拦截和抢断打断对手推进，防守动作反复出现，形成阶段性抵抗。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "防守动作归属队伍",
+          "question": "此前拦截抢断是否多为白队防守动作？",
+          "target_id": "event:event_000247"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次拦截抢断或构成同一防守抵抗模式，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000197",
+          "target_event_id": "event_000247"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000197",
+        "event_000214",
+        "event_000229",
+        "event_000247"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若长传后均无白队接应或争顶画面则证伪"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "winner_long_pass_switch_pattern",
+      "narrative_summary": "白队数次长传转移后伴随争顶或犯规，可能反映由后向前的推进尝试。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "长传发起方与接应",
+          "question": "此前长传是否多由白队发起并形成接应？",
+          "target_id": "event:event_000251"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "长传转移或为重复推进手段，效果未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000180",
+          "target_event_id": "event_000251"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000180",
+        "event_000226",
+        "event_000239",
+        "event_000251"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若1704-1831秒间无对手进攻后白队解围画面则证伪"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "opponent_pressure_then_winner_clearance",
+      "narrative_summary": "对手一度通过传中与争顶施压，随后白队以解围和抢断回应，攻守交替。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围前进攻方归属",
+          "question": "这次解围前是否由对手进攻造成压力？",
+          "target_id": "event:event_000270"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "对手犯规后白队解围或标志攻守转换，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000243",
+          "target_event_id": "event_000270"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000221",
+        "event_000243",
+        "event_000270",
+        "event_000274"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若失误后无同队防守动作或间隔过长则证伪"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "winner_mistake_then_recovery_cycle",
+      "narrative_summary": "白队数次传球失误后随即出现拦截或抢断，可能形成失误后快速补救的循环。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "失误到拦截的时间间隔",
+          "question": "这次拦截前是否紧接白队传球失误？",
+          "target_id": "event:event_000262"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "失误后紧接防守补救或为重复模式，因果未证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000198",
+          "target_event_id": "event_000262"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000198",
+        "event_000219",
+        "event_000256",
+        "event_000262"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

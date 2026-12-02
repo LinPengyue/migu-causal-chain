@@ -1,0 +1,402 @@
+{
+  "trial": {
+    "trial_id": "568aa3be899106dbd93f6b13",
+    "proposal_ids": [
+      "interval_05:H1"
+    ],
+    "events": [
+      {
+        "event_id": "event_000458",
+        "source_pts_sec": 4562.65,
+        "event_type": "Substitution",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队连续换15号，9号，11号三人入场，换下8号，10号，6号。"
+        }
+      },
+      {
+        "event_id": "event_000464",
+        "source_pts_sec": 4654.24,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队守门员长传"
+        }
+      },
+      {
+        "event_id": "event_000472",
+        "source_pts_sec": 4710.45,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队9号接球后打门"
+        }
+      },
+      {
+        "event_id": "event_000474",
+        "source_pts_sec": 4749.59,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员争顶成功"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_05:H1:r1",
+        "source_event_id": "event_000458",
+        "target_event_id": "event_000472",
+        "relation_type": "causal_hypothesis",
+        "claim": "换人或与随后进攻增多相关，未证实",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      },
+      {
+        "relation_id": "revised:1",
+        "source_event_id": "event_000458",
+        "target_event_id": "event_000472",
+        "relation_type": "causal_hypothesis",
+        "claim": "换人后进攻威胁累积，或与后续射门相关，待视频验证",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_05:H1",
+        "summary": "换人后阿联酋连续获得定位球与射门，末段威胁逐步累积。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "检查换人后至射门间是否无进攻组织画面"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000458"
+        ],
+        "source_pts_start": 4554.65,
+        "source_pts_end": 4570.65,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_01",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13"
+      },
+      {
+        "event_ids": [
+          "event_000464"
+        ],
+        "source_pts_start": 4646.24,
+        "source_pts_end": 4662.24,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_02",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13"
+      },
+      {
+        "event_ids": [
+          "event_000472"
+        ],
+        "source_pts_start": 4702.45,
+        "source_pts_end": 4718.45,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_03",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13"
+      },
+      {
+        "event_ids": [
+          "event_000474"
+        ],
+        "source_pts_start": 4741.59,
+        "source_pts_end": 4755.79,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_04",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13"
+      }
+    ],
+    "narrative_purpose": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。"
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000458",
+      "event_000464",
+      "event_000472",
+      "event_000474"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000458",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows the fourth official holding up a substitution board displaying number 15 (green/on) and 10 (red/off), confirming a substitution event for Team 1 (white kit).",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000464",
+        "status": "SUPPORTED",
+        "reason": "Frame f5 captures the goalkeeper in the yellow kit (Team 2/Oman, based on scoreboard context) executing a long kick downfield, matching the 'goalkeeper long pass' annotation.",
+        "frame_ids": [
+          "f5"
+        ]
+      },
+      {
+        "event_id": "event_000472",
+        "status": "SUPPORTED",
+        "reason": "Frame f8 shows a player in a white jersey (Team 1) striking the ball towards the goal inside the penalty area, consistent with a shot on goal.",
+        "frame_ids": [
+          "f8"
+        ]
+      },
+      {
+        "event_id": "event_000474",
+        "status": "SUPPORTED",
+        "reason": "Frame f11 depicts two players jumping for a header near the center circle, with the player in the red kit (Team 2) appearing to make contact or win the duel as annotated.",
+        "frame_ids": [
+          "f11"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000458"
+        ],
+        "source_pts_start": 4554.65,
+        "source_pts_end": 4570.65,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_01",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000464"
+        ],
+        "source_pts_start": 4646.24,
+        "source_pts_end": 4662.24,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_02",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000472"
+        ],
+        "source_pts_start": 4702.45,
+        "source_pts_end": 4718.45,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_03",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000474"
+        ],
+        "source_pts_start": 4741.59,
+        "source_pts_end": 4755.79,
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "candidate_id": "story_first_568aa3be899106dbd93f6b13_04",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_568aa3be899106dbd93f6b13_04",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_568aa3be899106dbd93f6b13_04",
+        "new_segment_id": "seg_story_first_568aa3be899106dbd93f6b13_04",
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "bound_source_window": {
+          "start": 4741.59,
+          "end": 4755.79
+        },
+        "event_ids": [
+          "event_000474"
+        ],
+        "narrative_purpose": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000474",
+            "status": "SUPPORTED",
+            "reason": "Frame f11 depicts two players jumping for a header near the center circle, with the player in the red kit (Team 2) appearing to make contact or win the duel as annotated.",
+            "frame_ids": [
+              "f11"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_568aa3be899106dbd93f6b13_04"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_568aa3be899106dbd93f6b13_03",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_568aa3be899106dbd93f6b13_03",
+        "new_segment_id": "seg_story_first_568aa3be899106dbd93f6b13_03",
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "bound_source_window": {
+          "start": 4702.45,
+          "end": 4718.45
+        },
+        "event_ids": [
+          "event_000472"
+        ],
+        "narrative_purpose": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000472",
+            "status": "SUPPORTED",
+            "reason": "Frame f8 shows a player in a white jersey (Team 1) striking the ball towards the goal inside the penalty area, consistent with a shot on goal.",
+            "frame_ids": [
+              "f8"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_568aa3be899106dbd93f6b13_03"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_568aa3be899106dbd93f6b13_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_568aa3be899106dbd93f6b13_02",
+        "new_segment_id": "seg_story_first_568aa3be899106dbd93f6b13_02",
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "bound_source_window": {
+          "start": 4646.24,
+          "end": 4662.24
+        },
+        "event_ids": [
+          "event_000464"
+        ],
+        "narrative_purpose": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000464",
+            "status": "SUPPORTED",
+            "reason": "Frame f5 captures the goalkeeper in the yellow kit (Team 2/Oman, based on scoreboard context) executing a long kick downfield, matching the 'goalkeeper long pass' annotation.",
+            "frame_ids": [
+              "f5"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_568aa3be899106dbd93f6b13_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_568aa3be899106dbd93f6b13_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:568aa3be899106dbd93f6b13",
+        "story_first_trial_id": "568aa3be899106dbd93f6b13",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_568aa3be899106dbd93f6b13_01",
+        "new_segment_id": "seg_story_first_568aa3be899106dbd93f6b13_01",
+        "insert_after_segment_id": "seg:7",
+        "before_segment_id": "seg:8",
+        "bound_source_window": {
+          "start": 4554.65,
+          "end": 4570.65
+        },
+        "event_ids": [
+          "event_000458"
+        ],
+        "narrative_purpose": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000458",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows the fourth official holding up a substitution board displaying number 15 (green/on) and 10 (red/off), confirming a substitution event for Team 1 (white kit).",
+            "frame_ids": [
+              "f2"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_568aa3be899106dbd93f6b13_01"
+          }
+        ]
+      }
+    ]
+  }
+}

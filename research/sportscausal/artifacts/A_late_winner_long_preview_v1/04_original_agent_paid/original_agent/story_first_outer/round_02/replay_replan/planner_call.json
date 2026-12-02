@@ -1,0 +1,39 @@
+{
+  "error": null,
+  "parsed": {
+    "selection": {
+      "selections": [
+        {
+          "proposal_id": "interval_01:H1",
+          "event_ids": [
+            "event_000063",
+            "event_000082",
+            "event_000093"
+          ],
+          "relation_ids": []
+        }
+      ],
+      "rationale": "选择 interval_01:H1 作为唯一新增故事片段。该候选位于 seg:1（888.14-898.32）与 seg:2（1049.71-1060.64）之间，填补了约151秒的叙事空白。其事件序列为：event_000063（910.61，门将长传发起）、event_000082（968.74，中路接应传球）、event_000093（1002.8，防守解围），构成'长传发起-推进-被化解'的完整回合，与模板中 team_1 的'restart_opportunity'到'defensive_response'的过渡逻辑相契合。该候选的 replay_window_edits 已移除重叠回放窗口，保留的源窗口 [994.8, 1008.0] 为未覆盖的非回放事件，符合'仅使用未覆盖、非回放事件'的要求。相比 interval_01 的其他候选（H2-H5），H1 的事件链更完整地呈现了进攻发起与防守终结的对比，且 event_000093 的防守动作直接呼应 seg:2 的 defensive_response 角色。其他候选如 H2 的失误-补救关联较弱，H3/H5 的抢断叙事与模板的'winner_restart_opportunity'衔接不够紧密。interval_02 的候选虽也有防守事件，但位于 seg:2 与 seg:3 之间，与当前模板的叙事推进顺序（restart→defensive_response→field_defense）关联度较低。因此选择 interval_01:H1 作为最优补充。"
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "story_first_p35_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 16580,
+    "completion_tokens": 421,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 908,
+    "est_cost_usd": 0.0027396,
+    "http_ok": true,
+    "empty_content": false
+  }
+}

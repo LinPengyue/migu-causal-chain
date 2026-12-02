@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门之间无进攻组织连续性则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_shot_save_sequence_before_anchor",
+      "narrative_summary": "锚点前出现一次射门被扑救的连续片段，可能构成制胜前的威胁铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门前是否有连续传球",
+          "question": "该射门是否来自阵地进攻组织？",
+          "target_id": "event:atom_fill_0091_Shot_6599535"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次射门间隔较远，关联性不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0091_Shot_6599535",
+          "target_event_id": "event_000655"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0091_Shot_6599535",
+        "atom_fill_0092_Save_6600268",
+        "event_000655",
+        "event_000656"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若解围与后续犯规无同一回合连续性则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "defensive_clearance_cycle_after_shot",
+      "narrative_summary": "射门后紧接解围与界外球，可能显示进攻被化解后的攻防转换。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权是否连续转换",
+          "question": "解围是否直接导致后续界外球？",
+          "target_id": "event:event_000656"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "射门被解围后转入危险犯规，关联待验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000655",
+          "target_event_id": "event_000658"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000655",
+        "event_000656",
+        "event_000657",
+        "event_000658"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次对抗之间无球权延续则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "dribble_tackle_duel_sequence",
+      "narrative_summary": "突破与抢断交替出现，可能反映锚点前双方在中场的对抗节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "突破后是否立即被抢断",
+          "question": "突破是否发生在中场区域？",
+          "target_id": "event:event_000645"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次对抗间隔较远，是否同一节奏不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000645",
+          "target_event_id": "event_000654"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000644",
+        "event_000645",
+        "event_000646",
+        "event_000654"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若对抗与短传之间无球权归属连续性则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "physical_challenge_cluster",
+      "narrative_summary": "短时间内连续身体对抗，可能显示锚点前争夺激烈但无明确进攻结果。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "断球到短传的球权归属",
+          "question": "断球后是否立即组织短传？",
+          "target_id": "event:event_000652"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "对抗后转为短传，是否同一回合不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000650",
+          "target_event_id": "event_000653"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000650",
+        "event_000651",
+        "event_000652",
+        "event_000653"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

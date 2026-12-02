@@ -1,0 +1,117 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000093前无阿联酋连续传球序列则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "sustained_buildup_then_defensive_break",
+      "narrative_summary": "阿联酋在区间前段连续短传组织，随后被对手抢断解围，攻势中断。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "解围前传球方与方向",
+          "question": "解围前是否由阿联酋连续传球组织？",
+          "target_id": "event:event_000093"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续传球后遭抢断解围，攻势或被打断",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000082",
+          "target_event_id": "event_000093"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000063",
+        "event_000082",
+        "event_000092",
+        "event_000093"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000092抢断方与长传方相同则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "long_pass_switch_then_tackle_recovery",
+      "narrative_summary": "阿联酋长传转移后遭遇抢断，随后以抢断重新夺回球权。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "抢断位置与长传落点",
+          "question": "抢断是否发生在长传落点区域？",
+          "target_id": "event:event_000092"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "长传后球权转换，抢断或标志重新夺回",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000079",
+          "target_event_id": "event_000092"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000073",
+        "event_000079",
+        "event_000092"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000093解围前无阿联酋控球推进则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "possession_hold_then_clearance_escalation",
+      "narrative_summary": "阿联酋控球推进至危险区域，对手解围后防守强度升级。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球位置与推进方向",
+          "question": "控球是否发生在对手半场危险区域？",
+          "target_id": "event:event_000088"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球推进或迫使对手解围，但因果未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000088",
+          "target_event_id": "event_000093"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000088",
+        "event_000089",
+        "event_000093"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

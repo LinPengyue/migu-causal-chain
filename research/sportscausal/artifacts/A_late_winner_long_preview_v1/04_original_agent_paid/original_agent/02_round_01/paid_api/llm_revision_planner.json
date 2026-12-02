@@ -1,0 +1,98 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"两个诊断问题均为 source-time jump 类结构异常，severity=info，story_defect_confirmed=false，diagnosis_status=HYPOTHESIS_NEEDS_VIDEO。VLM critic 无任何确认缺陷或观察证据（observation_status=UNAVAILABLE）。所有 search_candidates 的 narrative_fit_status 均为 NEEDS_VIDEO_REVIEW，first_live_status 均为 NOT_VERIFIED，不满足 search_add 的 FIRST_LIVE_VERIFIED + REVIEW_SUPPORTED 条件。约束明确禁止仅因 source-time gap 插入素材。因此无证据支持的编辑动作，保持 UNRESOLVED 以请求后续视频观察。\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_05:H1\",\n        \"event_ids\": [\n          \"event_000458\",\n          \"event_000464\",\n          \"event_000472\",\n          \"event_000474\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"event_000458\",\n        \"target_event_id\": \"event_000472\",\n        \"relation_type\": \"causal_hypothesis\",\n        \"claim\": \"换人后进攻威胁累积，或与后续射门相关，待视频验证\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "两个诊断问题均为 source-time jump 类结构异常，severity=info，story_defect_confirmed=false，diagnosis_status=HYPOTHESIS_NEEDS_VIDEO。VLM critic 无任何确认缺陷或观察证据（observation_status=UNAVAILABLE）。所有 search_candidates 的 narrative_fit_status 均为 NEEDS_VIDEO_REVIEW，first_live_status 均为 NOT_VERIFIED，不满足 search_add 的 FIRST_LIVE_VERIFIED + REVIEW_SUPPORTED 条件。约束明确禁止仅因 source-time gap 插入素材。因此无证据支持的编辑动作，保持 UNRESOLVED 以请求后续视频观察。",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_05:H1",
+          "event_ids": [
+            "event_000458",
+            "event_000464",
+            "event_000472",
+            "event_000474"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "seg:7 到 seg:8 之间存在 2833 秒 source gap，是唯一可能影响故事理解的候选区间。interval_05:H1 覆盖该区间，包含换人、长传、射门、争顶等事件，可验证换人后进攻威胁是否累积，从而判断该 gap 是否隐藏了必要的因果或情绪信息。选择该 trial 仅请求视频观察，不构成编辑动作。",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000458",
+          "target_event_id": "event_000472",
+          "relation_type": "causal_hypothesis",
+          "claim": "换人后进攻威胁累积，或与后续射门相关，待视频验证"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 32126,
+    "completion_tokens": 423,
+    "total_tokens": 32549,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 32126,
+    "completion_tokens": 423,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1179,
+    "est_cost_usd": 0.0050727,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1179,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 423,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

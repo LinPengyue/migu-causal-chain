@@ -1,0 +1,117 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若637前无任何直播攻防衔接画面则证伪"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "equalizer_replay_then_live_duel_escalation",
+      "narrative_summary": "扳平进球回放结束后，直播画面转入连续对抗，或为制胜前奏的物理争夺铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "直播连续攻防画面",
+          "question": "该争顶是否紧接扳平回放后的直播攻防？",
+          "target_id": "event:event_000637"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放进球后直播对抗或延续同一争夺阶段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0079_Goal_6492706",
+          "target_event_id": "event_000637"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0079_Goal_6492706",
+        "event_000637",
+        "event_000638",
+        "event_000639"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若三次对抗分属不同死球阶段则证伪"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "live_physical_duel_chain_before_winner",
+      "narrative_summary": "扳平后直播出现连续三次身体对抗，可能构成制胜球前的对抗升级序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一回合连续对抗",
+          "question": "第三次对抗是否延续前两次的同一争夺？",
+          "target_id": "event:event_000639"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续对抗或使比赛进入更高强度争夺状态",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000637",
+          "target_event_id": "event_000639"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000637",
+        "event_000638",
+        "event_000639"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若回放与直播间无节奏差异可观察则证伪"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "replay_goal_sequence_contrast_with_live_duels",
+      "narrative_summary": "回放中多次射门进球片段与随后直播对抗形成叙事对比，或暗示攻防节奏转换。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "攻防节奏差异",
+          "question": "直播防守是否呈现与回放不同的攻防节奏？",
+          "target_id": "event:event_000638"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放射门片段与直播防守对抗或构成节奏对比",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0084_Shot_6504936",
+          "target_event_id": "event_000638"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0078_Shot_6492085",
+        "atom_fill_0084_Shot_6504936",
+        "event_000638"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

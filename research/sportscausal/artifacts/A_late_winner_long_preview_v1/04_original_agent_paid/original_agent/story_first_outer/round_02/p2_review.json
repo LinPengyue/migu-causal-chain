@@ -1,0 +1,148 @@
+{
+  "trial": {
+    "trial_id": "222af21e449d1fdea517226a",
+    "proposal_ids": [
+      "interval_01:H1"
+    ],
+    "events": [
+      {
+        "event_id": "event_000063",
+        "source_pts_sec": 910.61,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队守门员在接过队友的回传以后立马长传给中路队友"
+        }
+      },
+      {
+        "event_id": "event_000082",
+        "source_pts_sec": 968.74,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队3号队员接到球后，把球传给中路无人防守的队友"
+        }
+      },
+      {
+        "event_id": "event_000093",
+        "source_pts_sec": 1002.8,
+        "event_type": "Defensive_action",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队7号带球直逼球门，1队球员迅速回防，以身体挡住了1队球员的打门"
+        }
+      }
+    ],
+    "relations": [],
+    "story_context": [
+      {
+        "proposal_id": "interval_01:H1",
+        "summary": "一段连续短传推进后，最终以一次解围终结，可能构成进攻被化解的叙事。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若解围前球权已多次易手，则连续推进假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000063"
+        ],
+        "source_pts_start": 902.61,
+        "source_pts_end": 918.61,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_222af21e449d1fdea517226a_01",
+        "issue_id": "story_first:222af21e449d1fdea517226a"
+      },
+      {
+        "event_ids": [
+          "event_000082"
+        ],
+        "source_pts_start": 960.74,
+        "source_pts_end": 976.74,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_222af21e449d1fdea517226a_02",
+        "issue_id": "story_first:222af21e449d1fdea517226a"
+      },
+      {
+        "event_ids": [
+          "event_000093"
+        ],
+        "source_pts_start": 994.8,
+        "source_pts_end": 1010.8,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_222af21e449d1fdea517226a_03",
+        "issue_id": "story_first:222af21e449d1fdea517226a"
+      }
+    ],
+    "narrative_purpose": "选择 interval_01:H1 作为唯一新增故事片段。该候选位于 seg:1（888.14-898.32）与 seg:2（1049.71-1060.64）之间，填补了约151秒的叙事空白。其事件序列为：event_000063（910.61秒，2队门将长传发起）→ event_000082（968.74秒，1队3号传球给中路队友）→ event_000093（1002.8秒，1队球员回防封堵2队7号打门）。这一序列呈现了从对方门将长传发起进攻，到1队中场传递，再到1队防守化解的完整攻防回合，与模板中 team_1 的 defensive_response 角色相呼应，强化了制胜前球队承受压力并成功防守的叙事。所有事件均来自 fresh_p1_candidates，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且无 replay_window_edits 需要额外判断。其他候选（H2-H5）虽然也提供该区间的替代叙事，但 H1 的事件链最完整地展示了从对方发起进攻到本方防守化解的因果线索，对现有模板的贡献最直接。"
+  },
+  "review": {
+    "status": "NEEDS_REVISION",
+    "feedback": [
+      {
+        "window_id": "story_first_222af21e449d1fdea517226a_03",
+        "event_ids": [
+          "event_000093"
+        ],
+        "status": "REPLAY_CONFIRMED",
+        "reason": "window_overlaps_replay_or_slowmo_annotation",
+        "replay_event_ids": [
+          "event_000094",
+          "event_000095"
+        ]
+      }
+    ],
+    "advisory": [],
+    "annotation_supported_event_ids": [],
+    "event_observations": [],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000063"
+        ],
+        "source_pts_start": 902.61,
+        "source_pts_end": 918.61,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_222af21e449d1fdea517226a_01",
+        "issue_id": "story_first:222af21e449d1fdea517226a",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "222af21e449d1fdea517226a",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000082"
+        ],
+        "source_pts_start": 960.74,
+        "source_pts_end": 976.74,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_222af21e449d1fdea517226a_02",
+        "issue_id": "story_first:222af21e449d1fdea517226a",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "222af21e449d1fdea517226a",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": []
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若助攻前无该传球或对抗画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "aerial_duel_to_assist_chain",
+      "narrative_summary": "阿联酋先传球再赢下空中对抗，随后形成助攻，构成制胜球前的连续推进链。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "连续传递与争顶画面",
+          "question": "助攻前是否紧接传球与空中对抗？",
+          "target_id": "event:atom_fill_0102_Assist_6836608"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传球与空中对抗或为助攻的前置环节",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "atom_fill_0100_Pass_6829010",
+          "target_event_id": "atom_fill_0102_Assist_6836608"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0100_Pass_6829010",
+        "atom_fill_0101_Win_an_aerial_duel_6831837",
+        "atom_fill_0102_Assist_6836608"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶后球权未转化为进攻则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_as_turning_point",
+      "narrative_summary": "空中对抗获胜可能是由守转攻的转折点，随后助攻指向制胜进球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权转换与推进方向",
+          "question": "争顶后是否立即转为进攻组织？",
+          "target_id": "event:atom_fill_0101_Win_an_aerial_duel_6831837"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶成功或改变球权并导向助攻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "atom_fill_0101_Win_an_aerial_duel_6831837",
+          "target_event_id": "atom_fill_0102_Assist_6836608"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0101_Win_an_aerial_duel_6831837",
+        "atom_fill_0102_Assist_6836608"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次事件间存在明显中断或死球则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "pass_sequence_buildup",
+      "narrative_summary": "制胜球前存在传球组织铺垫，助攻是这一连续配合的终点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一进攻的连续传递",
+          "question": "该传球是否属于制胜球前同一进攻？",
+          "target_id": "event:atom_fill_0100_Pass_6829010"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传球与助攻或属同一进攻序列",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0100_Pass_6829010",
+          "target_event_id": "atom_fill_0102_Assist_6836608"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0100_Pass_6829010",
+        "atom_fill_0102_Assist_6836608"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
