@@ -1,0 +1,87 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000637前无任何现场对抗事件则关联不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "equalizer_replay_then_live_duel_escalation",
+      "narrative_summary": "扳平后回放段与随后的连续对抗可能标志比赛从进球庆祝转入身体对抗升级。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "现场对抗强度与连续性",
+          "question": "该争顶是否紧接回放段后现场发生？",
+          "target_id": "event:event_000637"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放进球后紧接现场争顶，或为节奏转换",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0079_Goal_6492706",
+          "target_event_id": "event_000637"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0079_Goal_6492706",
+        "event_000637",
+        "event_000638",
+        "event_000639"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次对抗间无球权转换或无明显身体接触则不支持"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "live_physical_challenges_after_replay_block",
+      "narrative_summary": "回放段结束后连续两次身体对抗可能反映扳平后双方对抗强度上升。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权归属与对抗连续性",
+          "question": "第二次对抗是否延续同一回合的争夺？",
+          "target_id": "event:event_000639"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放控球段后现场对抗或转为高强度",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "atom_fill_0076_Ball_possession_6487469",
+          "target_event_id": "event_000639"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0076_Ball_possession_6487469",
+        "event_000638",
+        "event_000639"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 1,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

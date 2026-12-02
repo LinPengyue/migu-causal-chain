@@ -1,0 +1,97 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"VLM critic summary is empty (all fields null), video critic observations are UNAVAILABLE, and the diagnosis contains no confirmed issues. The agent narrative graph is explicitly a structural hypothesis with unverified event refs and short chain refs. No candidate in search_candidates shows FIRST_LIVE_VERIFIED with REVIEW_SUPPORTED narrative fit, so search_add is not permitted. No confirmed redundancy issue names a preferred drop segment. Prior phase8 feedback shows a TECHNICAL_FAILURE with no actionable evidence. Under these conditions, no evidence-backed edit can be proposed; the existing cut is structurally understandable but unverified, so UNRESOLVED is the correct decision.\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_04:H1\",\n        \"event_ids\": [\n          \"atom_fill_0100_Pass_6829010\",\n          \"atom_fill_0101_Win_an_aerial_duel_6831837\",\n          \"atom_fill_0102_Assist_6836608\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"The decisive late winner goal action (seg:9) is the core of the story goal. Interval_04:H1 proposes a compact chain from pass to aerial duel to assist immediately preceding the goal, all with non-replay events. Observing this chain can verify whether the build-up to the decisive goal is continuous and whether the aerial duel causally feeds the assist. This is the highest-value observation target for the late_winner template. Prior round selected the same proposal but failed with PLAN_NOT_BOUND due to selected_story_adds_no_source_window; this retry is justified because the failure was technical (no source window bound), not a confirmed negative on the narrative hypothesis, and the constraint says never treat unverified REJECT as a permanent negative sample. The selection is compact and all events are non-replay.\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"atom_fill_0101_Win_an_aerial_duel_6831837\",\n        \"target_event_id\": \"atom_fill_0102_Assist_6836608\",\n        \"relation_type\": \"causal_hypothesis\",\n        \"claim\": \"空中对抗获胜或促成随后助攻，尚未证实\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "VLM critic summary is empty (all fields null), video critic observations are UNAVAILABLE, and the diagnosis contains no confirmed issues. The agent narrative graph is explicitly a structural hypothesis with unverified event refs and short chain refs. No candidate in search_candidates shows FIRST_LIVE_VERIFIED with REVIEW_SUPPORTED narrative fit, so search_add is not permitted. No confirmed redundancy issue names a preferred drop segment. Prior phase8 feedback shows a TECHNICAL_FAILURE with no actionable evidence. Under these conditions, no evidence-backed edit can be proposed; the existing cut is structurally understandable but unverified, so UNRESOLVED is the correct decision.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_04:H1",
+          "event_ids": [
+            "atom_fill_0100_Pass_6829010",
+            "atom_fill_0101_Win_an_aerial_duel_6831837",
+            "atom_fill_0102_Assist_6836608"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The decisive late winner goal action (seg:9) is the core of the story goal. Interval_04:H1 proposes a compact chain from pass to aerial duel to assist immediately preceding the goal, all with non-replay events. Observing this chain can verify whether the build-up to the decisive goal is continuous and whether the aerial duel causally feeds the assist. This is the highest-value observation target for the late_winner template. Prior round selected the same proposal but failed with PLAN_NOT_BOUND due to selected_story_adds_no_source_window; this retry is justified because the failure was technical (no source window bound), not a confirmed negative on the narrative hypothesis, and the constraint says never treat unverified REJECT as a permanent negative sample. The selection is compact and all events are non-replay.",
+      "revised_relations": [
+        {
+          "source_event_id": "atom_fill_0101_Win_an_aerial_duel_6831837",
+          "target_event_id": "atom_fill_0102_Assist_6836608",
+          "relation_type": "causal_hypothesis",
+          "claim": "空中对抗获胜或促成随后助攻，尚未证实"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 16304,
+    "completion_tokens": 530,
+    "total_tokens": 16834,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 16304,
+    "completion_tokens": 530,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 2207,
+    "est_cost_usd": 0.0027635999999999997,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 2207,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 530,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

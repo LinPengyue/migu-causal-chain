@@ -1,0 +1,156 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查6599秒射门是否与6566秒重放为同一动作"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_shot_save_sequence_after_replay",
+      "narrative_summary": "重放片段后出现一次真实射门被扑救，可能延续了此前的进攻尝试。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门球员与重放中是否一致",
+          "question": "这次射门是否独立于此前重放片段？",
+          "target_id": "event:atom_fill_0091_Shot_6599535"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "重放射门后约33秒出现真实射门，关联不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000642",
+          "target_event_id": "atom_fill_0091_Shot_6599535"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000642",
+        "atom_fill_0091_Shot_6599535",
+        "atom_fill_0092_Save_6600268"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查6589至6599秒是否同一队连续控球推进"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "defensive_chain_then_live_shot",
+      "narrative_summary": "连续防守动作后出现一次射门被扑，可能是由守转攻的短暂序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球权转换方向与推进路径",
+          "question": "该防守动作是否直接导致随后射门？",
+          "target_id": "event:atom_fill_0090_Defensive_action_6598591"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "防守动作后约10秒射门，因果关系未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "atom_fill_0088_Defensive_action_6589555",
+          "target_event_id": "atom_fill_0091_Shot_6599535"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0088_Defensive_action_6589555",
+        "atom_fill_0090_Defensive_action_6598591",
+        "atom_fill_0091_Shot_6599535"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查6631至6633秒突破与抢断是否同一球员对抗"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "dribble_break_then_tackle_sequence",
+      "narrative_summary": "一次突破过人后紧接抢断，可能形成攻防交替的局部对抗片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球员身份与球权归属变化",
+          "question": "突破后是否立即被同一防守者抢断？",
+          "target_id": "event:event_000645"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "突破后1.5秒被抢断，攻防交替关联不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000645",
+          "target_event_id": "event_000646"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000644",
+        "event_000645",
+        "event_000646"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查6703至6724秒是否同一队连续进攻"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "live_shot_clearance_then_later_shot",
+      "narrative_summary": "一次射门被解围后，约16秒后再次出现射门，可能反映持续进攻尝试。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "进攻方向与控球队伍是否一致",
+          "question": "该危险进攻是否延续此前射门后的攻势？",
+          "target_id": "event:event_000658"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "射门被解围后出现危险进攻，持续性未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000655",
+          "target_event_id": "event_000658"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000655",
+        "event_000656",
+        "event_000658"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
