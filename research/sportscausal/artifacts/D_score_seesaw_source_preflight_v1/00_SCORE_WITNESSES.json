@@ -1,0 +1,82 @@
+{
+  "schema": "sportscausal_reviewed_score_witness_v1",
+  "status": "DEVELOPMENT_SOURCE_RECONSTRUCTION_PENDING_NATIVE_VALIDATION",
+  "video_id": "2022-12-03 塞尔维亚vs瑞士",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "evidence_path": "artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/04_evidence/evidence.json",
+  "evidence_git_blob": "3ac76bb47df7b2168fa45c5fdc841a528bcf2aa0",
+  "score_side_mapping": {
+    "left": "team_1",
+    "right": "team_2"
+  },
+  "mapping_basis": "Repaired D source annotations: Swiss team_2 opening goal 0:0→0:1; Serbia team_1 equalizer 0:1→1:1; subsequent human-reviewed scoring outcomes and terminal 2:3 agree.",
+  "rows": [
+    {
+      "carrier_event_id": "event_000011",
+      "score": "0:0",
+      "t_sec": 643.12,
+      "basis": "observed_score_metadata",
+      "previous_score_observed_event_id": null,
+      "previous_score_observed_t_sec": null,
+      "score_metadata_reason": null
+    },
+    {
+      "carrier_event_id": "event_000055",
+      "score": "0:1",
+      "t_sec": 1890.5,
+      "basis": "observed_score_metadata",
+      "previous_score_observed_event_id": "event_000054",
+      "previous_score_observed_t_sec": 1771.43,
+      "score_metadata_reason": null
+    },
+    {
+      "carrier_event_id": "event_000068",
+      "score": "1:1",
+      "t_sec": 2409.49,
+      "basis": "observed_score_metadata",
+      "previous_score_observed_event_id": "event_000061",
+      "previous_score_observed_t_sec": 2176.5,
+      "score_metadata_reason": null
+    },
+    {
+      "carrier_event_id": "event_000109",
+      "score": "2:1",
+      "t_sec": 2688,
+      "basis": "human_reviewed_goal_outcome",
+      "previous_score_observed_event_id": "event_000075",
+      "previous_score_observed_t_sec": 2686,
+      "score_metadata_reason": "人工原视频复核确认进球后实际比分；非该帧比分栏OCR观测"
+    },
+    {
+      "carrier_event_id": "event_000110",
+      "score": "2:2",
+      "t_sec": 3241,
+      "basis": "human_reviewed_goal_outcome",
+      "previous_score_observed_event_id": "event_000081",
+      "previous_score_observed_t_sec": 3240,
+      "score_metadata_reason": "人工原视频复核确认进球后实际比分；非该帧比分栏OCR观测"
+    },
+    {
+      "carrier_event_id": "event_000111",
+      "score": "2:3",
+      "t_sec": 4629,
+      "basis": "human_reviewed_goal_outcome",
+      "previous_score_observed_event_id": "event_000092",
+      "previous_score_observed_t_sec": 4628,
+      "score_metadata_reason": "人工原视频复核确认进球后实际比分；非该帧比分栏OCR观测"
+    }
+  ],
+  "expected_goal_ids": [
+    "event_000054",
+    "event_000061",
+    "event_000109",
+    "event_000110",
+    "event_000111"
+  ],
+  "expected_terminal_event_id": "event_000108",
+  "terminal_score_witness": "event_000107",
+  "source_graph_issue": "Archived D alternating_threats story graph has only goals 054 and 111 with score bindings; 111 incorrectly bound to 2:1→2:2, others 061/109/110 lack binding. Do not use that graph for score-dependent discovery. Preserve all prior artifacts.",
+  "policy": "Human-confirmed outcome rows are explicitly not OCR observations. No fabricated confirmation timestamp; row time is the annotated reviewed action, with basis retained. No benchmark reference used.",
+  "http_calls": 0,
+  "release_authorized": false
+}
