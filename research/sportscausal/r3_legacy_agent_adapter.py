@@ -213,6 +213,10 @@ def _layered_phase(graph):
     return graph["template_id"]=="threat_phase_change" and graph.get("composition_policy")=="layered_phase_anchors"
 
 
+def _sustained_threat(graph):
+    return graph["template_id"]=="sustained_threat" and graph.get("composition_policy")=="sustained_threat_role_bound_development"
+
+
 def _phase_goal_ids(n,evidence):
     if not (n.get("required") and n.get("node_type")=="anchor"):
         return []
@@ -230,6 +234,9 @@ def _native_node_role(n,graph,evidence):
         ids=_phase_goal_ids(n,evidence)
         if ids:
             return "phase_"+ids[0]+"_goal_action"
+    if _sustained_threat(graph):
+        ids=_phase_goal_ids(n,evidence)
+        if ids:return "sustained_"+ids[0]+"_goal_action"
     if graph["template_id"]=="alternating_threats":
         ids=_alternating_goal_ids(n,evidence)
         if len(ids)==1:
@@ -261,7 +268,7 @@ def compact_story_context(graph,rows,tasks,evidence):
         # Tactical alternation has no required scoreboard transitions.
         # Keep goal-action identities separately; do not promote a tentative
         # score binding (or a missing whole-match score) into a required goal.
-        for role in ([] if graph["template_id"]=="alternating_threats" or _layered_phase(graph) else n.get("goal_roles",[])):
+        for role in ([] if graph["template_id"]=="alternating_threats" or _layered_phase(graph) or _sustained_threat(graph) else n.get("goal_roles",[])):
             b=role.get("score_binding") or {}
             if b.get("score_before") and b.get("score_after"):
                 goals.append({"node_id":n["node_id"],"score_before":b["score_before"],
@@ -287,7 +294,7 @@ def compact_story_context(graph,rows,tasks,evidence):
              "chain_ids":list(dict.fromkeys(c for r in rows for c in r.get("short_chain_ids",[]))),
              "observation_task_ids":[t["task_id"] for t in tasks],
              "causal_relations_are_hypotheses":True}
-    if graph["template_id"]=="alternating_threats" or _layered_phase(graph):
+    if graph["template_id"]=="alternating_threats" or _layered_phase(graph) or _sustained_threat(graph):
         context["goal_actions"]=[{"event_id":r["goal_event_id"],"segment_id":r["segment_id"],
             "action_t_sec":r["goal_anchor_t_sec"],"role":r["role"],
             "first_live_verified":False} for r in rows if r.get("goal_identity_basis")]
@@ -354,6 +361,12 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             check(len(goal_atom_ids)<=1,"multiple distinct goal annotations in one phase row")
             if goal_atom_ids:
                 role="phase_"+goal_atom_ids[0]+"_goal_action"
+        if not use_legacy and _sustained_threat(graph):
+            goal_atom_ids=list(dict.fromkeys(eid for nid in anchors
+                for eid in _phase_goal_ids(nodes[nid],evidence)
+                if eid in event_ids and w[0]<=evidence["atoms"][eid]["t"]<=w[1]))
+            check(len(goal_atom_ids)<=1,"multiple distinct goals in sustained threat row")
+            if goal_atom_ids:role="sustained_"+goal_atom_ids[0]+"_goal_action"
         # Only the physical row containing the bound goal may carry its
         # goal role. Other disjoint members retain context and protection.
         if not use_legacy and graph.get("operator")=="long_relation_narrative":
@@ -432,7 +445,8 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                        goal_event_id=goal_atom_ids[0],tactical_role=(
                            "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or
                                (_layered_phase(graph) and any(
-                               nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)))
+                               nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)) or
+                               (_sustained_threat(graph) and any(nodes[nid].get("kind")=="sustained_score_outcome" for nid in anchors)))
                            else "attacking_threat"),
                        goal_identity_basis="live_goal_annotation_not_visual_verification",
                        beat=role)
@@ -597,6 +611,17 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["development_terminal_note"]=bool(graph["development_terminal_note"])
         essential["context_policy"]="Show actual opponent pressure, independent defensive responses, the defending team's own attempts and the final tied state. A rescue-only event is not proof of a preceding shot. Do not assume uninterrupted dominance, causal links, or that a terminal note with conflicting event type is visually confirmed. Preserve opening and terminal evidence; search for omitted narrative value rather than filling time. No scoring goal is required in this scoreless story."
         agent_context.update({k:deepcopy(essential[k]) for k in ("terminal_evidence","defending_team","opponent_team","development_terminal_note","context_policy")})
+    if _sustained_threat(graph):
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["goal_actions"]=deepcopy(agent_context["goal_actions"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["observed_interval"]=deepcopy(c["observed_interval"])
+        essential["unlocalized_score_context"]=[{k:deepcopy(q[k]) for k in
+              ("path_index","score_before","score_after","confirmation_t_sec","search_interval")
+              if k in q} for q in c["unlocalized_score_context"]]
+        essential["context_policy"]="Develop the same team's independently observed attack sequence, tactical buildup, defensive responses, and actual localized outcomes. Do not claim uninterrupted possession, infer attack actors from score beneficiaries, or fill time gaps. Unlocalized score changes are search context only, not goal clips. Preserve all selected strict threats and goal actions. Verify full first-live goal footage; keep unresolved executor roles explicit."
+        agent_context.update({k:deepcopy(essential[k]) for k in ("observed_interval","unlocalized_score_context","context_policy")})
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
