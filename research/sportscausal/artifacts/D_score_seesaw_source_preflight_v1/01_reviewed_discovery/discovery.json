@@ -1,0 +1,785 @@
+{
+  "schema": "sportscausal_score_seesaw_discovery_v1",
+  "video_id": "2022-12-03 塞尔维亚vs瑞士",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "min_reversals": 2,
+  "http_calls": 0,
+  "first_live_verified": false,
+  "quality_verified": false,
+  "release_authorized": false,
+  "status": "CANDIDATE_READY",
+  "reason": null,
+  "template": {
+    "template_id": "score_seesaw",
+    "category": "战局故事链",
+    "subtype": "比分交替领先",
+    "narrative_goal": [
+      "呈现双方领先优势反复易手、真实攻防发展与比赛结局"
+    ],
+    "pattern": {
+      "operator": "state_transition",
+      "signs": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        -1
+      ],
+      "terminal_sign": -1,
+      "selection": "all"
+    }
+  },
+  "candidate": {
+    "candidate_id": "score_seesaw:1",
+    "subjects": [
+      "team_1"
+    ],
+    "nodes": [
+      {
+        "node_id": "score:0",
+        "kind": "score_state",
+        "actor": "team_1",
+        "actor_role": "state_subject",
+        "state_sign": 0,
+        "score": "0:0",
+        "score_path_index": 0,
+        "confirmation_t_sec": 643.12,
+        "event_ids": [],
+        "media_windows": [],
+        "story_anchor": false,
+        "score_beneficiary": null,
+        "action_time_interval": [
+          643.12,
+          643.12
+        ],
+        "observation_task_ids": [],
+        "localization_status": "opening_state_only"
+      },
+      {
+        "node_id": "score:1",
+        "kind": "score_state",
+        "actor": "team_1",
+        "actor_role": "state_subject",
+        "state_sign": -1,
+        "score": "0:1",
+        "score_path_index": 1,
+        "confirmation_t_sec": 1890.5,
+        "event_ids": [
+          "event_000054"
+        ],
+        "media_windows": [
+          [
+            1770.07,
+            1780.14
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          1771.43,
+          1771.43
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:1",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_2",
+            "goal_executor": "team_2",
+            "attacking_team": "team_2",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_2",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "2队球员禁区射门进球"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 1,
+              "score_beneficiary": "team_2",
+              "score_before": "0:0",
+              "score_after": "0:1",
+              "confirmation_t_sec": 1890.5,
+              "carrier_event_id": "event_000055",
+              "previous_score_observed_t_sec": 1771.43,
+              "candidate_ids": [
+                "event_000054"
+              ],
+              "search_interval": [
+                1710.5,
+                1905.5
+              ],
+              "event_id": "event_000054",
+              "action_t_sec": 1771.43,
+              "media_window": [
+                1770.07,
+                1780.14
+              ],
+              "basis": "unique_live_goal_and_v3r_score_increment",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 1771.43,
+        "localization_status": "localized_annotation_candidate"
+      },
+      {
+        "node_id": "score:2",
+        "kind": "score_state",
+        "actor": "team_1",
+        "actor_role": "state_subject",
+        "state_sign": 0,
+        "score": "1:1",
+        "score_path_index": 2,
+        "confirmation_t_sec": 2409.49,
+        "event_ids": [
+          "event_000061"
+        ],
+        "media_windows": [
+          [
+            2172.91,
+            2182.97
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_1",
+        "action_time_interval": [
+          2176.5,
+          2176.5
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:2",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_1",
+            "goal_executor": "team_1",
+            "attacking_team": "team_1",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_1",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "1队球员挣顶成功头球破门"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 2,
+              "score_beneficiary": "team_1",
+              "score_before": "0:1",
+              "score_after": "1:1",
+              "confirmation_t_sec": 2409.49,
+              "carrier_event_id": "event_000068",
+              "previous_score_observed_t_sec": 2176.5,
+              "candidate_ids": [
+                "event_000061"
+              ],
+              "search_interval": [
+                2176.5,
+                2424.49
+              ],
+              "localization_mode": "witnessed_delayed_score_confirmation",
+              "event_id": "event_000061",
+              "action_t_sec": 2176.5,
+              "media_window": [
+                2172.91,
+                2182.97
+              ],
+              "basis": "unique_native_goal_at_previous_score_observation",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 2176.5,
+        "localization_status": "localized_annotation_candidate"
+      },
+      {
+        "node_id": "score:3",
+        "kind": "score_state",
+        "actor": "team_1",
+        "actor_role": "state_subject",
+        "state_sign": 1,
+        "score": "2:1",
+        "score_path_index": 3,
+        "confirmation_t_sec": 2688,
+        "event_ids": [
+          "event_000075",
+          "event_000109"
+        ],
+        "media_windows": [
+          [
+            2682.97,
+            2693.87
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_1",
+        "action_time_interval": [
+          2688,
+          2688
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:3",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_1",
+            "goal_executor": "team_1",
+            "attacking_team": "team_1",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_1",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "1队球员射门进球"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 3,
+              "score_beneficiary": "team_1",
+              "score_before": "1:1",
+              "score_after": "2:1",
+              "confirmation_t_sec": 2688,
+              "carrier_event_id": "event_000109",
+              "previous_score_observed_t_sec": 2686,
+              "candidate_ids": [
+                "event_000109"
+              ],
+              "search_interval": [
+                2508.0,
+                2703.0
+              ],
+              "event_id": "event_000109",
+              "action_t_sec": 2688,
+              "media_window": [
+                2682.97,
+                2693.87
+              ],
+              "basis": "unique_live_goal_and_v3r_score_increment",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 2688,
+        "localization_status": "localized_annotation_candidate"
+      },
+      {
+        "node_id": "score:4",
+        "kind": "score_state",
+        "actor": "team_1",
+        "actor_role": "state_subject",
+        "state_sign": 0,
+        "score": "2:2",
+        "score_path_index": 4,
+        "confirmation_t_sec": 3241,
+        "event_ids": [
+          "event_000081",
+          "event_000110"
+        ],
+        "media_windows": [
+          [
+            3238.89,
+            3248.93
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          3241,
+          3241
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:4",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_2",
+            "goal_executor": "team_2",
+            "attacking_team": "team_2",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_2",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "2队球员射门进球"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 4,
+              "score_beneficiary": "team_2",
+              "score_before": "2:1",
+              "score_after": "2:2",
+              "confirmation_t_sec": 3241,
+              "carrier_event_id": "event_000110",
+              "previous_score_observed_t_sec": 3240,
+              "candidate_ids": [
+                "event_000110"
+              ],
+              "search_interval": [
+                3061.0,
+                3256.0
+              ],
+              "event_id": "event_000110",
+              "action_t_sec": 3241,
+              "media_window": [
+                3238.89,
+                3248.93
+              ],
+              "basis": "unique_live_goal_and_v3r_score_increment",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 3241,
+        "localization_status": "localized_annotation_candidate"
+      },
+      {
+        "node_id": "score:5",
+        "kind": "score_state",
+        "actor": "team_1",
+        "actor_role": "state_subject",
+        "state_sign": -1,
+        "score": "2:3",
+        "score_path_index": 5,
+        "confirmation_t_sec": 4629,
+        "event_ids": [
+          "event_000092",
+          "event_000111"
+        ],
+        "media_windows": [
+          [
+            4627.18,
+            4636.2
+          ]
+        ],
+        "story_anchor": true,
+        "score_beneficiary": "team_2",
+        "action_time_interval": [
+          4629,
+          4629
+        ],
+        "observation_task_ids": [],
+        "outcome_episode_id": "score_outcome:5",
+        "goal_roles": [
+          {
+            "score_beneficiary": "team_2",
+            "goal_executor": "team_2",
+            "attacking_team": "team_2",
+            "goal_kind": "ordinary_goal_annotation",
+            "execution_status": "EXPLICIT",
+            "execution_claims": [
+              {
+                "team": "team_2",
+                "player": null,
+                "keeper_explicit": false,
+                "source": "notes.role_action",
+                "text": "2队球员射门进球"
+              }
+            ],
+            "role_conflict": false,
+            "score_binding": {
+              "path_index": 5,
+              "score_beneficiary": "team_2",
+              "score_before": "2:2",
+              "score_after": "2:3",
+              "confirmation_t_sec": 4629,
+              "carrier_event_id": "event_000111",
+              "previous_score_observed_t_sec": 4628,
+              "candidate_ids": [
+                "event_000111"
+              ],
+              "search_interval": [
+                4449.0,
+                4644.0
+              ],
+              "event_id": "event_000111",
+              "action_t_sec": 4629,
+              "media_window": [
+                4627.18,
+                4636.2
+              ],
+              "basis": "unique_live_goal_and_v3r_score_increment",
+              "causal_verified": false,
+              "first_live_verified": false
+            },
+            "first_live_verified": false
+          }
+        ],
+        "anchor_t": 4629,
+        "localization_status": "localized_annotation_candidate"
+      }
+    ],
+    "edges": [
+      {
+        "from": "score:0",
+        "to": "score:1",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false
+      },
+      {
+        "from": "score:1",
+        "to": "score:2",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false
+      },
+      {
+        "from": "score:2",
+        "to": "score:3",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false
+      },
+      {
+        "from": "score:3",
+        "to": "score:4",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false
+      },
+      {
+        "from": "score:4",
+        "to": "score:5",
+        "relation": "confirmed_score_state_transition",
+        "causal_verified": false
+      }
+    ],
+    "narrative_goal": [
+      "呈现双方领先优势反复易手、真实攻防发展与比赛结局"
+    ],
+    "quality_verified": false,
+    "first_live_verified": false,
+    "release_authorized": false,
+    "interval_context": [
+      {
+        "from": "score:0",
+        "to": "score:1",
+        "certain_interior": [
+          643.12,
+          1771.43
+        ],
+        "context_candidates": [
+          {
+            "episode_id": "episode:12",
+            "predicate": "attacking_threat",
+            "actor": "team_1",
+            "actor_role": "attacking_team",
+            "event_ids": [
+              "event_000036",
+              "event_000037"
+            ],
+            "media_windows": [
+              [
+                1224,
+                1234.01
+              ]
+            ]
+          },
+          {
+            "episode_id": "episode:14",
+            "predicate": "goalkeeper_rescue",
+            "actor": "team_2",
+            "actor_role": "goalkeeper_team",
+            "event_ids": [
+              "event_000036",
+              "event_000037"
+            ],
+            "media_windows": [
+              [
+                1224,
+                1234.01
+              ]
+            ]
+          },
+          {
+            "episode_id": "episode:16",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "event_ids": [
+              "event_000042"
+            ],
+            "media_windows": [
+              [
+                1433.97,
+                1444.02
+              ]
+            ]
+          }
+        ],
+        "causal_verified": false
+      },
+      {
+        "from": "score:1",
+        "to": "score:2",
+        "certain_interior": [
+          1771.43,
+          2176.5
+        ],
+        "context_candidates": [
+          {
+            "episode_id": "episode:19",
+            "predicate": "attacking_threat",
+            "actor": "team_2",
+            "actor_role": "attacking_team",
+            "event_ids": [
+              "event_000056",
+              "event_000057"
+            ],
+            "media_windows": [
+              [
+                1888.88,
+                1898.94
+              ]
+            ]
+          },
+          {
+            "episode_id": "episode:21",
+            "predicate": "goalkeeper_rescue",
+            "actor": "team_1",
+            "actor_role": "goalkeeper_team",
+            "event_ids": [
+              "event_000056",
+              "event_000057"
+            ],
+            "media_windows": [
+              [
+                1888.88,
+                1898.94
+              ]
+            ]
+          }
+        ],
+        "causal_verified": false
+      },
+      {
+        "from": "score:2",
+        "to": "score:3",
+        "certain_interior": [
+          2176.5,
+          2688
+        ],
+        "context_candidates": [],
+        "causal_verified": false
+      },
+      {
+        "from": "score:3",
+        "to": "score:4",
+        "certain_interior": [
+          2688,
+          3241
+        ],
+        "context_candidates": [],
+        "causal_verified": false
+      },
+      {
+        "from": "score:4",
+        "to": "score:5",
+        "certain_interior": [
+          3241,
+          4629
+        ],
+        "context_candidates": [],
+        "causal_verified": false
+      }
+    ],
+    "terminal_basis": "last_confirmed_score_not_independent_final_whistle",
+    "post_last_anchor_context_candidates": [
+      {
+        "episode_id": "episode:32",
+        "predicate": "attacking_threat",
+        "actor": "team_1",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000093",
+          "event_000094"
+        ],
+        "media_windows": [
+          [
+            5544,
+            5555.18
+          ]
+        ]
+      },
+      {
+        "episode_id": "episode:34",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_2",
+        "actor_role": "goalkeeper_team",
+        "event_ids": [
+          "event_000093",
+          "event_000094"
+        ],
+        "media_windows": [
+          [
+            5544,
+            5555.18
+          ]
+        ]
+      },
+      {
+        "episode_id": "episode:36",
+        "predicate": "attacking_threat",
+        "actor": "team_2",
+        "actor_role": "attacking_team",
+        "event_ids": [
+          "event_000101",
+          "event_000102"
+        ],
+        "media_windows": [
+          [
+            7093.22,
+            7103.14
+          ]
+        ]
+      },
+      {
+        "episode_id": "episode:38",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "actor_role": "goalkeeper_team",
+        "event_ids": [
+          "event_000101",
+          "event_000102"
+        ],
+        "media_windows": [
+          [
+            7093.22,
+            7103.14
+          ]
+        ]
+      }
+    ],
+    "unlocalized_state_indices": []
+  },
+  "narrative_subjects": [
+    "team_1",
+    "team_2"
+  ],
+  "canonical_state_subject": "team_1",
+  "goal_event_ids": [
+    "event_000054",
+    "event_000061",
+    "event_000109",
+    "event_000110",
+    "event_000111"
+  ],
+  "terminal_evidence": {
+    "full_time_event_id": "event_000108",
+    "full_time_t_sec": 7790.74,
+    "full_time_window": [
+      7787.54,
+      7798
+    ],
+    "terminal_score": "2:3",
+    "score_witness_event_ids": [
+      "event_000107"
+    ],
+    "score_witness_t_sec": 7757.28,
+    "score_witness_gap_sec": 33.460000000000036,
+    "max_score_witness_gap_sec": 180.0,
+    "basis": "last_live_score_metadata_plus_native_full_time_annotation",
+    "final_score_visually_verified": false,
+    "full_time_visually_verified": false
+  },
+  "leader_runs": [
+    {
+      "path_index": 1,
+      "sign": -1,
+      "team": "team_2",
+      "score": "0:1"
+    },
+    {
+      "path_index": 3,
+      "sign": 1,
+      "team": "team_1",
+      "score": "2:1"
+    },
+    {
+      "path_index": 5,
+      "sign": -1,
+      "team": "team_2",
+      "score": "2:3"
+    }
+  ],
+  "lead_reversal_count": 2,
+  "score_path": [
+    {
+      "opening": true,
+      "score": "0:0",
+      "t_sec": 643.12,
+      "carrier_event_id": "event_000011",
+      "confirmation_basis": "observed_score_metadata",
+      "delta_side": null
+    },
+    {
+      "opening": false,
+      "score": "0:1",
+      "t_sec": 1890.5,
+      "carrier_event_id": "event_000055",
+      "confirmation_basis": "observed_score_metadata",
+      "delta_side": "right",
+      "previous_score_observed_t_sec": 1771.43,
+      "previous_score_observed_event_id": "event_000054"
+    },
+    {
+      "opening": false,
+      "score": "1:1",
+      "t_sec": 2409.49,
+      "carrier_event_id": "event_000068",
+      "confirmation_basis": "observed_score_metadata",
+      "delta_side": "left",
+      "previous_score_observed_t_sec": 2176.5,
+      "previous_score_observed_event_id": "event_000061"
+    },
+    {
+      "opening": false,
+      "score": "2:1",
+      "t_sec": 2688,
+      "carrier_event_id": "event_000109",
+      "confirmation_basis": "human_reviewed_goal_outcome",
+      "delta_side": "left",
+      "previous_score_observed_t_sec": 2686,
+      "previous_score_observed_event_id": "event_000075"
+    },
+    {
+      "opening": false,
+      "score": "2:2",
+      "t_sec": 3241,
+      "carrier_event_id": "event_000110",
+      "confirmation_basis": "human_reviewed_goal_outcome",
+      "delta_side": "right",
+      "previous_score_observed_t_sec": 3240,
+      "previous_score_observed_event_id": "event_000081"
+    },
+    {
+      "opening": false,
+      "score": "2:3",
+      "t_sec": 4629,
+      "carrier_event_id": "event_000111",
+      "confirmation_basis": "human_reviewed_goal_outcome",
+      "delta_side": "right",
+      "previous_score_observed_t_sec": 4628,
+      "previous_score_observed_event_id": "event_000092"
+    }
+  ]
+}

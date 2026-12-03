@@ -1,0 +1,202 @@
+{
+  "schema": "sportscausal_score_seesaw_I1_SOURCE_AUDIT_v1",
+  "created_at": "2026-12-03T02:58:37.024372+00:00",
+  "code_head": "4377ec34cc6552032410ee52192f1cfe95ad1c39",
+  "base_freeze": "8909becb068551281456a91c9f0afbbfbac65119",
+  "http_calls": 0,
+  "evidence": {
+    "path": "artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/04_evidence/evidence.json",
+    "git_blob": "3ac76bb47df7b2168fa45c5fdc841a528bcf2aa0",
+    "bytes_unchanged": true
+  },
+  "score_path": [
+    "0:0",
+    "0:1",
+    "1:1",
+    "2:1",
+    "2:2",
+    "2:3"
+  ],
+  "confirmation_basis": [
+    {
+      "score": "0:0",
+      "basis": "observed_score_metadata",
+      "carrier": "event_000011"
+    },
+    {
+      "score": "0:1",
+      "basis": "observed_score_metadata",
+      "carrier": "event_000055"
+    },
+    {
+      "score": "1:1",
+      "basis": "observed_score_metadata",
+      "carrier": "event_000068"
+    },
+    {
+      "score": "2:1",
+      "basis": "human_reviewed_goal_outcome",
+      "carrier": "event_000109"
+    },
+    {
+      "score": "2:2",
+      "basis": "human_reviewed_goal_outcome",
+      "carrier": "event_000110"
+    },
+    {
+      "score": "2:3",
+      "basis": "human_reviewed_goal_outcome",
+      "carrier": "event_000111"
+    }
+  ],
+  "goal_bindings": [
+    {
+      "event_id": "event_000054",
+      "score_before": "0:0",
+      "score_after": "0:1",
+      "action_t_sec": 1771.43,
+      "confirmation_t_sec": 1890.5,
+      "separated": true,
+      "strictly_separated_or_same_annotated_human": true,
+      "delta_sec": 119.07,
+      "localization_mode": null,
+      "basis": "unique_live_goal_and_v3r_score_increment",
+      "search_interval": [
+        1710.5,
+        1905.5
+      ],
+      "carrier_event_id": "event_000055",
+      "confirmation_basis_on_path": "observed_score_metadata"
+    },
+    {
+      "event_id": "event_000061",
+      "score_before": "0:1",
+      "score_after": "1:1",
+      "action_t_sec": 2176.5,
+      "confirmation_t_sec": 2409.49,
+      "separated": true,
+      "strictly_separated_or_same_annotated_human": true,
+      "delta_sec": 232.99,
+      "localization_mode": "witnessed_delayed_score_confirmation",
+      "basis": "unique_native_goal_at_previous_score_observation",
+      "search_interval": [
+        2176.5,
+        2424.49
+      ],
+      "carrier_event_id": "event_000068",
+      "confirmation_basis_on_path": "observed_score_metadata"
+    },
+    {
+      "event_id": "event_000109",
+      "score_before": "1:1",
+      "score_after": "2:1",
+      "action_t_sec": 2688,
+      "confirmation_t_sec": 2688,
+      "separated": true,
+      "strictly_separated_or_same_annotated_human": true,
+      "delta_sec": 0,
+      "localization_mode": null,
+      "basis": "unique_live_goal_and_v3r_score_increment",
+      "search_interval": [
+        2508.0,
+        2703.0
+      ],
+      "carrier_event_id": "event_000109",
+      "confirmation_basis_on_path": "human_reviewed_goal_outcome"
+    },
+    {
+      "event_id": "event_000110",
+      "score_before": "2:1",
+      "score_after": "2:2",
+      "action_t_sec": 3241,
+      "confirmation_t_sec": 3241,
+      "separated": true,
+      "strictly_separated_or_same_annotated_human": true,
+      "delta_sec": 0,
+      "localization_mode": null,
+      "basis": "unique_live_goal_and_v3r_score_increment",
+      "search_interval": [
+        3061.0,
+        3256.0
+      ],
+      "carrier_event_id": "event_000110",
+      "confirmation_basis_on_path": "human_reviewed_goal_outcome"
+    },
+    {
+      "event_id": "event_000111",
+      "score_before": "2:2",
+      "score_after": "2:3",
+      "action_t_sec": 4629,
+      "confirmation_t_sec": 4629,
+      "separated": true,
+      "strictly_separated_or_same_annotated_human": true,
+      "delta_sec": 0,
+      "localization_mode": null,
+      "basis": "unique_live_goal_and_v3r_score_increment",
+      "search_interval": [
+        4449.0,
+        4644.0
+      ],
+      "carrier_event_id": "event_000111",
+      "confirmation_basis_on_path": "human_reviewed_goal_outcome"
+    }
+  ],
+  "lead_reversal_count": 2,
+  "leader_runs": [
+    {
+      "path_index": 1,
+      "sign": -1,
+      "team": "team_2",
+      "score": "0:1"
+    },
+    {
+      "path_index": 3,
+      "sign": 1,
+      "team": "team_1",
+      "score": "2:1"
+    },
+    {
+      "path_index": 5,
+      "sign": -1,
+      "team": "team_2",
+      "score": "2:3"
+    }
+  ],
+  "terminal_evidence": {
+    "full_time_event_id": "event_000108",
+    "terminal_score": "2:3",
+    "score_witness_event_ids": [
+      "event_000107"
+    ]
+  },
+  "checks": {
+    "score_path_0_0_to_2_3": true,
+    "observed_vs_human_labeled": true,
+    "five_goals_bound": true,
+    "061_witnessed_delayed_binding": true,
+    "action_confirmation_ordered": true,
+    "two_lead_reversals": true,
+    "terminal_108_witness_107_2_3": true,
+    "no_unbound_live_goal": true,
+    "prior_d_alternating_threats_untouched": true,
+    "no_render_no_paid": true
+  },
+  "verdict": {
+    "status": "PASS_SOURCE_DISCOVERY",
+    "http_calls": 0,
+    "lead_reversal_count": 2,
+    "goal_event_ids": [
+      "event_000054",
+      "event_000061",
+      "event_000109",
+      "event_000110",
+      "event_000111"
+    ],
+    "first_live_verified": false,
+    "release_authorized": false
+  },
+  "status": "PASS_SOURCE_DISCOVERY",
+  "first_live_verified": false,
+  "release_authorized": false,
+  "await_I2": true
+}
