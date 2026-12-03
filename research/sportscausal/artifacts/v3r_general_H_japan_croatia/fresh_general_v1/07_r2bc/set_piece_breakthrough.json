@@ -1,0 +1,271 @@
+{
+  "schema": "sportscausal_story_anchors_v2",
+  "video_id": "2022-12-05 日本vs克罗地亚",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "template": {
+    "template_id": "set_piece_breakthrough",
+    "category": "关键转折故事链",
+    "subtype": "定位球战术执行与破局",
+    "narrative_goal": [
+      "定位球到比分结果的有序关系路径候选"
+    ],
+    "pattern": {
+      "operator": "relation_path",
+      "start_predicate": "set_piece_execution",
+      "end_predicate": "scoring_outcome",
+      "max_span_sec": 45,
+      "max_edge_gap_sec": 15
+    }
+  },
+  "operator": "relation_path",
+  "candidates": [
+    {
+      "candidate_id": "set_piece_breakthrough:1",
+      "subjects": [
+        "team_1"
+      ],
+      "nodes": [
+        {
+          "node_id": "start",
+          "kind": "relation_start",
+          "actor": "team_1",
+          "actor_role": "restart_executor",
+          "predicate": "set_piece_execution",
+          "event_ids": [
+            "event_000066"
+          ],
+          "anchor_t": 3100.2,
+          "media_windows": [
+            [
+              3098.28,
+              3109.62
+            ]
+          ],
+          "story_anchor": true
+        },
+        {
+          "node_id": "outcome",
+          "kind": "score_outcome",
+          "actor": "team_1",
+          "actor_role": "score_beneficiary",
+          "predicate": "scoring_outcome",
+          "event_ids": [
+            "event_000072"
+          ],
+          "anchor_t": 3107.72,
+          "media_windows": [
+            [
+              3098.28,
+              3109.62
+            ]
+          ],
+          "goal_roles": [
+            {
+              "score_beneficiary": "team_1",
+              "goal_executor": "team_1",
+              "attacking_team": "team_1",
+              "goal_kind": "ordinary_goal_annotation",
+              "execution_status": "EXPLICIT",
+              "execution_claims": [
+                {
+                  "team": "team_1",
+                  "player": null,
+                  "keeper_explicit": false,
+                  "source": "notes.role_action",
+                  "text": "1队球员射门打进"
+                }
+              ],
+              "role_conflict": false,
+              "score_binding": {
+                "path_index": 1,
+                "score_beneficiary": "team_1",
+                "score_before": "0:0",
+                "score_after": "1:0",
+                "confirmation_t_sec": 3280.75,
+                "carrier_event_id": "event_000087",
+                "previous_score_observed_t_sec": 3107.72,
+                "candidate_ids": [
+                  "event_000072"
+                ],
+                "search_interval": [
+                  3100.75,
+                  3295.75
+                ],
+                "event_id": "event_000072",
+                "action_t_sec": 3107.72,
+                "media_window": [
+                  3098.28,
+                  3109.62
+                ],
+                "basis": "unique_live_goal_and_v3r_score_increment",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "first_live_verified": false
+            }
+          ],
+          "story_anchor": true
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "outcome",
+          "relation": "predicted_relation_path_hypothesis",
+          "causal_verified": false
+        }
+      ],
+      "path_alternatives": [
+        {
+          "event_ids": [
+            "event_000066",
+            "event_000067",
+            "event_000068",
+            "event_000069",
+            "event_000070",
+            "event_000071",
+            "event_000072"
+          ],
+          "path_chain_ids": [
+            "pred_0027"
+          ],
+          "media_windows": [
+            [
+              3098.28,
+              3109.62
+            ]
+          ],
+          "links": [
+            {
+              "from": "event_000066",
+              "to": "event_000067",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0027",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "event_000067",
+              "to": "event_000068",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0027",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "event_000068",
+              "to": "event_000069",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0027",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "event_000069",
+              "to": "event_000070",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0027",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "event_000070",
+              "to": "event_000071",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0027",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "typed_local_relation": null,
+              "causal_verified": false
+            },
+            {
+              "from": "event_000071",
+              "to": "event_000072",
+              "relation": "ordered_predicted_members",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0027",
+                  "state": "PARTIAL",
+                  "subtype": "team_buildup_goal"
+                }
+              ],
+              "typed_local_relation": {
+                "kind": "shot_goal_context",
+                "event_ids": [
+                  "event_000071",
+                  "event_000072"
+                ],
+                "chain_support": [
+                  {
+                    "chain_id": "pred_0027",
+                    "state": "PARTIAL",
+                    "subtype": "team_buildup_goal"
+                  },
+                  {
+                    "chain_id": "pred_0028",
+                    "state": "PARTIAL",
+                    "subtype": "team_buildup_goal"
+                  }
+                ],
+                "shooter": "team_1",
+                "goal_executor": "team_1",
+                "score_beneficiary": "team_1",
+                "attacking_team": "team_1",
+                "basis": "ordered_local_predicted_members_context_only",
+                "causal_verified": false,
+                "first_live_verified": false
+              },
+              "causal_verified": false
+            }
+          ],
+          "intermediate_event_ids": [
+            "event_000067",
+            "event_000068",
+            "event_000069",
+            "event_000070",
+            "event_000071"
+          ]
+        }
+      ],
+      "observation_task_ids": [
+        "observe:r2bc:set_piece_breakthrough:1"
+      ],
+      "requires_path_video_verification": true,
+      "scope": "start actor and score beneficiary align; execution and tactical causal link require observation",
+      "quality_verified": false,
+      "first_live_verified": false,
+      "release_authorized": false
+    }
+  ],
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false
+}

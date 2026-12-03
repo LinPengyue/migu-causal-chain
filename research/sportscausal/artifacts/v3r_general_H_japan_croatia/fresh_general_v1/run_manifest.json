@@ -1,0 +1,219 @@
+{
+  "schema": "sportscausal_fresh_v3r_general_v1",
+  "status": "COMPLETE",
+  "git_head": "e9ab1d09fce36a0b626fdb43f92f0848d09dd476",
+  "delivery_ref": "93804fbf9591b54d86fb170385491ed4ced024bd",
+  "video_id": "2022-12-05 日本vs克罗地亚",
+  "duration_sec": 10342.423,
+  "inputs": {
+    "match_json": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚.json",
+      "sha256": "e4ca5f3466e2d12c3e6d7c95e2d58126bd7c779d8d71fca592e0241edd6c8c82"
+    },
+    "source_mp4": {
+      "path": "/mnt/data4/migu/2022-12-05 日本vs克罗地亚.mp4",
+      "sha256": "044bab6dc75c8e415a036c30ade0b94b20b89a4d356b4dc9ddab8b8a1ebc15ce"
+    },
+    "causal_atoms_json": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚_causal.json",
+      "sha256": "6f4eaf5767dbe7f2bc3aa1a025957679cf7261c2730b101422429b5b87be406e"
+    }
+  },
+  "score_side_mapping": {
+    "left": "team_1",
+    "right": "team_2"
+  },
+  "score_mapping_provenance": "independently_cross_checked_annotation_internal: teams.team_1=日本 team_2=克罗地亚; LIVE Goal event_000072 notes=1队球员射门打进 then score_recognition becomes 1:0 by event_000087 (left++); LIVE Goal event_000210 notes=2队球员射门打进 then score_recognition 1:0→1:1 at event_000223 (right++); therefore scoreboard left=team_1 right=team_2. Filename order not used as sole evidence.",
+  "n_raw_valid_media_windows": 448,
+  "n_raw_events": 448,
+  "identity_note": "Input paths and hashes record caller-selected pairing; not visual identity proof.",
+  "entry_sha256": "ae26283d8a95a8ef6f6fde5e116e344ca92944b22592aa891d6b2cbaef7c687b",
+  "requested_templates": [
+    "alternating_threats",
+    "comeback",
+    "equalization",
+    "keeper_rescue",
+    "lead_preservation",
+    "set_piece_breakthrough",
+    "threat_phase_change",
+    "turnover_to_goal"
+  ],
+  "legacy_seed_manifest": null,
+  "legacy_seed_policy": "explicit_existing_source_matched_seed_only; no automatic T01 rerun",
+  "stages": [
+    {
+      "stage": "01_enrich",
+      "n_raw": 448,
+      "n_enriched": 448,
+      "n_injected": 0,
+      "sha256": "1ea9a281c587049db2f840bc121c96ab106d0be8da16ec2b45b272dfabad4eb4"
+    },
+    {
+      "stage": "02_strip831",
+      "n_events": 448,
+      "n_chains": 103,
+      "sha256": "3df51b96eb32010e4f32f45df34601c5202a60026632472a16ca82e3b6fd9126"
+    },
+    {
+      "stage": "03_v1_adapt",
+      "n_chains": 104,
+      "sha256": "47d8dd048d3aead3d94c6bd3d6edf8b2babdecc91b7287f48fb591c50b75bb12"
+    },
+    {
+      "stage": "04_evidence",
+      "n_atoms": 268,
+      "n_chains": 104,
+      "n_score_nodes": 3,
+      "sha256": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253"
+    },
+    {
+      "stage": "05_r1",
+      "n_atoms": 268
+    },
+    {
+      "stage": "06_r2a4"
+    },
+    {
+      "stage": "07_r2bc",
+      "candidate_counts": {
+        "comeback": 0,
+        "equalization": 1,
+        "lead_preservation": 0,
+        "set_piece_breakthrough": 1,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      }
+    },
+    {
+      "stage": "08_r3",
+      "n_stories": 6,
+      "template_counts": {
+        "keeper_rescue": 2,
+        "alternating_threats": 1,
+        "alternating_threats_score_context": 1,
+        "comeback": 0,
+        "equalization": 1,
+        "lead_preservation": 0,
+        "set_piece_breakthrough": 1,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      },
+      "long_relation": {
+        "policy": "promote_composed_long_story_preserve_unconsumed_local",
+        "local_candidate_ids": [
+          "set_piece_breakthrough:1"
+        ],
+        "consumed_local_ids": [],
+        "retained_local_ids": [
+          "set_piece_breakthrough:1"
+        ],
+        "long_candidate_ids": [],
+        "http_calls": 0
+      }
+    }
+  ],
+  "paid_api_enabled": false,
+  "http_calls": 0,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "argv": [
+    "run_fresh_v3r_general.py",
+    "--match-json",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚.json",
+    "--causal-atoms-json",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚_causal.json",
+    "--allow-dev",
+    "--source-mp4",
+    "/mnt/data4/migu/2022-12-05 日本vs克罗地亚.mp4",
+    "--expected-source-sha256",
+    "044bab6dc75c8e415a036c30ade0b94b20b89a4d356b4dc9ddab8b8a1ebc15ce",
+    "--expected-events-sha256",
+    "e4ca5f3466e2d12c3e6d7c95e2d58126bd7c779d8d71fca592e0241edd6c8c82",
+    "--expected-atom-source-sha256",
+    "6f4eaf5767dbe7f2bc3aa1a025957679cf7261c2730b101422429b5b87be406e",
+    "--score-left-team",
+    "team_1",
+    "--score-mapping-provenance",
+    "independently_cross_checked_annotation_internal: teams.team_1=日本 team_2=克罗地亚; LIVE Goal event_000072 notes=1队球员射门打进 then score_recognition becomes 1:0 by event_000087 (left++); LIVE Goal event_000210 notes=2队球员射门打进 then score_recognition 1:0→1:1 at event_000223 (right++); therefore scoreboard left=team_1 right=team_2. Filename order not used as sole evidence.",
+    "--video-id",
+    "2022-12-05 日本vs克罗地亚",
+    "--out-dir",
+    "artifacts/v3r_general_H_japan_croatia/fresh_general_v1"
+  ],
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "artifacts": {
+    "01_enrich/enrich_report.json": "e60fa7bc0a608223d2cc4d80505c6668b9b1e8ed2300e25ae666e3461f4acd59",
+    "01_enrich/events_enriched.json": "1ea9a281c587049db2f840bc121c96ab106d0be8da16ec2b45b272dfabad4eb4",
+    "02_strip831/strip_A_original.json": "3df51b96eb32010e4f32f45df34601c5202a60026632472a16ca82e3b6fd9126",
+    "02_strip831/timeline_enriched.json": "f9e9d366d974e92124c08ce528b59bef316b71a1bab45e08c52bd938b83f2eb7",
+    "03_v1_adapt/goal_recovery.json": "762f41bd076d389e8a156f6ad7efc59cd50b1123e8efeefc85740e9f3ac7b6de",
+    "03_v1_adapt/predicted_causal.json": "47d8dd048d3aead3d94c6bd3d6edf8b2babdecc91b7287f48fb591c50b75bb12",
+    "04_evidence/evidence.json": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253",
+    "04_evidence/score_path.json": "968bb9a5991d8bd0c1bcdb09747066b29ce705e20d430d96fa97bce1bbf44088",
+    "05_r1/normalized_semantics.json": "5610cb6a96194ebeb0537d25a4b1a5ba38b4e1bd77d304e689df0e924f5212af",
+    "06_r2a4/alternating_threats.json": "ec35c2a76ee6ccb756ea79f09a46e24b329fb483213dd6414dd1d689969a9e43",
+    "06_r2a4/alternating_threats_score_context.json": "83e5ecbf6b3f7af2a7f3367c02252c15f07e6cdf676dfbbc14a36463a8412f51",
+    "06_r2a4/causal_episodes.json": "b31eb056cfa7bbb623a22e973b375e1061b6a9990d39e00d157f6cc292ab8c94",
+    "06_r2a4/keeper_rescue.json": "cd9cd51b9338fcf148f3733a286d938b133e5b9fcf22203a4fe174f48a240edf",
+    "06_r2a4/observation_tasks.json": "8c7d14a3ce00ef29c518636f30885ccc90a52e5e596743d2e50495910f99728a",
+    "06_r2a4/relation_graph.json": "428d6494c0192bd1769a2fb8331ef21a4173069fa2030b9af836a66b19d9ea5b",
+    "06_r2a4/scoring_outcomes.json": "849b58dcc5391facfb802a1b0f29585fe95e54ebda1bfad0ac81594b8cc6a93f",
+    "06_r2a4/summary.json": "b1bc9f7eeb0196de99d67ea6e0e23f08a14a3ad2ca0fa47568daa947c3cb861f",
+    "07_r2bc/anchor_pack.json": "845e21e2f80219e04e026c26cbc497da8ceda7e1d4164f368473259a4cf48b9d",
+    "07_r2bc/comeback.json": "257d6224eec2bf2455db45927bfcd1e1c39df5dc699d64620571e64476960cdf",
+    "07_r2bc/equalization.json": "08538404dac913665eb49dfe4545313926fb2927a57072134508f0ec66bb6295",
+    "07_r2bc/lead_preservation.json": "9f599063b43793e4af3825ddccf242809f14a217d5c00bbfa72033fa9bb795bc",
+    "07_r2bc/long_relation_discovery.json": "8e816d010714706cc0066cf8ff696f161a9fcf99744ecd7589aef8076c869c5e",
+    "07_r2bc/long_relation_promotion.json": "a04456239e624ff8e3ad570806fbb8cfd09eb5198353686e68553539a3c17fa4",
+    "07_r2bc/observation_tasks.json": "550c9c9c217bede1c8eb6ceeb521b2beed962e86d410ac971cc6526abf7dba67",
+    "07_r2bc/set_piece_breakthrough.json": "e34b2bcc6ba0d2dc0813a1acbe8e80fd1c06f85692b69e654cc10bdea5163bb6",
+    "07_r2bc/threat_phase_change.json": "de40a4cbefc8663de667e035f5fa64cb95ddb9a36997f6a47ecddd081784fc28",
+    "07_r2bc/turnover_to_goal.json": "4c1cbb95a29ee8ca2cd90990c64105647549fb287d17ae8d03b7a0e33854de2b",
+    "08_r3/alternating_threats__1/context_pool.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/alternating_threats__1/initial_edl.json": "04189d10dd9e9e0551b25ca27445e6746d94adcb10261774511356be3d7bf256",
+    "08_r3/alternating_threats__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/alternating_threats__1/materials.json": "0e25161fe5ea835083d8468f471a36a76751e99c6de7f8fc040dd68257711a01",
+    "08_r3/alternating_threats__1/observation_tasks.json": "c627d7854c7c17f3a20cd3b3c44d5105bc206a75de5f8fff88c38718fa1deb34",
+    "08_r3/alternating_threats__1/story_diagnostics.json": "56fe21e9070a9e56920efed5f422b1e110bded451c197de441f97ab68dc28364",
+    "08_r3/alternating_threats__1/story_graph.json": "11ef464c38ce5c3573d1f8a2956f4230181cd76efebe38ca142f5ce6d7cce7ee",
+    "08_r3/alternating_threats_score_context__1/context_pool.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/alternating_threats_score_context__1/initial_edl.json": "04189d10dd9e9e0551b25ca27445e6746d94adcb10261774511356be3d7bf256",
+    "08_r3/alternating_threats_score_context__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/alternating_threats_score_context__1/materials.json": "0e25161fe5ea835083d8468f471a36a76751e99c6de7f8fc040dd68257711a01",
+    "08_r3/alternating_threats_score_context__1/observation_tasks.json": "c627d7854c7c17f3a20cd3b3c44d5105bc206a75de5f8fff88c38718fa1deb34",
+    "08_r3/alternating_threats_score_context__1/story_diagnostics.json": "56fe21e9070a9e56920efed5f422b1e110bded451c197de441f97ab68dc28364",
+    "08_r3/alternating_threats_score_context__1/story_graph.json": "caca63edb1e9fd99d87542eb762af41c80c87e9167b0aa5f2428cf5420537b84",
+    "08_r3/equalization__1/context_pool.json": "debc6b9b4caf4f37be55af7955db0a78a349b86610817c3531bee9c534c10044",
+    "08_r3/equalization__1/initial_edl.json": "c7d819d5e4f708f519e3c38af18ecbfc8d80ce565408592721336c5d51fd3572",
+    "08_r3/equalization__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/equalization__1/materials.json": "f611195ac45b64729e9da3e9a762e24b1162d269b3bc913bc29db5f285e3ec9a",
+    "08_r3/equalization__1/observation_tasks.json": "c627d7854c7c17f3a20cd3b3c44d5105bc206a75de5f8fff88c38718fa1deb34",
+    "08_r3/equalization__1/story_diagnostics.json": "3330e2e77776d0f829a16586409c40f4910de4483ee40f0f41b1ea3c32b3649c",
+    "08_r3/equalization__1/story_graph.json": "4d5b77560bc3cea45a45088881c77aebf3a571cc937caef13f848a2626db379e",
+    "08_r3/keeper_rescue__1/context_pool.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/keeper_rescue__1/initial_edl.json": "d542446c9a29a82eca06ffd237ffeb7e4767600794ea4ec25a9c4ae8ee319eb8",
+    "08_r3/keeper_rescue__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/keeper_rescue__1/materials.json": "3531e5a9e445c7fa3600e6b784cd6e8b38d73adfd8190c09d4e42c33b0201707",
+    "08_r3/keeper_rescue__1/observation_tasks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/keeper_rescue__1/story_diagnostics.json": "656d8532a727716657f4b6ea04cf0c4d5a3d98649710948690788bac85b808a8",
+    "08_r3/keeper_rescue__1/story_graph.json": "db61ba71097ac818e964426b5feac60159fa8736483a512171202769acc4afa6",
+    "08_r3/keeper_rescue__2/context_pool.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/keeper_rescue__2/initial_edl.json": "b35c98f1bc6dd27ac233f352108aa7eb031c91e52f83a11cd7a8cf0333934605",
+    "08_r3/keeper_rescue__2/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/keeper_rescue__2/materials.json": "47dc824274232b631ac312d2631572b4e074ca28902354b104b896550295c8a6",
+    "08_r3/keeper_rescue__2/observation_tasks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/keeper_rescue__2/story_diagnostics.json": "6278c0a36694fae125b0ba82df0476668d7d4e18bef83c054373f199f49e7a60",
+    "08_r3/keeper_rescue__2/story_graph.json": "f0fe51bcccfeb1a0ba186186f450e97c5b29acdc8246059295e134a91391ee0a",
+    "08_r3/observation_tasks.json": "66dedc7eec9e8eeef0a413b6697f8eac8273c0df6b15bf0c1f6c0c853fbae2fe",
+    "08_r3/set_piece_breakthrough__1/context_pool.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/set_piece_breakthrough__1/initial_edl.json": "dbb8a5f0debf3a4b25476f5320fb1471485c789f47fcb8e6842d45de3c97b9ef",
+    "08_r3/set_piece_breakthrough__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/set_piece_breakthrough__1/materials.json": "f4ac4a9b7ed04df2ba9fc8f0b9b9bf4a1a263fc38f80cf214a403519d19b3c67",
+    "08_r3/set_piece_breakthrough__1/observation_tasks.json": "c627d7854c7c17f3a20cd3b3c44d5105bc206a75de5f8fff88c38718fa1deb34",
+    "08_r3/set_piece_breakthrough__1/story_diagnostics.json": "85022a82a9c48f56e0d2c0356f455aab927b69c09624a188235d1a2e9b332cd0",
+    "08_r3/set_piece_breakthrough__1/story_graph.json": "2a3c997ef428a065405a2ab0a1ba1e45cbaf93b20c7d7286f94e579e24dc96fc",
+    "08_r3/summary.json": "e5fdc11a6bac50fa307e01157c1d588462592dbf4760610f53a48743f5c66f9d",
+    "ffprobe.json": "0a2b78365fafdbf3b98674171e19595cfbee4b11b7e168a52f26e283a0f87a0b"
+  }
+}

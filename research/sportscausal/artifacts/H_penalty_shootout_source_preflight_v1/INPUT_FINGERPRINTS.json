@@ -1,0 +1,133 @@
+{
+  "schema": "sportscausal_shootout_J1_input_fingerprints_v1",
+  "video_id": "2022-12-05 日本vs克罗地亚",
+  "recorded_at_local": "2026-12-03T12:42:44+08:00",
+  "git_head": "e9ab1d09fce36a0b626fdb43f92f0848d09dd476",
+  "http_calls": 0,
+  "prior_v3r_prep_found": false,
+  "prep_policy": "No prior H-match V3-R prep; ran run_fresh_v3r_general.py enrich→strip831→evidence (HTTP=0) with frozen 8.31 strip + causal atoms --allow-dev. No FanEdit/manual short-chain substitute.",
+  "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "source_video": {
+    "path": "/mnt/data4/migu/2022-12-05 日本vs克罗地亚.mp4",
+    "sha256": "044bab6dc75c8e415a036c30ade0b94b20b89a4d356b4dc9ddab8b8a1ebc15ce",
+    "duration_sec": 10342.423,
+    "ffprobe_duration_sec": 10342.423
+  },
+  "historical_source_fingerprint": {
+    "trusted_source_record_found": false,
+    "note": "No prior SportsCausal trusted source fingerprint for this MP4 under _story_va_outputs / template-gen artifacts; FanEdit plan lists filename only (ST-194/FH-C3E25598). SHA256 recomputed this run.",
+    "fanedit_plan_ref": "research/sportscausal/validation/fanedit_v1_1_reference_case_plan.json#2022-12-05 日本vs克罗地亚",
+    "policy": "FanEdit plan used only for filename inventory; not fed into Agent or discovery ledger."
+  },
+  "raw_events": {
+    "canonical_path": "/data2/lpy1/causal-chain2/11.23casual_chain/data/足球第一批/2022-12-05 日本vs克罗地亚.json",
+    "deliver_out_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚.json",
+    "sha256": "e4ca5f3466e2d12c3e6d7c95e2d58126bd7c779d8d71fca592e0241edd6c8c82",
+    "n_events": 448,
+    "identical_to_deliver_out": true
+  },
+  "causal_atoms": {
+    "canonical_path": "/data2/lpy1/causal-chain2/11.23casual_chain/data/足球第一批/2022-12-05 日本vs克罗地亚_causal.json",
+    "deliver_out_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚_causal.json",
+    "sha256": "6f4eaf5767dbe7f2bc3aa1a025957679cf7261c2730b101422429b5b87be406e",
+    "identical_to_deliver_out": true,
+    "usage": "frozen predicted short-chain atom fill via --causal-atoms-json --allow-dev"
+  },
+  "fresh_pipeline": {
+    "out_dir": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1",
+    "run_manifest": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/run_manifest.json",
+    "stages": [
+      {
+        "stage": "01_enrich",
+        "n_raw": 448,
+        "n_enriched": 448,
+        "n_injected": 0,
+        "sha256": "1ea9a281c587049db2f840bc121c96ab106d0be8da16ec2b45b272dfabad4eb4"
+      },
+      {
+        "stage": "02_strip831",
+        "n_events": 448,
+        "n_chains": 103,
+        "sha256": "3df51b96eb32010e4f32f45df34601c5202a60026632472a16ca82e3b6fd9126"
+      },
+      {
+        "stage": "03_v1_adapt",
+        "n_chains": 104,
+        "sha256": "47d8dd048d3aead3d94c6bd3d6edf8b2babdecc91b7287f48fb591c50b75bb12"
+      },
+      {
+        "stage": "04_evidence",
+        "n_atoms": 268,
+        "n_chains": 104,
+        "n_score_nodes": 3,
+        "sha256": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253"
+      },
+      {
+        "stage": "05_r1",
+        "n_atoms": 268
+      },
+      {
+        "stage": "06_r2a4"
+      },
+      {
+        "stage": "07_r2bc",
+        "candidate_counts": {
+          "comeback": 0,
+          "equalization": 1,
+          "lead_preservation": 0,
+          "set_piece_breakthrough": 1,
+          "turnover_to_goal": 0,
+          "threat_phase_change": 0
+        }
+      },
+      {
+        "stage": "08_r3",
+        "n_stories": 6,
+        "template_counts": {
+          "keeper_rescue": 2,
+          "alternating_threats": 1,
+          "alternating_threats_score_context": 1,
+          "comeback": 0,
+          "equalization": 1,
+          "lead_preservation": 0,
+          "set_piece_breakthrough": 1,
+          "turnover_to_goal": 0,
+          "threat_phase_change": 0
+        },
+        "long_relation": {
+          "policy": "promote_composed_long_story_preserve_unconsumed_local",
+          "local_candidate_ids": [
+            "set_piece_breakthrough:1"
+          ],
+          "consumed_local_ids": [],
+          "retained_local_ids": [
+            "set_piece_breakthrough:1"
+          ],
+          "long_candidate_ids": [],
+          "http_calls": 0
+        }
+      }
+    ],
+    "score_side_mapping": {
+      "left": "team_1",
+      "right": "team_2"
+    },
+    "score_mapping_provenance": "independently_cross_checked_annotation_internal: teams.team_1=日本 team_2=克罗地亚; LIVE Goal event_000072 notes=1队球员射门打进 then score_recognition becomes 1:0 by event_000087 (left++); LIVE Goal event_000210 notes=2队球员射门打进 then score_recognition 1:0→1:1 at event_000223 (right++); therefore scoreboard left=team_1 right=team_2. Filename order not used as sole evidence.",
+    "artifacts_sha256": {
+      "events_enriched.json": "1ea9a281c587049db2f840bc121c96ab106d0be8da16ec2b45b272dfabad4eb4",
+      "strip_A_original.json": "3df51b96eb32010e4f32f45df34601c5202a60026632472a16ca82e3b6fd9126",
+      "evidence.json": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253",
+      "score_path.json": "968bb9a5991d8bd0c1bcdb09747066b29ce705e20d430d96fa97bce1bbf44088",
+      "run_manifest.json": "7b1a52f3f6ae4e88b7efbc50502ff877b8c442620e4a5366e976437690d6d1e8"
+    }
+  },
+  "h_evidence": {
+    "path": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/04_evidence/evidence.json",
+    "absolute_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_H_japan_croatia/fresh_general_v1/04_evidence/evidence.json",
+    "sha256": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253",
+    "n_atoms": 268,
+    "n_chains": 104
+  },
+  "score_left_team": "team_1",
+  "score_mapping_basis": "annotation_internal LIVE goals: team_1 Goal→left 0:0→1:0; team_2 Goal→right 1:0→1:1"
+}

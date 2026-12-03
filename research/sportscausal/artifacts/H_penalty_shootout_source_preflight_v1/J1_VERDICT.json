@@ -1,0 +1,122 @@
+{
+  "schema": "sportscausal_shootout_J1_verdict_v1",
+  "status": "PASS_SOURCE_INVENTORY",
+  "j0": {
+    "base_freeze": "24e5a78",
+    "tip": "e9ab1d09fce36a0b626fdb43f92f0848d09dd476",
+    "isolation": "only penalty_shootout_discovery.py + test_penalty_shootout_discovery.py + 00_SOURCE_REQUEST.json vs class-11 freeze",
+    "pytest_shootout": "13 passed",
+    "pytest_full": "346 passed",
+    "classes_1_to_11_untouched": true
+  },
+  "j1_0": {
+    "match": "2022-12-05 日本vs克罗地亚",
+    "source_mp4": "/mnt/data4/migu/2022-12-05 日本vs克罗地亚.mp4",
+    "source_sha256": "044bab6dc75c8e415a036c30ade0b94b20b89a4d356b4dc9ddab8b8a1ebc15ce",
+    "duration_sec": 10342.423,
+    "raw_events_sha256": "e4ca5f3466e2d12c3e6d7c95e2d58126bd7c779d8d71fca592e0241edd6c8c82",
+    "causal_sha256": "6f4eaf5767dbe7f2bc3aa1a025957679cf7261c2730b101422429b5b87be406e",
+    "evidence_path": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/04_evidence/evidence.json",
+    "evidence_sha256": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253",
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "prior_prep": false,
+    "fanedit_or_manual_short_chain_used": false
+  },
+  "j1_1": {
+    "status": "SOURCE_INVENTORY_READY",
+    "SOURCE_INVENTORY_READY_means": "evidence inventory complete; NOT shootout recognition success",
+    "phase_boundary_verified": false,
+    "attempt_ledger_verified": false,
+    "n_atoms": 268,
+    "n_penalty_candidates": 51,
+    "n_phase_marker_candidates": 1,
+    "n_score_observations": 258,
+    "next_gate": "native_phase_and_attempt_normalization",
+    "observations": {
+      "phase_markers": {
+        "n_phase_marker_candidates": 1,
+        "only_marker": "event_000333 Full_time @7238.06 notes=裁判事实响起，全场比赛结束 (regular-time end; score_recognition null)",
+        "extra_time_start": "event_000334 Kick_off @7562.42 notes=1队球员发球，加时比赛开始 (not matched as shootout/end marker by inventory regex)",
+        "explicit_shootout_phase_label": false,
+        "distinct_match_end_vs_shootout_end": false,
+        "note": "No native atom with 点球大战/互射点球 text; Full_time≠shootout end. phase_boundary_verified remains false."
+      },
+      "pre_shootout_tie": {
+        "regular_plus_et_scoreboard_stays_1_1_into_late_window": true,
+        "witness_examples": [
+          "event_000413 LIVE Penalty_ @9998.13 score_recognition=1:1"
+        ]
+      },
+      "live_Penalty_sequence_raw": [
+        {
+          "event_id": "event_000413",
+          "t": 9998.13,
+          "notes": "1队球员点球被扑",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000418",
+          "t": 10044.58,
+          "notes": "2队球员点球射进",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000425",
+          "t": 10071.66,
+          "notes": "1队球员点球被扑",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000430",
+          "t": 10118.33,
+          "notes": "2队球员点球打进",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000434",
+          "t": 10152.22,
+          "notes": "1队球员点球打进",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000438",
+          "t": 10195.32,
+          "notes": "2队球员点球被扑",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000440",
+          "t": 10232.47,
+          "notes": "1队球员点球被扑",
+          "Match_Phase_attr": "Regular_Time"
+        },
+        {
+          "event_id": "event_000445",
+          "t": 10270.57,
+          "notes": "2队球员点球打进",
+          "Match_Phase_attr": "Regular_Time"
+        }
+      ],
+      "annotation_quirks_preserved_raw": [
+        "All late LIVE Penalty_ atoms carry attributes.Match_Phase=['Regular_Time'] despite occurring after Full_time+ET Kick_off.",
+        "event_000437 Goal notes='2队球员点球打进' immediately after event_000434 notes='1队球员点球打进' (team claim mismatch preserved; not corrected).",
+        "Highlight-package REPLAY Penalty_/Goal cluster event_000123–000131 notes reference 法国与波兰 (non-match content).",
+        "score_recognition remains 1:1 across shootout LIVE window — OCR does not switch to PK tally semantics; score_domain=UNRESOLVED in audit.",
+        "No retake_text hits; no celebration_text hits after last LIVE Penalty_.",
+        "Last annotated events end at event_000448 Goal @10276.65; no separate post-decision celebration atom."
+      ],
+      "n_penalty_candidates_inventory": 51,
+      "attempt_ledger_verified": false,
+      "recognition_success": false
+    }
+  },
+  "http_calls": 0,
+  "render": false,
+  "paid_api": false,
+  "first_live_verified": false,
+  "quality_verified": false,
+  "release_authorized": false,
+  "formal_ready": false,
+  "pass": true,
+  "await_J2": true
+}
