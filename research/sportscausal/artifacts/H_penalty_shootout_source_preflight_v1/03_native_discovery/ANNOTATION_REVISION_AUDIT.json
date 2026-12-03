@@ -1,0 +1,118 @@
+{
+  "schema": "sportscausal_shootout_J2_annotation_revision_audit_v1",
+  "status": "REVISION_CANDIDATE_ONLY",
+  "policy": "Do not overwrite raw annotations, Evidence, FanEdit, or deliver_out bytes. Diff retained for human source repair.",
+  "http_calls": 0,
+  "target_event_id": "event_000437",
+  "before": {
+    "notes": "2队球员点球打进"
+  },
+  "after_proposed": {
+    "notes": "1队球员点球打进"
+  },
+  "basis": [
+    "Same-window Penalty event_000434 notes=1队球员点球打进, Related_Player=[1队球员]",
+    "Shot event_000435 notes=1队球员点球打进, Related_Player=[1队球员]",
+    "Opposing keeper failure event_000436 notes=2队守门员扑救失误",
+    "Goal event_000437 attributes.Related_Player=[1队球员] conflicts with notes claiming 2队"
+  ],
+  "support_atoms": [
+    {
+      "event_id": "event_000434",
+      "event_type": "Penalty_",
+      "notes": "1队球员点球打进",
+      "Related_Player": [
+        "1队球员"
+      ],
+      "t": 10152.22,
+      "window": [
+        10150.66,
+        10164.04
+      ],
+      "broadcast_phase": "LIVE",
+      "is_replay": false
+    },
+    {
+      "event_id": "event_000435",
+      "event_type": "Shot",
+      "notes": "1队球员点球打进",
+      "Related_Player": null,
+      "t": 10160.09,
+      "window": [
+        10150.66,
+        10164.04
+      ],
+      "broadcast_phase": "LIVE",
+      "is_replay": false
+    },
+    {
+      "event_id": "event_000436",
+      "event_type": "Save",
+      "notes": "2队守门员扑救失误",
+      "Related_Player": null,
+      "t": 10160.51,
+      "window": [
+        10150.66,
+        10164.04
+      ],
+      "broadcast_phase": "LIVE",
+      "is_replay": false
+    },
+    {
+      "event_id": "event_000437",
+      "event_type": "Goal",
+      "notes": "2队球员点球打进",
+      "Related_Player": [
+        "1队球员"
+      ],
+      "t": 10160.93,
+      "window": [
+        10150.66,
+        10164.04
+      ],
+      "broadcast_phase": "LIVE",
+      "is_replay": false
+    }
+  ],
+  "keeper_atom": {
+    "event_id": "event_000436",
+    "event_type": "Save",
+    "notes": "2队守门员扑救失误",
+    "Related_Player": null
+  },
+  "discovery_conflict_record": [
+    {
+      "event_id": "event_000437",
+      "field": "notes",
+      "raw": "2队球员点球打进",
+      "normalized_side": "team_1",
+      "basis": "penalty_shot_and_goal_attribute_with_opposing_keeper",
+      "support_event_ids": [
+        "event_000434",
+        "event_000435",
+        "event_000436"
+      ],
+      "source_repair_required": true,
+      "visually_verified": false
+    }
+  ],
+  "applied_to_raw_source": false,
+  "applied_to_fanedit": false,
+  "applied_to_evidence": false,
+  "other_conflicts_or_gaps": [
+    {
+      "type": "missing_save_atom",
+      "attempt_index": 6,
+      "penalty_event_id": "event_000438",
+      "shot_event_id": "event_000439",
+      "note": "Outcome saved inferred from native Penalty_/Shot notes only; no Save atom fabricated.",
+      "alternation_not_used_to_fill": true
+    }
+  ],
+  "source_bytes": {
+    "raw_events_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚.json",
+    "raw_events_sha256": "e4ca5f3466e2d12c3e6d7c95e2d58126bd7c779d8d71fca592e0241edd6c8c82",
+    "evidence_sha256": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253",
+    "score_path_sha256": "968bb9a5991d8bd0c1bcdb09747066b29ce705e20d430d96fa97bce1bbf44088"
+  }
+}
