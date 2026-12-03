@@ -1,0 +1,80 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两事件间无同一方持续进攻画面则不支持"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "throwin_to_dangerous_foul_escalation",
+      "narrative_summary": "界外球恢复后不久出现危险动作犯规，或标志该进攻阶段对抗强度上升。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规前是否有同一方持球推进",
+          "question": "危险犯规是否源于此前界外球进攻？",
+          "target_id": "event:event_000250"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球后紧接危险犯规，或为同一对抗升级",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000249",
+          "target_event_id": "event_000250"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000249",
+        "event_000250"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若回放射门与界外球无同一进攻序列关联则不支持"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "replay_shot_then_live_restart_contrast",
+      "narrative_summary": "回放中的射门与随后界外球、危险犯规形成回放-实况对照，或非因果。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球前是否有同一方射门回放",
+          "question": "界外球是否延续回放射门同一进攻？",
+          "target_id": "event:event_000249"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放射门与随后实况界外球或仅时间相邻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000248",
+          "target_event_id": "event_000249"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000248",
+        "event_000249",
+        "event_000250"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

@@ -1,0 +1,85 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若5608-5654秒间无同一队连续控球画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_foul_to_dribble_break_sequence",
+      "narrative_summary": "犯规判罚后出现直接任意球，随后一次带球突破，可能构成进球前的连续定位球与突破阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "发球方与接应队形",
+          "question": "任意球是否由同一队快速发出？",
+          "target_id": "event:event_000262"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后任意球与突破或为同一进攻阶段，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000261",
+          "target_event_id": "event_000263"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000261",
+        "event_000262",
+        "event_000263"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若5524-5594秒间球权归属与争顶方不一致则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_to_throwin_restart_chain",
+      "narrative_summary": "一次争顶获胜后出现界外球，可能标志攻防转换后的重新组织阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "掷球方球衣颜色",
+          "question": "界外球由哪队掷出？",
+          "target_id": "event:event_000260"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后界外球或为同一回合转换，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000259",
+          "target_event_id": "event_000260"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000259",
+        "event_000260"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 2,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

@@ -1,0 +1,97 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"VLM critic summary is empty and video critic observations are UNAVAILABLE. No confirmed issues exist in the supplied diagnosis. The agent narrative graph is a structural hypothesis only, with unverified event refs and short chain refs. All seven segments are protected goal segments. Without a confirmed defect or a first-live-verified search candidate with REVIEW_SUPPORTED narrative fit, no executable edit is justified.\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_04:H1\",\n        \"event_ids\": [\n          \"atom_fill_0049_Shot_5425002\",\n          \"atom_fill_0050_Pass_5432681\",\n          \"atom_fill_0051_Assist_5433313\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"The gap between seg:4 (attacking_threat) and seg:5 (goal action) is the most story-critical transition: it may contain the immediate buildup to the 3:1 goal. The proposal includes only non-replay footage events and asks whether the shot, pass, and assist form one continuous attacking chain. This is a compact, concrete observation request that could strengthen the sustained-threat narrative without altering protected segments.\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"atom_fill_0049_Shot_5425002\",\n        \"target_event_id\": \"atom_fill_0051_Assist_5433313\",\n        \"relation_type\": \"narrative_association\",\n        \"claim\": \"射门后传球助攻或属同一进攻链，需视频观察确认\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "VLM critic summary is empty and video critic observations are UNAVAILABLE. No confirmed issues exist in the supplied diagnosis. The agent narrative graph is a structural hypothesis only, with unverified event refs and short chain refs. All seven segments are protected goal segments. Without a confirmed defect or a first-live-verified search candidate with REVIEW_SUPPORTED narrative fit, no executable edit is justified.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_04:H1",
+          "event_ids": [
+            "atom_fill_0049_Shot_5425002",
+            "atom_fill_0050_Pass_5432681",
+            "atom_fill_0051_Assist_5433313"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The gap between seg:4 (attacking_threat) and seg:5 (goal action) is the most story-critical transition: it may contain the immediate buildup to the 3:1 goal. The proposal includes only non-replay footage events and asks whether the shot, pass, and assist form one continuous attacking chain. This is a compact, concrete observation request that could strengthen the sustained-threat narrative without altering protected segments.",
+      "revised_relations": [
+        {
+          "source_event_id": "atom_fill_0049_Shot_5425002",
+          "target_event_id": "atom_fill_0051_Assist_5433313",
+          "relation_type": "narrative_association",
+          "claim": "射门后传球助攻或属同一进攻链，需视频观察确认"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 15472,
+    "completion_tokens": 390,
+    "total_tokens": 15862,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 15472,
+    "completion_tokens": 390,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1529,
+    "est_cost_usd": 0.0025548,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1529,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 390,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

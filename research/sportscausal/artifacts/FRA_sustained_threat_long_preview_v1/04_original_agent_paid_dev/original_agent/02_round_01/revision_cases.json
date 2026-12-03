@@ -1,0 +1,120 @@
+{
+  "schema": "v3a_revision_case_bundle_v1",
+  "match_tag": "2022年11月23日 法国vs澳大利亚",
+  "n_cases": 1,
+  "cases": [
+    {
+      "schema": "v3a_revision_case_v1",
+      "match_tag": "2022年11月23日 法国vs澳大利亚",
+      "issue_id": "story_first:b8ca359cc7ac23be038efdd1",
+      "revision_intent_id": "story_first_b8ca359cc7ac23be038efdd1_01",
+      "original_story_problem": {
+        "observation": null,
+        "missing_information": null,
+        "causal_explanation": null,
+        "story_role": null,
+        "diagnosis_status": null,
+        "story_defect_confirmed": null,
+        "confidence": null,
+        "evidence_sufficiency": null
+      },
+      "video_observation_evidence": null,
+      "defect_cause_hypothesis": null,
+      "target_action": "search_add",
+      "candidate_footage": {
+        "source_pts": {
+          "start": 5417.002,
+          "end": 5434.49
+        },
+        "event_ids": [
+          "atom_fill_0049_Shot_5425002",
+          "atom_fill_0050_Pass_5432681",
+          "atom_fill_0051_Assist_5433313"
+        ],
+        "why_solves_problem": null,
+        "apply": {
+          "intent": "story_first_b8ca359cc7ac23be038efdd1_01",
+          "action": "search_add",
+          "status": "applied_evidence_bound",
+          "segment_id": "seg_story_first_b8ca359cc7ac23be038efdd1_01",
+          "media_in": 5417.002,
+          "media_out": 5434.49,
+          "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+          "first_live_status": "NOT_VERIFIED",
+          "authorization": {
+            "allow": true,
+            "denies": [],
+            "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+            "method": "bound_source_window"
+          },
+          "observation_ref": "search:story_first_b8ca359cc7ac23be038efdd1_01",
+          "insert_after_segment_id": "seg:4"
+        }
+      },
+      "story_first_trial_id": "b8ca359cc7ac23be038efdd1",
+      "source_event_observations": [
+        {
+          "event_id": "atom_fill_0049_Shot_5425002",
+          "status": "SUPPORTED",
+          "reason": "Frame f2 (5425.02s) shows a player in blue striking the ball towards the goal, matching the timestamp and shot classification.",
+          "frame_ids": [
+            "f2"
+          ]
+        },
+        {
+          "event_id": "atom_fill_0050_Pass_5432681",
+          "status": "SUPPORTED",
+          "reason": "Frame f4 (5432.70s) captures a player in blue passing the ball laterally near the penalty area, consistent with the event time.",
+          "frame_ids": [
+            "f4"
+          ]
+        },
+        {
+          "event_id": "atom_fill_0051_Assist_5433313",
+          "status": "SUPPORTED",
+          "reason": "Frame f5 (5433.34s) shows the immediate follow-up action where the ball is played into the box for a teammate, supporting the assist annotation.",
+          "frame_ids": [
+            "f5"
+          ]
+        }
+      ],
+      "before_after_video_windows": null,
+      "expected_improvement": "The gap between seg:4 (attacking_threat) and seg:5 (goal action) is the most story-critical transition: it may contain the immediate buildup to the 3:1 goal. The proposal includes only non-replay footage events and asks whether the shot, pass, and assist form one continuous attacking chain. This is a compact, concrete observation request that could strengthen the sustained-threat narrative without altering protected segments.",
+      "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+      "actual_observation": null,
+      "verifier_judgment": {
+        "quality_judgment": null,
+        "original_issue_resolved": null,
+        "introduced_new_defect": null,
+        "evidence_refs": null,
+        "confidence": null,
+        "note": "Verifier must check whether the original diagnosed problem was solved, not only which cut looks nicer. BETTER ≠ ACCEPT ≠ IMPROVED."
+      },
+      "pts_safety": {
+        "schema": "v3a_edl_source_pts_monotonic_v1",
+        "ok": true,
+        "n_media_rows": 8,
+        "breaks": [],
+        "gate": "safety",
+        "note": "Monotonic source PTS is a safety constraint, not a quality score."
+      },
+      "final_decision": "REJECT",
+      "failure_reasons": [
+        "verifier_or_pipeline_rejected"
+      ],
+      "formal_final_is_baseline": true,
+      "bindings": {
+        "issue_id": "story_first:b8ca359cc7ac23be038efdd1",
+        "evidence": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_b8ca359cc7ac23be038efdd1_01"
+          }
+        ],
+        "edit": "search_add",
+        "expected_effect": "The gap between seg:4 (attacking_threat) and seg:5 (goal action) is the most story-critical transition: it may contain the immediate buildup to the 3:1 goal. The proposal includes only non-replay footage events and asks whether the shot, pass, and assist form one continuous attacking chain. This is a compact, concrete observation request that could strengthen the sustained-threat narrative without altering protected segments."
+      },
+      "duration_pad_forbidden_as_quality_proxy": true
+    }
+  ]
+}

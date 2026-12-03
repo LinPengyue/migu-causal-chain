@@ -1,0 +1,320 @@
+{
+  "schema": "story_first_outer_comparison_v1",
+  "preview_only": true,
+  "release_authorized": false,
+  "requested_outer_rounds": 3,
+  "attempted_outer_rounds": 3,
+  "accepted_changes": 3,
+  "http_calls_added_by_continuation": 14,
+  "api_usage": {
+    "http_attempts": 24,
+    "max_calls": 24,
+    "max_cost_usd": 0.1,
+    "est_cost_usd_real": 0.050172,
+    "by_role": {
+      "revision_planner": {
+        "http_attempts": 1,
+        "tokens": 15862,
+        "est_cost_usd": 0.002555,
+        "output_budget_exceeded": false
+      },
+      "story_first_generator": {
+        "http_attempts": 13,
+        "tokens": 100406,
+        "est_cost_usd": 0.019361,
+        "output_budget_exceeded": false
+      },
+      "story_first_p35_planner": {
+        "http_attempts": 2,
+        "tokens": 21397,
+        "est_cost_usd": 0.003453,
+        "output_budget_exceeded": false
+      },
+      "story_first_p3_caption": {
+        "http_attempts": 3,
+        "tokens": 65527,
+        "est_cost_usd": 0.010929,
+        "output_budget_exceeded": true
+      },
+      "story_first_p3_planner": {
+        "http_attempts": 2,
+        "tokens": 31169,
+        "est_cost_usd": 0.005057,
+        "output_budget_exceeded": false
+      },
+      "vision": {
+        "http_attempts": 3,
+        "tokens": 56090,
+        "est_cost_usd": 0.008816,
+        "output_budget_exceeded": false
+      }
+    },
+    "cost_is_estimate_not_invoice_cap": true,
+    "max_retries": 0,
+    "request_preflight": {
+      "planner": {
+        "model": "DeepSeek-V4-Pro-0813",
+        "thinking_in_body": {
+          "type": "disabled"
+        },
+        "max_tokens_in_body": 1200,
+        "max_completion_tokens_in_body": null,
+        "enable_thinking_in_body": null,
+        "thinking_budget_in_body": null,
+        "request_audit": {
+          "role": "planner",
+          "model": "DeepSeek-V4-Pro-0813",
+          "request_profile": "default",
+          "token_param_configured": "max_tokens",
+          "token_param_sent": "max_tokens",
+          "token_limit_sent": 1200,
+          "temperature_sent": 0.0,
+          "stream_sent": false,
+          "thinking_params_sent": false,
+          "thinking_object_disabled_sent": true,
+          "enable_thinking_sent": null,
+          "thinking_budget_sent": null,
+          "sends_both_token_params": false,
+          "sends_both_thinking_formats": false,
+          "message_count": 1,
+          "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+          "paratera_thinking_object_documented": false
+        },
+        "thinking_object_disabled_cfg": true,
+        "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+      },
+      "vision": {
+        "model": "Qwen3.7-Plus",
+        "thinking_in_body": {
+          "type": "disabled"
+        },
+        "max_tokens_in_body": 1200,
+        "max_completion_tokens_in_body": null,
+        "enable_thinking_in_body": null,
+        "thinking_budget_in_body": null,
+        "request_audit": {
+          "role": "vision",
+          "model": "Qwen3.7-Plus",
+          "request_profile": "video_rsi",
+          "token_param_configured": "max_tokens",
+          "token_param_sent": "max_tokens",
+          "token_limit_sent": 1200,
+          "temperature_sent": 0.0,
+          "stream_sent": false,
+          "thinking_params_sent": false,
+          "thinking_object_disabled_sent": true,
+          "enable_thinking_sent": null,
+          "thinking_budget_sent": null,
+          "sends_both_token_params": false,
+          "sends_both_thinking_formats": false,
+          "message_count": 1,
+          "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+          "paratera_thinking_object_documented": false
+        },
+        "thinking_object_disabled_cfg": true,
+        "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+      }
+    },
+    "env_thinking_overrides": {
+      "before": {
+        "STORY_API_MAX_CALLS": "2",
+        "STORY_API_MAX_COST_USD": "0.10",
+        "STORY_API_MAX_COMPLETION_TOKENS": "512",
+        "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+        "STORY_VLM_REQUEST_PROFILE": null,
+        "STORY_VLM_SEND_THINKING": null,
+        "STORY_VLM_ENABLE_THINKING": null,
+        "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+        "STORY_VLM_TOKEN_PARAM": null,
+        "STORY_API_TOKEN_PARAM": "max_tokens"
+      },
+      "after": {
+        "STORY_API_MAX_CALLS": "24",
+        "STORY_API_MAX_COST_USD": "0.1",
+        "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+        "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+        "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+        "STORY_VLM_SEND_THINKING": null,
+        "STORY_VLM_ENABLE_THINKING": null,
+        "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+        "STORY_VLM_TOKEN_PARAM": "max_tokens",
+        "STORY_API_TOKEN_PARAM": "max_tokens",
+        "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+        "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+        "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+      },
+      "disable_thinking": true
+    }
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "status": "ACCEPTED_PREVIEW",
+      "source_advisory": [],
+      "p3_stop_reason": "PLANNER_KEEP",
+      "local_trims": 0,
+      "accepted_source_windows_sec": [
+        [
+          5417.002,
+          5434.49
+        ]
+      ],
+      "local_decisions": [
+        {
+          "action": "KEEP",
+          "rationale": "The bridge segment seg_story_first_b8ca359cc7ac23be038efdd1_01 currently provides the immediate buildup to the 3:1 goal, with the insert phase DESCRIBED as a French player receiving, advancing, passing, crossing, and heading the ball into the net. This directly supports the sustained_threat template by connecting the prior attacking_threat beat to the scoring outcome without claiming unseen action. The MISSING before phase is a known uncertainty, but the existing insert observation already covers the critical shot-pass-assist chain selected in prior feedback. No concrete pacing or clarity improvement is visible from the provided observations, so KEEP is appropriate."
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "parent_mp4_sha256": "b26dcc84c7fdbb043729dafc87fc7604886653f902b2c4bb37b197ac9c8a850f",
+      "p1_proposals": 19,
+      "new_proposals": 16,
+      "trial_id": "196b398fa02c869ba05e351d",
+      "source_windows_sec": [
+        [
+          5600.34,
+          5616.34
+        ],
+        [
+          5634.05,
+          5661.612
+        ]
+      ],
+      "event_ids": [
+        "event_000261",
+        "event_000262",
+        "event_000263"
+      ],
+      "status": "ACCEPTED_PREVIEW",
+      "source_feedback": [],
+      "source_advisory": [],
+      "p3_stop_reason": "PLANNER_KEEP",
+      "local_trims": 0,
+      "accepted_source_windows_sec": [
+        [
+          5600.34,
+          5616.34
+        ],
+        [
+          5634.05,
+          5661.612
+        ]
+      ],
+      "local_decisions": [
+        {
+          "action": "KEEP",
+          "rationale": "The bridge segment seg_story_first_196b398fa02c869ba05e351d_02 is the only segment with DESCRIBED visual evidence for the 4:1 goal buildup. Its insert phase observation shows a French player dribbling down the left flank, evading a defender, cutting inside, passing to a teammate near the penalty area, and the teammate shooting into the net, with the scoreboard changing to France 4-1 Australia. This directly supports the sustained_threat template by providing the observed attack development leading to the second scoring outcome, without claiming unseen action. The before phase observation also provides context with the scoreboard at 3-1 and midfield positioning. No concrete pacing or clarity "
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "parent_mp4_sha256": "ce1fb5d682f4573564ec97e2288f6729078687dfc6efb5e4c7f22829f0961e85",
+      "p1_proposals": 5,
+      "new_proposals": 5,
+      "trial_id": "77d0e3534751ba86cd3df4ea",
+      "source_windows_sec": [
+        [
+          4948.54,
+          4964.54
+        ],
+        [
+          4970.08,
+          4986.08
+        ],
+        [
+          5015.11,
+          5031.11
+        ],
+        [
+          5071.16,
+          5087.16
+        ]
+      ],
+      "event_ids": [
+        "event_000235",
+        "event_000236",
+        "event_000237",
+        "event_000240"
+      ],
+      "status": "ACCEPTED_PREVIEW",
+      "source_feedback": [],
+      "source_advisory": [],
+      "p3_stop_reason": "CAPTION_UNAVAILABLE",
+      "local_trims": 0,
+      "accepted_source_windows_sec": [
+        [
+          4948.54,
+          4964.54
+        ],
+        [
+          4970.08,
+          4986.08
+        ],
+        [
+          5015.11,
+          5031.11
+        ],
+        [
+          5071.16,
+          5087.16
+        ]
+      ],
+      "local_decisions": []
+    }
+  ],
+  "comparison": [
+    {
+      "outer_rounds": 0,
+      "status": "V3_R",
+      "accepted_changes": 0,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/v0_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/01_initial_story/story_clean.mp4",
+      "mp4_sha256": "3c739c34a430f8fc96888121883834d4cebe73e0d26d63a174763cd9bf9c5113",
+      "duration_sec": 55.171
+    },
+    {
+      "outer_rounds": 1,
+      "status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 1,
+      "local_trims": 0,
+      "p3_stop_reason": "PLANNER_KEEP",
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/v1_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "mp4_sha256": "b26dcc84c7fdbb043729dafc87fc7604886653f902b2c4bb37b197ac9c8a850f",
+      "duration_sec": 72.679
+    },
+    {
+      "outer_rounds": 2,
+      "status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 2,
+      "changed_from_previous_round": true,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/v2_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "mp4_sha256": "ce1fb5d682f4573564ec97e2288f6729078687dfc6efb5e4c7f22829f0961e85",
+      "duration_sec": 116.309
+    },
+    {
+      "outer_rounds": 3,
+      "status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 3,
+      "changed_from_previous_round": true,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/v3_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+      "mp4_sha256": "683d1b47c0688ef2c3ceb79463db1e8ddffdfd91f1890194f1f3e57b170627e8",
+      "duration_sec": 180.489
+    }
+  ],
+  "selected_preview": {
+    "outer_rounds": 3,
+    "status": "ACCEPTED_PREVIEW",
+    "accepted_changes": 3,
+    "changed_from_previous_round": true,
+    "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/v3_edl.json",
+    "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+    "mp4_sha256": "683d1b47c0688ef2c3ceb79463db1e8ddffdfd91f1890194f1f3e57b170627e8",
+    "duration_sec": 180.489
+  }
+}
