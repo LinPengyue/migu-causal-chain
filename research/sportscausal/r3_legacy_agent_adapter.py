@@ -40,6 +40,16 @@ def validate_source_events(evidence,doc):
     return events
 
 def _role(n, template_id=None):
+    if template_id=="score_seesaw" and n.get("seesaw_score") and n.get("node_type")=="anchor":
+        b=n["goal_roles"][0]["score_binding"]
+        i=b["path_index"]
+        check(i==n["score_path_index"] and b["event_id"] in n["event_ids"]
+              and b["score_after"]==n["score"] and b["score_beneficiary"]==n["actor"],
+              "seesaw score identity mismatch")
+        fn=n["seesaw_goal_function"]
+        check(fn in {"take_lead","reverse_lead","restore_lead","equalize","extend_lead","reduce_deficit"},
+              "invalid seesaw goal function")
+        return f"seesaw_{b['score_beneficiary']}_{fn}_{i}_goal_action"
     if n.get("long_relation_core"):
         binding=n["goal_roles"][0]["score_binding"]
         i=binding["path_index"]
@@ -361,6 +371,17 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 role=_role(goal_nodes[0],graph["template_id"])
             elif any(nodes[nid].get("late_winner_score") for nid in anchors):
                 role="late_winner_goal_build_up_context"
+        if (not use_legacy and graph["template_id"]=="score_seesaw"
+                and graph.get("composition_policy")=="score_seesaw_symmetric_leader_runs"):
+            score_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("seesaw_score")]
+            goal_nodes=[n for n in score_nodes if n["goal_roles"][0]["score_binding"]["event_id"] in event_ids]
+            check(len(goal_nodes)<=1,"multiple distinct seesaw goals in one row")
+            if goal_nodes:
+                n=goal_nodes[0]
+                role=_role(n,graph["template_id"])
+                goal_atom_ids=[n["goal_roles"][0]["score_binding"]["event_id"]]
+            elif score_nodes:
+                role="seesaw_goal_build_up_context"
         check(isinstance(role,str) and role,"missing native role")
         row={**deepcopy(r),"segment_id":sid,"video_id":graph["video_id"],"event_ids":event_ids,
              "story_node_ids":bound,"required_story_node_ids":required,
@@ -497,6 +518,14 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["scope_start_score"]=c["scope_start_score"]
         essential["scope_start_path_index"]=c["scope_start_path_index"]
         essential["context_policy"]="Focus on late time pressure, the unresolved match state, meaningful attempts and responses, the decisive scoring action, and the final result. Earlier goals are background evidence, not required clips. Only add earlier episodes if they explain the decisive arc; do not recreate a full comeback or fill time. Preserve selected score anchors and the terminal result, distinguish insurance goals, and verify first-live complete scoring actions independently. Chronology does not prove causality."
+    if graph["template_id"]=="score_seesaw" and graph.get("composition_policy")=="score_seesaw_symmetric_leader_runs":
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["leader_runs"]=deepcopy(c["leader_runs"])
+        essential["lead_reversal_count"]=c["lead_reversal_count"]
+        essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
+        essential["context_policy"]="Both teams are subjects. Preserve all bound score changes, equalizers and true lead reversals, actual attacking and defensive development, and full-time closure. The canonical scoreboard orientation is not a protagonist. Distinguish the score beneficiary from the goal executor. A tie is not a lead reversal. Search for meaningful omitted episodes, not fixed time gaps or already included footage. Do not infer continuous dominance or causality; verify complete first-live action independently."
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
