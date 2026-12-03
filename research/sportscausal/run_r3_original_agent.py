@@ -75,6 +75,11 @@ def outer_summary(audit,root):
             "attempted":doc["attempted_outer_rounds"],"selected_preview_changes":doc["accepted_changes"],
             "versions":versions,"native_report":str(p),"native_preview_only":doc["preview_only"]}
 
+def resolve_coverage_mode(plan,requested,paid):
+    """Paid R3 runs use shared coverage by default; render-only stays unchanged."""
+    from r3_critic_adapter import coverage_search_enabled
+    return bool(requested) if requested is not None else bool(paid and coverage_search_enabled(plan))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("pack","evidence","events","match-json","source","source-manifest","original-algo","out-dir"):
@@ -89,16 +94,22 @@ def main():
     p.add_argument("--max-cost-usd",type=float,default=0.10)
     p.add_argument("--enable-native-broadcast-observation",action="store_true")
     p.add_argument("--prepared-dir",help="reuse this runner's exact rendered seed; no repeat render")
-    p.add_argument("--focused-search-adapter",action="store_true",help="opt-in focused Late Winner source-coverage compatibility repair")
+    coverage=p.add_mutually_exclusive_group()
+    coverage.add_argument("--coverage-adapter","--focused-search-adapter",dest="coverage_adapter",
+                          action="store_true",help="enable shared R3 source-coverage adapter (default for paid runs)")
+    coverage.add_argument("--no-coverage-adapter",dest="coverage_adapter",action="store_false",
+                          help="reproduce historical runs without source-coverage filtering")
+    p.set_defaults(coverage_adapter=None)
     a=p.parse_args()
     check(not a.enable_real_api or (a.approve_budget and 1<=a.max_calls<=24 and
           0<a.max_cost_usd<=0.10),"explicit approved original provider budget required")
     check(not a.enable_native_broadcast_observation or a.enable_real_api,
           "native broadcast opt-in requires real API")
     plan,rows,report,evidence,events=frozen_input(a.pack,a.evidence,a.events)
-    if a.focused_search_adapter:
-        from r3_critic_adapter import focused_search_enabled
-        check(focused_search_enabled(plan),"coverage adapter requires focused Late Winner plan")
+    from r3_critic_adapter import coverage_search_enabled
+    coverage_enabled=resolve_coverage_mode(plan,a.coverage_adapter,a.enable_real_api)
+    if coverage_enabled:
+        check(coverage_search_enabled(plan),"coverage adapter requires R3 template context")
     check(a.allow_dev or evidence["input_tier"] in {"RAW_EVENTS_ONLY","INDEPENDENT_ATOMIC_ANNOTATED"},
           "development evidence requires explicit opt-in")
     source=Path(a.source).resolve()
@@ -111,8 +122,8 @@ def main():
     check(match.is_file(),"original match JSON missing")
     out=Path(a.out_dir).resolve()
     out.mkdir(parents=True,exist_ok=False)
-    algo=stage(a.original_algo,out/"overlay",focused_search=a.focused_search_adapter)
-    overlay=check_overlay(algo,out/"overlay"/"overlay_manifest.json",focused_search=a.focused_search_adapter)
+    algo=stage(a.original_algo,out/"overlay",focused_search=coverage_enabled)
+    overlay=check_overlay(algo,out/"overlay"/"overlay_manifest.json",focused_search=coverage_enabled)
     sys.path.insert(0,str(algo))
     from story_video_agent_v3.story_e2e_agent import StoryE2EInputs,run_story_e2e,_render_edl
     from story_video_agent_v3.story_video_verifier import timeline_mp4_aligned
@@ -138,7 +149,9 @@ def main():
         "requested_main_rounds":a.main_rounds,"requested_outer_rounds":a.outer_rounds,
         "phase8_paid_multi_round":bool(a.enable_real_api and a.main_rounds>1),
         "reuse_prior_story_first_hypotheses":False,
-        **({"focused_search_adapter":True} if a.focused_search_adapter else {})}
+        "coverage_adapter":coverage_enabled,
+        "coverage_adapter_scope":"main_story_first_planner" if coverage_enabled else "disabled",
+        **({"focused_search_adapter":True} if coverage_enabled else {})}
     write(out/"input_provenance.json",provenance)
     write(out/"story_plan.json",plan)
     write(out/"candidate_edl.json",rows)

@@ -158,7 +158,8 @@ def stage(algo_dir,out,*,focused_search=False):
         "added_module":"r3_critic_adapter.py","original_tree_unchanged":True,
         "paid_eval_changed_functions":sorted(k for k in a if a[k]!=b[k]),
         "verifier_and_story_first_modules_unchanged":True,"http_calls":0,
-        **({"focused_search_adapter":True} if focused_search else {})})
+        **({"focused_search_adapter":True,"coverage_adapter":True,
+            "coverage_adapter_scope":"main_story_first_planner"} if focused_search else {})})
     return out/"algo"
 
 if __name__=="__main__":

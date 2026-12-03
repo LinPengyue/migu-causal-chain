@@ -116,15 +116,20 @@ def protect_planner_intents(revision,diagnosis,protect_filter):
     return out
 
 
-# Opt-in focused R3 coverage bridge. No source review or model decision here.
+# Shared R3 coverage bridge. No source review or model decision here.
 import hashlib
 import json
 
 COVERAGE_POLICY="focused_story_first_source_coverage_v1"
 
+def coverage_search_enabled(plan):
+    """All R3 template contexts, including future templates; no whitelist."""
+    c=(plan or {}).get("a_story_template_context")
+    return isinstance(c,dict) and isinstance(c.get("template_id"),str) and bool(c["template_id"].strip())
+
 def focused_search_enabled(plan):
-    c=(plan or {}).get("a_story_template_context") or {}
-    return c.get("template_id")=="late_winner" and "scope_start_path_index" in c
+    """Compatibility alias for callers of the original focused adapter."""
+    return coverage_search_enabled(plan)
 
 def binding_signature(rows,proposals):
     return hashlib.sha256(json.dumps([rows,proposals],sort_keys=True,
@@ -179,7 +184,7 @@ def planner_proposal_view(plan,proposals,edl,feedback,binder):
     narrative value or a chosen edit. Preserve generator order and full
     relational context, including invalid events marked unselectable.
     """
-    if not focused_search_enabled(plan):
+    if not coverage_search_enabled(plan):
         return proposals,None
     sig=binding_signature(edl,proposals)
     view=[]; records=[]

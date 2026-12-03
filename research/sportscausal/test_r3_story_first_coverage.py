@@ -1,7 +1,7 @@
 """Coverage bridge contract tests; native binder replay is a separate gate."""
 from copy import deepcopy
 import pytest
-from r3_critic_adapter import planner_proposal_view, source_partition, check_fresh_selection, binding_signature
+from r3_critic_adapter import planner_proposal_view, source_partition, check_fresh_selection, binding_signature, coverage_search_enabled
 
 def plan():
     return {"a_story_template_context":{"template_id":"late_winner","scope_start_path_index":2}}
@@ -47,11 +47,36 @@ def test_native_rejection_not_offered():
 
 @pytest.mark.parametrize("template",["comeback","keeper_rescue","set_piece_breakthrough",
     "turnover_to_goal","alternating_threats","threat_phase_change","lead_preservation",
-    "equalization","big_win","late_winner"])
-def test_unfocused_templates_unchanged(template):
+    "equalization","big_win","late_winner","score_seesaw","penalty_shootout","future_template"])
+def test_shared_coverage_all_templates(template):
+    p=[prop("old",[("e",11,False)]),prop("replay",[("r",20,True)]),
+       prop("mixed",[("e",11,False),("n",21,False),("r",22,True)])]
+    ctx={"a_story_template_context":{"template_id":template}}
+    original=deepcopy((ctx,p))
+    v,a=planner_proposal_view(ctx,p,rows(),[],binder)
+    assert (ctx,p)==original
+    assert coverage_search_enabled(ctx)
+    assert [q["proposal_id"] for q in v]==["mixed"]
+    assert v[0]["events"]==p[2]["events"]
+    assert a["records"][1]["status"]=="NO_BINDABLE_NEW_EVENT"
+    assert a["records"][1]["unselectable_events"]==[{"event_id":"r","reason":"annotated_replay_or_slowmo"}]
+    assert a["planner_count"]==1
+
+@pytest.mark.parametrize("ctx",[{},{"a_story_template_context":None},
+    {"a_story_template_context":{}},{"a_story_template_context":{"template_id":""}}])
+def test_non_r3_context_unchanged(ctx):
     p=[prop("old",[("e",11,False)])]
-    v,a=planner_proposal_view({"a_story_template_context":{"template_id":template}},p,rows(),[],binder)
+    v,a=planner_proposal_view(ctx,p,rows(),[],binder)
     assert v is p and a is None
+
+def test_runner_default_paid_and_explicit_legacy_optout():
+    from run_r3_original_agent import resolve_coverage_mode
+    ctx={"a_story_template_context":{"template_id":"penalty_shootout"}}
+    assert resolve_coverage_mode(ctx,None,True)
+    assert not resolve_coverage_mode(ctx,None,False)
+    assert not resolve_coverage_mode(ctx,False,True)
+    assert resolve_coverage_mode(ctx,True,False)
+    assert not resolve_coverage_mode({},None,True)
 
 def test_no_identical_retry_without_new_evidence():
     s={"selections":[{"proposal_id":"x","event_ids":["a","b"],"relation_ids":["r"]}],"rationale":"first"}
