@@ -1,0 +1,190 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门分属不同队或间隔无控球延续则否证"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_shot_save_sequence_after_replay",
+      "narrative_summary": "回放片段后出现连续射门与扑救，可能构成制胜前的真实攻防序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门前是否有连续传递",
+          "question": "该射门是否来自持续进攻组织？",
+          "target_id": "event:atom_fill_0091_Shot_6599535"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次射门或属同一持续进攻阶段，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0091_Shot_6599535",
+          "target_event_id": "event_000655"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0089_Pass_6597206",
+        "atom_fill_0091_Shot_6599535",
+        "atom_fill_0092_Save_6600268",
+        "event_000655"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次抢断由不同队完成且无同一进攻线则否证"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "defensive_chain_breaking_attempts",
+      "narrative_summary": "多次拦截与抢断后出现突破尝试，可能反映一方试图打破防守僵局。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "突破前是否有拦截动作",
+          "question": "突破是否发生在被拦截之后？",
+          "target_id": "event:event_000645"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "抢断后再度抢断或属反复受阻的推进，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000646",
+          "target_event_id": "event_000654"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000644",
+        "event_000645",
+        "event_000646",
+        "event_000654"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若犯规与射门分属不同队且无球权衔接则否证"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "foul_then_shot_response",
+      "narrative_summary": "危险犯规后出现射门与解围，可能形成犯规后的攻防回应。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规后球权归属",
+          "question": "犯规是否紧接射门回合？",
+          "target_id": "event:event_000658"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规与射门或属同一攻防回合，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000658",
+          "target_event_id": "event_000655"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000655",
+        "event_000656",
+        "event_000657",
+        "event_000658"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若球权转换后无对抗事件则否证"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "possession_switch_pressure_cycle",
+      "narrative_summary": "球权多次转换伴随身体对抗，可能显示末段中场争夺加剧。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "对抗前球权归属变化",
+          "question": "对抗是否紧随球权转换？",
+          "target_id": "event:event_000650"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "球权转换后对抗或升级，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000648",
+          "target_event_id": "event_000651"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000648",
+        "event_000649",
+        "event_000650",
+        "event_000651"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球与短传分属不同队则否证"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "throw_in_short_pass_build",
+      "narrative_summary": "界外球后出现短传与抢断，可能构成一次边路组织尝试。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后接球队员",
+          "question": "短传是否来自界外球组织？",
+          "target_id": "event:event_000653"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球后短传或属同一组织，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000647",
+          "target_event_id": "event_000653"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000647",
+        "event_000653",
+        "event_000654"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

@@ -1,0 +1,129 @@
+{
+  "ok": true,
+  "provider_mode": "real",
+  "decision": "UNRESOLVED",
+  "revision_intents": [],
+  "story_first_trial": {
+    "selections": [
+      {
+        "proposal_id": "interval_02:H1",
+        "event_ids": [
+          "atom_fill_0089_Pass_6597206",
+          "atom_fill_0091_Shot_6599535",
+          "atom_fill_0092_Save_6600268",
+          "event_000655"
+        ],
+        "relation_ids": [
+          "r1"
+        ]
+      }
+    ],
+    "rationale": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+    "revised_relations": [
+      {
+        "source_event_id": "atom_fill_0091_Shot_6599535",
+        "target_event_id": "event_000655",
+        "relation_type": "narrative_association",
+        "claim": "两次射门或属同一持续进攻阶段，未证实"
+      }
+    ]
+  },
+  "exploratory_intents": [],
+  "rationale": "VLM critic summary is empty (all fields null), video critic observations are UNAVAILABLE, and no confirmed issues exist. The agent narrative graph is explicitly a structural hypothesis with unverified causal chains and event refs. No executable edit is supported by confirmed evidence. All segments are protected goal segments. Per constraints, prefer UNRESOLVED over guessing when no candidate has video-backed story improvement.",
+  "est_cost_usd": 0.003222,
+  "usage": {
+    "prompt_tokens": 19868,
+    "completion_tokens": 403,
+    "total_tokens": 20271,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "VLM critic summary is empty (all fields null), video critic observations are UNAVAILABLE, and no confirmed issues exist. The agent narrative graph is explicitly a structural hypothesis with unverified causal chains and event refs. No executable edit is supported by confirmed evidence. All segments are protected goal segments. Per constraints, prefer UNRESOLVED over guessing when no candidate has video-backed story improvement.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_02:H1",
+          "event_ids": [
+            "atom_fill_0089_Pass_6597206",
+            "atom_fill_0091_Shot_6599535",
+            "atom_fill_0092_Save_6600268",
+            "event_000655"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+      "revised_relations": [
+        {
+          "source_event_id": "atom_fill_0091_Shot_6599535",
+          "target_event_id": "event_000655",
+          "relation_type": "narrative_association",
+          "claim": "两次射门或属同一持续进攻阶段，未证实"
+        }
+      ]
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 19868,
+    "completion_tokens": 403,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1646,
+    "est_cost_usd": 0.003222,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1646,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 403,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,273 @@
+{
+  "trial": {
+    "trial_id": "158c9cc8ed3c61dceacc8c77",
+    "proposal_ids": [
+      "interval_02:H1"
+    ],
+    "events": [
+      {
+        "event_id": "atom_fill_0089_Pass_6597206",
+        "source_pts_sec": 6597.206,
+        "event_type": "Pass",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      },
+      {
+        "event_id": "atom_fill_0091_Shot_6599535",
+        "source_pts_sec": 6599.535,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      },
+      {
+        "event_id": "atom_fill_0092_Save_6600268",
+        "source_pts_sec": 6600.268,
+        "event_type": "Save",
+        "known_replay_or_slowmo": false,
+        "annotation": null
+      },
+      {
+        "event_id": "event_000655",
+        "source_pts_sec": 6703.22,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员带球射门"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_02:H1:r1",
+        "source_event_id": "atom_fill_0091_Shot_6599535",
+        "target_event_id": "event_000655",
+        "relation_type": "narrative_association",
+        "claim": "两次射门或属同一持续进攻阶段，未证实",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_02:H1",
+        "summary": "回放片段后出现连续射门与扑救，可能构成制胜前的真实攻防序列。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若两次射门分属不同队或间隔无控球延续则否证"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "atom_fill_0089_Pass_6597206",
+          "atom_fill_0091_Shot_6599535",
+          "atom_fill_0092_Save_6600268"
+        ],
+        "source_pts_start": 6589.206,
+        "source_pts_end": 6608.268,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_158c9cc8ed3c61dceacc8c77_01",
+        "issue_id": "story_first:158c9cc8ed3c61dceacc8c77"
+      },
+      {
+        "event_ids": [
+          "event_000655"
+        ],
+        "source_pts_start": 6695.22,
+        "source_pts_end": 6711.22,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_158c9cc8ed3c61dceacc8c77_02",
+        "issue_id": "story_first:158c9cc8ed3c61dceacc8c77"
+      }
+    ],
+    "narrative_purpose": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?"
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "atom_fill_0089_Pass_6597206",
+      "atom_fill_0091_Shot_6599535",
+      "atom_fill_0092_Save_6600268",
+      "event_000655"
+    ],
+    "event_observations": [
+      {
+        "event_id": "atom_fill_0089_Pass_6597206",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in red kicking the ball forward towards the penalty area, consistent with a pass action at the specified timestamp.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "atom_fill_0091_Shot_6599535",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures a player in red striking the ball towards the goal with a defender sliding to block, confirming a shot attempt.",
+        "frame_ids": [
+          "f3"
+        ]
+      },
+      {
+        "event_id": "atom_fill_0092_Save_6600268",
+        "status": "SUPPORTED",
+        "reason": "Frame f4 shows the goalkeeper diving and making contact with the ball near the goal line, while frame f5 confirms possession after the save.",
+        "frame_ids": [
+          "f4",
+          "f5"
+        ]
+      },
+      {
+        "event_id": "event_000655",
+        "status": "SUPPORTED",
+        "reason": "Frame f7 depicts a player in red shooting the ball from inside the penalty area towards the goal, matching the shot event description.",
+        "frame_ids": [
+          "f7"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "atom_fill_0089_Pass_6597206",
+          "atom_fill_0091_Shot_6599535",
+          "atom_fill_0092_Save_6600268"
+        ],
+        "source_pts_start": 6589.206,
+        "source_pts_end": 6608.268,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_158c9cc8ed3c61dceacc8c77_01",
+        "issue_id": "story_first:158c9cc8ed3c61dceacc8c77",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "158c9cc8ed3c61dceacc8c77",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000655"
+        ],
+        "source_pts_start": 6695.22,
+        "source_pts_end": 6711.22,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_158c9cc8ed3c61dceacc8c77_02",
+        "issue_id": "story_first:158c9cc8ed3c61dceacc8c77",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "158c9cc8ed3c61dceacc8c77",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_158c9cc8ed3c61dceacc8c77_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:158c9cc8ed3c61dceacc8c77",
+        "story_first_trial_id": "158c9cc8ed3c61dceacc8c77",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_158c9cc8ed3c61dceacc8c77_02",
+        "new_segment_id": "seg_story_first_158c9cc8ed3c61dceacc8c77_02",
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "bound_source_window": {
+          "start": 6695.22,
+          "end": 6711.22
+        },
+        "event_ids": [
+          "event_000655"
+        ],
+        "narrative_purpose": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+        "source_event_observations": [
+          {
+            "event_id": "event_000655",
+            "status": "SUPPORTED",
+            "reason": "Frame f7 depicts a player in red shooting the ball from inside the penalty area towards the goal, matching the shot event description.",
+            "frame_ids": [
+              "f7"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_158c9cc8ed3c61dceacc8c77_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_158c9cc8ed3c61dceacc8c77_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:158c9cc8ed3c61dceacc8c77",
+        "story_first_trial_id": "158c9cc8ed3c61dceacc8c77",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_158c9cc8ed3c61dceacc8c77_01",
+        "new_segment_id": "seg_story_first_158c9cc8ed3c61dceacc8c77_01",
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "bound_source_window": {
+          "start": 6589.206,
+          "end": 6608.268
+        },
+        "event_ids": [
+          "atom_fill_0089_Pass_6597206",
+          "atom_fill_0091_Shot_6599535",
+          "atom_fill_0092_Save_6600268"
+        ],
+        "narrative_purpose": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+        "source_event_observations": [
+          {
+            "event_id": "atom_fill_0089_Pass_6597206",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in red kicking the ball forward towards the penalty area, consistent with a pass action at the specified timestamp.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "atom_fill_0091_Shot_6599535",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures a player in red striking the ball towards the goal with a defender sliding to block, confirming a shot attempt.",
+            "frame_ids": [
+              "f3"
+            ]
+          },
+          {
+            "event_id": "atom_fill_0092_Save_6600268",
+            "status": "SUPPORTED",
+            "reason": "Frame f4 shows the goalkeeper diving and making contact with the ball near the goal line, while frame f5 confirms possession after the save.",
+            "frame_ids": [
+              "f4",
+              "f5"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_158c9cc8ed3c61dceacc8c77_01"
+          }
+        ]
+      }
+    ]
+  }
+}

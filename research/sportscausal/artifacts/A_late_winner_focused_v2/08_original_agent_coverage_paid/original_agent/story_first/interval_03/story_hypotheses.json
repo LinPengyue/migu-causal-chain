@@ -1,0 +1,86 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000665画面仍为回放或慢镜则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_restart_after_replay_sequence",
+      "narrative_summary": "回放片段结束后，一次长传与一次争顶成功可能标志比赛从回放切回实况的重新启动。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "实况直播画面而非回放",
+          "question": "该长传是否为实况画面？",
+          "target_id": "event:event_000665"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放射门后是否切回实况长传，尚不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000664",
+          "target_event_id": "event_000665"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000664",
+        "event_000665",
+        "event_000666"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000666争顶与event_000665长传无空间关联则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_chain_before_anchor",
+      "narrative_summary": "两次争顶成功之间夹着长传，可能构成同一阶段的高空球争夺链条，但因果关系未证实。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "落点与争顶位置一致",
+          "question": "争顶是否源自该长传落点？",
+          "target_id": "event:event_000666"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "长传可能引发随后的争顶，但仅为推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000665",
+          "target_event_id": "event_000666"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000662",
+        "event_000665",
+        "event_000666"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 2,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

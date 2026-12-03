@@ -1,0 +1,116 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若三次对抗分属不同球队且无连续争夺同一球权，则升级叙事不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "post_equalizer_live_duel_escalation",
+      "narrative_summary": "扳平后直播画面出现连续对抗升级，可能构成制胜前的紧张铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一球权连续争夺",
+          "question": "这次对抗是否紧接前次争顶同一球权？",
+          "target_id": "event:event_000638"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "三次直播对抗或呈连续升级，但未证实因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000637",
+          "target_event_id": "event_000639"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000637",
+        "event_000638",
+        "event_000639"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若回放片段与直播对抗之间无时间或画面衔接，则对比叙事不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "replay_goal_cluster_vs_live_duels_contrast",
+      "narrative_summary": "回放进球片段与随后直播对抗形成对比，或暗示比赛节奏由进球转向拼抢。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "回放转直播的切换点",
+          "question": "直播对抗前是否刚结束进球回放？",
+          "target_id": "event:event_000637"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放进球后直播转为对抗，节奏变化仅为推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "atom_fill_0085_Goal_6506107",
+          "target_event_id": "event_000637"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0079_Goal_6492706",
+        "atom_fill_0085_Goal_6506107",
+        "event_000637"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若对抗双方均非失球方球员，则回应性对抗假设被削弱"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "equalizer_replay_then_live_physical_response",
+      "narrative_summary": "扳平进球回放后直播出现身体对抗，可能是对方回应扳平的身体化表现。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "球衣颜色与失球方一致",
+          "question": "对抗球员是否属于刚失球一方？",
+          "target_id": "event:event_000639"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "扳平后对方或以身体对抗回应，属未验证推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "atom_fill_0079_Goal_6492706",
+          "target_event_id": "event_000638"
+        }
+      ],
+      "supporting_event_ids": [
+        "atom_fill_0079_Goal_6492706",
+        "event_000638",
+        "event_000639"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

@@ -1,0 +1,118 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若解围前无阿曼任意球进攻画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "post_goal_setpiece_defense_sequence",
+      "narrative_summary": "制胜球后阿联酋连续以犯规、任意球、争顶与解围化解阿曼定位球压力。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "阿曼球员主罚任意球",
+          "question": "任意球是否由阿曼主罚并形成威胁？",
+          "target_id": "event:event_000673"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规到解围或构成一次防守序列，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000672",
+          "target_event_id": "event_000675"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000672",
+        "event_000673",
+        "event_000674",
+        "event_000675"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若黄牌发生在换人前或与换人无时间邻近则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "late_substitution_then_card_escalation",
+      "narrative_summary": "制胜球后双方换人调整，随后出现黄牌，末段对抗强度可能上升。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "黄牌伴随激烈拼抢",
+          "question": "黄牌是否出现在换人后的对抗中？",
+          "target_id": "event:event_000676"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后出现黄牌，或反映末段对抗升级，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000671",
+          "target_event_id": "event_000676"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000670",
+        "event_000671",
+        "event_000676",
+        "event_000677"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人画面无防守站位调整则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "defensive_clearance_to_late_substitutions",
+      "narrative_summary": "阿联酋解围后长时间无事件，末段连续换人或为守住领先优势。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后防线站位变化",
+          "question": "换人是否伴随防守阵型调整？",
+          "target_id": "event:event_000677"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "解围后进入守势，末段换人或为巩固防守，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000675",
+          "target_event_id": "event_000678"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000675",
+        "event_000677",
+        "event_000678"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

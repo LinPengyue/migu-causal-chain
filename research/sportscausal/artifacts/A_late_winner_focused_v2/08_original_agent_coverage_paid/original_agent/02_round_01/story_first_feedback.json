@@ -1,0 +1,206 @@
+[
+  {
+    "round": 1,
+    "selection": {
+      "selections": [
+        {
+          "proposal_id": "interval_02:H1",
+          "event_ids": [
+            "atom_fill_0089_Pass_6597206",
+            "atom_fill_0091_Shot_6599535",
+            "atom_fill_0092_Save_6600268",
+            "event_000655"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The gap between seg:3 (winner strict threat) and seg:4 (opponent attempt only) spans over 200 seconds of uncovered source. interval_02:H1 proposes a compact live-play chain (pass → shot → save, plus a later shot) that could reveal whether a real attacking sequence exists between the two existing segments. All selected events are non-replay footage events with candidate windows in the uncovered gap. This is the most concrete evidence question: does a continuous attacking sequence exist that would justify bridging the two segments?",
+      "revised_relations": [
+        {
+          "source_event_id": "atom_fill_0091_Shot_6599535",
+          "target_event_id": "event_000655",
+          "relation_type": "narrative_association",
+          "claim": "两次射门或属同一持续进攻阶段，未证实"
+        }
+      ]
+    },
+    "r3_binding_signature": "b856898571fbee253ab8ca5e53ee682c237dc7d0d64f0ce575f90959cb4b7ada",
+    "stage": "SOURCE_REVIEW",
+    "status": "READY_FOR_TRIAL",
+    "findings": [],
+    "advisory": []
+  },
+  {
+    "round": 1,
+    "stage": "FINISHED_CUT_CAPTION_REVISION",
+    "trial_id": "158c9cc8ed3c61dceacc8c77",
+    "result": {
+      "schema": "story_first_p3_caption_revision_v1",
+      "release_authorized": false,
+      "promote_best": false,
+      "preview_only": true,
+      "baseline_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_focused_v2/08_original_agent_coverage_paid/original_agent/01_initial_story/story_clean.mp4",
+      "baseline_mp4_sha256": "59e61a8f10152bea3ae941cf865dd41da4866bc3f3d5303efa99be803c29ec71",
+      "selected_preview_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_focused_v2/08_original_agent_coverage_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "rounds": [
+        {
+          "round": 1,
+          "working_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_focused_v2/08_original_agent_coverage_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+          "rejected_actions": [],
+          "action": "KEEP",
+          "rationale": "The first bridge clip (seg_story_first_158c9cc8ed3c61dceacc8c77_01) provides a concrete, visually observed attacking sequence: a UAE shot saved by the Oman goalkeeper, followed by an Oman cross blocked by a UAE defender. This functions as setup and tension between the equalizer and the opponent attempt, showing both teams threatening before the decisive goal. The visible observations support the story function without claiming any unseen outcome. No trim is warranted because the described action is directly relevant to the late-winner development and the source window is already compact."
+        }
+      ],
+      "http_calls": 2,
+      "edit_count_comparison": [
+        {
+          "completed_edits": 0,
+          "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_focused_v2/08_original_agent_coverage_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+          "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_focused_v2/08_original_agent_coverage_paid/original_agent/02_round_01/story_first_p3/initial_trial_edl.json",
+          "duration_sec": 122.88
+        }
+      ],
+      "stop_reason": "PLANNER_KEEP",
+      "preview_accepted": true,
+      "max_local_trims": 3,
+      "api_usage": {
+        "http_attempts": 10,
+        "max_calls": 24,
+        "max_cost_usd": 0.1,
+        "est_cost_usd_real": 0.024918,
+        "by_role": {
+          "revision_planner": {
+            "http_attempts": 1,
+            "tokens": 20271,
+            "est_cost_usd": 0.003222,
+            "output_budget_exceeded": false
+          },
+          "story_first_generator": {
+            "http_attempts": 6,
+            "tokens": 53663,
+            "est_cost_usd": 0.010281,
+            "output_budget_exceeded": false
+          },
+          "story_first_p3_caption": {
+            "http_attempts": 1,
+            "tokens": 29523,
+            "est_cost_usd": 0.004741,
+            "output_budget_exceeded": false
+          },
+          "story_first_p3_planner": {
+            "http_attempts": 1,
+            "tokens": 23068,
+            "est_cost_usd": 0.003628,
+            "output_budget_exceeded": false
+          },
+          "vision": {
+            "http_attempts": 1,
+            "tokens": 19213,
+            "est_cost_usd": 0.003046,
+            "output_budget_exceeded": false
+          }
+        },
+        "cost_is_estimate_not_invoice_cap": true,
+        "max_retries": 0,
+        "request_preflight": {
+          "planner": {
+            "model": "DeepSeek-V4-Pro-0813",
+            "thinking_in_body": {
+              "type": "disabled"
+            },
+            "max_tokens_in_body": 1200,
+            "max_completion_tokens_in_body": null,
+            "enable_thinking_in_body": null,
+            "thinking_budget_in_body": null,
+            "request_audit": {
+              "role": "planner",
+              "model": "DeepSeek-V4-Pro-0813",
+              "request_profile": "default",
+              "token_param_configured": "max_tokens",
+              "token_param_sent": "max_tokens",
+              "token_limit_sent": 1200,
+              "temperature_sent": 0.0,
+              "stream_sent": false,
+              "thinking_params_sent": false,
+              "thinking_object_disabled_sent": true,
+              "enable_thinking_sent": null,
+              "thinking_budget_sent": null,
+              "sends_both_token_params": false,
+              "sends_both_thinking_formats": false,
+              "message_count": 1,
+              "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+              "paratera_thinking_object_documented": false
+            },
+            "thinking_object_disabled_cfg": true,
+            "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+          },
+          "vision": {
+            "model": "Qwen3.7-Plus",
+            "thinking_in_body": {
+              "type": "disabled"
+            },
+            "max_tokens_in_body": 1200,
+            "max_completion_tokens_in_body": null,
+            "enable_thinking_in_body": null,
+            "thinking_budget_in_body": null,
+            "request_audit": {
+              "role": "vision",
+              "model": "Qwen3.7-Plus",
+              "request_profile": "video_rsi",
+              "token_param_configured": "max_tokens",
+              "token_param_sent": "max_tokens",
+              "token_limit_sent": 1200,
+              "temperature_sent": 0.0,
+              "stream_sent": false,
+              "thinking_params_sent": false,
+              "thinking_object_disabled_sent": true,
+              "enable_thinking_sent": null,
+              "thinking_budget_sent": null,
+              "sends_both_token_params": false,
+              "sends_both_thinking_formats": false,
+              "message_count": 1,
+              "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+              "paratera_thinking_object_documented": false
+            },
+            "thinking_object_disabled_cfg": true,
+            "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+          }
+        },
+        "env_thinking_overrides": {
+          "before": {
+            "STORY_API_MAX_CALLS": "2",
+            "STORY_API_MAX_COST_USD": "0.10",
+            "STORY_API_MAX_COMPLETION_TOKENS": "512",
+            "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+            "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+            "STORY_VLM_SEND_THINKING": null,
+            "STORY_VLM_ENABLE_THINKING": null,
+            "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+            "STORY_VLM_TOKEN_PARAM": "max_tokens",
+            "STORY_API_TOKEN_PARAM": "max_tokens"
+          },
+          "after": {
+            "STORY_API_MAX_CALLS": "24",
+            "STORY_API_MAX_COST_USD": "0.1",
+            "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+            "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+            "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+            "STORY_VLM_SEND_THINKING": null,
+            "STORY_VLM_ENABLE_THINKING": null,
+            "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+            "STORY_VLM_TOKEN_PARAM": "max_tokens",
+            "STORY_API_TOKEN_PARAM": "max_tokens",
+            "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+            "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+            "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+          },
+          "disable_thinking": true
+        }
+      },
+      "selected_preview_mp4_sha256": "9a0c20cb07c62d2c855c2de78b39a04c65f0f371f469f93c29670e337f7cdc9f",
+      "completed_edits": 0
+    }
+  }
+]
