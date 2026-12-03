@@ -40,6 +40,17 @@ def validate_source_events(evidence,doc):
     return events
 
 def _role(n, template_id=None):
+    if template_id=="penalty_shootout" and n.get("node_type")=="anchor":
+        if n.get("kind")=="shootout_attempt":
+            a=n["attempt"]
+            check(a["action_event_id"] in n["event_ids"] and a["side"]==n["actor"]
+                  and a["outcome"] in {"scored","saved","missed","forfeited"},"invalid shootout role")
+            return ("decisive_" if a["decisive"] else "")+f"shootout_attempt_{a['attempt_index']}_{a['side']}_{a['outcome']}"
+        if n.get("kind")=="shootout_match_score":
+            b=n["goal_roles"][0]["score_binding"]
+            check(b["event_id"] in n["event_ids"] and b["score_after"]==n["score"]
+                  and b["score_beneficiary"]==n["actor"],"match score identity mismatch")
+            return f"shootout_match_{n['match_goal_function']}_{b['path_index']}_goal_action"
     if template_id=="score_seesaw" and n.get("seesaw_score") and n.get("node_type")=="anchor":
         b=n["goal_roles"][0]["score_binding"]
         i=b["path_index"]
@@ -382,6 +393,25 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 goal_atom_ids=[n["goal_roles"][0]["score_binding"]["event_id"]]
             elif score_nodes:
                 role="seesaw_goal_build_up_context"
+        kick=None
+        if (not use_legacy and graph["template_id"]=="penalty_shootout"
+                and graph.get("composition_policy")=="shootout_independent_score_final_tied_arc"):
+            kick_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("kind")=="shootout_attempt"]
+            match_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("kind")=="shootout_match_score"]
+            check(len(kick_nodes)<=1 and not (kick_nodes and match_nodes),"mixed shootout/match material")
+            if kick_nodes:
+                n=kick_nodes[0];kick=n["attempt"]
+                check(kick["action_event_id"] in event_ids and w[0]<=kick["action_t_sec"]<=w[1]
+                      and set(kick["event_ids"])==set(event_ids),"shootout physical anchor mismatch")
+                role=_role(n,graph["template_id"])
+            elif match_nodes:
+                goals=[n for n in match_nodes if n["goal_roles"][0]["score_binding"]["event_id"] in event_ids]
+                check(len(goals)<=1,"multiple match goal identities")
+                if goals:
+                    role=_role(goals[0],graph["template_id"])
+                    goal_atom_ids=[goals[0]["goal_roles"][0]["score_binding"]["event_id"]]
+                else:
+                    role="shootout_match_goal_build_up_context"
         check(isinstance(role,str) and role,"missing native role")
         row={**deepcopy(r),"segment_id":sid,"video_id":graph["video_id"],"event_ids":event_ids,
              "story_node_ids":bound,"required_story_node_ids":required,
@@ -390,10 +420,17 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
              "preview_only":True,"first_live_verified":False,"first_live_status":"NOT_VERIFIED",
              "verification_status":"draft","edl_index":i,"narrative_order":i,
              "source_media_order":w[0],"adapter_seed_basis":basis}
+        if kick is not None:
+            row.update(score_domain="shootout",shootout_attempt_index=kick["attempt_index"],
+                       shootout_action_event_id=kick["action_event_id"],shootout_action_t_sec=kick["action_t_sec"],
+                       shootout_taker_team=kick["side"],shootout_outcome=kick["outcome"],
+                       shootout_score_before=deepcopy(kick["shootout_score_before"]),
+                       shootout_score_after=deepcopy(kick["shootout_score_after"]),
+                       shootout_decisive=kick["decisive"],tactical_role="shootout_attempt",beat=role)
         if goal_atom_ids:
             row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
                        goal_event_id=goal_atom_ids[0],tactical_role=(
-                           "scoring_outcome" if (graph["template_id"]=="score_seesaw" or
+                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or
                                (_layered_phase(graph) and any(
                                nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)))
                            else "attacking_threat"),
@@ -417,6 +454,12 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         selected["story_anchor"]=True
         anchor_bindings.append({"node_id":n["node_id"],"segment_id":selected["segment_id"],
                                 "all_segment_ids":[r["segment_id"] for r in matches]})
+    if graph["template_id"]=="penalty_shootout" and graph.get("composition_policy")=="shootout_independent_score_final_tied_arc":
+        ledger=graph["source_candidate"]["shootout_state"]["attempts"]
+        kicks=[r for r in rows if r.get("score_domain")=="shootout"]
+        check([r["shootout_attempt_index"] for r in kicks]==[a["attempt_index"] for a in ledger]
+              and all(r["story_anchor"] for r in kicks) and kicks[-1]["shootout_decisive"]
+              and rows[-1] is kicks[-1],"shootout ledger not preserved by native seed")
     task_index={t["task_id"]:t for t in tasks}
     check(len(task_index)==len(tasks) and all(t["video_id"]==graph["video_id"] for t in tasks),
           "task source mismatch")
@@ -527,6 +570,22 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["lead_reversal_count"]=c["lead_reversal_count"]
         essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
         essential["context_policy"]="Both teams are subjects. Preserve all bound score changes, equalizers and true lead reversals, actual attacking and defensive development, and full-time closure. The canonical scoreboard orientation is not a protagonist. Distinguish the score beneficiary from the goal executor. A tie is not a lead reversal. Search for meaningful omitted episodes, not fixed time gaps or already included footage. Do not infer continuous dominance or causality; verify complete first-live action independently."
+    if graph["template_id"]=="penalty_shootout" and graph.get("composition_policy")=="shootout_independent_score_final_tied_arc":
+        c=graph["source_candidate"];s=c["shootout_state"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["match_score"]=c["match_score"]
+        essential["shootout_score"]=deepcopy(s["shootout_score"])
+        essential["shootout_winner"]=s["winner"]
+        essential["decisive_attempt_index"]=s["decisive_attempt_index"]
+        essential["attempt_targets"]=[{"index":r["shootout_attempt_index"],"team":r["shootout_taker_team"],
+             "outcome":r["shootout_outcome"],"action_event_id":r["shootout_action_event_id"],
+             "segment_id":r["segment_id"],"tally_after":r["shootout_score_after"],
+             "decisive":r["shootout_decisive"]} for r in rows if r.get("score_domain")=="shootout"]
+        essential["context_policy"]="Both teams are subjects. Develop the final tied match arc and extra time, then preserve every adjudicated shootout attempt in chronological order. Match score and shootout tally are separate; raw score display remains unresolved for shootout. A saved/missed kick can decide the result; do not fabricate a missing Save or count a retake twice. The phase boundary and first-live action are unverified; search for useful omitted evidence, not replay, fabricated celebration, already covered kicks, or post-decision footage."
+        essential["phase_boundary_verified"]=False
+        essential["attempt_ledger_verified"]=False
+        agent_context.update({k:deepcopy(essential[k]) for k in ("match_score","shootout_score","shootout_winner",
+                "decisive_attempt_index","attempt_targets","context_policy","phase_boundary_verified","attempt_ledger_verified")})
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
