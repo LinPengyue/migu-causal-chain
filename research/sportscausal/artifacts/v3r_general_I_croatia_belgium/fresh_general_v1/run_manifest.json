@@ -1,0 +1,171 @@
+{
+  "schema": "sportscausal_fresh_v3r_general_v1",
+  "status": "COMPLETE",
+  "git_head": "bad19186593a5f005a2b164c5732a56ec28040f0",
+  "delivery_ref": "93804fbf9591b54d86fb170385491ed4ced024bd",
+  "video_id": "2022-12-01 克罗地亚vs比利时",
+  "duration_sec": 7917.122,
+  "inputs": {
+    "match_json": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-01 克罗地亚vs比利时.json",
+      "sha256": "11b3a9c627c8136999868b547bce548d30d5d37c0a993d100d27ab60ce2f3083"
+    },
+    "source_mp4": {
+      "path": "/mnt/data4/migu/2022-12-01 克罗地亚vs比利时.mp4",
+      "sha256": "812fe1e6003d282e99471d952d6da7981c122349988cd7807eb1eb30f0aab7f5"
+    }
+  },
+  "score_side_mapping": {
+    "left": "team_1",
+    "right": "team_2"
+  },
+  "score_mapping_provenance": "annotation_internal_teams_and_schema: teams.team_1=克罗地亚 teams.team_2=比利时; all LIVE score_recognition remain 0:0 (n=136) with live_goal_count=0, so no goal-driven left/right flip evidence; adopt scoreboard left=team_1 right=team_2 by annotation team indexing. Filename order not sole evidence.",
+  "n_raw_valid_media_windows": 308,
+  "n_raw_events": 308,
+  "identity_note": "Input paths and hashes record caller-selected pairing; not visual identity proof.",
+  "entry_sha256": "ae26283d8a95a8ef6f6fde5e116e344ca92944b22592aa891d6b2cbaef7c687b",
+  "requested_templates": [
+    "alternating_threats",
+    "comeback",
+    "equalization",
+    "keeper_rescue",
+    "lead_preservation",
+    "set_piece_breakthrough",
+    "threat_phase_change",
+    "turnover_to_goal"
+  ],
+  "legacy_seed_manifest": null,
+  "legacy_seed_policy": "explicit_existing_source_matched_seed_only; no automatic T01 rerun",
+  "stages": [
+    {
+      "stage": "01_enrich",
+      "n_raw": 308,
+      "n_enriched": 308,
+      "n_injected": 0,
+      "sha256": "074da352e9fa895ec4c0e07a035d4fab0b09f5eeacfd413b8a71950cdacf9a06"
+    },
+    {
+      "stage": "02_strip831",
+      "n_events": 308,
+      "n_chains": 75,
+      "sha256": "9ae42c91d0c151a28d21e163a7a33b1fd9b8ed04dc8cad20a1110bf7eb13300e"
+    },
+    {
+      "stage": "03_v1_adapt",
+      "n_chains": 75,
+      "sha256": "192f7102e488cca505fd635b56c8246e8cb6a89e368bf3379c262dfb3a318da8"
+    },
+    {
+      "stage": "04_evidence",
+      "n_atoms": 151,
+      "n_chains": 75,
+      "n_score_nodes": 1,
+      "sha256": "1fc0e91d3535f9e0df399b8bf7920449cbe813fb7ddcd2728d728c4a1e7b3957"
+    },
+    {
+      "stage": "05_r1",
+      "n_atoms": 151
+    },
+    {
+      "stage": "06_r2a4"
+    },
+    {
+      "stage": "07_r2bc",
+      "candidate_counts": {
+        "comeback": 0,
+        "equalization": 0,
+        "lead_preservation": 0,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      }
+    },
+    {
+      "stage": "08_r3",
+      "n_stories": 1,
+      "template_counts": {
+        "keeper_rescue": 1,
+        "alternating_threats": 0,
+        "alternating_threats_score_context": 0,
+        "comeback": 0,
+        "equalization": 0,
+        "lead_preservation": 0,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      },
+      "long_relation": {
+        "policy": "promote_composed_long_story_preserve_unconsumed_local",
+        "local_candidate_ids": [],
+        "consumed_local_ids": [],
+        "retained_local_ids": [],
+        "long_candidate_ids": [],
+        "http_calls": 0
+      }
+    }
+  ],
+  "paid_api_enabled": false,
+  "http_calls": 0,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "argv": [
+    "run_fresh_v3r_general.py",
+    "--match-json",
+    "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/../../data/交付_out/2022-12-01 克罗地亚vs比利时.json",
+    "--source-mp4",
+    "/mnt/data4/migu/2022-12-01 克罗地亚vs比利时.mp4",
+    "--expected-source-sha256",
+    "812fe1e6003d282e99471d952d6da7981c122349988cd7807eb1eb30f0aab7f5",
+    "--expected-events-sha256",
+    "11b3a9c627c8136999868b547bce548d30d5d37c0a993d100d27ab60ce2f3083",
+    "--score-left-team",
+    "team_1",
+    "--score-mapping-provenance",
+    "annotation_internal_teams_and_schema: teams.team_1=克罗地亚 teams.team_2=比利时; all LIVE score_recognition remain 0:0 (n=136) with live_goal_count=0, so no goal-driven left/right flip evidence; adopt scoreboard left=team_1 right=team_2 by annotation team indexing. Filename order not sole evidence.",
+    "--video-id",
+    "2022-12-01 克罗地亚vs比利时",
+    "--out-dir",
+    "artifacts/v3r_general_I_croatia_belgium/fresh_general_v1"
+  ],
+  "input_tier": "RAW_EVENTS_ONLY",
+  "artifacts": {
+    "01_enrich/enrich_report.json": "7ab9a71c62ee21053545279cef3abc1bf93fb6f5e10c7dd1f91bdba9b9e9c22f",
+    "01_enrich/events_enriched.json": "074da352e9fa895ec4c0e07a035d4fab0b09f5eeacfd413b8a71950cdacf9a06",
+    "02_strip831/strip_A_original.json": "9ae42c91d0c151a28d21e163a7a33b1fd9b8ed04dc8cad20a1110bf7eb13300e",
+    "02_strip831/timeline_enriched.json": "d9f5b1f64c9efcee8b050a6cff634e0d33eabe8453ab9fb07cae8d8aa22e3a04",
+    "03_v1_adapt/goal_recovery.json": "edd7b1d67cd3173cb274bda2930edd2c3c0c7054921f9ad988b7697d23ff30ad",
+    "03_v1_adapt/predicted_causal.json": "192f7102e488cca505fd635b56c8246e8cb6a89e368bf3379c262dfb3a318da8",
+    "04_evidence/evidence.json": "1fc0e91d3535f9e0df399b8bf7920449cbe813fb7ddcd2728d728c4a1e7b3957",
+    "04_evidence/score_path.json": "429f9aa0edbb392ec48dfa892a5c39afe9c77ef14d8bcf178ff0f91c74cc6275",
+    "05_r1/normalized_semantics.json": "680f0f58f787af795f38cec3f15cc34da5304d950255287d8a492b37977a5d8a",
+    "06_r2a4/alternating_threats.json": "999ca96d7d55780ba934f4d8f7ce3e76f4a7fa14e05a5bf9d9e51e223bda82fb",
+    "06_r2a4/alternating_threats_score_context.json": "b7b6aae928f64dcc7f9652ffb8f9b4f3cd86f8833b47aa645a4757f6f58567ae",
+    "06_r2a4/causal_episodes.json": "b31226de7d0ae0b15bf8d4d61331fbfa1c73474d76473384352a738e4364636f",
+    "06_r2a4/keeper_rescue.json": "21ecd0a3e8f434473abb7bcd37ed0a3eb19fd3a992c9f8ca0b22834eed57e8d3",
+    "06_r2a4/observation_tasks.json": "ce635f9b6265c8fdb5d5c6daab31ac74f9b777473a25e1f3165d91ab71bf2e21",
+    "06_r2a4/relation_graph.json": "a915b4003e7026a9d6d4abc150a9b68169297e223b70afa72116fa63f78211c2",
+    "06_r2a4/scoring_outcomes.json": "a42767b6d9abcf967e5f2bac9645827efd79f1c40cf5d1f4d31adfa7876cf192",
+    "06_r2a4/summary.json": "40ddcc21020e1762e87b0351d28cc44c3680121554f611e2b24c97dace846eb3",
+    "07_r2bc/anchor_pack.json": "35994431a78b5e3f7f6ca34ab017d5509bbe3dc6dd0690c1c437ab077bd2af37",
+    "07_r2bc/comeback.json": "bb9fb57cf382d756c5dd69dfb5bd4673dec39b3f49e073943de9b66210cf03d5",
+    "07_r2bc/equalization.json": "d6eb237b694667b73af96ee783b2f048181a7c5e71d0aed02a4dfa907533c91b",
+    "07_r2bc/lead_preservation.json": "4a6c58df53b19e258d5c8f2f2c0a8dd00d17838eaeb93a6aedfc77c8923f27f5",
+    "07_r2bc/long_relation_discovery.json": "9ac1534727145851317744cd93e20a70d790c6c34df1530c5a04d0d165851e1e",
+    "07_r2bc/long_relation_promotion.json": "4f81d51c8058ebee2f4819d3da63b501b6f6016b0aee91ba217191e4d045ae12",
+    "07_r2bc/observation_tasks.json": "d8ab0d73311e2a0d7c741f055ec8d2eb919f19569924777baf4fdeb58dac7544",
+    "07_r2bc/set_piece_breakthrough.json": "4a256c8e51f9ba7d1f6edea4d488ec5ed57a262f6c844f7fcdb4c0b228ebf8c6",
+    "07_r2bc/threat_phase_change.json": "28271455322ac8a6dade6021a12a2a0fcd06ca29b227cacd7a72296776dc61a8",
+    "07_r2bc/turnover_to_goal.json": "7c4f7a77a0feeee1a8102b23f7217d0f005a1a72715bdee081109a188ba5a809",
+    "08_r3/keeper_rescue__1/context_pool.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/keeper_rescue__1/initial_edl.json": "94a3264707690d822e8515b4962da7a74b687bab22ac4fdf15ef56e82bcc8ccb",
+    "08_r3/keeper_rescue__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/keeper_rescue__1/materials.json": "3f7ef440578ecebf07d11b6cbe84ecf2c52575b1064131d85688c346cdd863a8",
+    "08_r3/keeper_rescue__1/observation_tasks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/keeper_rescue__1/story_diagnostics.json": "679f9a51567d2624a8a5e2dedda452112ade8164e22e94e77841c81341ab8ad7",
+    "08_r3/keeper_rescue__1/story_graph.json": "e3cdeafb35d180a6fba5ad856dab09c3cdd1b9837a21099afc92d05f0c3a0a65",
+    "08_r3/observation_tasks.json": "4d196a33ba46600270d3a5bca58c9403f05e3fd073a384ee6325f8469157c369",
+    "08_r3/summary.json": "d4f988751cbe5a3157ee2e9c36ab3b7528e96ec667d9a4aa060b41793f0cfcc4",
+    "ffprobe.json": "3b2997d9db19f814c1b8917ed530d4652ac0968f4d78d16fc3abfc3bb35063d0"
+  }
+}

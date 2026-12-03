@@ -1,0 +1,478 @@
+{
+  "schema": "sportscausal_story_graph_v1",
+  "video_id": "2022-12-01 克罗地亚vs比利时",
+  "input_tier": "RAW_EVENTS_ONLY",
+  "story_id": "keeper_rescue:1",
+  "template_id": "keeper_rescue",
+  "category": "人物故事链",
+  "subtype": "同队门将多次化险",
+  "narrative_goal": [
+    "表现同队门将反复化解威胁",
+    "挖掘比赛阶段及后续发展"
+  ],
+  "operator": "repeat",
+  "subjects": [
+    "team_1"
+  ],
+  "nodes": [
+    {
+      "node_id": "anchor:1",
+      "predicate": "goalkeeper_rescue",
+      "actor": "team_1",
+      "event_ids": [
+        "event_000030",
+        "event_000031"
+      ],
+      "core_event_ids": [
+        "event_000031"
+      ],
+      "anchor_t": 1251.89,
+      "window": [
+        1245.32,
+        1257.83
+      ],
+      "media_windows": [
+        [
+          1245.32,
+          1257.83
+        ]
+      ],
+      "score_observations": [
+        {
+          "event_id": "event_000030",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "event_id": "event_000031",
+          "score": [
+            0,
+            0
+          ]
+        }
+      ],
+      "relation": {
+        "kind": "typed_relation_path",
+        "edges": [
+          {
+            "kind": "shot_save",
+            "event_ids": [
+              "event_000030",
+              "event_000031"
+            ],
+            "attacker": "team_2",
+            "keeper": "team_1",
+            "basis": "local_role_compatible_action_pair",
+            "chain_support": [
+              {
+                "chain_id": "pred_0006",
+                "state": "PARTIAL",
+                "subtype": "goal_line_extreme_save_chain"
+              },
+              {
+                "chain_id": "pred_0007",
+                "state": "PARTIAL",
+                "subtype": "goal_line_extreme_save_chain"
+              }
+            ],
+            "causal_verified": false,
+            "inferred_shooter": false,
+            "inferred_keeper": false
+          }
+        ],
+        "causal_verified": false
+      },
+      "causal_verified": false,
+      "distinct_episode_basis": "local_predicted_relation",
+      "component_id": "attack:event_000030",
+      "predicate_evidence": [
+        {
+          "event_id": "event_000031",
+          "actor": "team_1",
+          "basis": "annotated_save_or_critical_interception"
+        }
+      ],
+      "goal_score_bindings": [],
+      "episode_id": "episode:5",
+      "actor_role": "goalkeeper_team",
+      "goal_roles": [],
+      "story_anchor": true,
+      "node_type": "anchor",
+      "source_node_id": "anchor:1",
+      "required": true,
+      "material_ids": [
+        "material:1"
+      ],
+      "observation_task_ids": []
+    },
+    {
+      "node_id": "anchor:2",
+      "predicate": "goalkeeper_rescue",
+      "actor": "team_1",
+      "event_ids": [
+        "event_000085"
+      ],
+      "core_event_ids": [
+        "event_000085"
+      ],
+      "anchor_t": 3228.96,
+      "window": [
+        3222.48,
+        3234.98
+      ],
+      "media_windows": [
+        [
+          3222.48,
+          3234.98
+        ]
+      ],
+      "score_observations": [
+        {
+          "event_id": "event_000085",
+          "score": [
+            0,
+            0
+          ]
+        }
+      ],
+      "relation": null,
+      "causal_verified": false,
+      "distinct_episode_basis": "atomic_window_proxy",
+      "component_id": "attack:event_000085",
+      "predicate_evidence": [
+        {
+          "event_id": "event_000085",
+          "actor": "team_1",
+          "basis": "annotated_save_or_critical_interception"
+        }
+      ],
+      "goal_score_bindings": [],
+      "episode_id": "episode:10",
+      "actor_role": "goalkeeper_team",
+      "goal_roles": [],
+      "story_anchor": true,
+      "node_type": "anchor",
+      "source_node_id": "anchor:2",
+      "required": true,
+      "material_ids": [
+        "material:2"
+      ],
+      "observation_task_ids": []
+    },
+    {
+      "node_id": "anchor:3",
+      "predicate": "goalkeeper_rescue",
+      "actor": "team_1",
+      "event_ids": [
+        "event_000260"
+      ],
+      "core_event_ids": [
+        "event_000260"
+      ],
+      "anchor_t": 7081.57,
+      "window": [
+        7075.46,
+        7088.06
+      ],
+      "media_windows": [
+        [
+          7075.46,
+          7088.06
+        ]
+      ],
+      "score_observations": [
+        {
+          "event_id": "event_000260",
+          "score": [
+            0,
+            0
+          ]
+        }
+      ],
+      "relation": null,
+      "causal_verified": false,
+      "distinct_episode_basis": "atomic_window_proxy",
+      "component_id": "attack:event_000260",
+      "predicate_evidence": [
+        {
+          "event_id": "event_000260",
+          "actor": "team_1",
+          "basis": "annotated_save_or_critical_interception"
+        }
+      ],
+      "goal_score_bindings": [],
+      "episode_id": "episode:20",
+      "actor_role": "goalkeeper_team",
+      "goal_roles": [],
+      "story_anchor": true,
+      "node_type": "anchor",
+      "source_node_id": "anchor:3",
+      "required": true,
+      "material_ids": [
+        "material:3"
+      ],
+      "observation_task_ids": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "anchor:1",
+      "to": "anchor:2",
+      "relation": "temporal_episode_order",
+      "causal_verified": false,
+      "edge_type": "temporal_episode_order"
+    },
+    {
+      "from": "anchor:2",
+      "to": "anchor:3",
+      "relation": "temporal_episode_order",
+      "causal_verified": false,
+      "edge_type": "temporal_episode_order"
+    }
+  ],
+  "context_candidates": [],
+  "path_alternatives": [],
+  "direct_observation_task_ids": [],
+  "source_candidate": {
+    "candidate_id": "keeper_rescue:1",
+    "subjects": [
+      "team_1"
+    ],
+    "actor_runs": null,
+    "nodes": [
+      {
+        "node_id": "anchor:1",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "event_ids": [
+          "event_000030",
+          "event_000031"
+        ],
+        "core_event_ids": [
+          "event_000031"
+        ],
+        "anchor_t": 1251.89,
+        "window": [
+          1245.32,
+          1257.83
+        ],
+        "media_windows": [
+          [
+            1245.32,
+            1257.83
+          ]
+        ],
+        "score_observations": [
+          {
+            "event_id": "event_000030",
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "event_id": "event_000031",
+            "score": [
+              0,
+              0
+            ]
+          }
+        ],
+        "relation": {
+          "kind": "typed_relation_path",
+          "edges": [
+            {
+              "kind": "shot_save",
+              "event_ids": [
+                "event_000030",
+                "event_000031"
+              ],
+              "attacker": "team_2",
+              "keeper": "team_1",
+              "basis": "local_role_compatible_action_pair",
+              "chain_support": [
+                {
+                  "chain_id": "pred_0006",
+                  "state": "PARTIAL",
+                  "subtype": "goal_line_extreme_save_chain"
+                },
+                {
+                  "chain_id": "pred_0007",
+                  "state": "PARTIAL",
+                  "subtype": "goal_line_extreme_save_chain"
+                }
+              ],
+              "causal_verified": false,
+              "inferred_shooter": false,
+              "inferred_keeper": false
+            }
+          ],
+          "causal_verified": false
+        },
+        "causal_verified": false,
+        "distinct_episode_basis": "local_predicted_relation",
+        "component_id": "attack:event_000030",
+        "predicate_evidence": [
+          {
+            "event_id": "event_000031",
+            "actor": "team_1",
+            "basis": "annotated_save_or_critical_interception"
+          }
+        ],
+        "goal_score_bindings": [],
+        "episode_id": "episode:5",
+        "actor_role": "goalkeeper_team",
+        "goal_roles": [],
+        "story_anchor": true
+      },
+      {
+        "node_id": "anchor:2",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "event_ids": [
+          "event_000085"
+        ],
+        "core_event_ids": [
+          "event_000085"
+        ],
+        "anchor_t": 3228.96,
+        "window": [
+          3222.48,
+          3234.98
+        ],
+        "media_windows": [
+          [
+            3222.48,
+            3234.98
+          ]
+        ],
+        "score_observations": [
+          {
+            "event_id": "event_000085",
+            "score": [
+              0,
+              0
+            ]
+          }
+        ],
+        "relation": null,
+        "causal_verified": false,
+        "distinct_episode_basis": "atomic_window_proxy",
+        "component_id": "attack:event_000085",
+        "predicate_evidence": [
+          {
+            "event_id": "event_000085",
+            "actor": "team_1",
+            "basis": "annotated_save_or_critical_interception"
+          }
+        ],
+        "goal_score_bindings": [],
+        "episode_id": "episode:10",
+        "actor_role": "goalkeeper_team",
+        "goal_roles": [],
+        "story_anchor": true
+      },
+      {
+        "node_id": "anchor:3",
+        "predicate": "goalkeeper_rescue",
+        "actor": "team_1",
+        "event_ids": [
+          "event_000260"
+        ],
+        "core_event_ids": [
+          "event_000260"
+        ],
+        "anchor_t": 7081.57,
+        "window": [
+          7075.46,
+          7088.06
+        ],
+        "media_windows": [
+          [
+            7075.46,
+            7088.06
+          ]
+        ],
+        "score_observations": [
+          {
+            "event_id": "event_000260",
+            "score": [
+              0,
+              0
+            ]
+          }
+        ],
+        "relation": null,
+        "causal_verified": false,
+        "distinct_episode_basis": "atomic_window_proxy",
+        "component_id": "attack:event_000260",
+        "predicate_evidence": [
+          {
+            "event_id": "event_000260",
+            "actor": "team_1",
+            "basis": "annotated_save_or_critical_interception"
+          }
+        ],
+        "goal_score_bindings": [],
+        "episode_id": "episode:20",
+        "actor_role": "goalkeeper_team",
+        "goal_roles": [],
+        "story_anchor": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "anchor:1",
+        "to": "anchor:2",
+        "relation": "temporal_episode_order",
+        "causal_verified": false
+      },
+      {
+        "from": "anchor:2",
+        "to": "anchor:3",
+        "relation": "temporal_episode_order",
+        "causal_verified": false
+      }
+    ],
+    "first_live_verified": false,
+    "quality_verified": false,
+    "release_authorized": false
+  },
+  "strict_threat_metric_eligible": true,
+  "diagnostics": [
+    {
+      "kind": "unselected_source_gap",
+      "from": "material:1",
+      "to": "material:2",
+      "interval": [
+        1257.83,
+        3222.48
+      ]
+    },
+    {
+      "kind": "unselected_source_gap",
+      "from": "material:2",
+      "to": "material:3",
+      "interval": [
+        3234.98,
+        7075.46
+      ]
+    }
+  ],
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "observation_task_refs": [],
+  "draft_policy": "anchor_first_not_narrative_complete",
+  "legacy_seed": {
+    "status": "not_applicable"
+  },
+  "agent_seed": {
+    "file": "initial_edl.json",
+    "status": "anchor_preview",
+    "first_live_verified": false,
+    "release_authorized": false
+  }
+}
