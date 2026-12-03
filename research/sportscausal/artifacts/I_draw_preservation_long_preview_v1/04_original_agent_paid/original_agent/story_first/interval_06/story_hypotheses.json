@@ -1,0 +1,85 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球前无犯规判罚画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "foul_to_setpiece_sequence",
+      "narrative_summary": "犯规判罚后出现直接任意球，可能构成一次定位球威胁的连续片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规与任意球连续镜头",
+          "question": "任意球是否紧接犯规判罚出现？",
+          "target_id": "event:event_000258"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规判罚可能直接导致随后的任意球",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000257",
+          "target_event_id": "event_000258"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000257",
+        "event_000258"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后无中断或犯规画面则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "substitution_then_restart_flow",
+      "narrative_summary": "换人之后出现界外球与犯规，可能反映比赛节奏被中断后重新组织。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后界外球镜头",
+          "question": "换人后是否出现比赛中断？",
+          "target_id": "event:event_000256"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后比赛中断与犯规可能相关但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000255",
+          "target_event_id": "event_000257"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000255",
+        "event_000256",
+        "event_000257"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 2,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

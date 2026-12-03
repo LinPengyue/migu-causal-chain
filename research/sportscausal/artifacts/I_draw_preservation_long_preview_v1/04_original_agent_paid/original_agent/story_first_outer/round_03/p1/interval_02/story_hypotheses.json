@@ -1,0 +1,187 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示这些争顶分属不同回合且无连续对抗"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "aerial_duel_chain_before_response",
+      "narrative_summary": "对手射门后，中场连续争顶与界外球形成一段对抗链，最终导向本方回应。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一回合连续对抗",
+          "question": "这次争顶是否延续前次界外球的对抗？",
+          "target_id": "event:event_000018"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球到连续争顶或构成同一对抗段落",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000016",
+          "target_event_id": "event_000023"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000016",
+        "event_000018",
+        "event_000020",
+        "event_000023"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示越位判罚与前述犯规无时间或回合关联"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_offside_sequence_break",
+      "narrative_summary": "危险动作犯规与随后的越位判罚可能打断对手推进节奏，形成停顿段落。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "突破连接两次判罚",
+          "question": "突破是否发生在犯规与越位之间？",
+          "target_id": "event:event_000026"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规与越位判罚或属同一推进受阻段落",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000024",
+          "target_event_id": "event_000028"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000024",
+        "event_000026",
+        "event_000028"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示突破与争顶分属不同球队回合"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "duel_then_dribble_break",
+      "narrative_summary": "连续争顶后出现一次突破过人，可能标志对抗由空中转向地面推进。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后立即地面推进",
+          "question": "突破是否紧接争顶段落发生？",
+          "target_id": "event:event_000026"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶段落或过渡为地面突破，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000023",
+          "target_event_id": "event_000026"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000021",
+        "event_000023",
+        "event_000026"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示争顶发生在不同半场且无区域重叠"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "throwin_duel_repeat_pattern",
+      "narrative_summary": "界外球后反复争顶，可能反映双方在中场持续争夺同一区域。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一区域重复争夺",
+          "question": "界外球是否发生在先前争顶同一区域？",
+          "target_id": "event:event_000020"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次争顶或属同一中场争夺模式，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000017",
+          "target_event_id": "event_000022"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000016",
+        "event_000017",
+        "event_000020",
+        "event_000022"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示回放与越位判罚无关或为其他事件"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "offside_replay_context_gap",
+      "narrative_summary": "越位判罚伴随回放，可能掩盖了判罚前的实际推进过程，需视频核实。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "回放前存在推进画面",
+          "question": "判罚前是否有被回放掩盖的推进？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "越位判罚与回放或指向同一被中断的推进",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000028",
+          "target_event_id": "event_000029"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000028",
+        "event_000029"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

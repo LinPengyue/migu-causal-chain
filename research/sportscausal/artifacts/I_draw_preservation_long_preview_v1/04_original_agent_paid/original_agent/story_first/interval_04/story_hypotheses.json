@@ -1,0 +1,159 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两射门分属不同队或间隔无球权延续则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_shot_sequence_after_replay_block",
+      "narrative_summary": "重放密集段之后，连续两次非重放射门与角球构成新的进攻波，可能延续到本方进攻节点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球后连续进攻画面",
+          "question": "该射门是否延续此前角球进攻？",
+          "target_id": "event:event_000186"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次非重放射门或属同一进攻波，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000095",
+          "target_event_id": "event_000186"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000095",
+        "event_000184",
+        "event_000185",
+        "event_000186"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若争顶双方队别混杂且无换人后集中趋势则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "substitution_then_aerial_duel_shift",
+      "narrative_summary": "换人后连续两次争顶成功，可能标志本方由被动防守转向中场争夺。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后本方争顶画面",
+          "question": "换人后首次争顶是否本方主动？",
+          "target_id": "event:event_000182"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后争顶增多或反映争夺变化，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000181",
+          "target_event_id": "event_000187"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000181",
+        "event_000182",
+        "event_000183",
+        "event_000187"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若犯规与射门无时间邻近或队别无关则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "foul_cluster_then_live_shot",
+      "narrative_summary": "重放犯规密集段后出现非重放射门，可能反映对抗强度变化，但因果未证实。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规后同队射门画面",
+          "question": "犯规后首次非重放射门是否同队？",
+          "target_id": "event:event_000095"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规密集后射门或反映对抗变化，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000093",
+          "target_event_id": "event_000186"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000093",
+        "event_000095",
+        "event_000186"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球与角球间无同类争夺事件则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "throwin_aerial_duel_chain",
+      "narrative_summary": "界外球与争顶交替出现，可能形成边路争夺链，延续至后续角球阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后争顶画面",
+          "question": "界外球后是否立即争顶？",
+          "target_id": "event:event_000090"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球争顶链或延续至角球，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000088",
+          "target_event_id": "event_000184"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000088",
+        "event_000090",
+        "event_000092",
+        "event_000184"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 2,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
