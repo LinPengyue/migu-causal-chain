@@ -1,0 +1,187 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门均非同一方进攻或中间无攻防转换则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "equalizer_then_live_shot_parry_sequence",
+      "narrative_summary": "扳平后直播阶段出现射门被扑救的连续攻防，可能延续了扳平后的对攻节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门方向与进攻组织",
+          "question": "该射门是否紧接扳平后的进攻？",
+          "target_id": "event:event_000230"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次射门被扑救或构成连续攻防，但因果未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000230",
+          "target_event_id": "event_000241"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000230",
+        "event_000231",
+        "event_000237",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若失误与射门之间有明显停顿或球权转换则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "cross_then_clearance_mistake_shot_chain",
+      "narrative_summary": "传中后被解围、随后出现传球失误并立即射门，可能形成一次由失误引发的攻门。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "失误到射门的时间间隔",
+          "question": "失误后球权是否立即转为射门？",
+          "target_id": "event:event_000229"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "失误可能直接导致随后的射门，但未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000229",
+          "target_event_id": "event_000230"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000227",
+        "event_000228",
+        "event_000229",
+        "event_000230"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球与争顶区域无关则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "aerial_duel_then_throwin_restart_pattern",
+      "narrative_summary": "连续争顶获胜后出现界外球，可能反映扳平后双方在中场的反复争夺。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球位置与争顶区域",
+          "question": "界外球是否紧接争顶发生？",
+          "target_id": "event:event_000226"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶后界外球或为同一争夺的延续，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000225",
+          "target_event_id": "event_000226"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000224",
+        "event_000225",
+        "event_000226"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人与犯规无时间或战术关联则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "late_foul_then_substitution_transition",
+      "narrative_summary": "危险犯规后随即出现换人，可能标志加时前段的节奏调整或人员变动。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前是否有死球或中断",
+          "question": "换人是否紧接犯规后发生？",
+          "target_id": "event:event_000247"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后换人或为节奏调整，但因果关系未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000246",
+          "target_event_id": "event_000247"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000246",
+        "event_000247"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若长间隔内实际有未记录的关键事件则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "corner_then_long_gap_throwin_shift",
+      "narrative_summary": "角球后长时间无事件，随后出现界外球，可能显示攻防节奏的明显放缓。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球到界外球的时间跨度",
+          "question": "界外球前是否长时间无有效进攻？",
+          "target_id": "event:event_000235"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球到界外球间的长间隔或反映节奏变化，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000234",
+          "target_event_id": "event_000235"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000234",
+        "event_000235",
+        "event_000236"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

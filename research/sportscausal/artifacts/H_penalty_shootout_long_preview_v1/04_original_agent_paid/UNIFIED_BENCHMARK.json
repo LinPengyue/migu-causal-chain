@@ -1,0 +1,241 @@
+{
+  "schema": "sportscausal_shootout_J6_unified_benchmark_v1",
+  "reference": {
+    "commit": "97d6ec08b5f084d3c216bab85ba8115d1f79d8f8",
+    "zip": "/data2/lpy1/worktrees/migu-fanedit-v1.2.4-acef-review/benchmark/fanedit/v1.2.4-acef-review/FanEdit_Benchmark84_v1.2.4-ACEF-review.zip",
+    "sha256": "b312d39076cb622925d1cd4905791e93748dd23a1624b2766c5203b1c6b346c5",
+    "expected_sha256": "b312d39076cb622925d1cd4905791e93748dd23a1624b2766c5203b1c6b346c5",
+    "sha_match": true,
+    "story_id": "ST-194-C3E25598",
+    "match_id": "FH-C3E25598",
+    "video_id": "FH-C3E25598-V96e7452a4908",
+    "subtype": "点球大战决胜"
+  },
+  "mapping_rule": "strict unique FanEdit atom by source_event_id (fallback round(event_time_sec,2))",
+  "event_f1_policy": "only when mapping complete; else unavailable",
+  "scoring": "feval.score_group against ST-194 only (Score Seesaw口径)",
+  "table": [
+    {
+      "prediction": "penalty_shootout_v0",
+      "formal": false,
+      "reference": "v1.2.4-ACEF-review",
+      "ref_story_id": "ST-194-C3E25598",
+      "ref_match_id": "FH-C3E25598",
+      "ref_video_id": "FH-C3E25598-V96e7452a4908",
+      "n_segments": 15,
+      "edl_duration_sec": 206.81999999999869,
+      "ffprobe_duration_sec": 207.331,
+      "segment_precision": 0.6666666666666666,
+      "segment_recall": 1.0,
+      "segment_f1": 0.8,
+      "f1_at_0.3": 0.8,
+      "f1_at_0.5": 0.8,
+      "f1_at_0.7": 0.8,
+      "miou": 0.662750217580501,
+      "story_r_at_0.5": 1.0,
+      "event_f1": 0.72,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "mapping_stats": {
+        "mapped_events": 48,
+        "total_events": 48,
+        "methods": {
+          "source_event_id": 48
+        }
+      },
+      "http_calls": 0,
+      "est_cost_usd": 0.0,
+      "time_sec": 353.0,
+      "mp4_sha256": "be4833bf7e7ef65188f0d3f027d883e0bd729578fe144bdd327ff705712b2c74"
+    },
+    {
+      "prediction": "penalty_shootout_formal_final",
+      "formal": true,
+      "reference": "v1.2.4-ACEF-review",
+      "ref_story_id": "ST-194-C3E25598",
+      "ref_match_id": "FH-C3E25598",
+      "ref_video_id": "FH-C3E25598-V96e7452a4908",
+      "n_segments": 15,
+      "edl_duration_sec": 206.81999999999869,
+      "ffprobe_duration_sec": 207.331,
+      "segment_precision": 0.6666666666666666,
+      "segment_recall": 1.0,
+      "segment_f1": 0.8,
+      "f1_at_0.3": 0.8,
+      "f1_at_0.5": 0.8,
+      "f1_at_0.7": 0.8,
+      "miou": 0.662750217580501,
+      "story_r_at_0.5": 1.0,
+      "event_f1": 0.72,
+      "event_f1_status": "strict_mapped",
+      "mapping_complete": true,
+      "mapping_stats": {
+        "mapped_events": 48,
+        "total_events": 48,
+        "methods": {
+          "source_event_id": 48
+        }
+      },
+      "http_calls": 13,
+      "est_cost_usd": 0.033485,
+      "time_sec": 266.157,
+      "mp4_sha256": "be4833bf7e7ef65188f0d3f027d883e0bd729578fe144bdd327ff705712b2c74"
+    },
+    {
+      "prediction": "penalty_shootout_v1",
+      "formal": false,
+      "status": "ABSENT",
+      "reason": "edl_unchanged_reuse_working_parent (02_round_01)",
+      "ref_story_id": "ST-194-C3E25598",
+      "ref_match_id": "FH-C3E25598",
+      "ref_video_id": "FH-C3E25598-V96e7452a4908"
+    },
+    {
+      "prediction": "penalty_shootout_v2",
+      "formal": false,
+      "status": "ABSENT",
+      "reason": "edl_unchanged_reuse_working_parent (02_round_02)",
+      "ref_story_id": "ST-194-C3E25598",
+      "ref_match_id": "FH-C3E25598",
+      "ref_video_id": "FH-C3E25598-V96e7452a4908"
+    },
+    {
+      "prediction": "penalty_shootout_v3",
+      "formal": false,
+      "status": "ABSENT",
+      "reason": "edl_unchanged_reuse_working_parent (02_round_03)",
+      "ref_story_id": "ST-194-C3E25598",
+      "ref_match_id": "FH-C3E25598",
+      "ref_video_id": "FH-C3E25598-V96e7452a4908"
+    }
+  ],
+  "absent_versions": [
+    "penalty_shootout_v1",
+    "penalty_shootout_v2",
+    "penalty_shootout_v3"
+  ],
+  "template_diagnostic_not_replacing_benchmark": {
+    "attempt_coverage_count": 8,
+    "attempt_total": 8,
+    "decisive_action_event_id": "event_000446",
+    "decisive_retained": true,
+    "window_changes_vs_j2": [],
+    "attempts": [
+      {
+        "attempt_index": 1,
+        "side": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000414",
+        "action_t_sec": 10011.91,
+        "segment_id": "seg:8",
+        "window": [
+          9991.76,
+          10014.88
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 2,
+        "side": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000419",
+        "action_t_sec": 10050.53,
+        "segment_id": "seg:9",
+        "window": [
+          10041.62,
+          10052.84
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 3,
+        "side": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000426",
+        "action_t_sec": 10080.35,
+        "segment_id": "seg:10",
+        "window": [
+          10069.78,
+          10083.16
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 4,
+        "side": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000431",
+        "action_t_sec": 10119.61,
+        "segment_id": "seg:11",
+        "window": [
+          10117.02,
+          10128.32
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 5,
+        "side": "team_1",
+        "outcome": "scored",
+        "action_event_id": "event_000435",
+        "action_t_sec": 10160.09,
+        "segment_id": "seg:12",
+        "window": [
+          10150.66,
+          10164.04
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 6,
+        "side": "team_2",
+        "outcome": "saved",
+        "action_event_id": "event_000439",
+        "action_t_sec": 10200.12,
+        "segment_id": "seg:13",
+        "window": [
+          10190.31,
+          10203.84
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 7,
+        "side": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000441",
+        "action_t_sec": 10237.23,
+        "segment_id": "seg:14",
+        "window": [
+          10229.41,
+          10240.59
+        ],
+        "in_window": true,
+        "decisive": false
+      },
+      {
+        "attempt_index": 8,
+        "side": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000446",
+        "action_t_sec": 10275.99,
+        "segment_id": "seg:15",
+        "window": [
+          10267.98,
+          10279.71
+        ],
+        "in_window": true,
+        "decisive": true
+      }
+    ]
+  },
+  "st194_revision_candidates": "ST194_REFERENCE_REVISION_CANDIDATES.json",
+  "http_calls_benchmark": 0,
+  "fanedit_not_fed_to_agent": true
+}

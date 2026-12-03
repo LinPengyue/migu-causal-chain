@@ -1,0 +1,191 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次角球间无任何争顶或传中事件则节奏假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "aerial_duel_chain_extra_time",
+      "narrative_summary": "加时赛前段多次空中争顶与角球、界外球交替出现，可能构成一段持续的空中对抗节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球前争顶次数",
+          "question": "该角球前是否有连续空中争顶？",
+          "target_id": "event:event_000337"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "早期争顶与后续角球或属同一空中对抗节奏",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000335",
+          "target_event_id": "event_000342"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000335",
+        "event_000337",
+        "event_000338",
+        "event_000342"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后争顶归属与换人前无差异则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_substitution_break_pattern",
+      "narrative_summary": "危险犯规后紧接换人，可能打断此前空中对抗节奏并改变场上人员结构。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规到换人间隔",
+          "question": "换人是否紧接犯规发生？",
+          "target_id": "event:event_000358"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规与换人后争顶归属或发生变化",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000357",
+          "target_event_id": "event_000360"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000357",
+        "event_000358",
+        "event_000359",
+        "event_000360"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球判罚前无对应犯规事件则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "second_half_foul_free_kick_sequence",
+      "narrative_summary": "后段再次出现危险犯规并判任意球，可能与早前犯规形成重复的定位球中断模式。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规到任意球间隔",
+          "question": "任意球是否紧接犯规判罚？",
+          "target_id": "event:event_000367"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "后段犯规可能直接导致任意球判罚",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000366",
+          "target_event_id": "event_000367"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000357",
+        "event_000366",
+        "event_000367",
+        "event_000368"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球之间无争顶或犯规事件则碎片化假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "throw_in_density_late_phase",
+      "narrative_summary": "加时后段界外球密集出现，可能反映球权频繁易手与比赛节奏碎片化。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球间隔时长",
+          "question": "界外球是否连续密集出现？",
+          "target_id": "event:event_000364"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续界外球或反映球权频繁易手",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000362",
+          "target_event_id": "event_000369"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000362",
+        "event_000363",
+        "event_000364",
+        "event_000369"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后争顶频率低于换人前则恢复假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "aerial_duel_recovery_after_break",
+      "narrative_summary": "换人后空中争顶重新出现，可能标志此前中断的对抗节奏在加时后段恢复。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前后争顶频率",
+          "question": "换人后争顶是否重新增多？",
+          "target_id": "event:event_000365"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后争顶频率或回升但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000359",
+          "target_event_id": "event_000370"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000359",
+        "event_000361",
+        "event_000365",
+        "event_000370"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
