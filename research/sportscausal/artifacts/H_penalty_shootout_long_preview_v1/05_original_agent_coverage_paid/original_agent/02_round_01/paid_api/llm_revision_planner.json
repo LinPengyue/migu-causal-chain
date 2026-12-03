@@ -1,0 +1,98 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"All four diagnosed issues are temporal discontinuities only (source-time jumps), each explicitly marked as HYPOTHESIS_NEEDS_VIDEO with story_defect_confirmed=false. No VLM critic summary or video critic observations are available to confirm any narrative defect. No search candidate has FIRST_LIVE_VERIFIED or narrative_fit_status=REVIEW_SUPPORTED, so search_add is not permitted. No confirmed redundancy issue names a preferred drop segment. The existing cut is structurally coherent for a penalty-shootout highlight: regulation attack → goals → regulation end → extra time → shootout attempts in order. Without video-backed evidence of a story defect, no executable edit is justified.\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_03:H1\",\n        \"event_ids\": [\n          \"event_000230\",\n          \"event_000231\",\n          \"event_000237\",\n          \"event_000241\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent.\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"event_000230\",\n        \"target_event_id\": \"event_000241\",\n        \"relation_type\": \"narrative_association\",\n        \"claim\": \"两次射门被扑出或构成连续攻防，尚不确定\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "All four diagnosed issues are temporal discontinuities only (source-time jumps), each explicitly marked as HYPOTHESIS_NEEDS_VIDEO with story_defect_confirmed=false. No VLM critic summary or video critic observations are available to confirm any narrative defect. No search candidate has FIRST_LIVE_VERIFIED or narrative_fit_status=REVIEW_SUPPORTED, so search_add is not permitted. No confirmed redundancy issue names a preferred drop segment. The existing cut is structurally coherent for a penalty-shootout highlight: regulation attack → goals → regulation end → extra time → shootout attempts in order. Without video-backed evidence of a story defect, no executable edit is justified.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_03:H1",
+          "event_ids": [
+            "event_000230",
+            "event_000231",
+            "event_000237",
+            "event_000241"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent.",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000230",
+          "target_event_id": "event_000241",
+          "relation_type": "narrative_association",
+          "claim": "两次射门被扑出或构成连续攻防，尚不确定"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 32859,
+    "completion_tokens": 432,
+    "total_tokens": 33291,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 32859,
+    "completion_tokens": 432,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1834,
+    "est_cost_usd": 0.00518805,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1834,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 432,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

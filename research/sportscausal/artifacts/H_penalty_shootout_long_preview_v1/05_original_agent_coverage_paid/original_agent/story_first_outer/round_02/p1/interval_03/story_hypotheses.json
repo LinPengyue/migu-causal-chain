@@ -1,0 +1,187 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若视频显示传中与射门间隔换边或死球，则关联不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "cross_then_blocked_shot_sequence",
+      "narrative_summary": "扳平后蓝队左路传中制造射门，被门将扑出，形成持续进攻的叙事关联。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一进攻波连续画面",
+          "question": "该射门是否源自此前左路传中？",
+          "target_id": "event:event_000230"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传中后射门或为同一进攻波，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000227",
+          "target_event_id": "event_000230"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000227",
+        "event_000228",
+        "event_000230",
+        "event_000231"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若失误后球权转换且射门来自另一队，则假设被驳"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "clearance_mistake_recovery_shot",
+      "narrative_summary": "解围后出现传球失误，随即再次形成射门，构成失误与补救的叙事对照。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "失误后控球队伍标识",
+          "question": "失误后球权归属哪一方？",
+          "target_id": "event:event_000229"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "失误或直接导致随后射门，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000229",
+          "target_event_id": "event_000230"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000228",
+        "event_000229",
+        "event_000230"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次射门分属不同球队且无连续进攻，则模式不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "second_phase_shot_save_pair",
+      "narrative_summary": "下半段再次出现射门被扑出，与早前射门扑救形成重复施压的叙事模式。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "进攻方向与队伍一致性",
+          "question": "该射门是否延续此前进攻节奏？",
+          "target_id": "event:event_000240"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次射门扑救或属重复进攻模式，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000231",
+          "target_event_id": "event_000240"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000230",
+        "event_000231",
+        "event_000240",
+        "event_000241"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人与犯规无时间或队伍关联，则转折不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "foul_then_substitution_transition",
+      "narrative_summary": "危险犯规后紧接换人，可能标志比赛节奏或人员调整的叙事转折。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人队伍与犯规队伍一致性",
+          "question": "换人是否与犯规同队相关？",
+          "target_id": "event:event_000247"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后换人或反映节奏变化，属推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000246",
+          "target_event_id": "event_000247"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000246",
+        "event_000247"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球后球权多次转换且无连续进攻，则关联不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "corner_to_later_shot_buildup",
+      "narrative_summary": "角球后经多次传递再形成射门，可能构成定位球后的持续进攻叙事。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球后控球连续性",
+          "question": "角球后是否形成连续进攻？",
+          "target_id": "event:event_000237"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球后进攻或延续至后续射门，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000234",
+          "target_event_id": "event_000240"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000234",
+        "event_000237",
+        "event_000240"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

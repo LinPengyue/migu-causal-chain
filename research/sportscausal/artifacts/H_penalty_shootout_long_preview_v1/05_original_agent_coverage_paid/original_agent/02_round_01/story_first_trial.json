@@ -1,0 +1,284 @@
+{
+  "trial": {
+    "trial_id": "ae28573432aa4058372f9555",
+    "proposal_ids": [
+      "interval_03:H1"
+    ],
+    "events": [
+      {
+        "event_id": "event_000230",
+        "source_pts_sec": 5013.35,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员射门被扑"
+        }
+      },
+      {
+        "event_id": "event_000231",
+        "source_pts_sec": 5014.57,
+        "event_type": "Save",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队守门员扑救成功"
+        }
+      },
+      {
+        "event_id": "event_000237",
+        "source_pts_sec": 5186.41,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员射门被挡"
+        }
+      },
+      {
+        "event_id": "event_000241",
+        "source_pts_sec": 5190.37,
+        "event_type": "Save",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队守门员扑救成功"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_03:H1:r1",
+        "source_event_id": "event_000230",
+        "target_event_id": "event_000241",
+        "relation_type": "narrative_association",
+        "claim": "两次射门被扑出或构成连续攻防，尚不确定",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_03:H1",
+        "summary": "扳平后直播阶段出现连续射门与扑救，可能构成扳平后的攻防回应。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若两次射门均无扑救或非同一进攻阶段则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000230",
+          "event_000231"
+        ],
+        "source_pts_start": 5005.35,
+        "source_pts_end": 5022.57,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_ae28573432aa4058372f9555_01",
+        "issue_id": "story_first:ae28573432aa4058372f9555"
+      },
+      {
+        "event_ids": [
+          "event_000237",
+          "event_000241"
+        ],
+        "source_pts_start": 5178.41,
+        "source_pts_end": 5198.37,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_ae28573432aa4058372f9555_02",
+        "issue_id": "story_first:ae28573432aa4058372f9555"
+      }
+    ],
+    "narrative_purpose": "The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent."
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000230",
+      "event_000231",
+      "event_000237",
+      "event_000241"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000230",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in blue (Team 1) striking the ball towards the goal at the exact annotated timestamp.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000231",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures the goalkeeper diving to parry the shot, and frame f4 confirms the save with the keeper holding the ball on the ground.",
+        "frame_ids": [
+          "f3",
+          "f4"
+        ]
+      },
+      {
+        "event_id": "event_000237",
+        "status": "SUPPORTED",
+        "reason": "Frame f6 shows a player in blue shooting from outside the box at the annotated time.",
+        "frame_ids": [
+          "f6"
+        ]
+      },
+      {
+        "event_id": "event_000241",
+        "status": "SUPPORTED",
+        "reason": "Frame f7 shows the goalkeeper diving to catch the ball, and frame f8 confirms possession after the save.",
+        "frame_ids": [
+          "f7",
+          "f8"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000230",
+          "event_000231"
+        ],
+        "source_pts_start": 5005.35,
+        "source_pts_end": 5022.57,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_ae28573432aa4058372f9555_01",
+        "issue_id": "story_first:ae28573432aa4058372f9555",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "ae28573432aa4058372f9555",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000237",
+          "event_000241"
+        ],
+        "source_pts_start": 5178.41,
+        "source_pts_end": 5198.37,
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "candidate_id": "story_first_ae28573432aa4058372f9555_02",
+        "issue_id": "story_first:ae28573432aa4058372f9555",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "ae28573432aa4058372f9555",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_ae28573432aa4058372f9555_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:ae28573432aa4058372f9555",
+        "story_first_trial_id": "ae28573432aa4058372f9555",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_ae28573432aa4058372f9555_02",
+        "new_segment_id": "seg_story_first_ae28573432aa4058372f9555_02",
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "bound_source_window": {
+          "start": 5178.41,
+          "end": 5198.37
+        },
+        "event_ids": [
+          "event_000237",
+          "event_000241"
+        ],
+        "narrative_purpose": "The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000237",
+            "status": "SUPPORTED",
+            "reason": "Frame f6 shows a player in blue shooting from outside the box at the annotated time.",
+            "frame_ids": [
+              "f6"
+            ]
+          },
+          {
+            "event_id": "event_000241",
+            "status": "SUPPORTED",
+            "reason": "Frame f7 shows the goalkeeper diving to catch the ball, and frame f8 confirms possession after the save.",
+            "frame_ids": [
+              "f7",
+              "f8"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_ae28573432aa4058372f9555_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_ae28573432aa4058372f9555_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:ae28573432aa4058372f9555",
+        "story_first_trial_id": "ae28573432aa4058372f9555",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_ae28573432aa4058372f9555_01",
+        "new_segment_id": "seg_story_first_ae28573432aa4058372f9555_01",
+        "insert_after_segment_id": "seg:3",
+        "before_segment_id": "seg:4",
+        "bound_source_window": {
+          "start": 5005.35,
+          "end": 5022.57
+        },
+        "event_ids": [
+          "event_000230",
+          "event_000231"
+        ],
+        "narrative_purpose": "The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000230",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in blue (Team 1) striking the ball towards the goal at the exact annotated timestamp.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "event_000231",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures the goalkeeper diving to parry the shot, and frame f4 confirms the save with the keeper holding the ball on the ground.",
+            "frame_ids": [
+              "f3",
+              "f4"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between the equalizing goal (seg:3) and the next attack-response segment (seg:4) contains two Shot-Save pairs in live (non-replay) footage. This is the most concrete potential omitted causal/emotional information: whether the equalizer was immediately followed by sustained attacking pressure. The selected events are all non-replay, non-slowmo, and the observation question (was the shot saved?) is directly checkable in video. This trial requests video observation only and does not appear as a revision intent.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_ae28573432aa4058372f9555_01"
+          }
+        ]
+      }
+    ]
+  }
+}

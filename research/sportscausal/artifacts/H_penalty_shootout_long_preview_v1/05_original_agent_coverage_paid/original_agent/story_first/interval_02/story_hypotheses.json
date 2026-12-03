@@ -1,0 +1,189 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两事件间无同队连续控球则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "live_restart_chain_after_replay_block",
+      "narrative_summary": "回放段结束后，掷界外球与争顶成功构成一段真实比赛重启的连续片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同队连续控球",
+          "question": "该争顶是否紧接掷界外球？",
+          "target_id": "event:event_000088"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "掷界外球后到角球之间或存在连续重启",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000087",
+          "target_event_id": "event_000093"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000087",
+        "event_000088",
+        "event_000093"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若这些事件分属不同半场或间隔过长则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "late_live_aerial_duel_cluster",
+      "narrative_summary": "加时段出现密集的争顶成功与掷界外球交替，可能反映中场反复争夺。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后立即出界",
+          "question": "掷界外球前是否有争顶？",
+          "target_id": "event:event_000196"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次争顶与掷界外球或呈反复争夺模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000187",
+          "target_event_id": "event_000203"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000187",
+        "event_000190",
+        "event_000196",
+        "event_000203"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球均属同一队且无节奏变化则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "corner_to_live_restart_contrast",
+      "narrative_summary": "角球事件在回放与实时中交替出现，可能标记攻防节奏的切换点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "实时进攻后角球",
+          "question": "该角球是否来自实时进攻？",
+          "target_id": "event:event_000204"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球出现或与实时攻防节奏切换相关",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000089",
+          "target_event_id": "event_000204"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000089",
+        "event_000093",
+        "event_000204"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球前无同队争顶成功则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "aerial_duel_streak_before_corner",
+      "narrative_summary": "实时争顶连续成功后出现角球，可能构成一次由争顶累积的进攻片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶后球出底线",
+          "question": "争顶后是否直接导致角球？",
+          "target_id": "event:event_000198"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "连续争顶成功或为角球出现的前置积累",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000191",
+          "target_event_id": "event_000204"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000191",
+        "event_000193",
+        "event_000198",
+        "event_000204"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若掷界外球之间无争顶或传球则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "throw_in_sequence_gap_bridge",
+      "narrative_summary": "多次掷界外球之间夹有争顶，可能填补实时片段中的中断与恢复。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后争顶",
+          "question": "该时段是否含掷界外球与争顶？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "掷界外球序列或标记比赛中断与恢复的交替",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000190",
+          "target_event_id": "event_000202"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000190",
+        "event_000199",
+        "event_000200",
+        "event_000202"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
