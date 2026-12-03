@@ -37,6 +37,7 @@ def test_score_path_both_subjects_and_unique_actions(steps,actors):
     assert [x["event_id"] for x in ctx["goal_targets"]]==expected
     assert [x["goal_event_id"] for x in a["edl"] if x.get("goal_event_id")]==expected
     assert sum(x["role"].endswith("_goal_action") for x in a["edl"])==len(steps)
+    assert all(x["tactical_role"]=="scoring_outcome" for x in a["edl"] if x.get("goal_event_id"))
     assert sum("_reverse_lead_" in x["role"] for x in a["edl"])==2
     assert all(ids(out).count(x)==1 for x in expected+["full"])
     assert a["plan"]["protagonist"]["side"] is None

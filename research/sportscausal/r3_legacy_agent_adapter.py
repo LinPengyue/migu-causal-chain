@@ -393,8 +393,9 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         if goal_atom_ids:
             row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
                        goal_event_id=goal_atom_ids[0],tactical_role=(
-                           "scoring_outcome" if _layered_phase(graph) and any(
-                               nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)
+                           "scoring_outcome" if (graph["template_id"]=="score_seesaw" or
+                               (_layered_phase(graph) and any(
+                               nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)))
                            else "attacking_threat"),
                        goal_identity_basis="live_goal_annotation_not_visual_verification",
                        beat=role)
