@@ -586,6 +586,17 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         essential["attempt_ledger_verified"]=False
         agent_context.update({k:deepcopy(essential[k]) for k in ("match_score","shootout_score","shootout_winner",
                 "decisive_attempt_index","attempt_targets","context_policy","phase_boundary_verified","attempt_ledger_verified")})
+    if graph["template_id"]=="draw_preservation" and graph.get("composition_policy")=="draw_preservation_pressure_response_closure":
+        c=graph["source_candidate"]
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        check(not essential["goal_targets"],"scoreless draw must not invent scoring goals")
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["terminal_evidence"]=deepcopy(c["terminal_evidence"])
+        essential["defending_team"]=c["defending_team"]
+        essential["opponent_team"]=c["opponent_team"]
+        essential["development_terminal_note"]=bool(graph["development_terminal_note"])
+        essential["context_policy"]="Show actual opponent pressure, independent defensive responses, the defending team's own attempts and the final tied state. A rescue-only event is not proof of a preceding shot. Do not assume uninterrupted dominance, causal links, or that a terminal note with conflicting event type is visually confirmed. Preserve opening and terminal evidence; search for omitted narrative value rather than filling time. No scoring goal is required in this scoreless story."
+        agent_context.update({k:deepcopy(essential[k]) for k in ("terminal_evidence","defending_team","opponent_team","development_terminal_note","context_policy")})
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
@@ -655,6 +666,8 @@ def main():
     bundle,events=load_adapter(a.story_dir,a.evidence,a.events,a.seed)
     check(a.allow_dev or bundle["graph"]["input_tier"] in {"RAW_EVENTS_ONLY","INDEPENDENT_ATOMIC_ANNOTATED"},
           "development evidence requires explicit opt-in")
+    check(a.allow_dev or not bundle["graph"].get("development_terminal_note"),
+          "terminal note conflict requires development opt-in")
     out=Path(a.out_dir); out.mkdir(parents=True,exist_ok=False)
     write(out/"story_plan.json",bundle["plan"])
     write(out/"candidate_edl.json",bundle["edl"])

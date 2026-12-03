@@ -106,6 +106,8 @@ def main():
     check(not a.enable_native_broadcast_observation or a.enable_real_api,
           "native broadcast opt-in requires real API")
     plan,rows,report,evidence,events=frozen_input(a.pack,a.evidence,a.events)
+    check(a.allow_dev or not plan["a_story_template_context"].get("development_terminal_note"),
+          "terminal note conflict requires development opt-in")
     from r3_critic_adapter import coverage_search_enabled
     coverage_enabled=resolve_coverage_mode(plan,a.coverage_adapter,a.enable_real_api)
     if coverage_enabled:
