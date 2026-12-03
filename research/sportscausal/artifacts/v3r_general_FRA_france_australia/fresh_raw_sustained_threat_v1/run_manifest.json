@@ -1,0 +1,181 @@
+{
+  "schema": "sportscausal_fresh_v3r_general_v1",
+  "status": "COMPLETE",
+  "git_head": "e134dce4bd0b18b89c5b6140a26c0b90b7fddf52",
+  "delivery_ref": "93804fbf9591b54d86fb170385491ed4ced024bd",
+  "video_id": "2022年11月23日 法国vs澳大利亚",
+  "duration_sec": 7305.68,
+  "inputs": {
+    "match_json": {
+      "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022年11月23日 法国vs澳大利亚.json",
+      "sha256": "8756bb820e92a9970a772583966058f53563b6f50d2b9fe0d9e6489561797d3f"
+    },
+    "source_mp4": {
+      "path": "/mnt/data4/migu/2022年11月23日 法国vs澳大利亚.mp4",
+      "sha256": "67462dbafb7aa73240230aacce4aa07cc61b6cd60c7f7d59fc60f9b023e6e978"
+    }
+  },
+  "score_side_mapping": {
+    "left": "team_1",
+    "right": "team_2"
+  },
+  "score_mapping_provenance": "Previously verified France-Australia source scoreboard orientation",
+  "n_raw_valid_media_windows": 302,
+  "n_raw_events": 302,
+  "identity_note": "Input paths and hashes record caller-selected pairing; not visual identity proof.",
+  "entry_sha256": "ae26283d8a95a8ef6f6fde5e116e344ca92944b22592aa891d6b2cbaef7c687b",
+  "requested_templates": [
+    "alternating_threats",
+    "comeback",
+    "equalization",
+    "keeper_rescue",
+    "lead_preservation",
+    "set_piece_breakthrough",
+    "threat_phase_change",
+    "turnover_to_goal"
+  ],
+  "legacy_seed_manifest": null,
+  "legacy_seed_policy": "explicit_existing_source_matched_seed_only; no automatic T01 rerun",
+  "stages": [
+    {
+      "stage": "01_enrich",
+      "n_raw": 302,
+      "n_enriched": 302,
+      "n_injected": 0,
+      "sha256": "c0c2d221480aa57354384c762c35ce010b37f5eef904dc0c811fcfb94aa43019"
+    },
+    {
+      "stage": "02_strip831",
+      "n_events": 302,
+      "n_chains": 66,
+      "sha256": "58bbbbf95f8a7a10410ccf68956347d7bde112f9c16024bb9ec87be4bc56d956"
+    },
+    {
+      "stage": "03_v1_adapt",
+      "n_chains": 68,
+      "sha256": "cc6bf4cf5fd2185644a8173090a9d3e076f9eb1f77f053e95c160a8952a3408b"
+    },
+    {
+      "stage": "04_evidence",
+      "n_atoms": 265,
+      "n_chains": 68,
+      "n_score_nodes": 6,
+      "sha256": "8cd4b9764e5bed9d1e2fb5d0778292aaf1bcf1ad8ec893bff21e901ebc02d35b"
+    },
+    {
+      "stage": "05_r1",
+      "n_atoms": 265
+    },
+    {
+      "stage": "06_r2a4"
+    },
+    {
+      "stage": "07_r2bc",
+      "candidate_counts": {
+        "comeback": 1,
+        "equalization": 1,
+        "lead_preservation": 1,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      }
+    },
+    {
+      "stage": "08_r3",
+      "n_stories": 3,
+      "template_counts": {
+        "keeper_rescue": 0,
+        "alternating_threats": 0,
+        "alternating_threats_score_context": 0,
+        "comeback": 1,
+        "equalization": 1,
+        "lead_preservation": 1,
+        "set_piece_breakthrough": 0,
+        "turnover_to_goal": 0,
+        "threat_phase_change": 0
+      },
+      "long_relation": {
+        "policy": "promote_composed_long_story_preserve_unconsumed_local",
+        "local_candidate_ids": [],
+        "consumed_local_ids": [],
+        "retained_local_ids": [],
+        "long_candidate_ids": [],
+        "http_calls": 0
+      }
+    }
+  ],
+  "paid_api_enabled": false,
+  "http_calls": 0,
+  "quality_verified": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "argv": [
+    "run_fresh_v3r_general.py",
+    "--match-json",
+    "../../data/交付_out/2022年11月23日 法国vs澳大利亚.json",
+    "--source-mp4",
+    "/mnt/data4/migu/2022年11月23日 法国vs澳大利亚.mp4",
+    "--score-left-team",
+    "team_1",
+    "--score-mapping-provenance",
+    "Previously verified France-Australia source scoreboard orientation",
+    "--expected-source-sha256",
+    "67462dbafb7aa73240230aacce4aa07cc61b6cd60c7f7d59fc60f9b023e6e978",
+    "--out-dir",
+    "artifacts/v3r_general_FRA_france_australia/fresh_raw_sustained_threat_v1"
+  ],
+  "input_tier": "RAW_EVENTS_ONLY",
+  "artifacts": {
+    "01_enrich/enrich_report.json": "a75732ce6b148e8835a41bc2fc08f09551efb5c5f16da492c8578a9494050158",
+    "01_enrich/events_enriched.json": "c0c2d221480aa57354384c762c35ce010b37f5eef904dc0c811fcfb94aa43019",
+    "02_strip831/strip_A_original.json": "58bbbbf95f8a7a10410ccf68956347d7bde112f9c16024bb9ec87be4bc56d956",
+    "02_strip831/timeline_enriched.json": "92197d756412fac65fdf102d447c9616e9c213116f93f70306604cc5c1d464b3",
+    "03_v1_adapt/goal_recovery.json": "75ed42da215acd8eeb8d83e66ac3943be05f817823c3bd392ab344db315aa235",
+    "03_v1_adapt/predicted_causal.json": "cc6bf4cf5fd2185644a8173090a9d3e076f9eb1f77f053e95c160a8952a3408b",
+    "04_evidence/evidence.json": "8cd4b9764e5bed9d1e2fb5d0778292aaf1bcf1ad8ec893bff21e901ebc02d35b",
+    "04_evidence/score_path.json": "8631f221217056760798c61a9cb43797a8e673c175e42ab737bf0d161bc2d02c",
+    "05_r1/normalized_semantics.json": "c1bb625353a41f8247d9ad58eb9cc140380c58e009588e841daca14c7cbd90ed",
+    "06_r2a4/alternating_threats.json": "cc5db0a55318259d31973a1635a162ad94c803f21857ae665b730a02cf878954",
+    "06_r2a4/alternating_threats_score_context.json": "a05ff487936645f74e8a2a0bbccbb8aaa4cfe093a0f135a6c2d52a43ab463ded",
+    "06_r2a4/causal_episodes.json": "73a69f6152b2fd862fa7ae8749a7a4bf0bf368832de120e30c715999fd90249a",
+    "06_r2a4/keeper_rescue.json": "bf307bfad7454925de833a858cbbc4d8adc5a8f3103f203f2f2a9ee6c3c1836a",
+    "06_r2a4/observation_tasks.json": "00ae4e79b23a124c90a6c3008188d338e4c194578554fa9554439e25260131fd",
+    "06_r2a4/relation_graph.json": "b1369505efaeda85dbe9d72672f19b45405d43d1cb036260ea998a30592f0b4a",
+    "06_r2a4/scoring_outcomes.json": "59f990d8c51059747afbeb44f876329a471d565b081d489dcf309b6b1b24b576",
+    "06_r2a4/summary.json": "d0a7e9f7ec47a0e0758b2efbdb4291ef1c229950da5940a720f5942ad2245e6e",
+    "07_r2bc/anchor_pack.json": "818a875c181f4c71ba32ed4e23c00d47badce3223b50726e4f128c0fab7c117c",
+    "07_r2bc/comeback.json": "62f9876d82558a9e2df67cdc920c461a8d6c21578899f7f03148f494ca67fc78",
+    "07_r2bc/equalization.json": "8fd94c4a66bd93b1b9bc3e378579a3e09998bd746c2bead83bd20e3f82361c90",
+    "07_r2bc/lead_preservation.json": "9c2bb7c32944c9011b7b719879b9d20139d48246101fba8a3ca948c88303ce8f",
+    "07_r2bc/long_relation_discovery.json": "2242bd76cea465dfc3da5ac79ad9db0867f591b4b84be195c3e6694ae4fa7541",
+    "07_r2bc/long_relation_promotion.json": "4f81d51c8058ebee2f4819d3da63b501b6f6016b0aee91ba217191e4d045ae12",
+    "07_r2bc/observation_tasks.json": "3007a74096918ddf6b531b699d8ab62e1e3a0c52c2173edb0b67a4dc743812d9",
+    "07_r2bc/set_piece_breakthrough.json": "ca36f6c43327200f72582039b4040ab9a0b951807add244edfaf4ecfa2a85978",
+    "07_r2bc/threat_phase_change.json": "a98441dbc6d9633de20438624547f70a75612f5ceb03ffd5f04f65c84ab5ba60",
+    "07_r2bc/turnover_to_goal.json": "7560cc450c94311e4cc96d38ac9de0f6a6af5c5b187a04b26425a4dc9c23acb0",
+    "08_r3/comeback__1/context_pool.json": "1dcaab7c80221cbc5611212d694c5fc51a4b74e21e572c72a75decc860d79cd8",
+    "08_r3/comeback__1/initial_edl.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/comeback__1/legacy_seed_metadata.json": "bc4d92d374bb0989e816cf0b5f71ffd33a4f068482320d885290690b9172d379",
+    "08_r3/comeback__1/materials.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/comeback__1/observation_tasks.json": "02bed8d639dfe319c455f54733919d74ac20e15d8db363f57713c28b0e183cf5",
+    "08_r3/comeback__1/story_diagnostics.json": "c5f25e84dd80db0156520c89db3889e3235fc342815bef68a0b4d1e247094226",
+    "08_r3/comeback__1/story_graph.json": "a2889774455a97f24ea7152abe5336db3e77ffff314863d6cc2f8c284751391f",
+    "08_r3/equalization__1/context_pool.json": "2c07cf2a1c8b0a20089e322e32a52b2b61ffaf03c50771756f3b8f12a7053f58",
+    "08_r3/equalization__1/initial_edl.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/equalization__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/equalization__1/materials.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/equalization__1/observation_tasks.json": "d4506a61229223b3047e2f7925920dc06fedb3f7da0afbef59b9967feeb6bd3e",
+    "08_r3/equalization__1/story_diagnostics.json": "7d68344c12c59c88993204829de5b8d353e2bdb787bf805bae582506a4cc79e8",
+    "08_r3/equalization__1/story_graph.json": "f7aeb12eb32f9684732653f8af41bb790056ad731f8c9f12711c99605fce55df",
+    "08_r3/lead_preservation__1/context_pool.json": "1dcaab7c80221cbc5611212d694c5fc51a4b74e21e572c72a75decc860d79cd8",
+    "08_r3/lead_preservation__1/initial_edl.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/lead_preservation__1/legacy_seed_metadata.json": "90a604aca928e5a1443130f40b9e8ce670e3c07b7de298ed69fa180a77783cea",
+    "08_r3/lead_preservation__1/materials.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "08_r3/lead_preservation__1/observation_tasks.json": "e7bc4f707110552ab5aaed1d5b8689e4daba108390c3a62f8b724ae202fdc958",
+    "08_r3/lead_preservation__1/story_diagnostics.json": "1099f4a026f23a306981037e8d38b3aa474ce91f1cc7d61f18808a3fa6a47f84",
+    "08_r3/lead_preservation__1/story_graph.json": "3afaf0b67dfaddf941c250ca2ebc3c927194c6b8660c1a22741b1cd4c8865caa",
+    "08_r3/observation_tasks.json": "8eae16db6a854af7e86e7ebb4409249211f43c6df9dc0ad551e8b59a11113230",
+    "08_r3/summary.json": "08796d6ee615e8120c1dd3b103ece28d67c96f965df60dbb23a86fa9f405e424",
+    "ffprobe.json": "c8a71e9a1a1c01e6d91657ee7ba2ebe19e1ae707e07e76d267a9c004bd9cd221"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "sportscausal_sustained_threat_L1_INPUT_FINGERPRINTS_v1",
+  "code_tip": "e134dce4bd0b18b89c5b6140a26c0b90b7fddf52",
+  "source": {
+    "mp4": "/mnt/data4/migu/2022年11月23日 法国vs澳大利亚.mp4",
+    "sha256": "67462dbafb7aa73240230aacce4aa07cc61b6cd60c7f7d59fc60f9b023e6e978",
+    "match_json_git_blob": "1357a92c9c82f43aa93b6381381561b2d1505822"
+  },
+  "fresh_raw_sustained_threat_v1": {
+    "input_tier": "RAW_EVENTS_ONLY",
+    "status": "COMPLETE",
+    "http_calls": 0,
+    "evidence_sha256": "8cd4b9764e5bed9d1e2fb5d0778292aaf1bcf1ad8ec893bff21e901ebc02d35b",
+    "score_path_sha256": "8631f221217056760798c61a9cb43797a8e673c175e42ab737bf0d161bc2d02c",
+    "relation_graph_sha256": "b1369505efaeda85dbe9d72672f19b45405d43d1cb036260ea998a30592f0b4a",
+    "causal_episodes_sha256": "73a69f6152b2fd862fa7ae8749a7a4bf0bf368832de120e30c715999fd90249a"
+  },
+  "fresh_general_v1_frozen": {
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "status": "COMPLETE",
+    "http_calls": 0,
+    "evidence_sha256": "3da16ffb6c96173d079a583c9feaf2b9cea009ec03fbd26fc0d0ce7ab3be5239",
+    "score_path_sha256": "29d91ab21484d94c03951d47e091b5835c94e314c5d1918ac86702d26657892c",
+    "relation_graph_sha256": "e9751b264d1abd8ef0a042923a5c1fe7efd7af4aba12f0315abc646afec94183",
+    "causal_episodes_sha256": "cfa8a519fa291252b642aafa9580bd5fa256f91807952b1ac2142692195de48d",
+    "fingerprint_check": {
+      "fresh_general_v1_actual": {
+        "evidence": "3da16ffb6c96173d079a583c9feaf2b9cea009ec03fbd26fc0d0ce7ab3be5239",
+        "score_path": "29d91ab21484d94c03951d47e091b5835c94e314c5d1918ac86702d26657892c",
+        "relation_graph": "e9751b264d1abd8ef0a042923a5c1fe7efd7af4aba12f0315abc646afec94183",
+        "causal_episodes": "cfa8a519fa291252b642aafa9580bd5fa256f91807952b1ac2142692195de48d"
+      },
+      "matches_historical_evidence": true,
+      "matches_historical_episodes": true,
+      "matches_own_run_manifest": true,
+      "manifest_evidence": "3da16ffb6c96173d079a583c9feaf2b9cea009ec03fbd26fc0d0ce7ab3be5239",
+      "manifest_episodes": "cfa8a519fa291252b642aafa9580bd5fa256f91807952b1ac2142692195de48d"
+    },
+    "historical_citations": [
+      {
+        "source": "artifacts/*/FRA* evidence",
+        "sha256": "3da16ffb6c96173d079a583c9feaf2b9cea009ec03fbd26fc0d0ce7ab3be5239",
+        "match": true
+      },
+      {
+        "source": "A_late_winner_long_preview_v1/03_cross_match episodes",
+        "sha256": "cfa8a519fa291252b642aafa9580bd5fa256f91807952b1ac2142692195de48d",
+        "match": true
+      }
+    ]
+  },
+  "policy": "RAW_EVENTS_ONLY first; enriched DEV compare only after frozen fingerprint verify; no ST-066 for candidate selection"
+}
