@@ -1,0 +1,56 @@
+{
+  "schema": "sportscausal_shootout_J4_dual_score_domain_compat_audit_v1",
+  "status": "RISKS_ARCHIVED_NO_AGENT_EDIT",
+  "adapter_separation": {
+    "ordinary_goal_targets": [
+      "event_000072",
+      "event_000210"
+    ],
+    "attempt_targets_n": 8,
+    "shootout_goals_excluded_from_goal_targets": true,
+    "match_score": "1:1",
+    "shootout_score": {
+      "team_1": 1,
+      "team_2": 3
+    }
+  },
+  "frozen_agent_findings": [
+    {
+      "path": "11.20sstory_chain/algo/story_video_agent_v3/goal_recovery.py",
+      "symbol": "recover_goal_candidates / score_observations",
+      "lines": "34-126",
+      "behavior": "Builds ordinary score-path candidates solely from Score_Recognition increments; does not branch on Penalty_/shootout domain.",
+      "H_trigger": "During H shootout OCR remains 1:1, so no new OCR increment candidates are emitted for PK tallies. Risk is latent if a future match OCR encodes PK scores into score_recognition.",
+      "compatibility_risk": "MEDIUM_LATENT",
+      "mitigation_without_edit": "Adapter exposes independent shootout_score + attempt_targets; J5 Agent must consume attempt_targets, not invent match score from PK Goals."
+    },
+    {
+      "path": "11.20sstory_chain/algo/story_video_agent_v3/goal_recovery.py",
+      "symbol": "attach_independent_goal_atoms",
+      "lines": "247-287",
+      "behavior": "Associates any LIVE Goal atom to a nearby ordinary score-transition candidate without excluding shootout Goals.",
+      "H_trigger": "Requires an OCR single-goal increment candidate window covering a shootout Goal. On H, shootout Goals sit after Full_time while OCR stays 1:1, so they are not attached to ordinary transitions in current data.",
+      "compatibility_risk": "MEDIUM_LATENT",
+      "mitigation_without_edit": "Do not treat shootout Goal atoms (421/433/437/448) as match goal_targets; adapter already excludes them."
+    },
+    {
+      "path": "11.20sstory_chain/algo/story_video_agent_v3/pipeline.py",
+      "symbol": "_score_path",
+      "lines": "204-227",
+      "behavior": "Derives story score_path from timeline score pairs only; no shootout domain.",
+      "H_trigger": "If upstream timeline injects non-changing 1:1 carriers, deltas stay null; PK 1:3 never appears here.",
+      "compatibility_risk": "LOW_FOR_H",
+      "mitigation_without_edit": "Keep match_score vs shootout_score separated in story_plan context_policy."
+    },
+    {
+      "path": "raw annotation attributes",
+      "symbol": "Match_Phase=Regular_Time on LIVE Penalty_ 413+",
+      "behavior": "Native shootout kicks are labeled Regular_Time in attributes.",
+      "H_trigger": "Any Agent heuristic trusting Match_Phase over story roles may mis-bin kicks as regulation penalties.",
+      "compatibility_risk": "HIGH_IF_PHASE_TRUSTED",
+      "mitigation_without_edit": "Prefer adapter roles / attempt_targets over Match_Phase for shootout storytelling."
+    }
+  ],
+  "public_agent_modified": false,
+  "http_calls": 0
+}
