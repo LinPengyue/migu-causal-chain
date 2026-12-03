@@ -34,7 +34,8 @@ def audit_pool(plan,pool,edl,binder,selection=None):
             except ValueError as exc:
                 return {"status":"NOT_BOUND","reason":str(exc)}
         old=bind(pool);new=bind(view)
-        audit["historical_selection"]={"before":old,"after":new}
+        audit["historical_selection"]={"before":old,"after":new,
+            "scope":"rebound on archived persisted pool; not certification of historical pool identity"}
         if old["status"]=="BOUND":
             check(new==old,"historically bindable selection lost or altered")
         else:
@@ -63,7 +64,12 @@ def main():
     from story_video_agent_v3.story_first_revision import bind_story_first_trial
     records=[]
     for folder in a.paid_dir:
-        native=folder/"original_agent";plan=read(folder/"story_plan.json")
+        native=folder/"original_agent"
+        def archived_input(name):
+            for candidate in (folder/name,native/"00_baseline"/name,native/"01_initial_story"/name):
+                if candidate.is_file():return read(candidate)
+            raise ValueError("missing archived input: "+str(folder/name))
+        plan=archived_input("story_plan.json")
         pool=read(native/"story_first"/"story_first_pool.json")["proposals"]
         reports=[]
         for rnd in sorted(native.glob("02_round_*")):
@@ -82,7 +88,7 @@ def main():
                              selection if rnd.name=="02_round_01" else None)
             reports.append({"round":rnd.name,**audit})
         if not reports:
-            reports=[{"round":"seed_only",**audit_pool(plan,pool,read(folder/"candidate_edl.json"),bind_story_first_trial)}]
+            reports=[{"round":"seed_only",**audit_pool(plan,pool,archived_input("candidate_edl.json"),bind_story_first_trial)}]
         records.append({"directory":str(folder),"template_id":plan["a_story_template_context"]["template_id"],"rounds":reports})
     for folder in a.resume_dir:
         plan=read(folder/"story_plan.json");pool=read(folder/"prior_pool.json")["proposals"]
