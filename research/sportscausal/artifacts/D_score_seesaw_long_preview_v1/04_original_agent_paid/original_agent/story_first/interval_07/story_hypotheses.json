@@ -1,0 +1,155 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球前无任何回放射门画面则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "replay_shot_sequence_then_live_restart",
+      "narrative_summary": "回放中连续射门与争顶画面，或与随后开球重启形成叙事对照。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球前画面类型",
+          "question": "开球前是否紧接回放射门画面？",
+          "target_id": "event:event_000089"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放射门与之后开球或为叙事对照，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000083",
+          "target_event_id": "event_000089"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000083",
+        "event_000087",
+        "event_000089"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若判罚确认与开球无时间邻近则假设不成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "referee_decision_after_restart",
+      "narrative_summary": "开球重启后出现裁判判罚确认，或为比赛恢复后的判罚节点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "开球与判罚的时间邻近",
+          "question": "判罚确认是否紧接开球之后？",
+          "target_id": "event:event_000090"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "开球后判罚确认或为状态转换，非因果",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000089",
+          "target_event_id": "event_000090"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000089",
+        "event_000090"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若射门间无连续进攻画面则假设不成立"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "repeated_shot_attempts_cluster",
+      "narrative_summary": "短时间内多次射门记录，或显示重复尝试但非持续压制。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门间画面连续性",
+          "question": "射门之间是否有连续进攻画面？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次射门或为重复尝试，因果未证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000083",
+          "target_event_id": "event_000088"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000083",
+        "event_000087",
+        "event_000088"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若传中后无争顶连接射门则假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "cross_aerial_shot_sequence",
+      "narrative_summary": "传中与争顶后射门，或构成一次进攻序列但因果未验证。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传中到射门的连接",
+          "question": "传中后是否有争顶连接射门？",
+          "target_id": "gap:002"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "传中争顶后射门仅为假设，未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000085",
+          "target_event_id": "event_000088"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000085",
+        "event_000086",
+        "event_000088"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 1,
+      "reason": "invalid_observation_probe"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

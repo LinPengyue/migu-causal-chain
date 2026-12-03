@@ -1,0 +1,186 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查103与106之间是否无同一队连续犯规"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "late_fouls_freeze_lead",
+      "narrative_summary": "领先方在末段连续被判犯规，比赛节奏被反复打断，追分方未能形成有效回应。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "判罚-任意球间隔与同队重复",
+          "question": "任意球前是否有连续判罚铺垫？",
+          "target_id": "event:event_000106"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "判罚后出现任意球，或为同一对抗延续",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000103",
+          "target_event_id": "event_000106"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000103",
+        "event_000105",
+        "event_000106"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "核对换人后是否无同队参与该任意球"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "substitution_then_setpiece_shift",
+      "narrative_summary": "换人后不久出现判罚与任意球，末段攻防或因此改变节奏，但因果未证实。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "替补球员触球或站位",
+          "question": "任意球参与者是否含刚替补球员？",
+          "target_id": "event:event_000107"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人或间接影响随后任意球局面",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000104",
+          "target_event_id": "event_000107"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000104",
+        "event_000105",
+        "event_000107"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查两次任意球之间是否出现射门或角球"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "repeated_setpiece_no_conversion",
+      "narrative_summary": "末段两次间接任意球机会均未转化为进球，追分努力停留在定位球阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门/角球事件出现",
+          "question": "两次任意球之间有无射门或角球？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次任意球或属同一波未果攻势",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000106",
+          "target_event_id": "event_000107"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000106",
+        "event_000107",
+        "event_000103"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "统计判罚后是否立即恢复开放进攻"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "decision_sequence_breaks_momentum",
+      "narrative_summary": "末段判罚密集出现，比赛多次停顿，领先方借此消耗时间维持比分。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "死球时长与恢复方式",
+          "question": "判罚后是否长时间死球停顿？",
+          "target_id": "gap:002"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "判罚后比赛状态或转向定位球防守",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000105",
+          "target_event_id": "event_000107"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000103",
+        "event_000105",
+        "event_000107"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "确认107后是否仍有进攻事件发生"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "final_free_kick_last_chance",
+      "narrative_summary": "终场前最后一次间接任意球或是追分方最后机会，但结果未在事件中体现。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "其后是否无进攻事件",
+          "question": "该任意球是否为末段最后进攻？",
+          "target_id": "event:event_000107"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "末段判罚累积或铺垫最后任意球",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000105",
+          "target_event_id": "event_000107"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000107",
+        "event_000105",
+        "event_000104"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

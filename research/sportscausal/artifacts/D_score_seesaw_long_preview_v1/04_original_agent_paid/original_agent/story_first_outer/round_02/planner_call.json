@@ -1,0 +1,41 @@
+{
+  "error": null,
+  "parsed": {
+    "selection": {
+      "selections": [
+        {
+          "proposal_id": "interval_02:H4",
+          "event_ids": [
+            "event_000050",
+            "event_000051",
+            "event_000052"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "选择 interval_02:H4 作为唯一新增故事片段。该候选位于 seg:2（seesaw_attack）与 seg:3（0:1 进球）之间，时间窗口 [1444.02, 1770.07] 未被现有 accepted_cut 覆盖，且事件 event_000050、event_000051、event_000052 均未出现在 tried_event_ids 中，满足未尝试、未覆盖事件要求。该片段包含角球（event_000050）与连续空中争顶（event_000051、event_000052），其叙事贡献在于展示瑞士队进球前的前场施压与第二落点争夺，与比分交替领先模板中‘真实攻防发展’的目标一致。关系 r1 为因果假设（角球争顶后二次争顶延续攻势），保持为未证实假设，不引入超出证据的因果断言。相比 interval_02:H1/H2/H3/H5，H4 的事件序列更紧凑地围绕角球后的禁区内争顶展开，更可能为后续 0:1 进球提供直接的攻防铺垫，且 falsification_conditions 明确（若角球后球权立即被解围至中场则假设不成立），便于后续验证。"
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "story_first_p35_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 10930,
+    "completion_tokens": 344,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 733,
+    "est_cost_usd": 0.0018459000000000001,
+    "http_ok": true,
+    "empty_content": false
+  }
+}

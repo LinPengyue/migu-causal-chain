@@ -1,0 +1,119 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查1734秒争顶是否与角球同一进攻波次"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "setpiece_escalation_before_opener",
+      "narrative_summary": "定位球与争顶反复出现，可能为瑞士进球前的持续施压铺垫，但仅为推测。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一进攻波次或独立回合",
+          "question": "该争顶是否延续此前角球进攻？",
+          "target_id": "event:event_000052"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球与争顶序列或延续至进球前，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000050",
+          "target_event_id": "event_000052"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000046",
+        "event_000050",
+        "event_000051",
+        "event_000052"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "核对任意球是否由该犯规判罚直接产生"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_decision_then_restart_sequence",
+      "narrative_summary": "犯规与裁判确认后出现任意球和争顶，可能构成一次中断后的重新组织。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "判罚指向与球权归属",
+          "question": "任意球是否源于此前犯规判罚？",
+          "target_id": "event:event_000046"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "裁判确认后任意球或为同一中断延续，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000044",
+          "target_event_id": "event_000046"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000043",
+        "event_000044",
+        "event_000046",
+        "event_000047"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查界外球与后续争顶是否同一回合"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "aerial_duel_chain_alternation",
+      "narrative_summary": "多次争顶与界外球交替，可能显示双方在中场反复争夺第二落点。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一回合或新回合",
+          "question": "该争顶是否紧接此前界外球？",
+          "target_id": "event:event_000049"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球后争顶或属同一争夺序列，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000048",
+          "target_event_id": "event_000049"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000047",
+        "event_000048",
+        "event_000049",
+        "event_000051"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

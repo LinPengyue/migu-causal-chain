@@ -1,0 +1,184 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000069画面显示射门与event_000068长传无接续关系则推翻"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "equalizer_then_immediate_live_chance_sequence",
+      "narrative_summary": "扳平后不久出现长传与单刀射门的连续机会，可能构成反超前的攻势铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "接球者与传球落点是否一致",
+          "question": "该单刀射门是否源自此前长传？",
+          "target_id": "event:event_000069"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "长传可能为随后的单刀射门创造条件",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000068",
+          "target_event_id": "event_000069"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000068",
+        "event_000069",
+        "event_000072",
+        "event_000073"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000073画面与event_000072界外球无时间或场景关联则推翻"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "dead_ball_restart_to_referee_decision_phase",
+      "narrative_summary": "界外球与裁判判罚确认之间可能存在比赛节奏中断，影响反超前的攻防连续性。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "同一球权与场地位置是否延续",
+          "question": "判罚确认是否紧接界外球场景？",
+          "target_id": "event:event_000073"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球后出现判罚确认，或为同一停顿片段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000072",
+          "target_event_id": "event_000073"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000072",
+        "event_000073"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若event_000069被证实为同一回放片段而非实时则推翻"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "replay_goal_cluster_versus_live_shot_contrast",
+      "narrative_summary": "回放中的进球片段与随后的实时单刀射门形成对照，可能提示反超前仍有未完成机会。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "画面是否含回放标识或慢动作",
+          "question": "该射门是实时还是回放片段？",
+          "target_id": "event:event_000069"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "回放进球后出现实时射门，或为不同机会的对照",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000067",
+          "target_event_id": "event_000069"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000065",
+        "event_000067",
+        "event_000069"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若gap:001画面显示无任何攻防延续则推翻"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "gap_after_equalizer_attack_continuation",
+      "narrative_summary": "扳平后至反超前的空档内可能仍有未记录的攻防延续，需视频验证是否存在持续攻势。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "是否出现射门、传中或抢断",
+          "question": "该空档内是否有连续攻防动作？",
+          "target_id": "gap:001"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "射门后到界外球之间状态或由攻转守",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000069",
+          "target_event_id": "event_000072"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000069",
+        "event_000072"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若gap:002画面显示无定位球或组织动作则推翻"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "late_gap_before_reverse_lead_settlement",
+      "narrative_summary": "反超进球前的空档可能包含定位球或组织过程，需验证是否构成进球前的最后阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "是否出现任意球、角球或连续传递",
+          "question": "该空档内是否有定位球或组织进攻？",
+          "target_id": "gap:002"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "判罚确认与界外球或同属反超前最后停顿",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000073",
+          "target_event_id": "event_000072"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000072",
+        "event_000073"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
