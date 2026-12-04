@@ -1,0 +1,451 @@
+{
+  "schema": "sportscausal_L73R_FORMAL_12_TEMPLATE_ISOLATION_v1",
+  "code_tip": "9bab55e83a18d83276a25819ef786639bd17475c",
+  "http_calls": 0,
+  "excludes_retired_苦守保平": true,
+  "supplements": [
+    "逆风翻盘",
+    "同队门将多次化险",
+    "B_set_piece_atom_fill",
+    "D_alternating_event_000063_AB"
+  ],
+  "d_event_000063_ab": {
+    "frozen_canonical": {
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/01_enrich/events_enriched.json",
+      "evidence_sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+      "events_sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336",
+      "v83a9807": "PASS",
+      "current": "PASS"
+    },
+    "frozen_mispaired_delivery": {
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-03 塞尔维亚vs瑞士.json",
+      "evidence_sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+      "events_sha256": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+      "v83a9807": "FAIL:ValueError: evidence atom is annotated nonlive: event_000063",
+      "current": "FAIL:ValueError: evidence atom is annotated nonlive: event_000063"
+    },
+    "verdict": "HISTORICAL_INPUT_OR_ARCHIVE_ISSUE",
+    "event_000063_diagnosis": {
+      "evidence": {
+        "broadcast_phase": "LIVE",
+        "known_nonlive": false,
+        "sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf"
+      },
+      "events_enriched": {
+        "broadcast_phase": "LIVE",
+        "is_replay": false,
+        "known_nonlive": false,
+        "sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336",
+        "human_review": null
+      },
+      "delivery_native": {
+        "broadcast_phase": "REPLAY",
+        "is_replay": true,
+        "known_nonlive": true,
+        "sha256": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+        "human_review": {
+          "source": "user_original_match_video_review",
+          "date": "2026-11-30",
+          "confirmed_broadcast_phase": "REPLAY",
+          "replay_identity": "not_uniquely_confirmed"
+        }
+      },
+      "source_video_sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+      "pairing_note": "Historical successful adapter used evidence@2ab777 + events_enriched@6488d4. Delivery 交付 marks event_000063 REPLAY; pairing evidence+delivery fails closed on nonlive gate."
+    },
+    "full_adapter_canonical": {
+      "v83a9807_rc": 1,
+      "v83a9807_error": "ValueError: multiple distinct goal annotations in one threat row",
+      "current_rc": 1,
+      "current_error": "ValueError: multiple distinct goal annotations in one threat row",
+      "classification": "BOTH_FAIL_FULL_ADAPTER_ON_CANONICAL"
+    },
+    "event_000063_nonlive_gate": "MISPAIR_DELIVERY_BOTH_FAIL; CANONICAL_ENRICHED_VALIDATE_BOTH_PASS"
+  },
+  "n_cases": 15,
+  "n_pass": 10,
+  "n_drift": 3,
+  "n_audit_missing": 0,
+  "n_failed": 2,
+  "multiphase_keys_in_any_pass": false,
+  "rows": [
+    {
+      "id": "B_set_piece",
+      "n_atom_fill_in_events": 171,
+      "events_path": "/data2/lpy1/_story_va_outputs/v3/plan2/full_e2e_B_strict_lin_20261108_095704/01_to_04_fresh_v3r/01_enrich/events_enriched.json",
+      "events_sha256": "c47015ccc7009c1a5869174709ce76e73454a6c6fa4b34bc3a34cd8812e19b6e",
+      "evidence_sha256": "a673769fe1b81f93a34f9c987302af49f8988cbf02c429ad97b1317bf7b33292",
+      "primary_rc": 0,
+      "status": "DRIFT",
+      "compare": {
+        "new_edl_sha256": "ae036933f8ed583d80467dd33f04cbb42ddaef93c699574ea300f740f4c28705",
+        "new_plan_sha256": "4d6fe424000bd79f22c783bdd9041f544319f340b6c95111ee84b9604bf35fb0",
+        "baseline_edl_sha256": null,
+        "baseline_plan_sha256": null,
+        "edl_unchanged": false,
+        "plan_unchanged": false,
+        "template_id": "set_piece_breakthrough",
+        "subtype": "定位球战术执行与破局",
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 5
+      },
+      "change_class": "REASONABLE_BASELINE_HASH_DRIFT",
+      "baseline_resolved": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/B_set_piece_long_preview_v1/09_adapter/candidate_edl.json",
+      "edl_vs_09_adapter_unchanged": true,
+      "atom_fill_retrieval": "FOUND",
+      "note": "Frozen atom_fill events retrieved from historical e2e enrich path c47015ccc7...; adapter ran; no multiphase key leak."
+    },
+    {
+      "id": "D_alternating",
+      "primary_rc": 1,
+      "ab": {
+        "frozen_canonical": {
+          "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+          "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/01_enrich/events_enriched.json",
+          "evidence_sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+          "events_sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336",
+          "v83a9807": "PASS",
+          "current": "PASS"
+        },
+        "frozen_mispaired_delivery": {
+          "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+          "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-03 塞尔维亚vs瑞士.json",
+          "evidence_sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+          "events_sha256": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+          "v83a9807": "FAIL:ValueError: evidence atom is annotated nonlive: event_000063",
+          "current": "FAIL:ValueError: evidence atom is annotated nonlive: event_000063"
+        },
+        "verdict": "CANONICAL_PAIRING_PASS_BOTH",
+        "event_000063_diagnosis": {
+          "evidence": {
+            "broadcast_phase": "LIVE",
+            "known_nonlive": false,
+            "sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf"
+          },
+          "events_enriched": {
+            "broadcast_phase": "LIVE",
+            "is_replay": false,
+            "known_nonlive": false,
+            "sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336",
+            "human_review": null
+          },
+          "delivery_native": {
+            "broadcast_phase": "REPLAY",
+            "is_replay": true,
+            "known_nonlive": true,
+            "sha256": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+            "human_review": {
+              "source": "user_original_match_video_review",
+              "date": "2026-11-30",
+              "confirmed_broadcast_phase": "REPLAY",
+              "replay_identity": "not_uniquely_confirmed"
+            }
+          },
+          "source_video_sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+          "pairing_note": "Historical successful adapter used evidence@2ab777 + events_enriched@6488d4. Delivery 交付 marks event_000063 REPLAY; pairing evidence+delivery fails closed on nonlive gate."
+        }
+      },
+      "status": "ADAPTER_FAILED_HISTORICAL",
+      "stderr": "d(d/\"initial_edl.json\"),legacy,read(d/\"observation_tasks.json\"),\n  File \"/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/r3_legacy_agent_adapter.py\", line 355, in adapt\n    check(len(goal_atom_ids)<=1,\"multiple distinct goal annotations in one threat row\")\n  File \"/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/template_graph.py\", line 17, in check\n    raise ValueError(message)\nValueError: multiple distinct goal annotations in one threat row\n",
+      "change_class": "HISTORICAL_INPUT_OR_ARCHIVE_ISSUE",
+      "note": "event_000063 REPLAY only in delivery native; evidence+delivery fails nonlive on 83a9807+current alike. Canonical evidence+events_enriched validate PASS both; full adapt fails both on multiple goal annotations — not tip regression."
+    },
+    {
+      "id": "逆风翻盘_comeback_UAE_preflight",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/stage1_2_evidence_preflight_20261125/A_uae_oman/keeper_rescue/evidence.json",
+      "events": "/data2/lpy1/_story_va_outputs/v3/plan2/full_e2e_A_strict_lin_20261108_095704/01_to_04_fresh_v3r/01_enrich/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_r3_preflight/A/comeback__1",
+      "status": "DRIFT",
+      "compare": {
+        "new_edl_sha256": "6a691ae10502ce58ae9a3fefdc81d6627e1cf8100b707bb4bba44a189a29c31d",
+        "new_plan_sha256": "39805d2097a7bc41c83fbd44c02eb2ec621779f3485d1367821acd53785f4aab",
+        "baseline_edl_sha256": "d1c074ac46b2017bdf4b5df5dc26460a9b131de5ffd26e12689caf9e4f2711a4",
+        "baseline_plan_sha256": "e08cb0c5f11a3d34de97e9dbe012e8d9f0f6592608fbcd0b92c8fe3691d57233",
+        "edl_unchanged": false,
+        "plan_unchanged": false,
+        "template_id": "comeback",
+        "subtype": "逆风翻盘",
+        "subjects": [
+          "team_1"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 3
+      },
+      "change_class": "REASONABLE_BASELINE_HASH_DRIFT"
+    },
+    {
+      "id": "逆风翻盘_comeback_CRO",
+      "primary_rc": 1,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/01_enrich/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/08_r3/comeback__1",
+      "status": "ADAPTER_FAILED",
+      "stderr": "rtscausal/r3_legacy_agent_adapter.py\", line 689, in prepare_original_p1\n    rows=validate_render_rows(bundle[\"edl\"])\n  File \"/data2/lpy1/worktrees/migu-sportscausal-template-gen/11.20sstory_chain/algo/story_video_agent_v3/fresh_e2e_cli.py\", line 124, in validate_render_rows\n    raise ValueError(f\"Refusing duplicate goal cuts: {duplicates}\")\nValueError: Refusing duplicate goal cuts: [{'kind': 'duplicate_canonical_role', 'role': 'go_ahead_goal_action', 'segment_ids': ['seg:2', 'seg:3', 'seg:4']}]\n"
+    },
+    {
+      "id": "同队门将多次化险_keeper_UAE_preflight",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/stage1_2_evidence_preflight_20261125/A_uae_oman/keeper_rescue/evidence.json",
+      "events": "/data2/lpy1/_story_va_outputs/v3/plan2/full_e2e_A_strict_lin_20261108_095704/01_to_04_fresh_v3r/01_enrich/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_r3_preflight/A/keeper_rescue__2",
+      "status": "DRIFT",
+      "compare": {
+        "new_edl_sha256": "bfdbfe963b5cb4f34b50a848b4fd291e4440e387e5119568985d608b9d0388c5",
+        "new_plan_sha256": "526482f7cc542019b36430ccc2a0d927bb0eaacbc3401531761e8a23c8d9ea8c",
+        "baseline_edl_sha256": "bfdbfe963b5cb4f34b50a848b4fd291e4440e387e5119568985d608b9d0388c5",
+        "baseline_plan_sha256": "175abec29d2135dfb2591f685713f2f7d2d0b59cffcffea09227a3bce4f0a6c0",
+        "edl_unchanged": true,
+        "plan_unchanged": false,
+        "template_id": "keeper_rescue",
+        "subtype": "同队门将多次化险",
+        "subjects": [
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 6
+      },
+      "change_class": "REASONABLE_BASELINE_HASH_DRIFT"
+    },
+    {
+      "id": "同队门将多次化险_keeper_CRO_BEL",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/01_enrich/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/08_r3/keeper_rescue__1",
+      "status": "PASS_NO_BASELINE",
+      "compare": {
+        "new_edl_sha256": "5cf645186e4ba7c95428d36577dd1d2b8f230d202c76ec6d3548ed6934223727",
+        "new_plan_sha256": "10b8cda923a35e190f52fc711471e372639dda6cf913e5b9fe61ede0bd7ae3e9",
+        "baseline_edl_sha256": null,
+        "baseline_plan_sha256": null,
+        "edl_unchanged": false,
+        "plan_unchanged": false,
+        "template_id": "keeper_rescue",
+        "subtype": "同队门将多次化险",
+        "subjects": [
+          "team_1"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 3
+      }
+    },
+    {
+      "id": "A_late_winner",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_long_preview_v1/03_standard_v0_render_only/00_frozen_inputs/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_long_preview_v1/03_standard_v0_render_only/00_frozen_inputs/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/A_late_winner_long_preview_v1/01_A_field/r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "87e5759deaf21be7cff8793e386f6a17ac91b44dfea21d0f33c06f01f213ba6c",
+        "new_plan_sha256": "7279d37ed89947ce3ca857b8a34b1d00768d91328672fc532a7336c221c32469",
+        "baseline_edl_sha256": "87e5759deaf21be7cff8793e386f6a17ac91b44dfea21d0f33c06f01f213ba6c",
+        "baseline_plan_sha256": "7279d37ed89947ce3ca857b8a34b1d00768d91328672fc532a7336c221c32469",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "late_winner",
+        "subtype": "末段制胜",
+        "subjects": [
+          "team_1"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 21
+      }
+    },
+    {
+      "id": "C_big_win",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_big_win_long_preview_v1/03_standard_v0_render_only/00_frozen_inputs/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_big_win_long_preview_v1/03_standard_v0_render_only/00_frozen_inputs/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_big_win_long_preview_v1/01_C_field/r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "f1f194c0a04dcdc1ea2ac6de46392b8437116f078aef28fc070827b05b4ecf8b",
+        "new_plan_sha256": "0d0cf8e8eca399e16b05b2ce98115b8a872c281e875a3129d5a55f62ffb47c33",
+        "baseline_edl_sha256": "f1f194c0a04dcdc1ea2ac6de46392b8437116f078aef28fc070827b05b4ecf8b",
+        "baseline_plan_sha256": "0d0cf8e8eca399e16b05b2ce98115b8a872c281e875a3129d5a55f62ffb47c33",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "big_win",
+        "subtype": "大比分完胜",
+        "subjects": [
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 14
+      }
+    },
+    {
+      "id": "C_turnover",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_C_levante_rayo/fresh_general_v1/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_big_win_long_preview_v1/03_standard_v0_render_only/00_frozen_inputs/events_enriched.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/C_turnover_long_preview_v1/08_r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "bdc15dfe4617e004832c770a6f592333d29ee95118cd91fd37aea744baa8dc08",
+        "new_plan_sha256": "77426546215156b009e60d1e441d22e9bbaa05eca824dfb7b1c24b64130d536c",
+        "baseline_edl_sha256": "bdc15dfe4617e004832c770a6f592333d29ee95118cd91fd37aea744baa8dc08",
+        "baseline_plan_sha256": "77426546215156b009e60d1e441d22e9bbaa05eca824dfb7b1c24b64130d536c",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "turnover_to_goal",
+        "subtype": "攻守转换与关键破门",
+        "subjects": [
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 5
+      }
+    },
+    {
+      "id": "D_score_seesaw",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_score_seesaw_long_preview_v1/03_standard_v0_render_only/00_frozen_inputs/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-03 塞尔维亚vs瑞士.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_score_seesaw_long_preview_v1/01_r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "49325f82826810554dec6af2ec5d66a119bd2609ad5cd1900216170896c8fb98",
+        "new_plan_sha256": "fd39008196d3b27b176b2118651e3efdd48b320b19b517068db48d97e5526b0d",
+        "baseline_edl_sha256": "49325f82826810554dec6af2ec5d66a119bd2609ad5cd1900216170896c8fb98",
+        "baseline_plan_sha256": "fd39008196d3b27b176b2118651e3efdd48b320b19b517068db48d97e5526b0d",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "score_seesaw",
+        "subtype": "比分交替领先",
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 11
+      }
+    },
+    {
+      "id": "E_layered_phase",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_phase_change_source_preflight_v1/03_exports/RAW_EVENTS_ONLY/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-01 加拿大vs摩洛哥.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_layered_phase_long_preview_v1/01_E_field/RAW_EVENTS_ONLY/r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "d4b7a177084256001db3167b71954d2fd5157d941d8d303d371b2020f91b7b88",
+        "new_plan_sha256": "758ef453da99c01df6a7cce382c3b87c5938616079a8b65e646b0726dae47fd9",
+        "baseline_edl_sha256": "d4b7a177084256001db3167b71954d2fd5157d941d8d303d371b2020f91b7b88",
+        "baseline_plan_sha256": "758ef453da99c01df6a7cce382c3b87c5938616079a8b65e646b0726dae47fd9",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "threat_phase_change",
+        "subtype": "攻势换手",
+        "subjects": [
+          "team_2",
+          "team_1"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 6
+      }
+    },
+    {
+      "id": "E_lead_preservation",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_phase_change_source_preflight_v1/03_exports/RAW_EVENTS_ONLY/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-01 加拿大vs摩洛哥.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/E_lead_preservation_long_preview_v1/01_E_field/RAW_EVENTS_ONLY/r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "8947024373745a3f5ac0ff137f95163a70813e46b637ad82da0dbf4573f7a032",
+        "new_plan_sha256": "d8349cbe3749e9381ee4d2349048d47212dc3d5e8aff67b8d948834df7619e64",
+        "baseline_edl_sha256": "8947024373745a3f5ac0ff137f95163a70813e46b637ad82da0dbf4573f7a032",
+        "baseline_plan_sha256": "d8349cbe3749e9381ee4d2349048d47212dc3d5e8aff67b8d948834df7619e64",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "lead_preservation",
+        "subtype": "领先守成",
+        "subjects": [
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 7
+      }
+    },
+    {
+      "id": "FRA_sustained_threat_raw",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_FRA_france_australia/fresh_raw_sustained_threat_v1/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022年11月23日 法国vs澳大利亚.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/01_r3_raw",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "7e9c2933f34b09ceb02bb55887fd60fbd8e968d83af32bc8c7f68b2781e7f87b",
+        "new_plan_sha256": "68a3eb34557afb0d4559c40339714d0a0c8aa200ffd65e23e313ff6b911f58fc",
+        "baseline_edl_sha256": "7e9c2933f34b09ceb02bb55887fd60fbd8e968d83af32bc8c7f68b2781e7f87b",
+        "baseline_plan_sha256": "68a3eb34557afb0d4559c40339714d0a0c8aa200ffd65e23e313ff6b911f58fc",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "sustained_threat",
+        "subtype": "一方连续威胁",
+        "subjects": [
+          "team_1"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 5
+      }
+    },
+    {
+      "id": "F_equalization",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_source_preflight_v1/02_fresh_general_v1/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_source_preflight_v1/01_native_events/match_events_native.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/F_equalization_long_preview_v1/01_F_field/r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "db7f3cc7c328c06f907c0b26ab18fde1f491a594552425b60fc27f28bf9d87a8",
+        "new_plan_sha256": "13afd33b39aeedb9481316c50398df9a7ee16ef1105c953b149b1d3bde792290",
+        "baseline_edl_sha256": "db7f3cc7c328c06f907c0b26ab18fde1f491a594552425b60fc27f28bf9d87a8",
+        "baseline_plan_sha256": "13afd33b39aeedb9481316c50398df9a7ee16ef1105c953b149b1d3bde792290",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "equalization",
+        "subtype": "落后追平",
+        "subjects": [
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 4
+      }
+    },
+    {
+      "id": "H_penalty_shootout",
+      "primary_rc": 0,
+      "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_H_japan_croatia/fresh_general_v1/04_evidence/evidence.json",
+      "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-05 日本vs克罗地亚.json",
+      "story": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/H_penalty_shootout_long_preview_v1/01_r3",
+      "status": "PASS",
+      "compare": {
+        "new_edl_sha256": "203e23e0a61477abeb9f30993e49f6b42ba262764e3bf6d974a1585c20f97df4",
+        "new_plan_sha256": "693bba8d84cf8f39b7be78095b57a5f52216c0309549b9341a303e942975324b",
+        "baseline_edl_sha256": "203e23e0a61477abeb9f30993e49f6b42ba262764e3bf6d974a1585c20f97df4",
+        "baseline_plan_sha256": "693bba8d84cf8f39b7be78095b57a5f52216c0309549b9341a303e942975324b",
+        "edl_unchanged": true,
+        "plan_unchanged": true,
+        "template_id": "penalty_shootout",
+        "subtype": "点球大战决胜",
+        "subjects": [
+          "team_1",
+          "team_2"
+        ],
+        "has_multiphase_keys": false,
+        "n_segments": 15
+      }
+    }
+  ],
+  "created_at": "2026-12-04T16:36:38.494629+00:00"
+}

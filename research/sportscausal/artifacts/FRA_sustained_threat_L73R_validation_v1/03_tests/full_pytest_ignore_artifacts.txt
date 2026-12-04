@@ -1,0 +1,26 @@
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 66%]
+..........................................................F............. [ 83%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+___________________ test_shared_goal_same_physical_material ____________________
+
+    def test_shared_goal_same_physical_material():
+        args=inputs(goal=True)
+        _,_,e,_,_,score=args
+        # Untyped but independently score-bound goal shares exactly the shot window.
+        e["atoms"]["g"]["window"]=deepcopy(e["atoms"]["d"]["window"])
+        e["atoms"]["g"]["t"]=50.5
+        g=graph(e,score);b=project_roles(g);d=discover(e,g,b,score);c=compose(d,score)
+        r,out,a=execute((d,c,e,g,b,score))
+>       assert r["selected_score_goal_ids"]==["g"]
+E       AssertionError: assert [] == ['g']
+E         Right contains one more item: 'g'
+E         Use -v to get more diff
+
+test_r3_sustained_multiphase_preview.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED test_r3_sustained_multiphase_preview.py::test_shared_goal_same_physical_material
+1 failed, 431 passed in 2.48s

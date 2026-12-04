@@ -1,0 +1,55 @@
+{
+  "frozen_canonical": {
+    "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+    "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/01_enrich/events_enriched.json",
+    "evidence_sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+    "events_sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336",
+    "v83a9807": "PASS",
+    "current": "PASS"
+  },
+  "frozen_mispaired_delivery": {
+    "evidence": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+    "events": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/data/交付_out/2022-12-03 塞尔维亚vs瑞士.json",
+    "evidence_sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+    "events_sha256": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+    "v83a9807": "FAIL:ValueError: evidence atom is annotated nonlive: event_000063",
+    "current": "FAIL:ValueError: evidence atom is annotated nonlive: event_000063"
+  },
+  "verdict": "HISTORICAL_INPUT_OR_ARCHIVE_ISSUE",
+  "event_000063_diagnosis": {
+    "evidence": {
+      "broadcast_phase": "LIVE",
+      "known_nonlive": false,
+      "sha256": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf"
+    },
+    "events_enriched": {
+      "broadcast_phase": "LIVE",
+      "is_replay": false,
+      "known_nonlive": false,
+      "sha256": "6488d419e7c040de10880738330baec15b3a86df391fe061bb3ef8adc0023336",
+      "human_review": null
+    },
+    "delivery_native": {
+      "broadcast_phase": "REPLAY",
+      "is_replay": true,
+      "known_nonlive": true,
+      "sha256": "4a164fc70b076eacc3a5345ae156ac659a3447160393d743e831f2980b62787e",
+      "human_review": {
+        "source": "user_original_match_video_review",
+        "date": "2026-11-30",
+        "confirmed_broadcast_phase": "REPLAY",
+        "replay_identity": "not_uniquely_confirmed"
+      }
+    },
+    "source_video_sha256": "35392511902ca8913d1d491b24b30f1d579a198c659866161c3d33b18fa3b778",
+    "pairing_note": "Historical successful adapter used evidence@2ab777 + events_enriched@6488d4. Delivery 交付 marks event_000063 REPLAY; pairing evidence+delivery fails closed on nonlive gate."
+  },
+  "full_adapter_canonical": {
+    "v83a9807_rc": 1,
+    "v83a9807_error": "ValueError: multiple distinct goal annotations in one threat row",
+    "current_rc": 1,
+    "current_error": "ValueError: multiple distinct goal annotations in one threat row",
+    "classification": "BOTH_FAIL_FULL_ADAPTER_ON_CANONICAL"
+  },
+  "event_000063_nonlive_gate": "MISPAIR_DELIVERY_BOTH_FAIL; CANONICAL_ENRICHED_VALIDATE_BOTH_PASS"
+}

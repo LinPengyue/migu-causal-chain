@@ -1,0 +1,3251 @@
+{
+  "a_story_template_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "penalty_shootout",
+    "category": "战局故事链",
+    "subtype": "点球大战决胜",
+    "narrative_goal": "呈现比赛平局的形成、加时未决、双方交替主罚的独立比分与真实决胜过程",
+    "subjects": [
+      "team_1",
+      "team_2"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "日本",
+        "color": "蓝色"
+      },
+      "team_2": {
+        "name": "克罗地亚",
+        "color": "白色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "shootout:match_score:1",
+        "score_before": "0:0",
+        "score_after": "1:0",
+        "confirmation_t_sec": 3280.75,
+        "action_t_sec": 3107.72,
+        "event_id": "event_000072"
+      },
+      {
+        "node_id": "shootout:match_score:2",
+        "score_before": "1:0",
+        "score_after": "1:1",
+        "confirmation_t_sec": 4968.05,
+        "action_t_sec": 4893.57,
+        "event_id": "event_000210"
+      }
+    ],
+    "match_score": "1:1",
+    "shootout_score": {
+      "team_1": 1,
+      "team_2": 3
+    },
+    "shootout_winner": "team_2",
+    "decisive_attempt_index": 8,
+    "attempt_targets": [
+      {
+        "index": 1,
+        "team": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000414",
+        "segment_id": "seg:8",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 0
+        },
+        "decisive": false
+      },
+      {
+        "index": 2,
+        "team": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000419",
+        "segment_id": "seg:9",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 1
+        },
+        "decisive": false
+      },
+      {
+        "index": 3,
+        "team": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000426",
+        "segment_id": "seg:10",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 1
+        },
+        "decisive": false
+      },
+      {
+        "index": 4,
+        "team": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000431",
+        "segment_id": "seg:11",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 5,
+        "team": "team_1",
+        "outcome": "scored",
+        "action_event_id": "event_000435",
+        "segment_id": "seg:12",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 6,
+        "team": "team_2",
+        "outcome": "saved",
+        "action_event_id": "event_000439",
+        "segment_id": "seg:13",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 7,
+        "team": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000441",
+        "segment_id": "seg:14",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 8,
+        "team": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000446",
+        "segment_id": "seg:15",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 3
+        },
+        "decisive": true
+      }
+    ],
+    "context_policy": "Both teams are subjects. Develop the final tied match arc and extra time, then preserve every adjudicated shootout attempt in chronological order. Match score and shootout tally are separate; raw score display remains unresolved for shootout. A saved/missed kick can decide the result; do not fabricate a missing Save or count a retake twice. The phase boundary and first-live action are unverified; search for useful omitted evidence, not replay, fabricated celebration, already covered kicks, or post-decision footage.",
+    "phase_boundary_verified": false,
+    "attempt_ledger_verified": false
+  },
+  "agent_story_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "penalty_shootout",
+    "category": "战局故事链",
+    "subtype": "点球大战决胜",
+    "narrative_goal": "呈现比赛平局的形成、加时未决、双方交替主罚的独立比分与真实决胜过程",
+    "subjects": [
+      "team_1",
+      "team_2"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "日本",
+        "color": "蓝色"
+      },
+      "team_2": {
+        "name": "克罗地亚",
+        "color": "白色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "shootout:match_score:1",
+        "score_before": "0:0",
+        "score_after": "1:0",
+        "confirmation_t_sec": 3280.75,
+        "action_t_sec": 3107.72,
+        "event_id": "event_000072"
+      },
+      {
+        "node_id": "shootout:match_score:2",
+        "score_before": "1:0",
+        "score_after": "1:1",
+        "confirmation_t_sec": 4968.05,
+        "action_t_sec": 4893.57,
+        "event_id": "event_000210"
+      }
+    ],
+    "required_nodes": [
+      {
+        "node_id": "shootout:development:1",
+        "type": "anchor",
+        "role": "match_attack_response",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "shootout:match_score:1",
+        "type": "anchor",
+        "role": "shootout_match_score_change_1_goal_action",
+        "actor": "team_1",
+        "score": "1:0",
+        "segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "shootout:match_score:2",
+        "type": "anchor",
+        "role": "shootout_match_equalize_2_goal_action",
+        "actor": "team_2",
+        "score": "1:1",
+        "segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "shootout:development:4",
+        "type": "anchor",
+        "role": "match_attack_response",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:4"
+        ]
+      },
+      {
+        "node_id": "shootout:regulation_end",
+        "type": "anchor",
+        "role": "regulation_end",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:5"
+        ]
+      },
+      {
+        "node_id": "shootout:extra_time_start",
+        "type": "anchor",
+        "role": "extra_time_start",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:6"
+        ]
+      },
+      {
+        "node_id": "shootout:development:5",
+        "type": "anchor",
+        "role": "match_attack_response",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:7"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:1",
+        "type": "anchor",
+        "role": "shootout_attempt_1_team_1_saved",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:8"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:2",
+        "type": "anchor",
+        "role": "shootout_attempt_2_team_2_scored",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:9"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:3",
+        "type": "anchor",
+        "role": "shootout_attempt_3_team_1_saved",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:10"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:4",
+        "type": "anchor",
+        "role": "shootout_attempt_4_team_2_scored",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:11"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:5",
+        "type": "anchor",
+        "role": "shootout_attempt_5_team_1_scored",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:12"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:6",
+        "type": "anchor",
+        "role": "shootout_attempt_6_team_2_saved",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:13"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:7",
+        "type": "anchor",
+        "role": "shootout_attempt_7_team_1_saved",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:14"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:8",
+        "type": "anchor",
+        "role": "decisive_shootout_attempt_8_team_2_scored",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:15"
+        ]
+      }
+    ],
+    "chain_ids": [
+      "pred_0004",
+      "pred_0006",
+      "pred_0026",
+      "pred_0027",
+      "pred_0028",
+      "pred_0048",
+      "pred_0049",
+      "pred_0050",
+      "v3_outcome_0112",
+      "pred_0053",
+      "pred_0054",
+      "pred_0074",
+      "pred_0075",
+      "pred_0076",
+      "pred_0077",
+      "pred_0085",
+      "pred_0097",
+      "pred_0098",
+      "pred_0099",
+      "pred_0100",
+      "pred_0101",
+      "pred_0102"
+    ],
+    "observation_task_ids": [
+      "observe:penalty_shootout:cross_phase"
+    ],
+    "causal_relations_are_hypotheses": true,
+    "match_score": "1:1",
+    "shootout_score": {
+      "team_1": 1,
+      "team_2": 3
+    },
+    "shootout_winner": "team_2",
+    "decisive_attempt_index": 8,
+    "attempt_targets": [
+      {
+        "index": 1,
+        "team": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000414",
+        "segment_id": "seg:8",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 0
+        },
+        "decisive": false
+      },
+      {
+        "index": 2,
+        "team": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000419",
+        "segment_id": "seg:9",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 1
+        },
+        "decisive": false
+      },
+      {
+        "index": 3,
+        "team": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000426",
+        "segment_id": "seg:10",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 1
+        },
+        "decisive": false
+      },
+      {
+        "index": 4,
+        "team": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000431",
+        "segment_id": "seg:11",
+        "tally_after": {
+          "team_1": 0,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 5,
+        "team": "team_1",
+        "outcome": "scored",
+        "action_event_id": "event_000435",
+        "segment_id": "seg:12",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 6,
+        "team": "team_2",
+        "outcome": "saved",
+        "action_event_id": "event_000439",
+        "segment_id": "seg:13",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 7,
+        "team": "team_1",
+        "outcome": "saved",
+        "action_event_id": "event_000441",
+        "segment_id": "seg:14",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 2
+        },
+        "decisive": false
+      },
+      {
+        "index": 8,
+        "team": "team_2",
+        "outcome": "scored",
+        "action_event_id": "event_000446",
+        "segment_id": "seg:15",
+        "tally_after": {
+          "team_1": 1,
+          "team_2": 3
+        },
+        "decisive": true
+      }
+    ],
+    "context_policy": "Both teams are subjects. Develop the final tied match arc and extra time, then preserve every adjudicated shootout attempt in chronological order. Match score and shootout tally are separate; raw score display remains unresolved for shootout. A saved/missed kick can decide the result; do not fabricate a missing Save or count a retake twice. The phase boundary and first-live action are unverified; search for useful omitted evidence, not replay, fabricated celebration, already covered kicks, or post-decision footage.",
+    "phase_boundary_verified": false,
+    "attempt_ledger_verified": false
+  },
+  "schema_version": "r3_legacy_agent_input_v1",
+  "algorithm": "R3",
+  "template_id": "penalty_shootout",
+  "template_name": "点球大战决胜",
+  "template": {
+    "category": "战局故事链",
+    "subtype": "点球大战决胜",
+    "narrative_goal": "呈现比赛平局的形成、加时未决、双方交替主罚的独立比分与真实决胜过程",
+    "subjects": [
+      "team_1",
+      "team_2"
+    ],
+    "narrative_edges": [
+      {
+        "from": "shootout:development:1",
+        "to": "shootout:match_score:1",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:match_score:1",
+        "to": "shootout:match_score:2",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:match_score:2",
+        "to": "shootout:development:4",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:development:4",
+        "to": "shootout:regulation_end",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:regulation_end",
+        "to": "shootout:extra_time_start",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:extra_time_start",
+        "to": "shootout:development:5",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:development:5",
+        "to": "shootout:attempt:1",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:1",
+        "to": "shootout:attempt:2",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:2",
+        "to": "shootout:attempt:3",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:3",
+        "to": "shootout:attempt:4",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:4",
+        "to": "shootout:attempt:5",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:5",
+        "to": "shootout:attempt:6",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:6",
+        "to": "shootout:attempt:7",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      },
+      {
+        "from": "shootout:attempt:7",
+        "to": "shootout:attempt:8",
+        "edge_type": "observed_match_to_shootout_order",
+        "relation": "observed_match_to_shootout_order",
+        "causal_verified": false
+      }
+    ]
+  },
+  "title": "点球大战决胜",
+  "match_id": "2022-12-05 日本vs克罗地亚",
+  "protagonist": {
+    "side": null,
+    "team_name": null,
+    "teams": {
+      "left": "日本",
+      "right": "克罗地亚"
+    }
+  },
+  "beats": [
+    {
+      "node_id": "shootout:development:1",
+      "node_type": "anchor",
+      "kind": "shootout_match_development",
+      "predicate": "match_attack_response",
+      "actor": null,
+      "required": true,
+      "event_ids": [
+        "event_000018",
+        "event_000019"
+      ],
+      "media_windows": [
+        [
+          967.32,
+          987.26
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "match_attack_response"
+    },
+    {
+      "node_id": "shootout:match_score:1",
+      "node_type": "anchor",
+      "kind": "shootout_match_score",
+      "predicate": "match_score_transition",
+      "actor": "team_1",
+      "actor_role": "score_beneficiary",
+      "required": true,
+      "score": "1:0",
+      "event_ids": [
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072"
+      ],
+      "media_windows": [
+        [
+          3098.28,
+          3109.62
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_match_score_change_1_goal_action"
+    },
+    {
+      "node_id": "shootout:match_score:2",
+      "node_type": "anchor",
+      "kind": "shootout_match_score",
+      "predicate": "match_score_transition",
+      "actor": "team_2",
+      "actor_role": "score_beneficiary",
+      "required": true,
+      "score": "1:1",
+      "event_ids": [
+        "event_000205",
+        "event_000206",
+        "event_000207",
+        "event_000208",
+        "event_000209",
+        "event_000210"
+      ],
+      "media_windows": [
+        [
+          4879.19,
+          4896.08
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_match_equalize_2_goal_action"
+    },
+    {
+      "node_id": "shootout:development:4",
+      "node_type": "anchor",
+      "kind": "shootout_match_development",
+      "predicate": "match_attack_response",
+      "actor": null,
+      "required": true,
+      "event_ids": [
+        "event_000251",
+        "event_000252"
+      ],
+      "media_windows": [
+        [
+          5322.51,
+          5334.27
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "match_attack_response"
+    },
+    {
+      "node_id": "shootout:regulation_end",
+      "node_type": "anchor",
+      "kind": "regulation_end",
+      "predicate": "regulation_end",
+      "actor": null,
+      "required": true,
+      "event_ids": [
+        "event_000333"
+      ],
+      "media_windows": [
+        [
+          7228.2,
+          7239.15
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "regulation_end"
+    },
+    {
+      "node_id": "shootout:extra_time_start",
+      "node_type": "anchor",
+      "kind": "extra_time_start",
+      "predicate": "extra_time_start",
+      "actor": null,
+      "required": true,
+      "event_ids": [
+        "event_000334"
+      ],
+      "media_windows": [
+        [
+          7552.93,
+          7564.73
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "extra_time_start"
+    },
+    {
+      "node_id": "shootout:development:5",
+      "node_type": "anchor",
+      "kind": "shootout_match_development",
+      "predicate": "match_attack_response",
+      "actor": null,
+      "required": true,
+      "event_ids": [
+        "event_000374",
+        "event_000375"
+      ],
+      "media_windows": [
+        [
+          8395.39,
+          8410.69
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "match_attack_response"
+    },
+    {
+      "node_id": "shootout:attempt:1",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_1",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000413",
+        "event_000414",
+        "event_000415"
+      ],
+      "media_windows": [
+        [
+          9991.76,
+          10014.88
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_1_team_1_saved"
+    },
+    {
+      "node_id": "shootout:attempt:2",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_2",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000418",
+        "event_000419",
+        "event_000420",
+        "event_000421"
+      ],
+      "media_windows": [
+        [
+          10041.62,
+          10052.84
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_2_team_2_scored"
+    },
+    {
+      "node_id": "shootout:attempt:3",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_1",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000425",
+        "event_000426",
+        "event_000427"
+      ],
+      "media_windows": [
+        [
+          10069.78,
+          10083.16
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_3_team_1_saved"
+    },
+    {
+      "node_id": "shootout:attempt:4",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_2",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000430",
+        "event_000431",
+        "event_000432",
+        "event_000433"
+      ],
+      "media_windows": [
+        [
+          10117.02,
+          10128.32
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_4_team_2_scored"
+    },
+    {
+      "node_id": "shootout:attempt:5",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_1",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000434",
+        "event_000435",
+        "event_000436",
+        "event_000437"
+      ],
+      "media_windows": [
+        [
+          10150.66,
+          10164.04
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_5_team_1_scored"
+    },
+    {
+      "node_id": "shootout:attempt:6",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_2",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000438",
+        "event_000439"
+      ],
+      "media_windows": [
+        [
+          10190.31,
+          10203.84
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_6_team_2_saved"
+    },
+    {
+      "node_id": "shootout:attempt:7",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "shootout_attempt",
+      "actor": "team_1",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000440",
+        "event_000441",
+        "event_000442"
+      ],
+      "media_windows": [
+        [
+          10229.41,
+          10240.59
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "shootout_attempt_7_team_1_saved"
+    },
+    {
+      "node_id": "shootout:attempt:8",
+      "node_type": "anchor",
+      "kind": "shootout_attempt",
+      "predicate": "decisive_shootout_attempt",
+      "actor": "team_2",
+      "actor_role": "penalty_taker_team",
+      "required": true,
+      "event_ids": [
+        "event_000445",
+        "event_000446",
+        "event_000447",
+        "event_000448"
+      ],
+      "media_windows": [
+        [
+          10267.98,
+          10279.71
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "decisive_shootout_attempt_8_team_2_scored"
+    }
+  ],
+  "story_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "missing_evidence": [],
+  "segments": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 967.32,
+      "media_out": 987.26,
+      "event_ids": [
+        "event_000018",
+        "event_000019"
+      ],
+      "short_chain_ids": [
+        "pred_0004",
+        "pred_0006"
+      ],
+      "story_node_ids": [
+        "shootout:development:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:1"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 967.32,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 3098.28,
+      "media_out": 3109.62,
+      "event_ids": [
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072"
+      ],
+      "short_chain_ids": [
+        "pred_0026",
+        "pred_0027",
+        "pred_0028"
+      ],
+      "story_node_ids": [
+        "shootout:match_score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:match_score:1"
+      ],
+      "role": "shootout_match_score_change_1_goal_action",
+      "beat": "shootout_match_score_change_1_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3098.28,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 3107.72,
+      "goal_event_id": "event_000072",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 4879.19,
+      "media_out": 4896.08,
+      "event_ids": [
+        "event_000205",
+        "event_000206",
+        "event_000207",
+        "event_000208",
+        "event_000209",
+        "event_000210"
+      ],
+      "short_chain_ids": [
+        "pred_0048",
+        "pred_0049",
+        "pred_0050",
+        "v3_outcome_0112"
+      ],
+      "story_node_ids": [
+        "shootout:match_score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:match_score:2"
+      ],
+      "role": "shootout_match_equalize_2_goal_action",
+      "beat": "shootout_match_equalize_2_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4879.19,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 4893.57,
+      "goal_event_id": "event_000210",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    },
+    {
+      "segment_id": "seg:4",
+      "source_material_id": "material:4",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 5322.51,
+      "media_out": 5334.27,
+      "event_ids": [
+        "event_000251",
+        "event_000252"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "shootout:development:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 4,
+      "narrative_order": 4,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:4"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5322.51,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:5",
+      "source_material_id": "material:5",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 7228.2,
+      "media_out": 7239.15,
+      "event_ids": [
+        "event_000333"
+      ],
+      "short_chain_ids": [
+        "pred_0074",
+        "pred_0075"
+      ],
+      "story_node_ids": [
+        "shootout:regulation_end"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 5,
+      "narrative_order": 5,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:regulation_end"
+      ],
+      "role": "regulation_end",
+      "beat": "regulation_end",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7228.2,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:6",
+      "source_material_id": "material:6",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 7552.93,
+      "media_out": 7564.73,
+      "event_ids": [
+        "event_000334"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "shootout:extra_time_start"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 6,
+      "narrative_order": 6,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:extra_time_start"
+      ],
+      "role": "extra_time_start",
+      "beat": "extra_time_start",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7552.93,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:7",
+      "source_material_id": "material:7",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 8395.39,
+      "media_out": 8410.69,
+      "event_ids": [
+        "event_000374",
+        "event_000375"
+      ],
+      "short_chain_ids": [
+        "pred_0085"
+      ],
+      "story_node_ids": [
+        "shootout:development:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 7,
+      "narrative_order": 7,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:5"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 8395.39,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:8",
+      "source_material_id": "material:8",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 9991.76,
+      "media_out": 10014.88,
+      "event_ids": [
+        "event_000413",
+        "event_000414",
+        "event_000415"
+      ],
+      "short_chain_ids": [
+        "pred_0097",
+        "pred_0098",
+        "pred_0099"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 8,
+      "narrative_order": 8,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:1"
+      ],
+      "role": "shootout_attempt_1_team_1_saved",
+      "beat": "shootout_attempt_1_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 9991.76,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 1,
+      "shootout_action_event_id": "event_000414",
+      "shootout_action_t_sec": 10011.91,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:9",
+      "source_material_id": "material:9",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10041.62,
+      "media_out": 10052.84,
+      "event_ids": [
+        "event_000418",
+        "event_000419",
+        "event_000420",
+        "event_000421"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 9,
+      "narrative_order": 9,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:2"
+      ],
+      "role": "shootout_attempt_2_team_2_scored",
+      "beat": "shootout_attempt_2_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10041.62,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 2,
+      "shootout_action_event_id": "event_000419",
+      "shootout_action_t_sec": 10050.53,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:10",
+      "source_material_id": "material:10",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10069.78,
+      "media_out": 10083.16,
+      "event_ids": [
+        "event_000425",
+        "event_000426",
+        "event_000427"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 10,
+      "narrative_order": 10,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:3"
+      ],
+      "role": "shootout_attempt_3_team_1_saved",
+      "beat": "shootout_attempt_3_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10069.78,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 3,
+      "shootout_action_event_id": "event_000426",
+      "shootout_action_t_sec": 10080.35,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:11",
+      "source_material_id": "material:11",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10117.02,
+      "media_out": 10128.32,
+      "event_ids": [
+        "event_000430",
+        "event_000431",
+        "event_000432",
+        "event_000433"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 11,
+      "narrative_order": 11,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:4"
+      ],
+      "role": "shootout_attempt_4_team_2_scored",
+      "beat": "shootout_attempt_4_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10117.02,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 4,
+      "shootout_action_event_id": "event_000431",
+      "shootout_action_t_sec": 10119.61,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:12",
+      "source_material_id": "material:12",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10150.66,
+      "media_out": 10164.04,
+      "event_ids": [
+        "event_000434",
+        "event_000435",
+        "event_000436",
+        "event_000437"
+      ],
+      "short_chain_ids": [
+        "pred_0099",
+        "pred_0100",
+        "pred_0101"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 12,
+      "narrative_order": 12,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:5"
+      ],
+      "role": "shootout_attempt_5_team_1_scored",
+      "beat": "shootout_attempt_5_team_1_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10150.66,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 5,
+      "shootout_action_event_id": "event_000435",
+      "shootout_action_t_sec": 10160.09,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:13",
+      "source_material_id": "material:13",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10190.31,
+      "media_out": 10203.84,
+      "event_ids": [
+        "event_000438",
+        "event_000439"
+      ],
+      "short_chain_ids": [
+        "pred_0100",
+        "pred_0101"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:6"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 13,
+      "narrative_order": 13,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:6"
+      ],
+      "role": "shootout_attempt_6_team_2_saved",
+      "beat": "shootout_attempt_6_team_2_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10190.31,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 6,
+      "shootout_action_event_id": "event_000439",
+      "shootout_action_t_sec": 10200.12,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:14",
+      "source_material_id": "material:14",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10229.41,
+      "media_out": 10240.59,
+      "event_ids": [
+        "event_000440",
+        "event_000441",
+        "event_000442"
+      ],
+      "short_chain_ids": [
+        "pred_0101",
+        "pred_0102"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:7"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 14,
+      "narrative_order": 14,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:7"
+      ],
+      "role": "shootout_attempt_7_team_1_saved",
+      "beat": "shootout_attempt_7_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10229.41,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 7,
+      "shootout_action_event_id": "event_000441",
+      "shootout_action_t_sec": 10237.23,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:15",
+      "source_material_id": "material:15",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10267.98,
+      "media_out": 10279.71,
+      "event_ids": [
+        "event_000445",
+        "event_000446",
+        "event_000447",
+        "event_000448"
+      ],
+      "short_chain_ids": [
+        "pred_0101",
+        "pred_0102"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:8"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 15,
+      "narrative_order": 15,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:8"
+      ],
+      "role": "decisive_shootout_attempt_8_team_2_scored",
+      "beat": "decisive_shootout_attempt_8_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10267.98,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 8,
+      "shootout_action_event_id": "event_000446",
+      "shootout_action_t_sec": 10275.99,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 3
+      },
+      "shootout_decisive": true,
+      "tactical_role": "shootout_attempt"
+    }
+  ],
+  "edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 967.32,
+      "media_out": 987.26,
+      "event_ids": [
+        "event_000018",
+        "event_000019"
+      ],
+      "short_chain_ids": [
+        "pred_0004",
+        "pred_0006"
+      ],
+      "story_node_ids": [
+        "shootout:development:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:1"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 967.32,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 3098.28,
+      "media_out": 3109.62,
+      "event_ids": [
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072"
+      ],
+      "short_chain_ids": [
+        "pred_0026",
+        "pred_0027",
+        "pred_0028"
+      ],
+      "story_node_ids": [
+        "shootout:match_score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:match_score:1"
+      ],
+      "role": "shootout_match_score_change_1_goal_action",
+      "beat": "shootout_match_score_change_1_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3098.28,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 3107.72,
+      "goal_event_id": "event_000072",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 4879.19,
+      "media_out": 4896.08,
+      "event_ids": [
+        "event_000205",
+        "event_000206",
+        "event_000207",
+        "event_000208",
+        "event_000209",
+        "event_000210"
+      ],
+      "short_chain_ids": [
+        "pred_0048",
+        "pred_0049",
+        "pred_0050",
+        "v3_outcome_0112"
+      ],
+      "story_node_ids": [
+        "shootout:match_score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:match_score:2"
+      ],
+      "role": "shootout_match_equalize_2_goal_action",
+      "beat": "shootout_match_equalize_2_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4879.19,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 4893.57,
+      "goal_event_id": "event_000210",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    },
+    {
+      "segment_id": "seg:4",
+      "source_material_id": "material:4",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 5322.51,
+      "media_out": 5334.27,
+      "event_ids": [
+        "event_000251",
+        "event_000252"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "shootout:development:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 4,
+      "narrative_order": 4,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:4"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5322.51,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:5",
+      "source_material_id": "material:5",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 7228.2,
+      "media_out": 7239.15,
+      "event_ids": [
+        "event_000333"
+      ],
+      "short_chain_ids": [
+        "pred_0074",
+        "pred_0075"
+      ],
+      "story_node_ids": [
+        "shootout:regulation_end"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 5,
+      "narrative_order": 5,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:regulation_end"
+      ],
+      "role": "regulation_end",
+      "beat": "regulation_end",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7228.2,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:6",
+      "source_material_id": "material:6",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 7552.93,
+      "media_out": 7564.73,
+      "event_ids": [
+        "event_000334"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "shootout:extra_time_start"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 6,
+      "narrative_order": 6,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:extra_time_start"
+      ],
+      "role": "extra_time_start",
+      "beat": "extra_time_start",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7552.93,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:7",
+      "source_material_id": "material:7",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 8395.39,
+      "media_out": 8410.69,
+      "event_ids": [
+        "event_000374",
+        "event_000375"
+      ],
+      "short_chain_ids": [
+        "pred_0085"
+      ],
+      "story_node_ids": [
+        "shootout:development:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 7,
+      "narrative_order": 7,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:5"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 8395.39,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:8",
+      "source_material_id": "material:8",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 9991.76,
+      "media_out": 10014.88,
+      "event_ids": [
+        "event_000413",
+        "event_000414",
+        "event_000415"
+      ],
+      "short_chain_ids": [
+        "pred_0097",
+        "pred_0098",
+        "pred_0099"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 8,
+      "narrative_order": 8,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:1"
+      ],
+      "role": "shootout_attempt_1_team_1_saved",
+      "beat": "shootout_attempt_1_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 9991.76,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 1,
+      "shootout_action_event_id": "event_000414",
+      "shootout_action_t_sec": 10011.91,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:9",
+      "source_material_id": "material:9",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10041.62,
+      "media_out": 10052.84,
+      "event_ids": [
+        "event_000418",
+        "event_000419",
+        "event_000420",
+        "event_000421"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 9,
+      "narrative_order": 9,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:2"
+      ],
+      "role": "shootout_attempt_2_team_2_scored",
+      "beat": "shootout_attempt_2_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10041.62,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 2,
+      "shootout_action_event_id": "event_000419",
+      "shootout_action_t_sec": 10050.53,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:10",
+      "source_material_id": "material:10",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10069.78,
+      "media_out": 10083.16,
+      "event_ids": [
+        "event_000425",
+        "event_000426",
+        "event_000427"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 10,
+      "narrative_order": 10,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:3"
+      ],
+      "role": "shootout_attempt_3_team_1_saved",
+      "beat": "shootout_attempt_3_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10069.78,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 3,
+      "shootout_action_event_id": "event_000426",
+      "shootout_action_t_sec": 10080.35,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:11",
+      "source_material_id": "material:11",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10117.02,
+      "media_out": 10128.32,
+      "event_ids": [
+        "event_000430",
+        "event_000431",
+        "event_000432",
+        "event_000433"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 11,
+      "narrative_order": 11,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:4"
+      ],
+      "role": "shootout_attempt_4_team_2_scored",
+      "beat": "shootout_attempt_4_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10117.02,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 4,
+      "shootout_action_event_id": "event_000431",
+      "shootout_action_t_sec": 10119.61,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:12",
+      "source_material_id": "material:12",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10150.66,
+      "media_out": 10164.04,
+      "event_ids": [
+        "event_000434",
+        "event_000435",
+        "event_000436",
+        "event_000437"
+      ],
+      "short_chain_ids": [
+        "pred_0099",
+        "pred_0100",
+        "pred_0101"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 12,
+      "narrative_order": 12,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:5"
+      ],
+      "role": "shootout_attempt_5_team_1_scored",
+      "beat": "shootout_attempt_5_team_1_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10150.66,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 5,
+      "shootout_action_event_id": "event_000435",
+      "shootout_action_t_sec": 10160.09,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:13",
+      "source_material_id": "material:13",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10190.31,
+      "media_out": 10203.84,
+      "event_ids": [
+        "event_000438",
+        "event_000439"
+      ],
+      "short_chain_ids": [
+        "pred_0100",
+        "pred_0101"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:6"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 13,
+      "narrative_order": 13,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:6"
+      ],
+      "role": "shootout_attempt_6_team_2_saved",
+      "beat": "shootout_attempt_6_team_2_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10190.31,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 6,
+      "shootout_action_event_id": "event_000439",
+      "shootout_action_t_sec": 10200.12,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:14",
+      "source_material_id": "material:14",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10229.41,
+      "media_out": 10240.59,
+      "event_ids": [
+        "event_000440",
+        "event_000441",
+        "event_000442"
+      ],
+      "short_chain_ids": [
+        "pred_0101",
+        "pred_0102"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:7"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 14,
+      "narrative_order": 14,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:7"
+      ],
+      "role": "shootout_attempt_7_team_1_saved",
+      "beat": "shootout_attempt_7_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10229.41,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 7,
+      "shootout_action_event_id": "event_000441",
+      "shootout_action_t_sec": 10237.23,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:15",
+      "source_material_id": "material:15",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10267.98,
+      "media_out": 10279.71,
+      "event_ids": [
+        "event_000445",
+        "event_000446",
+        "event_000447",
+        "event_000448"
+      ],
+      "short_chain_ids": [
+        "pred_0101",
+        "pred_0102"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:8"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 15,
+      "narrative_order": 15,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:8"
+      ],
+      "role": "decisive_shootout_attempt_8_team_2_scored",
+      "beat": "decisive_shootout_attempt_8_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10267.98,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 8,
+      "shootout_action_event_id": "event_000446",
+      "shootout_action_t_sec": 10275.99,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 3
+      },
+      "shootout_decisive": true,
+      "tactical_role": "shootout_attempt"
+    }
+  ],
+  "candidate_edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 967.32,
+      "media_out": 987.26,
+      "event_ids": [
+        "event_000018",
+        "event_000019"
+      ],
+      "short_chain_ids": [
+        "pred_0004",
+        "pred_0006"
+      ],
+      "story_node_ids": [
+        "shootout:development:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:1"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 967.32,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 3098.28,
+      "media_out": 3109.62,
+      "event_ids": [
+        "event_000066",
+        "event_000067",
+        "event_000068",
+        "event_000069",
+        "event_000070",
+        "event_000071",
+        "event_000072"
+      ],
+      "short_chain_ids": [
+        "pred_0026",
+        "pred_0027",
+        "pred_0028"
+      ],
+      "story_node_ids": [
+        "shootout:match_score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:match_score:1"
+      ],
+      "role": "shootout_match_score_change_1_goal_action",
+      "beat": "shootout_match_score_change_1_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3098.28,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 3107.72,
+      "goal_event_id": "event_000072",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 4879.19,
+      "media_out": 4896.08,
+      "event_ids": [
+        "event_000205",
+        "event_000206",
+        "event_000207",
+        "event_000208",
+        "event_000209",
+        "event_000210"
+      ],
+      "short_chain_ids": [
+        "pred_0048",
+        "pred_0049",
+        "pred_0050",
+        "v3_outcome_0112"
+      ],
+      "story_node_ids": [
+        "shootout:match_score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:match_score:2"
+      ],
+      "role": "shootout_match_equalize_2_goal_action",
+      "beat": "shootout_match_equalize_2_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4879.19,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 4893.57,
+      "goal_event_id": "event_000210",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    },
+    {
+      "segment_id": "seg:4",
+      "source_material_id": "material:4",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 5322.51,
+      "media_out": 5334.27,
+      "event_ids": [
+        "event_000251",
+        "event_000252"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "shootout:development:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 4,
+      "narrative_order": 4,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:4"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5322.51,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:5",
+      "source_material_id": "material:5",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 7228.2,
+      "media_out": 7239.15,
+      "event_ids": [
+        "event_000333"
+      ],
+      "short_chain_ids": [
+        "pred_0074",
+        "pred_0075"
+      ],
+      "story_node_ids": [
+        "shootout:regulation_end"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 5,
+      "narrative_order": 5,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:regulation_end"
+      ],
+      "role": "regulation_end",
+      "beat": "regulation_end",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7228.2,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:6",
+      "source_material_id": "material:6",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 7552.93,
+      "media_out": 7564.73,
+      "event_ids": [
+        "event_000334"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "shootout:extra_time_start"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 6,
+      "narrative_order": 6,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:extra_time_start"
+      ],
+      "role": "extra_time_start",
+      "beat": "extra_time_start",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7552.93,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:7",
+      "source_material_id": "material:7",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 8395.39,
+      "media_out": 8410.69,
+      "event_ids": [
+        "event_000374",
+        "event_000375"
+      ],
+      "short_chain_ids": [
+        "pred_0085"
+      ],
+      "story_node_ids": [
+        "shootout:development:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 7,
+      "narrative_order": 7,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:development:5"
+      ],
+      "role": "match_attack_response",
+      "beat": "match_attack_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 8395.39,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:8",
+      "source_material_id": "material:8",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 9991.76,
+      "media_out": 10014.88,
+      "event_ids": [
+        "event_000413",
+        "event_000414",
+        "event_000415"
+      ],
+      "short_chain_ids": [
+        "pred_0097",
+        "pred_0098",
+        "pred_0099"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 8,
+      "narrative_order": 8,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:1"
+      ],
+      "role": "shootout_attempt_1_team_1_saved",
+      "beat": "shootout_attempt_1_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 9991.76,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 1,
+      "shootout_action_event_id": "event_000414",
+      "shootout_action_t_sec": 10011.91,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:9",
+      "source_material_id": "material:9",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10041.62,
+      "media_out": 10052.84,
+      "event_ids": [
+        "event_000418",
+        "event_000419",
+        "event_000420",
+        "event_000421"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 9,
+      "narrative_order": 9,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:2"
+      ],
+      "role": "shootout_attempt_2_team_2_scored",
+      "beat": "shootout_attempt_2_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10041.62,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 2,
+      "shootout_action_event_id": "event_000419",
+      "shootout_action_t_sec": 10050.53,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 0
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:10",
+      "source_material_id": "material:10",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10069.78,
+      "media_out": 10083.16,
+      "event_ids": [
+        "event_000425",
+        "event_000426",
+        "event_000427"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 10,
+      "narrative_order": 10,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:3"
+      ],
+      "role": "shootout_attempt_3_team_1_saved",
+      "beat": "shootout_attempt_3_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10069.78,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 3,
+      "shootout_action_event_id": "event_000426",
+      "shootout_action_t_sec": 10080.35,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:11",
+      "source_material_id": "material:11",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10117.02,
+      "media_out": 10128.32,
+      "event_ids": [
+        "event_000430",
+        "event_000431",
+        "event_000432",
+        "event_000433"
+      ],
+      "short_chain_ids": [
+        "pred_0098",
+        "pred_0099",
+        "pred_0100"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 11,
+      "narrative_order": 11,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:4"
+      ],
+      "role": "shootout_attempt_4_team_2_scored",
+      "beat": "shootout_attempt_4_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10117.02,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 4,
+      "shootout_action_event_id": "event_000431",
+      "shootout_action_t_sec": 10119.61,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 1
+      },
+      "shootout_score_after": {
+        "team_1": 0,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:12",
+      "source_material_id": "material:12",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10150.66,
+      "media_out": 10164.04,
+      "event_ids": [
+        "event_000434",
+        "event_000435",
+        "event_000436",
+        "event_000437"
+      ],
+      "short_chain_ids": [
+        "pred_0099",
+        "pred_0100",
+        "pred_0101"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 12,
+      "narrative_order": 12,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:5"
+      ],
+      "role": "shootout_attempt_5_team_1_scored",
+      "beat": "shootout_attempt_5_team_1_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10150.66,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 5,
+      "shootout_action_event_id": "event_000435",
+      "shootout_action_t_sec": 10160.09,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 0,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:13",
+      "source_material_id": "material:13",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10190.31,
+      "media_out": 10203.84,
+      "event_ids": [
+        "event_000438",
+        "event_000439"
+      ],
+      "short_chain_ids": [
+        "pred_0100",
+        "pred_0101"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:6"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 13,
+      "narrative_order": 13,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:6"
+      ],
+      "role": "shootout_attempt_6_team_2_saved",
+      "beat": "shootout_attempt_6_team_2_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10190.31,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 6,
+      "shootout_action_event_id": "event_000439",
+      "shootout_action_t_sec": 10200.12,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:14",
+      "source_material_id": "material:14",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10229.41,
+      "media_out": 10240.59,
+      "event_ids": [
+        "event_000440",
+        "event_000441",
+        "event_000442"
+      ],
+      "short_chain_ids": [
+        "pred_0101",
+        "pred_0102"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:7"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 14,
+      "narrative_order": 14,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:7"
+      ],
+      "role": "shootout_attempt_7_team_1_saved",
+      "beat": "shootout_attempt_7_team_1_saved",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10229.41,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 7,
+      "shootout_action_event_id": "event_000441",
+      "shootout_action_t_sec": 10237.23,
+      "shootout_taker_team": "team_1",
+      "shootout_outcome": "saved",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_decisive": false,
+      "tactical_role": "shootout_attempt"
+    },
+    {
+      "segment_id": "seg:15",
+      "source_material_id": "material:15",
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "media_in": 10267.98,
+      "media_out": 10279.71,
+      "event_ids": [
+        "event_000445",
+        "event_000446",
+        "event_000447",
+        "event_000448"
+      ],
+      "short_chain_ids": [
+        "pred_0101",
+        "pred_0102"
+      ],
+      "story_node_ids": [
+        "shootout:attempt:8"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 15,
+      "narrative_order": 15,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "shootout:attempt:8"
+      ],
+      "role": "decisive_shootout_attempt_8_team_2_scored",
+      "beat": "decisive_shootout_attempt_8_team_2_scored",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 10267.98,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "score_domain": "shootout",
+      "shootout_attempt_index": 8,
+      "shootout_action_event_id": "event_000446",
+      "shootout_action_t_sec": 10275.99,
+      "shootout_taker_team": "team_2",
+      "shootout_outcome": "scored",
+      "shootout_score_before": {
+        "team_1": 1,
+        "team_2": 2
+      },
+      "shootout_score_after": {
+        "team_1": 1,
+        "team_2": 3
+      },
+      "shootout_decisive": true,
+      "tactical_role": "shootout_attempt"
+    }
+  ],
+  "render_ready_edl": [],
+  "render_ready": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "verification_status": "not_render_ready",
+  "r3_adapter": {
+    "schema": "sportscausal_r3_legacy_adapter_v1",
+    "story_id": "penalty_shootout:long:2022-12-05 日本vs克罗地亚",
+    "seed_basis": "r3_anchor_materials",
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "anchor_bindings": [
+      {
+        "node_id": "shootout:development:1",
+        "segment_id": "seg:1",
+        "all_segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "shootout:match_score:1",
+        "segment_id": "seg:2",
+        "all_segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "shootout:match_score:2",
+        "segment_id": "seg:3",
+        "all_segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "shootout:development:4",
+        "segment_id": "seg:4",
+        "all_segment_ids": [
+          "seg:4"
+        ]
+      },
+      {
+        "node_id": "shootout:regulation_end",
+        "segment_id": "seg:5",
+        "all_segment_ids": [
+          "seg:5"
+        ]
+      },
+      {
+        "node_id": "shootout:extra_time_start",
+        "segment_id": "seg:6",
+        "all_segment_ids": [
+          "seg:6"
+        ]
+      },
+      {
+        "node_id": "shootout:development:5",
+        "segment_id": "seg:7",
+        "all_segment_ids": [
+          "seg:7"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:1",
+        "segment_id": "seg:8",
+        "all_segment_ids": [
+          "seg:8"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:2",
+        "segment_id": "seg:9",
+        "all_segment_ids": [
+          "seg:9"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:3",
+        "segment_id": "seg:10",
+        "all_segment_ids": [
+          "seg:10"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:4",
+        "segment_id": "seg:11",
+        "all_segment_ids": [
+          "seg:11"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:5",
+        "segment_id": "seg:12",
+        "all_segment_ids": [
+          "seg:12"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:6",
+        "segment_id": "seg:13",
+        "all_segment_ids": [
+          "seg:13"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:7",
+        "segment_id": "seg:14",
+        "all_segment_ids": [
+          "seg:14"
+        ]
+      },
+      {
+        "node_id": "shootout:attempt:8",
+        "segment_id": "seg:15",
+        "all_segment_ids": [
+          "seg:15"
+        ]
+      }
+    ],
+    "missing_node_ids": []
+  }
+}

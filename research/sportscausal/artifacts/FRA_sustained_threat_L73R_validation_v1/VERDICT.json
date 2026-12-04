@@ -1,0 +1,46 @@
+{
+  "schema": "sportscausal_L73R_VERDICT_v1",
+  "code_tip": "9bab55e83a18d83276a25819ef786639bd17475c",
+  "parent": "c703a7ad689af744724be248a7b73a280dc2cb4f",
+  "benchmark": "FanEdit v1.2.7-ST066-review / 9332417",
+  "http_calls": 0,
+  "story_agent_calls": 0,
+  "render": false,
+  "benchmark_modified": false,
+  "class14_entered": false,
+  "stage0_pytest": {
+    "schema": "sportscausal_L73R_TEST_REPORT_v1",
+    "code_tip": "9bab55e83a18d83276a25819ef786639bd17475c",
+    "parent": "c703a7ad689af744724be248a7b73a280dc2cb4f",
+    "diff_files": [
+      "research/sportscausal/r3_sustained_multiphase_preview.py",
+      "research/sportscausal/test_r3_sustained_multiphase_preview.py",
+      "research/sportscausal/fanedit_primary_atom_adapter.py"
+    ],
+    "special_combined_multiphase_and_fanedit_adapter": "20 passed, 1 failed",
+    "failed_test": "test_r3_sustained_multiphase_preview.py::test_shared_goal_same_physical_material",
+    "failed_assertion": "selected_score_goal_ids expected [g] got [] after forcing goal to share shot window",
+    "full_pytest_ignore_artifacts": "431 passed, 1 failed",
+    "expected_full": "432 passed",
+    "note": "Actual tip does not pass newly added shared-window goal integration test; do not alter algorithm/tests to force green. Continue FRA CLI validation.",
+    "created_at": "2026-12-04T16:28:58.525706+00:00"
+  },
+  "stage1_fra_cli": "COMPLETE",
+  "stage2_cross_match": {
+    "non_fra_multiphase_positive": false,
+    "positive_shortage": true,
+    "reason": "Among FanEdit 一方连续威胁 stories, only FRA (FH-34B9C8A4) has exact local mp4 under real video identity; 0 other category matches are runnable. Prior 4 local known_dev non-category matches reconfirmed under frozen rules.",
+    "prior_four_still_refused": true
+  },
+  "stage3_formal12": {
+    "n_pass": 10,
+    "n_drift": 3,
+    "n_failed": 2,
+    "d_event_000063": "HISTORICAL_INPUT_OR_ARCHIVE_ISSUE",
+    "excludes_苦守保平": true,
+    "regression": false
+  },
+  "raw_dev_adapter": "UNCHANGED",
+  "overall": "L73R_COMPLETE_WITH_POSITIVE_SHORTAGE",
+  "created_at": "2026-12-04T16:37:28.814148+00:00"
+}
