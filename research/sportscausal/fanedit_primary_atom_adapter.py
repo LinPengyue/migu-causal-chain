@@ -138,6 +138,10 @@ def run(args):
         r2a4_patterns.run(e,semantics,score,templates,a4)
         graph,bundle=read(a4/"relation_graph.json"),read(a4/"causal_episodes.json")
         d=discover(e,graph,bundle,score);c=compose(d,score)
+        # Native R3 CLI verifies exactly these frozen source files.
+        paths=(out/"evidence.json",a4/"relation_graph.json",
+               a4/"causal_episodes.json",out/"score_path.json")
+        d["input_sha256"]={str(p.resolve()):sha256(p) for p in paths}
         write(out/"discovery.json",d);write(out/"composition.json",c)
         report.update(status="COMPLETE",n_evidence_atoms=len(e["atoms"]),
                       n_excluded_events=len(e["excluded_events"]),n_predicted_chains=len(e["chains"]),
