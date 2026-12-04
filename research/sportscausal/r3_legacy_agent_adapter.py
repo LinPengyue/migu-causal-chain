@@ -214,7 +214,8 @@ def _layered_phase(graph):
 
 
 def _sustained_threat(graph):
-    return graph["template_id"]=="sustained_threat" and graph.get("composition_policy")=="sustained_threat_role_bound_development"
+    return graph["template_id"]=="sustained_threat" and graph.get("composition_policy") in {
+        "sustained_threat_role_bound_development","sustained_threat_multiphase_development"}
 
 
 def _phase_goal_ids(n,evidence):
@@ -622,6 +623,18 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
               if k in q} for q in c["unlocalized_score_context"]]
         essential["context_policy"]="Develop the same team's independently observed attack sequence, tactical buildup, defensive responses, and actual localized outcomes. Do not claim uninterrupted possession, infer attack actors from score beneficiaries, or fill time gaps. Unlocalized score changes are search context only, not goal clips. Preserve all selected strict threats and goal actions. Verify full first-live goal footage; keep unresolved executor roles explicit."
         agent_context.update({k:deepcopy(essential[k]) for k in ("observed_interval","unlocalized_score_context","context_policy")})
+        if graph.get("composition_policy")=="sustained_threat_multiphase_development":
+            essential["phase_structure"]=[{"phase_index":i,"subject":p["subjects"][0],
+                "observed_interval":p["observed_interval"],
+                "n_independent_beats":p["n_independent_beats"],
+                "n_strict_threat_beats":p["n_strict_threat_beats"],
+                "independently_qualified":"candidate_id" in p} for i,p in enumerate(c["phases"],1)]
+            essential["phase_boundary_event_ids"]=deepcopy(c["phase_boundary_event_ids"])
+            essential["interruption_structure"]=[{"subjects":p["subjects"],"event_ids":p["event_ids"],
+                "observed_interval":p["observed_interval"]} for p in c["interruption_runs"]]
+            essential["context_policy"]+=" Preserve explicit opponent interruption and phase boundary anchors. Treat subsequent attacks as observed resumption, not direct causal effects or continuous possession."
+            agent_context.update({k:deepcopy(essential[k]) for k in
+                ("phase_structure","phase_boundary_event_ids","interruption_structure","context_policy")})
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
