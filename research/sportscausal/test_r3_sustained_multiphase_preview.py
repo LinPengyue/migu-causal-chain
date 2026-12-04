@@ -74,3 +74,42 @@ def test_tampered_discovery_rejected():
     args[0]["phase_boundary_event_ids"]=[]
     with pytest.raises(ValueError,match="frozen sustained threat discovery mismatch"):
         build(*args,"sustained_multiphase:1")
+
+
+def test_shared_goal_same_physical_material():
+    args=inputs(goal=True)
+    _,_,e,_,_,score=args
+    # Untyped but independently score-bound goal shares exactly the shot window.
+    e["atoms"]["g"]["window"]=deepcopy(e["atoms"]["d"]["window"])
+    e["atoms"]["g"]["t"]=50.5
+    g=graph(e,score);b=project_roles(g);d=discover(e,g,b,score);c=compose(d,score)
+    r,out,a=execute((d,c,e,g,b,score))
+    assert r["selected_score_goal_ids"]==["g"]
+    assert r["shared_score_outcome_anchors"][0]["goal_event_id"]=="g"
+    nodes=[n for n in out["story_graph"]["nodes"] if n["required"]]
+    outcome=next(n for n in nodes if n.get("kind")=="sustained_score_outcome")
+    attack=next(n for n in nodes if n["node_id"]==outcome["shared_attack_anchor_id"])
+    assert outcome["actor"] is None and attack["actor"]=="team_1"
+    assert outcome["material_ids"]==attack["material_ids"]
+    assert r["n_segments"]==6
+    row=next(x for x in a["edl"] if x.get("goal_event_id")=="g")
+    assert {"d","g"}<=set(row["event_ids"])
+    assert row["tactical_role"]=="scoring_outcome"
+    assert len(a["plan"]["a_story_template_context"]["goal_actions"])==1
+    assert any(x.get("relation")=="co_window_attack_and_bound_score_outcome"
+               and not x["causal_verified"] for x in out["story_graph"]["edges"])
+
+@pytest.mark.parametrize("case",["partial_window","no_shared_event","other_actor","other_phase","already_goal","multiple_overlaps"])
+def test_shared_outcome_fail_closed(case):
+    from r3_sustained_multiphase_preview import _shared_outcome_anchor
+    node={"node_id":"attack","kind":"sustained_attack_episode","phase_index":2,
+          "actor":"team_1","phase_goal_event_ids":[],"event_ids":["shot"],"media_windows":[[10,20]]}
+    nodes=[node];ws=[[10,20]];members=["shot","goal"]
+    assert _shared_outcome_anchor(nodes,2,"team_1",members,ws)=="attack"
+    if case=="partial_window":ws=[[11,20]]
+    elif case=="no_shared_event":members=["goal"]
+    elif case=="other_actor":node["actor"]="team_2"
+    elif case=="other_phase":node["phase_index"]=1
+    elif case=="already_goal":node["phase_goal_event_ids"]=["other_goal"]
+    elif case=="multiple_overlaps":nodes.append({**node,"node_id":"other"})
+    assert _shared_outcome_anchor(nodes,2,"team_1",members,ws) is None
