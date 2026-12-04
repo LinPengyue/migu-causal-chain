@@ -1,0 +1,76 @@
+"""L7.2 source-based multi-phase graph and native adapter invariants."""
+from copy import deepcopy
+import pytest
+from test_sustained_threat_discovery import fixture,shot
+from test_v3r_general import atom
+from test_r2a4_roles import graph
+from r2a4_patterns import project_roles
+from test_r3_big_win_preview import adapter,ids
+from sustained_threat_discovery import discover
+from sustained_threat_phase_composition import compose
+from r3_sustained_multiphase_preview import build,POLICY
+
+def inputs(side=1,goal=False,missing=False):
+    e,s=fixture(shot("a",10,side),shot("b",20,side,"Shot_Wide"),
+                shot("c",30,3-side,result="Hit_Frame"),
+                atom("half",40,"上半场比赛结束","Full_time"),
+                shot("d",50,side),shot("f",90,side))
+    if goal or missing:
+        if goal:
+            e["atoms"]["g"]=atom("g",60,"","Goal")
+        e["atoms"]["carrier"]=atom("carrier",70,"球员控球","Pass")
+        s["score_path"].append({"t_sec":70,"score":"1:0" if side==1 else "0:1",
+            "opening":False,"delta_side":"left" if side==1 else "right",
+            "carrier_event_id":"carrier","previous_score_observed_t_sec":50})
+    g=graph(e,s);b=project_roles(g);d=discover(e,g,b,s);c=compose(d,s)
+    assert c["status"]=="COMPOSITION_CANDIDATE_READY"
+    return d,c,e,g,b,s
+
+def execute(args):
+    before=deepcopy(args)
+    r,out=build(*args,args[1]["candidates"][0]["candidate_id"])
+    assert args==before
+    return r,out,adapter(args[2],out)
+
+@pytest.mark.parametrize("side",[1,2])
+def test_phase_roles_and_boundary(side):
+    r,out,a=execute(inputs(side))
+    assert set(ids(out))=={"a","b","c","half","d","f"}
+    assert r["phase_count"]==2 and r["subjects"]==[f"team_{side}"]
+    g=out["story_graph"];assert g["composition_policy"]==POLICY
+    assert not g["first_live_verified"] and not g["release_authorized"]
+    anchors=[n for n in g["nodes"] if n["required"]]
+    assert [n["kind"] for n in anchors]==["sustained_attack_episode"]*2+[
+        "sustained_opponent_interruption","sustained_phase_boundary"]+["sustained_attack_episode"]*2
+    assert anchors[2]["actor"]==f"team_{3-side}" and anchors[3]["actor"] is None
+    assert all(not x["causal_verified"] for x in g["edges"])
+    ctx=a["plan"]["a_story_template_context"]
+    assert ctx["phase_boundary_event_ids"]==["half"]
+    assert [p["independently_qualified"] for p in ctx["phase_structure"]]==[False,True]
+    assert ctx["interruption_structure"][0]["subjects"]==[f"team_{3-side}"]
+    assert not ctx["goal_actions"] and not ctx["goal_targets"]
+
+def test_score_outcome_stays_actorless():
+    r,out,a=execute(inputs(goal=True))
+    assert r["selected_score_goal_ids"]==["g"]
+    n=next(n for n in out["story_graph"]["nodes"] if n.get("kind")=="sustained_score_outcome")
+    assert n["actor"] is None and n["phase_index"]==2 and not n["attacking_actor_inferred"]
+    ctx=a["plan"]["a_story_template_context"]
+    assert len(ctx["goal_actions"])==1 and not ctx["goal_targets"]
+
+def test_missing_score_remains_observation_only():
+    r,out,a=execute(inputs(missing=True))
+    assert r["unlocalized_score_context"] and "carrier" not in ids(out)
+    assert not a["plan"]["a_story_template_context"]["goal_actions"]
+
+def test_tampered_composition_rejected():
+    args=inputs()
+    args[1]["candidates"][0]["phase_boundary_event_ids"]=[]
+    with pytest.raises(ValueError,match="frozen multiphase composition mismatch"):
+        build(*args,"sustained_multiphase:1")
+
+def test_tampered_discovery_rejected():
+    args=inputs()
+    args[0]["phase_boundary_event_ids"]=[]
+    with pytest.raises(ValueError,match="frozen sustained threat discovery mismatch"):
+        build(*args,"sustained_multiphase:1")
