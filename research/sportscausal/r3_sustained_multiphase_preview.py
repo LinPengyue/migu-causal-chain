@@ -17,6 +17,21 @@ from template_graph import check,read,write
 
 POLICY="sustained_threat_multiphase_development"
 
+def _shared_outcome_anchor(nodes, phase_index, actor, outcome_ids, ws):
+    """Exact co-window + shared source membership only; no proximity binding."""
+    overlap=[n for n in nodes if any(x<v and y>u for x,y in ws
+                                    for u,v in n["media_windows"])]
+    if len(overlap)!=1:
+        return None
+    n=overlap[0]
+    if (len(ws)==1 and n["media_windows"]==ws
+            and n["kind"]=="sustained_attack_episode"
+            and n.get("phase_index")==phase_index and n.get("actor")==actor
+            and not n.get("phase_goal_event_ids")
+            and set(n["event_ids"]).intersection(outcome_ids)):
+        return n["node_id"]
+    return None
+
 def build(result,composition,e,graph,bundle,score,candidate_id,*,allow_dev=False):
     fresh=discover(e,graph,bundle,score,allow_dev=allow_dev)
     check({k:v for k,v in result.items() if k!="input_sha256"}==fresh,"frozen sustained threat discovery mismatch")
@@ -75,7 +90,7 @@ def build(result,composition,e,graph,bundle,score,candidate_id,*,allow_dev=False
             "event_ids":[eid],"media_windows":_windows(e,[eid]),"anchor_t":a["t"],
             "phase_goal_event_ids":[],"selection_reason":"explicit_phase_boundary",
             "causal_verified":False})
-    selected_score=[];unselected_outcome=[]
+    selected_score=[];unselected_outcome=[];shared_outcomes=[]
     phase_outcomes=[(i,p,s) for i,p in enumerate(c["phases"],1) for s in p["localized_score_context"]]
     for phase_index,p,s in phase_outcomes:
         phase_lo,phase_hi=p["observed_interval"]
@@ -93,8 +108,9 @@ def build(result,composition,e,graph,bundle,score,candidate_id,*,allow_dev=False
         if any(eid in n["phase_goal_event_ids"] for n in nodes):
             selected_score.append(eid);continue
         ws=_windows(e,s["event_ids"])
-        if len(ws)!=1 or not phase_lo<=ws[0][0]<ws[0][1]<=phase_hi or any(
-                x<v and y>u for x,y in ws for n in nodes for u,v in n["media_windows"]):
+        overlaps=any(x<v and y>u for x,y in ws for n in nodes for u,v in n["media_windows"])
+        shared=_shared_outcome_anchor(nodes,phase_index,actor,s["event_ids"],ws) if overlaps else None
+        if len(ws)!=1 or not phase_lo<=ws[0][0]<ws[0][1]<=phase_hi or (overlaps and not shared):
             unselected_outcome.append({"episode_id":s["episode_id"],"reason":"outcome_window_overlap_or_outside_scope",
                                        "goal_event_id":eid})
             continue
@@ -107,14 +123,22 @@ def build(result,composition,e,graph,bundle,score,candidate_id,*,allow_dev=False
             "phase_goal_event_ids":[eid],"source_episode_ids":[s["episode_id"]],
             "selection_reason":"localized_score_result_context","attacking_actor_inferred":False,
             "causal_verified":False})
+        if shared:
+            nodes[-1]["shared_attack_anchor_id"]=shared
+            nodes[-1]["selection_reason"]="localized_score_result_shared_physical_material"
+            shared_outcomes.append({"goal_event_id":eid,"attack_anchor_id":shared,
+                                    "media_window":deepcopy(ws[0])})
         selected_score.append(eid)
-    nodes.sort(key=lambda n:(n["media_windows"][0][0],n["anchor_t"],n["node_id"]))
-    check(all(a["media_windows"][-1][1]<=b["media_windows"][0][0] for a,b in zip(nodes,nodes[1:])),
+    nodes.sort(key=lambda n:(n["media_windows"][0][0],bool(n.get("shared_attack_anchor_id")),n["anchor_t"],n["node_id"]))
+    check(all(a["media_windows"][-1][1]<=b["media_windows"][0][0]
+              or (b.get("shared_attack_anchor_id")==a["node_id"]
+                  and b["media_windows"]==a["media_windows"])
+              for a,b in zip(nodes,nodes[1:])),
           "overlapping sustained threat anchors")
     used={i for n in nodes for i in n["event_ids"]}
     gaps=[{"from":a["node_id"],"to":b["node_id"],
            "certain_interior":[a["media_windows"][-1][1],b["media_windows"][0][0]],"context_candidates":[]}
-          for a,b in zip(nodes,nodes[1:])]
+          for a,b in zip(nodes,nodes[1:]) if a["media_windows"][-1][1]<=b["media_windows"][0][0]]
     optional=[]
     # All source-bound optional events remain accessible to P1.
     for eid in _ids(e,[i for i,a in e["atoms"].items() if i not in used and
@@ -143,6 +167,7 @@ def build(result,composition,e,graph,bundle,score,candidate_id,*,allow_dev=False
     refs=[tid]+[t["task_id"] for t in tasks.values() if t.get("task_type")=="missing_goal_localization"
                 and t.get("score_path_index") in pending]
     def relation(a,b):
+        if b.get("shared_attack_anchor_id")==a["node_id"]:return "co_window_attack_and_bound_score_outcome"
         if b["kind"]=="sustained_opponent_interruption":return "observed_opponent_interrupts_attack_sequence"
         if b["kind"]=="sustained_phase_boundary":return "observed_phase_ends"
         if a["kind"] in {"sustained_phase_boundary","sustained_opponent_interruption"}:
@@ -172,7 +197,7 @@ def build(result,composition,e,graph,bundle,score,candidate_id,*,allow_dev=False
         "subjects":[actor],"observed_interval":[lo,hi],"selected_beats":picked,
         "phase_boundary_event_ids":c["phase_boundary_event_ids"],"interruption_runs":c["interruption_runs"],
         "phase_count":len(c["phases"]),"outside_scope_unlocalized_score_context":[deepcopy(q) for q in graph["goal_bindings"].get("unresolved",[]) if q["confirmation_t_sec"]<lo],
-        "selected_score_goal_ids":selected_score,"unlocalized_score_context":unresolved,
+        "selected_score_goal_ids":selected_score,"shared_score_outcome_anchors":shared_outcomes,"unlocalized_score_context":unresolved,
         "unselected_localized_score_context":unselected_outcome,"selected_event_ids":_ids(e,used),
         "n_segments":len(out["initial_edl"]),"duration_sec":out["story_diagnostics"]["duration_sec"],
         "reference_used":False}
