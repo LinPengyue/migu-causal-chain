@@ -1,0 +1,134 @@
+{
+  "schema": "sportscausal_L75_REFLECTION_DIAGNOSIS_v1",
+  "focus": [
+    "Whether Story-First found real narrative-gain attack-development plots",
+    "Whether goal-action completeness was expanded",
+    "Whether reflection introduced redundant material"
+  ],
+  "v0_baseline": {
+    "n_segments": 13,
+    "duration_sec": 138.72,
+    "F1@0.5": 0.6896551724137931,
+    "StoryR@0.5": 1.0
+  },
+  "round_progression": [
+    {
+      "version": "V0",
+      "n_segments": 13,
+      "duration_sec": 138.72000000000025,
+      "F1@0.5": 0.6896551724137931,
+      "StoryR@0.5": 1.0,
+      "EventF1": 0.72
+    },
+    {
+      "version": "V1",
+      "n_segments": 15,
+      "duration_sec": 192.76000000000022,
+      "F1@0.5": 0.6451612903225806,
+      "StoryR@0.5": 0.0,
+      "EventF1": 0.7037037037037037,
+      "delta_note": "+2 bridge segments (aerial duel→throw-in→corner→shot) between first two goals"
+    },
+    {
+      "version": "V2",
+      "n_segments": 18,
+      "duration_sec": 247.1600000000003,
+      "F1@0.5": 0.5882352941176471,
+      "StoryR@0.5": 0.0,
+      "EventF1": 0.6551724137931034
+    },
+    {
+      "version": "V3",
+      "n_segments": 20,
+      "duration_sec": 283.7900000000004,
+      "F1@0.5": 0.6111111111111112,
+      "StoryR@0.5": 0.0,
+      "EventF1": 0.6557377049180327
+    }
+  ],
+  "observations": {
+    "attack_development_plots": "Story-First proposed inter-goal pressure bridges (set-piece pressure after first goal). Narrative gain remains UNVERIFIED by fullcut semantic review; metrics show F1@0.5 and StoryR@0.5 degrade vs V0 while duration grows 139→284s.",
+    "goal_action_completeness": "No evidence that goal windows themselves were expanded; additions are interval bridges / buildup roles, not goal-window completeness expansion.",
+    "reflection_redundancy": "Outer rounds ACCEPTED_PREVIEW with monotonic segment growth (13→15→18→20) and duration growth; StoryR@0.5 drops to 0 after V0; consistent with redundancy / dilution risk. Formal Final retained V0 delivery snapshot."
+  },
+  "round1_delta": {
+    "schema": "v3a_fullcut_baseline_candidate_delta_v1",
+    "baseline_duration_sec": 138.72,
+    "candidate_duration_sec": 192.76,
+    "duration_delta_sec": 54.04,
+    "duration_ratio": 1.3896,
+    "added_source_segments": [
+      {
+        "segment_id": "seg_story_first_1ebd856b116f3e21f414c43d_01",
+        "source_pts": [
+          2505.29,
+          2528.6
+        ],
+        "role": "buildup_bridge_action",
+        "duration_sec": 23.31
+      },
+      {
+        "segment_id": "seg_story_first_1ebd856b116f3e21f414c43d_02",
+        "source_pts": [
+          2563.19,
+          2593.92
+        ],
+        "role": "buildup_bridge_action",
+        "duration_sec": 30.73
+      }
+    ],
+    "removed_source_segments": [],
+    "has_edit": true,
+    "duration_cost_observed": true,
+    "duration_is_not_story_quality": true,
+    "story_information_gain": "UNVERIFIED",
+    "story_coherence_gain": "UNVERIFIED",
+    "pacing_gain": "UNVERIFIED",
+    "fullcut_semantic_review": "NOT_AUTHENTICATED",
+    "untrusted_external_review_ignored": false,
+    "candidate_better_than_baseline": "UNVERIFIED",
+    "authorizes_promote_best": false,
+    "required_next_evidence": "Independent matched full-cut visual/audio review comparing the same story before/after; source and candidate MP4 SHA binding, actual observed missing-information resolution, pacing and redundancy; source-first-live and goal-safety remain separate.",
+    "baseline_mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/01_initial_story/story_clean.mp4",
+    "candidate_mp4_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+    "baseline_mp4_exists": true,
+    "candidate_mp4_exists": true,
+    "semantic_screen_status": "NOT_EVALUATED",
+    "fullcut_improvement_not_authenticated": true
+  },
+  "feedback_excerpts": [
+    {
+      "round": 1,
+      "stage": "SOURCE_REVIEW",
+      "rationale": "The interval between seg:1 and seg:2 contains a compact set of new-window events (aerial duel, throw-in, corner kick, shot) that could clarify whether the first goal action is followed by an independent set-piece pressure sequence. This is the most concrete evidence question among the proposals and does not overlap existing segments. All selected events are new_window_events with no known replay or slow-mo flags.",
+      "selections": [
+        {
+          "proposal_id": "interval_01:H1",
+          "event_ids": [
+            "event_000114",
+            "event_000115",
+            "event_000116",
+            "event_000117"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "stage": "FINISHED_CUT_CAPTION_REVISION",
+      "actions": [
+        {
+          "round": 1,
+          "action": "KEEP",
+          "rationale": "The first bridge clip (seg_story_first_1ebd856b116f3e21f414c43d_01) provides a visible free kick, cross, defensive header, and continued France possession in midfield. This functions as setup/tension between the first goal and the next goal, showing France maintaining attacking pressure without claiming a direct causal link. The working cut caption describes the insert phase, so the clip has a concrete story function and should be kept."
+        }
+      ],
+      "promote_best": false
+    }
+  ],
+  "formal_final_choice": "v0 delivery snapshot (HUMAN_REVIEW_REQUIRED); not max F1 among V1-V3",
+  "created_at": "2026-12-04T17:12:08.556184+00:00"
+}

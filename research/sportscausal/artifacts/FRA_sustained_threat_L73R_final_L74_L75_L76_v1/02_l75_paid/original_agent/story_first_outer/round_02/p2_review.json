@@ -1,0 +1,328 @@
+{
+  "trial": {
+    "trial_id": "fe4e3d4bd0707841d8f0eb0c",
+    "proposal_ids": [
+      "interval_02:H1"
+    ],
+    "events": [
+      {
+        "event_id": "event_000140",
+        "source_pts_sec": 2904.31,
+        "event_type": "Ball_possession",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员面对2队球员退缩防守在中场区域相互传球控制球权寻找进攻机会"
+        }
+      },
+      {
+        "event_id": "event_000154",
+        "source_pts_sec": 2932.62,
+        "event_type": "Ball_possession",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员面对2队球员退缩防守在中场区域相互传球控制球权寻找进攻机会"
+        }
+      },
+      {
+        "event_id": "event_000155",
+        "source_pts_sec": 2966.0,
+        "event_type": "Defensive_action",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员在禁区内倒地将球解围"
+        }
+      },
+      {
+        "event_id": "event_000156",
+        "source_pts_sec": 2972.4,
+        "event_type": "Ball_possession",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员面对2队球员退缩防守在中场区域相互传球控制球权寻找进攻机会"
+        }
+      }
+    ],
+    "relations": [],
+    "story_context": [
+      {
+        "proposal_id": "interval_02:H1",
+        "summary": "法国在进球后延续一段连续控球，随后被一次防守动作打断，构成攻势被终结的叙事节点。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若event_000155画面显示为法国自身解围而非对手防守，则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000140"
+        ],
+        "source_pts_start": 2896.31,
+        "source_pts_end": 2912.31,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_fe4e3d4bd0707841d8f0eb0c_01",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c"
+      },
+      {
+        "event_ids": [
+          "event_000154"
+        ],
+        "source_pts_start": 2924.62,
+        "source_pts_end": 2940.62,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_fe4e3d4bd0707841d8f0eb0c_02",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c"
+      },
+      {
+        "event_ids": [
+          "event_000155",
+          "event_000156"
+        ],
+        "source_pts_start": 2958.0,
+        "source_pts_end": 2980.4,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_fe4e3d4bd0707841d8f0eb0c_03",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c"
+      }
+    ],
+    "narrative_purpose": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th"
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000140",
+      "event_000154",
+      "event_000155",
+      "event_000156"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000140",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows blue-kitted players passing the ball in the midfield area against yellow-kitted defenders, matching the possession description and timestamp.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000154",
+        "status": "SUPPORTED",
+        "reason": "Frame f5 depicts blue-kitted players maintaining possession and passing in the midfield zone, consistent with the annotated event time and description.",
+        "frame_ids": [
+          "f5"
+        ]
+      },
+      {
+        "event_id": "event_000155",
+        "status": "SUPPORTED",
+        "reason": "Frame f8 captures a yellow-kitted player sliding on the ground inside the penalty area to clear the ball from a blue attacker, confirming the defensive action.",
+        "frame_ids": [
+          "f8"
+        ]
+      },
+      {
+        "event_id": "event_000156",
+        "status": "SUPPORTED",
+        "reason": "Frame f9 shows a blue-kitted player (goalkeeper) controlling the ball in their own half following the defensive clearance, supporting the resumption of possession.",
+        "frame_ids": [
+          "f9"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000140"
+        ],
+        "source_pts_start": 2896.31,
+        "source_pts_end": 2912.31,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_fe4e3d4bd0707841d8f0eb0c_01",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "fe4e3d4bd0707841d8f0eb0c",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000154"
+        ],
+        "source_pts_start": 2924.62,
+        "source_pts_end": 2940.62,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_fe4e3d4bd0707841d8f0eb0c_02",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "fe4e3d4bd0707841d8f0eb0c",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000155",
+          "event_000156"
+        ],
+        "source_pts_start": 2958.0,
+        "source_pts_end": 2980.4,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_fe4e3d4bd0707841d8f0eb0c_03",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "fe4e3d4bd0707841d8f0eb0c",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_fe4e3d4bd0707841d8f0eb0c_03",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c",
+        "story_first_trial_id": "fe4e3d4bd0707841d8f0eb0c",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_fe4e3d4bd0707841d8f0eb0c_03",
+        "new_segment_id": "seg_story_first_fe4e3d4bd0707841d8f0eb0c_03",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 2958.0,
+          "end": 2980.4
+        },
+        "event_ids": [
+          "event_000155",
+          "event_000156"
+        ],
+        "narrative_purpose": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th",
+        "source_event_observations": [
+          {
+            "event_id": "event_000155",
+            "status": "SUPPORTED",
+            "reason": "Frame f8 captures a yellow-kitted player sliding on the ground inside the penalty area to clear the ball from a blue attacker, confirming the defensive action.",
+            "frame_ids": [
+              "f8"
+            ]
+          },
+          {
+            "event_id": "event_000156",
+            "status": "SUPPORTED",
+            "reason": "Frame f9 shows a blue-kitted player (goalkeeper) controlling the ball in their own half following the defensive clearance, supporting the resumption of possession.",
+            "frame_ids": [
+              "f9"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_fe4e3d4bd0707841d8f0eb0c_03"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_fe4e3d4bd0707841d8f0eb0c_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c",
+        "story_first_trial_id": "fe4e3d4bd0707841d8f0eb0c",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_fe4e3d4bd0707841d8f0eb0c_02",
+        "new_segment_id": "seg_story_first_fe4e3d4bd0707841d8f0eb0c_02",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 2924.62,
+          "end": 2940.62
+        },
+        "event_ids": [
+          "event_000154"
+        ],
+        "narrative_purpose": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th",
+        "source_event_observations": [
+          {
+            "event_id": "event_000154",
+            "status": "SUPPORTED",
+            "reason": "Frame f5 depicts blue-kitted players maintaining possession and passing in the midfield zone, consistent with the annotated event time and description.",
+            "frame_ids": [
+              "f5"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_fe4e3d4bd0707841d8f0eb0c_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_fe4e3d4bd0707841d8f0eb0c_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:fe4e3d4bd0707841d8f0eb0c",
+        "story_first_trial_id": "fe4e3d4bd0707841d8f0eb0c",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_fe4e3d4bd0707841d8f0eb0c_01",
+        "new_segment_id": "seg_story_first_fe4e3d4bd0707841d8f0eb0c_01",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 2896.31,
+          "end": 2912.31
+        },
+        "event_ids": [
+          "event_000140"
+        ],
+        "narrative_purpose": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th",
+        "source_event_observations": [
+          {
+            "event_id": "event_000140",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows blue-kitted players passing the ball in the midfield area against yellow-kitted defenders, matching the possession description and timestamp.",
+            "frame_ids": [
+              "f2"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The accepted cut already preserves the first goal and the second goal, with two bridge segments between them covering a set-piece sequence. The template's core narrative is 'one team's sustained threat', and the strongest remaining gap is between seg:2 (second goal, event_000127) and seg:3 (attacking threat, event_000164/165). interval_02:H1 offers a compact sequence of France possession events followed by an opponent defensive action, which fits the template's required 'opponent interrupts attack sequence' logic without assuming causality. The events are all uncovered, non-replay, and from th",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_fe4e3d4bd0707841d8f0eb0c_01"
+          }
+        ]
+      }
+    ]
+  }
+}

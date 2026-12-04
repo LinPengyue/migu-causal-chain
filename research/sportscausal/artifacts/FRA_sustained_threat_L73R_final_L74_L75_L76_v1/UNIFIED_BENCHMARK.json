@@ -1,0 +1,705 @@
+{
+  "schema": "sportscausal_L76_UNIFIED_BENCHMARK_v1",
+  "benchmark": "FanEdit v1.2.7-ST066-review / 9332417",
+  "eval_protocol": "official FanEdit eval_v2 score_group ST-scoped; story denominators per evaluate.py / L73I correction",
+  "code_tip": "61d89c837638b58514b5efc2117fb5b9a3d43d9e",
+  "reference_story_id": "ST-066-34B9C8A4",
+  "efficiency": {
+    "http_calls": 24,
+    "wall_clock_sec": 1033.756,
+    "api_cost_usd": 0.053161,
+    "token_usage": {
+      "prompt": 158480,
+      "completion": 11580,
+      "reasoning": 0
+    },
+    "token_usage_by_role": {
+      "story_first_generator": {
+        "prompt": 100525,
+        "completion": 10638,
+        "n": 14,
+        "est_cost": 0.021461550000000003
+      },
+      "vision": {
+        "prompt": 57955,
+        "completion": 942,
+        "n": 3,
+        "est_cost": 0.00925845
+      }
+    },
+    "n_usage_records": 17,
+    "formal_final_version": "v0",
+    "formal_final_status": "HUMAN_REVIEW_REQUIRED",
+    "versions_segment_counts": {
+      "fanedit_primary_multiphase_v0": 13,
+      "new_v0": 13,
+      "new_v1": 15,
+      "new_v2": 18,
+      "new_v3": 20,
+      "new_formal_final": 13,
+      "hist_single_raw_v0": 5,
+      "hist_single_dev_formal_final": 7,
+      "hist_multiphase_raw_v0": 9,
+      "hist_multiphase_dev_v0": 11
+    },
+    "versions_duration_sec": {
+      "fanedit_primary_multiphase_v0": 138.72000000000025,
+      "new_v0": 138.72000000000025,
+      "new_v1": 192.76000000000022,
+      "new_v2": 247.1600000000003,
+      "new_v3": 283.7900000000004,
+      "new_formal_final": 138.72000000000025,
+      "hist_single_raw_v0": 50.100000000000364,
+      "hist_single_dev_formal_final": 54.905000000000655,
+      "hist_multiphase_raw_v0": 91.33999999999969,
+      "hist_multiphase_dev_v0": 96.14499999999998
+    }
+  },
+  "independent_recompute_check": {
+    "F1@0.3": {
+      "expected": 0.6896551724,
+      "got": 0.6896551724137931,
+      "match": true
+    },
+    "F1@0.5": {
+      "expected": 0.6896551724,
+      "got": 0.6896551724137931,
+      "match": true
+    },
+    "F1@0.7": {
+      "expected": 0.6896551724,
+      "got": 0.6896551724137931,
+      "match": true
+    },
+    "mIoU": {
+      "expected": 0.5436902966,
+      "got": 0.5436902966314757,
+      "match": true
+    },
+    "StoryR@0.5": {
+      "expected": 1.0,
+      "got": 1.0,
+      "match": true
+    },
+    "EventF1": {
+      "expected": 0.72,
+      "got": 0.72,
+      "match": true
+    },
+    "P@0.5": {
+      "expected": 0.7692307692,
+      "got": 0.7692307692307693,
+      "match": true
+    },
+    "R@0.5": {
+      "expected": 0.625,
+      "got": 0.625,
+      "match": true
+    },
+    "EventF1_identity": {
+      "expected": 0.72,
+      "got": 0.72,
+      "match": true
+    }
+  },
+  "independent_recompute_all_match": true,
+  "versions": {
+    "fanedit_primary_multiphase_v0": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/01_l74_v0/standard_v0_render_only/candidate_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/01_l74_v0/standard_v0_render_only/initial_render/story_clean.mp4",
+      "status": "RENDERED_ONLY",
+      "label": "FanEdit独立原子多阶段V0",
+      "role": "fanedit_independent_atomic_multiphase_v0",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-fanedit_primary_multiphase_v0",
+      "n_pred_segments": 13,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.5436902966314757,
+      "event_sum": 0.72,
+      "mIoU": 0.5436902966314757,
+      "EventF1": 0.72,
+      "EventF1_score_group": 0.72,
+      "EventF1_identity": 0.72,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.7": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.6896551724137931,
+      "F1@0.5": 0.6896551724137931,
+      "F1@0.7": 0.6896551724137931,
+      "P@0.5": 0.7692307692307693,
+      "R@0.5": 0.625,
+      "StoryR@0.5": 1.0,
+      "duration_sec": 138.72000000000025,
+      "mp4_sha256": "28917645c0015e87265c9044164d3d34c13e3dc442c00750a243c8c3a149c6ea",
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "new_v0": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/story_first_outer/v0_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/01_initial_story/story_clean.mp4",
+      "status": "V3_R",
+      "mp4_sha256": "28917645c0015e87265c9044164d3d34c13e3dc442c00750a243c8c3a149c6ea",
+      "outer_rounds": 0,
+      "label": "多阶段DEV V0 / 新V0",
+      "role": "new_v0",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-new_v0",
+      "n_pred_segments": 13,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.5436902966314757,
+      "event_sum": 0.72,
+      "mIoU": 0.5436902966314757,
+      "EventF1": 0.72,
+      "EventF1_score_group": 0.72,
+      "EventF1_identity": 0.72,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.7": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.6896551724137931,
+      "F1@0.5": 0.6896551724137931,
+      "F1@0.7": 0.6896551724137931,
+      "P@0.5": 0.7692307692307693,
+      "R@0.5": 0.625,
+      "StoryR@0.5": 1.0,
+      "duration_sec": 138.72000000000025,
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "new_v1": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/story_first_outer/v1_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "status": "ACCEPTED_PREVIEW",
+      "mp4_sha256": "c910ade1fc9650399aa3b0d0df856c01b1ac6214b3e7c39ba04a15a973ee83d3",
+      "outer_rounds": 1,
+      "label": "新V1",
+      "role": "new_v1",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-new_v1",
+      "n_pred_segments": 15,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.48733369032417495,
+      "event_sum": 0.7037037037037037,
+      "mIoU": 0.48733369032417495,
+      "EventF1": 0.7037037037037037,
+      "EventF1_score_group": 0.7037037037037037,
+      "EventF1_identity": 0.7037037037037037,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 11,
+            "precision": 0.7333333333333333,
+            "recall": 0.6875,
+            "f1": 0.7096774193548387
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.6666666666666666,
+            "recall": 0.625,
+            "f1": 0.6451612903225806
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        },
+        "0.7": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.6666666666666666,
+            "recall": 0.625,
+            "f1": 0.6451612903225806
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.7096774193548387,
+      "F1@0.5": 0.6451612903225806,
+      "F1@0.7": 0.6451612903225806,
+      "P@0.5": 0.6666666666666666,
+      "R@0.5": 0.625,
+      "StoryR@0.5": 0.0,
+      "duration_sec": 192.76000000000022,
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "new_v2": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/story_first_outer/v2_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "status": "ACCEPTED_PREVIEW",
+      "mp4_sha256": "cb7a9b63bd7579282ce94845ba4d6f4abec8499e7e557fc0df847e29dd28f317",
+      "outer_rounds": 2,
+      "label": "新V2",
+      "role": "new_v2",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-new_v2",
+      "n_pred_segments": 18,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.3981222869064842,
+      "event_sum": 0.6551724137931034,
+      "mIoU": 0.3981222869064842,
+      "EventF1": 0.6551724137931034,
+      "EventF1_score_group": 0.6551724137931034,
+      "EventF1_identity": 0.6551724137931034,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 11,
+            "precision": 0.6111111111111112,
+            "recall": 0.6875,
+            "f1": 0.6470588235294118
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.5555555555555556,
+            "recall": 0.625,
+            "f1": 0.5882352941176471
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        },
+        "0.7": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.5555555555555556,
+            "recall": 0.625,
+            "f1": 0.5882352941176471
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.6470588235294118,
+      "F1@0.5": 0.5882352941176471,
+      "F1@0.7": 0.5882352941176471,
+      "P@0.5": 0.5555555555555556,
+      "R@0.5": 0.625,
+      "StoryR@0.5": 0.0,
+      "duration_sec": 247.1600000000003,
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "new_v3": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/story_first_outer/v3_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/story_first_outer/round_03/trial_render/story_clean.mp4",
+      "status": "ACCEPTED_PREVIEW",
+      "mp4_sha256": "35f3f789de0b04a01e6e2e1d9911000eba4882e32b721691e2d16cb5eeaabaae",
+      "outer_rounds": 3,
+      "label": "新V3",
+      "role": "new_v3",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-new_v3",
+      "n_pred_segments": 20,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.39673761932713414,
+      "event_sum": 0.6557377049180327,
+      "mIoU": 0.39673761932713414,
+      "EventF1": 0.6557377049180327,
+      "EventF1_score_group": 0.6557377049180327,
+      "EventF1_identity": 0.6557377049180327,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 12,
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6666666666666666
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 11,
+            "precision": 0.55,
+            "recall": 0.6875,
+            "f1": 0.6111111111111112
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        },
+        "0.7": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.5,
+            "recall": 0.625,
+            "f1": 0.5555555555555556
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.6666666666666666,
+      "F1@0.5": 0.6111111111111112,
+      "F1@0.7": 0.5555555555555556,
+      "P@0.5": 0.55,
+      "R@0.5": 0.6875,
+      "StoryR@0.5": 0.0,
+      "duration_sec": 283.7900000000004,
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "new_formal_final": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/99_final/final_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L73R_final_L74_L75_L76_v1/02_l75_paid/original_agent/99_final/story_final.mp4",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "delivery_version_id": "v0",
+      "label": "新Formal Final",
+      "role": "formal_final",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-new_formal_final",
+      "n_pred_segments": 13,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.5436902966314757,
+      "event_sum": 0.72,
+      "mIoU": 0.5436902966314757,
+      "EventF1": 0.72,
+      "EventF1_score_group": 0.72,
+      "EventF1_identity": 0.72,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.7": {
+          "segment": {
+            "tp": 10,
+            "precision": 0.7692307692307693,
+            "recall": 0.625,
+            "f1": 0.6896551724137931
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.6896551724137931,
+      "F1@0.5": 0.6896551724137931,
+      "F1@0.7": 0.6896551724137931,
+      "P@0.5": 0.7692307692307693,
+      "R@0.5": 0.625,
+      "StoryR@0.5": 1.0,
+      "duration_sec": 138.72000000000025,
+      "mp4_sha256": "28917645c0015e87265c9044164d3d34c13e3dc442c00750a243c8c3a149c6ea",
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "hist_single_raw_v0": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/03_standard_v0_raw/candidate_edl.json",
+      "label": "历史单阶段RAW V0",
+      "mc_name": "raw_v0_edl",
+      "mp4": null,
+      "status": "HISTORICAL",
+      "historical": true,
+      "role": "hist_single_raw_v0",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-hist_single_raw_v0",
+      "n_pred_segments": 5,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.15977273934052014,
+      "event_sum": 0.05555555555555555,
+      "mIoU": 0.15977273934052014,
+      "EventF1": 0.05555555555555555,
+      "EventF1_score_group": 0.05555555555555555,
+      "EventF1_identity": 0.05555555555555555,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 3,
+            "precision": 0.6,
+            "recall": 0.1875,
+            "f1": 0.2857142857142857
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        },
+        "0.5": {
+          "segment": {
+            "tp": 3,
+            "precision": 0.6,
+            "recall": 0.1875,
+            "f1": 0.2857142857142857
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        },
+        "0.7": {
+          "segment": {
+            "tp": 3,
+            "precision": 0.6,
+            "recall": 0.1875,
+            "f1": 0.2857142857142857
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.2857142857142857,
+      "F1@0.5": 0.2857142857142857,
+      "F1@0.7": 0.2857142857142857,
+      "P@0.5": 0.6,
+      "R@0.5": 0.1875,
+      "StoryR@0.5": 0.0,
+      "duration_sec": 50.100000000000364,
+      "mp4_sha256": null,
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "hist_single_dev_formal_final": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_long_preview_v1/04_original_agent_paid_dev/original_agent/99_final/final_edl.json",
+      "label": "历史单阶段DEV Formal Final",
+      "mc_name": "dev_v0_edl",
+      "mp4": null,
+      "status": "HISTORICAL",
+      "historical": true,
+      "role": "hist_single_dev_formal_final",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped + L73I metric correction (unresolved identity)",
+      "F1@0.3": 0.0,
+      "F1@0.5": 0.0,
+      "F1@0.7": 0.0,
+      "P@0.5": 0.0,
+      "R@0.5": 0.0,
+      "StoryR@0.5": 0.0,
+      "mIoU": 0.1852864652471749,
+      "EventF1": 0.45,
+      "EventF1_identity": null,
+      "EventF1_identity_status": "UNVERIFIED",
+      "n_pred_segments": 7,
+      "n_ref_segments": 16,
+      "iou_sum": 0.1852864652471749,
+      "event_sum": 0.45,
+      "duration_sec": 54.905000000000655,
+      "mIoU_note": "mIoU/EventF1 from L73I corrected story denominators when available; segment F1 from archived ST-scoped file if present",
+      "eval_status": "ARCHIVED_OR_CORRECTED_UNRESOLVED_IDS",
+      "EventF1_status": "UNVERIFIED",
+      "unresolved_native_ids": [
+        "atom_fill_0052_Shot_5434490",
+        "atom_fill_0053_Goal_5434743",
+        "atom_fill_0065_Shot_5661612",
+        "atom_fill_0066_Goal_5662164"
+      ]
+    },
+    "hist_multiphase_raw_v0": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/01_r3_multiphase/raw/r3/initial_edl.json",
+      "label": "多阶段RAW V0",
+      "mc_name": "raw_multiphase_v0",
+      "mp4": null,
+      "status": "HISTORICAL",
+      "historical": true,
+      "role": "hist_multiphase_raw_v0",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped",
+      "denominator": "official_story_counts (mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np+ng))",
+      "reference_story_id": "ST-066-34B9C8A4",
+      "predicted_story_id": "pred-hist_multiphase_raw_v0",
+      "n_pred_segments": 9,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "paired_stories": 1,
+      "iou_sum": 0.3054801407742578,
+      "event_sum": 0.04878048780487805,
+      "mIoU": 0.3054801407742578,
+      "EventF1": 0.04878048780487805,
+      "EventF1_score_group": 0.04878048780487805,
+      "EventF1_identity": 0.04878048780487805,
+      "by_threshold": {
+        "0.3": {
+          "segment": {
+            "tp": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.375,
+            "f1": 0.48
+          },
+          "story_recall": 1.0,
+          "story_tp": 1
+        },
+        "0.5": {
+          "segment": {
+            "tp": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.375,
+            "f1": 0.48
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        },
+        "0.7": {
+          "segment": {
+            "tp": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.375,
+            "f1": 0.48
+          },
+          "story_recall": 0.0,
+          "story_tp": 0
+        }
+      },
+      "F1@0.3": 0.48,
+      "F1@0.5": 0.48,
+      "F1@0.7": 0.48,
+      "P@0.5": 0.6666666666666666,
+      "R@0.5": 0.375,
+      "StoryR@0.5": 0.0,
+      "duration_sec": 91.33999999999969,
+      "mp4_sha256": null,
+      "eval_status": "OK",
+      "EventF1_status": "STRICT_MAPPED",
+      "unresolved_native_ids": []
+    },
+    "hist_multiphase_dev_v0": {
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/01_r3_multiphase/dev/r3/initial_edl.json",
+      "label": "多阶段DEV V0",
+      "mc_name": "dev_multiphase_v0",
+      "mp4": null,
+      "status": "HISTORICAL",
+      "historical": true,
+      "role": "hist_multiphase_dev_v0",
+      "protocol": "fanedit-eval-v2-score_group-ST-scoped + L73I metric correction (unresolved identity)",
+      "F1@0.3": 0.4444444444444444,
+      "F1@0.5": 0.4444444444444444,
+      "F1@0.7": 0.4444444444444444,
+      "P@0.5": 0.5454545454545454,
+      "R@0.5": 0.375,
+      "StoryR@0.5": 0.0,
+      "mIoU": 0.32963800904977464,
+      "EventF1": 0.5777777777777777,
+      "EventF1_identity": null,
+      "EventF1_identity_status": "UNVERIFIED",
+      "n_pred_segments": 11,
+      "n_ref_segments": 16,
+      "iou_sum": 0.32963800904977464,
+      "event_sum": 0.5777777777777777,
+      "duration_sec": 96.14499999999998,
+      "eval_status": "ARCHIVED_OR_CORRECTED_UNRESOLVED_IDS",
+      "EventF1_status": "UNVERIFIED",
+      "unresolved_native_ids": [
+        "atom_fill_0052_Shot_5434490",
+        "atom_fill_0053_Goal_5434743",
+        "atom_fill_0065_Shot_5661612",
+        "atom_fill_0066_Goal_5662164"
+      ]
+    }
+  },
+  "created_at": "2026-12-04T17:11:17.552796+00:00"
+}

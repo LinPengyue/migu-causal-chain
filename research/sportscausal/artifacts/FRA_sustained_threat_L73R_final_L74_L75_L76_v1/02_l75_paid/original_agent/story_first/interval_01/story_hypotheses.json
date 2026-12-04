@@ -1,0 +1,189 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球与射门间出现对方控球或中断则关联不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "aerial_win_to_corner_shot_sequence",
+      "narrative_summary": "一次争顶成功后经界外球形成角球并射门，构成同一攻势的连续施压片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球前是否连续同队控球",
+          "question": "角球是否由该界外球攻势延续而来？",
+          "target_id": "event:event_000116"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶到射门或属同一攻势，尚待验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000114",
+          "target_event_id": "event_000117"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000114",
+        "event_000115",
+        "event_000116",
+        "event_000117"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若扑救前控球方已易主则因果链不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "possession_pair_to_save_denial",
+      "narrative_summary": "两次连续控球后出现扑救，可能构成被门将化解的威胁片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "扑救前控球归属是否同一队",
+          "question": "扑救是否紧接同队控球之后？",
+          "target_id": "event:event_000122"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球推进或导致扑救，属未验证推测",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000121",
+          "target_event_id": "event_000122"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000120",
+        "event_000121",
+        "event_000122"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两事件间无任何对方触球则连续攻势假设成立"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "shot_then_save_two_phase_pressure",
+      "narrative_summary": "射门与稍后扑救分属两段独立施压，非连续控球而是间歇威胁。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球归属是否发生切换",
+          "question": "射门后控球是否易主再回同队？",
+          "target_id": "event:event_000120"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次威胁或为独立片段，非连续攻势",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000117",
+          "target_event_id": "event_000122"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000117",
+        "event_000120",
+        "event_000122"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若角球后射门与扑救间出现对方反击则链条断裂"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "setpiece_chain_aerial_corner_shot",
+      "narrative_summary": "争顶、界外球、角球、射门依次出现，或为定位球链条的累积施压。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球后首次触球归属",
+          "question": "射门是否直接源自该角球？",
+          "target_id": "event:event_000117"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "角球到扑救或属同一施压段，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000116",
+          "target_event_id": "event_000122"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000114",
+        "event_000116",
+        "event_000117",
+        "event_000122"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若界外球与控球间出现对方射门则铺垫假设不成立"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "throwin_to_possession_rebuild",
+      "narrative_summary": "界外球后经两次控球重建攻势，或为射门扑救前的铺垫阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后控球是否同队",
+          "question": "控球是否延续自该界外球？",
+          "target_id": "event:event_000121"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "界外球到扑救或为同一攻势铺垫，待验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000115",
+          "target_event_id": "event_000122"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000115",
+        "event_000120",
+        "event_000121",
+        "event_000122"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
