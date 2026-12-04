@@ -133,7 +133,7 @@ def run(args):
         score["source"]="11.20 score_path on converted FanEdit atoms only"
         write(out/"evidence.json",e);write(out/"score_path.json",score)
         semantics=normalize_for_episodes(e);write(out/"normalized_semantics.json",semantics)
-        a4=out/"06_r2a4";a4.mkdir()
+        a4=out/"06_r2a4"  # r2a4_patterns.run owns directory creation
         templates=[read(ROOT/"patterns"/(tid+".json")) for tid in ("keeper_rescue","alternating_threats")]
         r2a4_patterns.run(e,semantics,score,templates,a4)
         graph,bundle=read(a4/"relation_graph.json"),read(a4/"causal_episodes.json")
