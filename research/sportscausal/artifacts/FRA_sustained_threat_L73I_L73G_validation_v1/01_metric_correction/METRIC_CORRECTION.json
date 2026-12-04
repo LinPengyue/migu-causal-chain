@@ -1,0 +1,205 @@
+{
+  "schema": "sportscausal_L73I_METRIC_CORRECTION_v1",
+  "parent_archive": "artifacts/FRA_sustained_threat_L72_L73_validation_v1",
+  "benchmark": "v1.2.7-ST066-review",
+  "reference": "ST-066-34B9C8A4",
+  "predictions_regenerated": false,
+  "official_evaluator_modified": false,
+  "bug": "story-level mIoU and score_group Event F1 wrongly divided by max(pred_segments, ref_segments)=16 instead of story counts",
+  "correction": "use official evaluate.py story denominators: mIoU=iou_sum/max(np_stories,ng_stories); EventF1=2*event_sum/(np_stories+ng_stories)",
+  "old_archive_preserved": true,
+  "rows": [
+    {
+      "name": "raw_v0_edl",
+      "prediction_frozen": true,
+      "pred_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/raw_v0_edl_pred.json",
+      "old_scores_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/raw_v0_edl_scores.json",
+      "n_pred_segments": 5,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "iou_sum": 0.15977273934052014,
+      "event_sum": 0.2777777777777778,
+      "paired_stories": 1,
+      "bug": {
+        "description": "story-level mIoU/event used max(n_pred_segments,n_ref_segments)=16 as denominator instead of max(n_pred_stories,n_ref_stories)=1",
+        "old_archived_miou": 0.009985796208782509,
+        "recomputed_buggy_miou": 0.009985796208782509,
+        "old_event_f1_raw_score_group": 0.017361111111111112,
+        "recomputed_buggy_event_sum_over_max_segs": 0.017361111111111112
+      },
+      "corrected": {
+        "mIoU": 0.15977273934052014,
+        "expected_independent_mIoU": 0.1597727393,
+        "miou_matches_expected": true,
+        "score_group_EventF1_story_denominated": 0.2777777777777778,
+        "F1@0.3": 0.2857142857142857,
+        "F1@0.5": 0.2857142857142857,
+        "F1@0.7": 0.2857142857142857,
+        "P@0.5": 0.6,
+        "R@0.5": 0.1875,
+        "StoryR@0.5": 0.0,
+        "identity_EventF1_status": "STRICT_MAPPED",
+        "identity_EventF1_official": 0.2777777777777778,
+        "identity_EventF1_strict_credit": 0.2777777777777778,
+        "identity_EventF1_note": "identity Event F1 was not divided by 16; DEV remains UNVERIFIED; score_group EventF1 had same denominator bug and is corrected here separately"
+      },
+      "segment_metrics_unchanged": {
+        "F1@0.5_old": 0.2857142857142857,
+        "F1@0.5_new": 0.2857142857142857,
+        "same": true
+      }
+    },
+    {
+      "name": "dev_v0_edl",
+      "prediction_frozen": true,
+      "pred_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/dev_v0_edl_pred.json",
+      "old_scores_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/dev_v0_edl_scores.json",
+      "n_pred_segments": 7,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "iou_sum": 0.1852864652471749,
+      "event_sum": 0.45,
+      "paired_stories": 1,
+      "bug": {
+        "description": "story-level mIoU/event used max(n_pred_segments,n_ref_segments)=16 as denominator instead of max(n_pred_stories,n_ref_stories)=1",
+        "old_archived_miou": 0.011580404077948431,
+        "recomputed_buggy_miou": 0.011580404077948431,
+        "old_event_f1_raw_score_group": 0.028125,
+        "recomputed_buggy_event_sum_over_max_segs": 0.028125
+      },
+      "corrected": {
+        "mIoU": 0.1852864652471749,
+        "expected_independent_mIoU": 0.1852864652,
+        "miou_matches_expected": true,
+        "score_group_EventF1_story_denominated": 0.45,
+        "F1@0.3": 0.2608695652173913,
+        "F1@0.5": 0.2608695652173913,
+        "F1@0.7": 0.2608695652173913,
+        "P@0.5": 0.42857142857142855,
+        "R@0.5": 0.1875,
+        "StoryR@0.5": 0.0,
+        "identity_EventF1_status": "UNVERIFIED",
+        "identity_EventF1_official": null,
+        "identity_EventF1_strict_credit": 0.25,
+        "identity_EventF1_note": "identity Event F1 was not divided by 16; DEV remains UNVERIFIED; score_group EventF1 had same denominator bug and is corrected here separately"
+      },
+      "segment_metrics_unchanged": {
+        "F1@0.5_old": 0.2608695652173913,
+        "F1@0.5_new": 0.2608695652173913,
+        "same": true
+      }
+    },
+    {
+      "name": "raw_multiphase_v0",
+      "prediction_frozen": true,
+      "pred_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/raw_multiphase_v0_pred.json",
+      "old_scores_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/raw_multiphase_v0_scores.json",
+      "n_pred_segments": 9,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "iou_sum": 0.3054801407742578,
+      "event_sum": 0.43902439024390244,
+      "paired_stories": 1,
+      "bug": {
+        "description": "story-level mIoU/event used max(n_pred_segments,n_ref_segments)=16 as denominator instead of max(n_pred_stories,n_ref_stories)=1",
+        "old_archived_miou": 0.01909250879839111,
+        "recomputed_buggy_miou": 0.01909250879839111,
+        "old_event_f1_raw_score_group": 0.027439024390243903,
+        "recomputed_buggy_event_sum_over_max_segs": 0.027439024390243903
+      },
+      "corrected": {
+        "mIoU": 0.3054801407742578,
+        "expected_independent_mIoU": 0.3054801408,
+        "miou_matches_expected": true,
+        "score_group_EventF1_story_denominated": 0.43902439024390244,
+        "F1@0.3": 0.48,
+        "F1@0.5": 0.48,
+        "F1@0.7": 0.48,
+        "P@0.5": 0.6666666666666666,
+        "R@0.5": 0.375,
+        "StoryR@0.5": 0.0,
+        "identity_EventF1_status": "STRICT_MAPPED",
+        "identity_EventF1_official": 0.43902439024390244,
+        "identity_EventF1_strict_credit": 0.43902439024390244,
+        "identity_EventF1_note": "identity Event F1 was not divided by 16; DEV remains UNVERIFIED; score_group EventF1 had same denominator bug and is corrected here separately"
+      },
+      "segment_metrics_unchanged": {
+        "F1@0.5_old": 0.48,
+        "F1@0.5_new": 0.48,
+        "same": true
+      }
+    },
+    {
+      "name": "dev_multiphase_v0",
+      "prediction_frozen": true,
+      "pred_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/dev_multiphase_v0_pred.json",
+      "old_scores_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/FRA_sustained_threat_L72_L73_validation_v1/04_eval/dev_multiphase_v0_scores.json",
+      "n_pred_segments": 11,
+      "n_ref_segments": 16,
+      "n_pred_stories": 1,
+      "n_ref_stories": 1,
+      "iou_sum": 0.32963800904977464,
+      "event_sum": 0.5777777777777777,
+      "paired_stories": 1,
+      "bug": {
+        "description": "story-level mIoU/event used max(n_pred_segments,n_ref_segments)=16 as denominator instead of max(n_pred_stories,n_ref_stories)=1",
+        "old_archived_miou": 0.020602375565610915,
+        "recomputed_buggy_miou": 0.020602375565610915,
+        "old_event_f1_raw_score_group": 0.03611111111111111,
+        "recomputed_buggy_event_sum_over_max_segs": 0.03611111111111111
+      },
+      "corrected": {
+        "mIoU": 0.32963800904977464,
+        "expected_independent_mIoU": 0.329638009,
+        "miou_matches_expected": true,
+        "score_group_EventF1_story_denominated": 0.5777777777777777,
+        "F1@0.3": 0.4444444444444444,
+        "F1@0.5": 0.4444444444444444,
+        "F1@0.7": 0.4444444444444444,
+        "P@0.5": 0.5454545454545454,
+        "R@0.5": 0.375,
+        "StoryR@0.5": 0.0,
+        "identity_EventF1_status": "UNVERIFIED",
+        "identity_EventF1_official": null,
+        "identity_EventF1_strict_credit": 0.4,
+        "identity_EventF1_note": "identity Event F1 was not divided by 16; DEV remains UNVERIFIED; score_group EventF1 had same denominator bug and is corrected here separately"
+      },
+      "segment_metrics_unchanged": {
+        "F1@0.5_old": 0.4444444444444444,
+        "F1@0.5_new": 0.4444444444444444,
+        "same": true
+      }
+    }
+  ],
+  "summary": {
+    "historical_RAW_V0": {
+      "mIoU": 0.15977273934052014,
+      "EventF1": 0.2777777777777778,
+      "EventF1_status": "STRICT_MAPPED",
+      "score_group_EventF1": 0.2777777777777778
+    },
+    "historical_DEV_V0": {
+      "mIoU": 0.1852864652471749,
+      "EventF1": null,
+      "EventF1_status": "UNVERIFIED",
+      "score_group_EventF1": 0.45
+    },
+    "new_RAW_multiphase": {
+      "mIoU": 0.3054801407742578,
+      "EventF1": 0.43902439024390244,
+      "EventF1_status": "STRICT_MAPPED",
+      "score_group_EventF1": 0.43902439024390244
+    },
+    "new_DEV_multiphase": {
+      "mIoU": 0.32963800904977464,
+      "EventF1": null,
+      "EventF1_status": "UNVERIFIED",
+      "score_group_EventF1": 0.5777777777777777
+    }
+  },
+  "all_expected_miou_matched": true,
+  "created_at": "2026-12-04T08:21:04.341328+00:00"
+}

@@ -1,0 +1,2422 @@
+{
+  "a_story_template_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "big_win",
+    "category": "战局故事链",
+    "subtype": "大比分完胜",
+    "narrative_goal": [
+      "从开场到终场呈现获胜方建立、扩大或恢复比分优势的真实过程"
+    ],
+    "subjects": [
+      "team_2"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "莱万特",
+        "color": "蓝色"
+      },
+      "team_2": {
+        "name": "巴列卡诺",
+        "color": "白色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "score:1",
+        "score_before": "0:0",
+        "score_after": "0:1",
+        "confirmation_t_sec": 1359.22,
+        "action_t_sec": 1281.935,
+        "event_id": "atom_fill_0004_Goal_1281935"
+      },
+      {
+        "node_id": "score:2",
+        "score_before": "0:1",
+        "score_after": "0:2",
+        "confirmation_t_sec": 2163.38,
+        "action_t_sec": 2080.78,
+        "event_id": "atom_fill_0019_Goal_2080780"
+      },
+      {
+        "node_id": "score:3",
+        "score_before": "0:2",
+        "score_after": "0:3",
+        "confirmation_t_sec": 5789.37,
+        "action_t_sec": 5690.415,
+        "event_id": "atom_fill_0096_Goal_5690415"
+      }
+    ],
+    "initial_story_structure": [
+      {
+        "node_id": "score:1",
+        "type": "anchor",
+        "role": "winner_take_lead_1_goal_action",
+        "actor": "team_2",
+        "score": "0:1",
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "big_win:context:1",
+        "type": "anchor",
+        "role": "big_win_cancelled_attempt",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "big_win:context:4",
+        "type": "anchor",
+        "role": "big_win_winner_attempt_only",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "score:2",
+        "type": "anchor",
+        "role": "winner_extend_lead_2_goal_action",
+        "actor": "team_2",
+        "score": "0:2",
+        "segment_ids": [
+          "seg:4",
+          "seg:5"
+        ]
+      },
+      {
+        "node_id": "big_win:context:6",
+        "type": "anchor",
+        "role": "big_win_opponent_attempt_only",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:6"
+        ]
+      },
+      {
+        "node_id": "big_win:context:8",
+        "type": "anchor",
+        "role": "big_win_winner_restart_opportunity",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:7"
+        ]
+      },
+      {
+        "node_id": "big_win:context:9",
+        "type": "anchor",
+        "role": "big_win_winner_defensive_response",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:8"
+        ]
+      },
+      {
+        "node_id": "score:3",
+        "type": "anchor",
+        "role": "winner_extend_lead_3_goal_action",
+        "actor": "team_2",
+        "score": "0:3",
+        "segment_ids": [
+          "seg:9",
+          "seg:10",
+          "seg:11",
+          "seg:12"
+        ]
+      },
+      {
+        "node_id": "big_win:context:10",
+        "type": "anchor",
+        "role": "big_win_opponent_attempt_only",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:13"
+        ]
+      },
+      {
+        "node_id": "big_win:full_time",
+        "type": "anchor",
+        "role": "match_full_time",
+        "actor": null,
+        "score": "0:3",
+        "segment_ids": [
+          "seg:14"
+        ]
+      }
+    ],
+    "terminal_evidence": {
+      "full_time_event_id": "event_000443",
+      "full_time_t_sec": 7548.04,
+      "full_time_window": [
+        7539.13,
+        7549.26
+      ],
+      "terminal_score": "0:3",
+      "score_witness_event_ids": [
+        "event_000442"
+      ],
+      "score_witness_t_sec": 7540.97,
+      "score_witness_gap_sec": 7.069999999999709,
+      "max_score_witness_gap_sec": 180.0,
+      "basis": "last_live_score_metadata_plus_native_full_time_annotation",
+      "final_score_visually_verified": false,
+      "full_time_visually_verified": false
+    },
+    "final_margin": 3,
+    "cancelled_attempts": [
+      {
+        "node_id": "big_win:context:1",
+        "event_ids": [
+          "atom_fill_0014_Goal_1411009"
+        ],
+        "score_increment": false,
+        "actor": null
+      }
+    ],
+    "context_policy": "Develop the winner's full score progression from opening to full time. Preserve every valid score change including opponent goals, actual attacking development and defensive responses. Cancelled goals do not change score; do not infer an unresolved actor. A large final margin is not proof of continuous dominance. Enriched point-action windows and local support may be incomplete; verify complete goal footage rather than infer causality or use confirmation times as clip boundaries."
+  },
+  "agent_story_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "big_win",
+    "category": "战局故事链",
+    "subtype": "大比分完胜",
+    "narrative_goal": [
+      "从开场到终场呈现获胜方建立、扩大或恢复比分优势的真实过程"
+    ],
+    "subjects": [
+      "team_2"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "莱万特",
+        "color": "蓝色"
+      },
+      "team_2": {
+        "name": "巴列卡诺",
+        "color": "白色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "score:1",
+        "score_before": "0:0",
+        "score_after": "0:1",
+        "confirmation_t_sec": 1359.22,
+        "action_t_sec": 1281.935,
+        "event_id": "atom_fill_0004_Goal_1281935"
+      },
+      {
+        "node_id": "score:2",
+        "score_before": "0:1",
+        "score_after": "0:2",
+        "confirmation_t_sec": 2163.38,
+        "action_t_sec": 2080.78,
+        "event_id": "atom_fill_0019_Goal_2080780"
+      },
+      {
+        "node_id": "score:3",
+        "score_before": "0:2",
+        "score_after": "0:3",
+        "confirmation_t_sec": 5789.37,
+        "action_t_sec": 5690.415,
+        "event_id": "atom_fill_0096_Goal_5690415"
+      }
+    ],
+    "required_nodes": [
+      {
+        "node_id": "score:1",
+        "type": "anchor",
+        "role": "winner_take_lead_1_goal_action",
+        "actor": "team_2",
+        "score": "0:1",
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "big_win:context:1",
+        "type": "anchor",
+        "role": "big_win_cancelled_attempt",
+        "actor": null,
+        "score": null,
+        "segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "big_win:context:4",
+        "type": "anchor",
+        "role": "big_win_winner_attempt_only",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "score:2",
+        "type": "anchor",
+        "role": "winner_extend_lead_2_goal_action",
+        "actor": "team_2",
+        "score": "0:2",
+        "segment_ids": [
+          "seg:4",
+          "seg:5"
+        ]
+      },
+      {
+        "node_id": "big_win:context:6",
+        "type": "anchor",
+        "role": "big_win_opponent_attempt_only",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:6"
+        ]
+      },
+      {
+        "node_id": "big_win:context:8",
+        "type": "anchor",
+        "role": "big_win_winner_restart_opportunity",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:7"
+        ]
+      },
+      {
+        "node_id": "big_win:context:9",
+        "type": "anchor",
+        "role": "big_win_winner_defensive_response",
+        "actor": "team_2",
+        "score": null,
+        "segment_ids": [
+          "seg:8"
+        ]
+      },
+      {
+        "node_id": "score:3",
+        "type": "anchor",
+        "role": "winner_extend_lead_3_goal_action",
+        "actor": "team_2",
+        "score": "0:3",
+        "segment_ids": [
+          "seg:9",
+          "seg:10",
+          "seg:11",
+          "seg:12"
+        ]
+      },
+      {
+        "node_id": "big_win:context:10",
+        "type": "anchor",
+        "role": "big_win_opponent_attempt_only",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:13"
+        ]
+      },
+      {
+        "node_id": "big_win:full_time",
+        "type": "anchor",
+        "role": "match_full_time",
+        "actor": null,
+        "score": "0:3",
+        "segment_ids": [
+          "seg:14"
+        ]
+      }
+    ],
+    "chain_ids": [
+      "pred_0008",
+      "pred_0009",
+      "pred_0010",
+      "v3_outcome_0080",
+      "pred_0011",
+      "pred_0016",
+      "pred_0017",
+      "pred_0018",
+      "pred_0019",
+      "v3_outcome_0083",
+      "pred_0033",
+      "pred_0034",
+      "pred_0046",
+      "pred_0047",
+      "pred_0048",
+      "pred_0056",
+      "pred_0057",
+      "pred_0058",
+      "pred_0076",
+      "pred_0077"
+    ],
+    "observation_task_ids": [
+      "observe:1",
+      "observe:2",
+      "observe:3",
+      "observe:4",
+      "observe:5",
+      "observe:6",
+      "observe:big_win:big_win:1"
+    ],
+    "causal_relations_are_hypotheses": true
+  },
+  "schema_version": "r3_legacy_agent_input_v1",
+  "algorithm": "R3",
+  "template_id": "big_win",
+  "template_name": "大比分完胜",
+  "template": {
+    "category": "战局故事链",
+    "subtype": "大比分完胜",
+    "narrative_goal": [
+      "从开场到终场呈现获胜方建立、扩大或恢复比分优势的真实过程"
+    ],
+    "subjects": [
+      "team_2"
+    ],
+    "narrative_edges": [
+      {
+        "from": "score:0",
+        "to": "score:1",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "score:1",
+        "to": "big_win:context:1",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "big_win:context:1",
+        "to": "big_win:context:4",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "big_win:context:4",
+        "to": "score:2",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "score:2",
+        "to": "big_win:context:6",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "big_win:context:6",
+        "to": "big_win:context:8",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "big_win:context:8",
+        "to": "big_win:context:9",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "big_win:context:9",
+        "to": "score:3",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "score:3",
+        "to": "big_win:context:10",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      },
+      {
+        "from": "big_win:context:10",
+        "to": "big_win:full_time",
+        "edge_type": "observed_big_win_story_order",
+        "relation": "observed_big_win_story_order",
+        "causal_verified": false
+      }
+    ]
+  },
+  "title": "大比分完胜",
+  "match_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+  "protagonist": {
+    "side": "right",
+    "team_name": "巴列卡诺",
+    "teams": {
+      "left": "莱万特",
+      "right": "巴列卡诺"
+    }
+  },
+  "beats": [
+    {
+      "node_id": "score:0",
+      "node_type": "transition",
+      "kind": "score_state",
+      "actor": "team_2",
+      "actor_role": "state_subject",
+      "required": false,
+      "score": "0:0",
+      "state_sign": 0,
+      "score_beneficiary": null,
+      "event_ids": [],
+      "media_windows": [],
+      "action_time_interval": [
+        614.01,
+        614.01
+      ],
+      "observation_task_ids": [],
+      "localization_status": "opening_state_only",
+      "role": "transition"
+    },
+    {
+      "node_id": "score:1",
+      "node_type": "anchor",
+      "kind": "score_state",
+      "actor": "team_2",
+      "actor_role": "state_subject",
+      "required": true,
+      "score": "0:1",
+      "state_sign": 1,
+      "score_beneficiary": "team_2",
+      "event_ids": [
+        "atom_fill_0003_Corner_kick_1281007",
+        "atom_fill_0004_Goal_1281935"
+      ],
+      "media_windows": [
+        [
+          1281.007,
+          1283.935
+        ]
+      ],
+      "action_time_interval": [
+        1281.935,
+        1281.935
+      ],
+      "observation_task_ids": [
+        "observe:1"
+      ],
+      "localization_status": "localized_annotation_candidate",
+      "role": "winner_take_lead_1_goal_action"
+    },
+    {
+      "node_id": "big_win:context:1",
+      "node_type": "anchor",
+      "kind": "big_win_development",
+      "predicate": "big_win_cancelled_attempt",
+      "actor": null,
+      "required": true,
+      "event_ids": [
+        "atom_fill_0014_Goal_1411009"
+      ],
+      "media_windows": [
+        [
+          1411.009,
+          1413.009
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "big_win_cancelled_attempt"
+    },
+    {
+      "node_id": "big_win:context:4",
+      "node_type": "anchor",
+      "kind": "big_win_development",
+      "predicate": "big_win_winner_attempt_only",
+      "actor": "team_2",
+      "required": true,
+      "event_ids": [
+        "event_000169"
+      ],
+      "media_windows": [
+        [
+          1977.5,
+          2003.64
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "big_win_winner_attempt_only"
+    },
+    {
+      "node_id": "score:2",
+      "node_type": "anchor",
+      "kind": "score_state",
+      "actor": "team_2",
+      "actor_role": "state_subject",
+      "required": true,
+      "score": "0:2",
+      "state_sign": 1,
+      "score_beneficiary": "team_2",
+      "event_ids": [
+        "atom_fill_0015_Dribble_past_2071609",
+        "atom_fill_0016_Assist_2077752",
+        "atom_fill_0017_Win_an_aerial_duel_2078978",
+        "atom_fill_0018_Shot_2080397",
+        "atom_fill_0019_Goal_2080780"
+      ],
+      "media_windows": [
+        [
+          2071.609,
+          2073.609
+        ],
+        [
+          2077.752,
+          2082.78
+        ]
+      ],
+      "action_time_interval": [
+        2080.78,
+        2080.78
+      ],
+      "observation_task_ids": [
+        "observe:2"
+      ],
+      "localization_status": "localized_annotation_candidate",
+      "role": "winner_extend_lead_2_goal_action"
+    },
+    {
+      "node_id": "big_win:context:6",
+      "node_type": "anchor",
+      "kind": "big_win_development",
+      "predicate": "big_win_opponent_attempt_only",
+      "actor": "team_1",
+      "required": true,
+      "event_ids": [
+        "event_000239"
+      ],
+      "media_windows": [
+        [
+          3434.21,
+          3444.06
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "big_win_opponent_attempt_only"
+    },
+    {
+      "node_id": "big_win:context:8",
+      "node_type": "anchor",
+      "kind": "big_win_development",
+      "predicate": "big_win_winner_restart_opportunity",
+      "actor": "team_2",
+      "required": true,
+      "event_ids": [
+        "event_000301"
+      ],
+      "media_windows": [
+        [
+          4745.58,
+          4761.73
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "big_win_winner_restart_opportunity"
+    },
+    {
+      "node_id": "big_win:context:9",
+      "node_type": "anchor",
+      "kind": "big_win_development",
+      "predicate": "big_win_winner_defensive_response",
+      "actor": "team_2",
+      "required": true,
+      "event_ids": [
+        "event_000306"
+      ],
+      "media_windows": [
+        [
+          4812.59,
+          4833.97
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "big_win_winner_defensive_response"
+    },
+    {
+      "node_id": "score:3",
+      "node_type": "anchor",
+      "kind": "score_state",
+      "actor": "team_2",
+      "actor_role": "state_subject",
+      "required": true,
+      "score": "0:3",
+      "state_sign": 1,
+      "score_beneficiary": "team_2",
+      "event_ids": [
+        "atom_fill_0093_Win_an_aerial_duel_5680904",
+        "atom_fill_0094_Defensive_action_5683594",
+        "atom_fill_0095_Assist_5686329",
+        "atom_fill_0096_Goal_5690415"
+      ],
+      "media_windows": [
+        [
+          5680.904,
+          5682.904
+        ],
+        [
+          5683.594,
+          5685.594
+        ],
+        [
+          5686.329,
+          5688.329
+        ],
+        [
+          5690.415,
+          5692.415
+        ]
+      ],
+      "action_time_interval": [
+        5690.415,
+        5690.415
+      ],
+      "observation_task_ids": [
+        "observe:3"
+      ],
+      "localization_status": "localized_annotation_candidate",
+      "role": "winner_extend_lead_3_goal_action"
+    },
+    {
+      "node_id": "big_win:context:10",
+      "node_type": "anchor",
+      "kind": "big_win_development",
+      "predicate": "big_win_opponent_attempt_only",
+      "actor": "team_1",
+      "required": true,
+      "event_ids": [
+        "event_000441"
+      ],
+      "media_windows": [
+        [
+          7528.38,
+          7538.73
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "big_win_opponent_attempt_only"
+    },
+    {
+      "node_id": "big_win:full_time",
+      "node_type": "anchor",
+      "kind": "terminal_observation",
+      "predicate": "match_full_time",
+      "actor": null,
+      "actor_role": "match_terminal_annotation",
+      "required": true,
+      "score": "0:3",
+      "event_ids": [
+        "event_000443"
+      ],
+      "media_windows": [
+        [
+          7539.13,
+          7549.26
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "match_full_time"
+    }
+  ],
+  "story_tier": "HUMAN_ATOM_ENRICHED_DEV",
+  "missing_evidence": [],
+  "segments": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1281.007,
+      "media_out": 1283.935,
+      "event_ids": [
+        "atom_fill_0003_Corner_kick_1281007",
+        "atom_fill_0004_Goal_1281935"
+      ],
+      "short_chain_ids": [
+        "pred_0008",
+        "pred_0009",
+        "pred_0010",
+        "v3_outcome_0080"
+      ],
+      "story_node_ids": [
+        "score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:1"
+      ],
+      "role": "winner_take_lead_1_goal_action",
+      "beat": "winner_take_lead_1_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1281.007,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1411.009,
+      "media_out": 1413.009,
+      "event_ids": [
+        "atom_fill_0014_Goal_1411009"
+      ],
+      "short_chain_ids": [
+        "pred_0011"
+      ],
+      "story_node_ids": [
+        "big_win:context:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:1"
+      ],
+      "role": "big_win_cancelled_attempt",
+      "beat": "big_win_cancelled_attempt",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1411.009,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1977.5,
+      "media_out": 2003.64,
+      "event_ids": [
+        "event_000169"
+      ],
+      "short_chain_ids": [
+        "pred_0016",
+        "pred_0017"
+      ],
+      "story_node_ids": [
+        "big_win:context:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:4"
+      ],
+      "role": "big_win_winner_attempt_only",
+      "beat": "big_win_winner_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1977.5,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:4",
+      "source_material_id": "material:4",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 2071.609,
+      "media_out": 2073.609,
+      "event_ids": [
+        "atom_fill_0015_Dribble_past_2071609"
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018",
+        "pred_0019",
+        "v3_outcome_0083"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 4,
+      "narrative_order": 4,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2071.609,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:5",
+      "source_material_id": "material:5",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 2077.752,
+      "media_out": 2082.78,
+      "event_ids": [
+        "atom_fill_0016_Assist_2077752",
+        "atom_fill_0017_Win_an_aerial_duel_2078978",
+        "atom_fill_0018_Shot_2080397",
+        "atom_fill_0019_Goal_2080780"
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018",
+        "pred_0019",
+        "v3_outcome_0083"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 5,
+      "narrative_order": 5,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "winner_extend_lead_2_goal_action",
+      "beat": "winner_extend_lead_2_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2077.752,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:6",
+      "source_material_id": "material:6",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 3434.21,
+      "media_out": 3444.06,
+      "event_ids": [
+        "event_000239"
+      ],
+      "short_chain_ids": [
+        "pred_0033",
+        "pred_0034"
+      ],
+      "story_node_ids": [
+        "big_win:context:6"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 6,
+      "narrative_order": 6,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:6"
+      ],
+      "role": "big_win_opponent_attempt_only",
+      "beat": "big_win_opponent_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3434.21,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:7",
+      "source_material_id": "material:7",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 4745.58,
+      "media_out": 4761.73,
+      "event_ids": [
+        "event_000301"
+      ],
+      "short_chain_ids": [
+        "pred_0046",
+        "pred_0047"
+      ],
+      "story_node_ids": [
+        "big_win:context:8"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 7,
+      "narrative_order": 7,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:8"
+      ],
+      "role": "big_win_winner_restart_opportunity",
+      "beat": "big_win_winner_restart_opportunity",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4745.58,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:8",
+      "source_material_id": "material:8",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 4812.59,
+      "media_out": 4833.97,
+      "event_ids": [
+        "event_000306"
+      ],
+      "short_chain_ids": [
+        "pred_0047",
+        "pred_0048"
+      ],
+      "story_node_ids": [
+        "big_win:context:9"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 8,
+      "narrative_order": 8,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:9"
+      ],
+      "role": "big_win_winner_defensive_response",
+      "beat": "big_win_winner_defensive_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4812.59,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:9",
+      "source_material_id": "material:9",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5680.904,
+      "media_out": 5682.904,
+      "event_ids": [
+        "atom_fill_0093_Win_an_aerial_duel_5680904"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 9,
+      "narrative_order": 9,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5680.904,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:10",
+      "source_material_id": "material:10",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5683.594,
+      "media_out": 5685.594,
+      "event_ids": [
+        "atom_fill_0094_Defensive_action_5683594"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 10,
+      "narrative_order": 10,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5683.594,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:11",
+      "source_material_id": "material:11",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5686.329,
+      "media_out": 5688.329,
+      "event_ids": [
+        "atom_fill_0095_Assist_5686329"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 11,
+      "narrative_order": 11,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5686.329,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:12",
+      "source_material_id": "material:12",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5690.415,
+      "media_out": 5692.415,
+      "event_ids": [
+        "atom_fill_0096_Goal_5690415"
+      ],
+      "short_chain_ids": [
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 12,
+      "narrative_order": 12,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "winner_extend_lead_3_goal_action",
+      "beat": "winner_extend_lead_3_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5690.415,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:13",
+      "source_material_id": "material:13",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 7528.38,
+      "media_out": 7538.73,
+      "event_ids": [
+        "event_000441"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "big_win:context:10"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 13,
+      "narrative_order": 13,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:10"
+      ],
+      "role": "big_win_opponent_attempt_only",
+      "beat": "big_win_opponent_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7528.38,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:14",
+      "source_material_id": "material:14",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 7539.13,
+      "media_out": 7549.26,
+      "event_ids": [
+        "event_000443"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "big_win:full_time"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 14,
+      "narrative_order": 14,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:full_time"
+      ],
+      "role": "match_full_time",
+      "beat": "match_full_time",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7539.13,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1281.007,
+      "media_out": 1283.935,
+      "event_ids": [
+        "atom_fill_0003_Corner_kick_1281007",
+        "atom_fill_0004_Goal_1281935"
+      ],
+      "short_chain_ids": [
+        "pred_0008",
+        "pred_0009",
+        "pred_0010",
+        "v3_outcome_0080"
+      ],
+      "story_node_ids": [
+        "score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:1"
+      ],
+      "role": "winner_take_lead_1_goal_action",
+      "beat": "winner_take_lead_1_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1281.007,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1411.009,
+      "media_out": 1413.009,
+      "event_ids": [
+        "atom_fill_0014_Goal_1411009"
+      ],
+      "short_chain_ids": [
+        "pred_0011"
+      ],
+      "story_node_ids": [
+        "big_win:context:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:1"
+      ],
+      "role": "big_win_cancelled_attempt",
+      "beat": "big_win_cancelled_attempt",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1411.009,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1977.5,
+      "media_out": 2003.64,
+      "event_ids": [
+        "event_000169"
+      ],
+      "short_chain_ids": [
+        "pred_0016",
+        "pred_0017"
+      ],
+      "story_node_ids": [
+        "big_win:context:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:4"
+      ],
+      "role": "big_win_winner_attempt_only",
+      "beat": "big_win_winner_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1977.5,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:4",
+      "source_material_id": "material:4",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 2071.609,
+      "media_out": 2073.609,
+      "event_ids": [
+        "atom_fill_0015_Dribble_past_2071609"
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018",
+        "pred_0019",
+        "v3_outcome_0083"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 4,
+      "narrative_order": 4,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2071.609,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:5",
+      "source_material_id": "material:5",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 2077.752,
+      "media_out": 2082.78,
+      "event_ids": [
+        "atom_fill_0016_Assist_2077752",
+        "atom_fill_0017_Win_an_aerial_duel_2078978",
+        "atom_fill_0018_Shot_2080397",
+        "atom_fill_0019_Goal_2080780"
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018",
+        "pred_0019",
+        "v3_outcome_0083"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 5,
+      "narrative_order": 5,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "winner_extend_lead_2_goal_action",
+      "beat": "winner_extend_lead_2_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2077.752,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:6",
+      "source_material_id": "material:6",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 3434.21,
+      "media_out": 3444.06,
+      "event_ids": [
+        "event_000239"
+      ],
+      "short_chain_ids": [
+        "pred_0033",
+        "pred_0034"
+      ],
+      "story_node_ids": [
+        "big_win:context:6"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 6,
+      "narrative_order": 6,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:6"
+      ],
+      "role": "big_win_opponent_attempt_only",
+      "beat": "big_win_opponent_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3434.21,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:7",
+      "source_material_id": "material:7",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 4745.58,
+      "media_out": 4761.73,
+      "event_ids": [
+        "event_000301"
+      ],
+      "short_chain_ids": [
+        "pred_0046",
+        "pred_0047"
+      ],
+      "story_node_ids": [
+        "big_win:context:8"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 7,
+      "narrative_order": 7,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:8"
+      ],
+      "role": "big_win_winner_restart_opportunity",
+      "beat": "big_win_winner_restart_opportunity",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4745.58,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:8",
+      "source_material_id": "material:8",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 4812.59,
+      "media_out": 4833.97,
+      "event_ids": [
+        "event_000306"
+      ],
+      "short_chain_ids": [
+        "pred_0047",
+        "pred_0048"
+      ],
+      "story_node_ids": [
+        "big_win:context:9"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 8,
+      "narrative_order": 8,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:9"
+      ],
+      "role": "big_win_winner_defensive_response",
+      "beat": "big_win_winner_defensive_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4812.59,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:9",
+      "source_material_id": "material:9",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5680.904,
+      "media_out": 5682.904,
+      "event_ids": [
+        "atom_fill_0093_Win_an_aerial_duel_5680904"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 9,
+      "narrative_order": 9,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5680.904,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:10",
+      "source_material_id": "material:10",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5683.594,
+      "media_out": 5685.594,
+      "event_ids": [
+        "atom_fill_0094_Defensive_action_5683594"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 10,
+      "narrative_order": 10,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5683.594,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:11",
+      "source_material_id": "material:11",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5686.329,
+      "media_out": 5688.329,
+      "event_ids": [
+        "atom_fill_0095_Assist_5686329"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 11,
+      "narrative_order": 11,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5686.329,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:12",
+      "source_material_id": "material:12",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5690.415,
+      "media_out": 5692.415,
+      "event_ids": [
+        "atom_fill_0096_Goal_5690415"
+      ],
+      "short_chain_ids": [
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 12,
+      "narrative_order": 12,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "winner_extend_lead_3_goal_action",
+      "beat": "winner_extend_lead_3_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5690.415,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:13",
+      "source_material_id": "material:13",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 7528.38,
+      "media_out": 7538.73,
+      "event_ids": [
+        "event_000441"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "big_win:context:10"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 13,
+      "narrative_order": 13,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:10"
+      ],
+      "role": "big_win_opponent_attempt_only",
+      "beat": "big_win_opponent_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7528.38,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:14",
+      "source_material_id": "material:14",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 7539.13,
+      "media_out": 7549.26,
+      "event_ids": [
+        "event_000443"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "big_win:full_time"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 14,
+      "narrative_order": 14,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:full_time"
+      ],
+      "role": "match_full_time",
+      "beat": "match_full_time",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7539.13,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "candidate_edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1281.007,
+      "media_out": 1283.935,
+      "event_ids": [
+        "atom_fill_0003_Corner_kick_1281007",
+        "atom_fill_0004_Goal_1281935"
+      ],
+      "short_chain_ids": [
+        "pred_0008",
+        "pred_0009",
+        "pred_0010",
+        "v3_outcome_0080"
+      ],
+      "story_node_ids": [
+        "score:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:1"
+      ],
+      "role": "winner_take_lead_1_goal_action",
+      "beat": "winner_take_lead_1_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1281.007,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1411.009,
+      "media_out": 1413.009,
+      "event_ids": [
+        "atom_fill_0014_Goal_1411009"
+      ],
+      "short_chain_ids": [
+        "pred_0011"
+      ],
+      "story_node_ids": [
+        "big_win:context:1"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:1"
+      ],
+      "role": "big_win_cancelled_attempt",
+      "beat": "big_win_cancelled_attempt",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1411.009,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 1977.5,
+      "media_out": 2003.64,
+      "event_ids": [
+        "event_000169"
+      ],
+      "short_chain_ids": [
+        "pred_0016",
+        "pred_0017"
+      ],
+      "story_node_ids": [
+        "big_win:context:4"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:4"
+      ],
+      "role": "big_win_winner_attempt_only",
+      "beat": "big_win_winner_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 1977.5,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:4",
+      "source_material_id": "material:4",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 2071.609,
+      "media_out": 2073.609,
+      "event_ids": [
+        "atom_fill_0015_Dribble_past_2071609"
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018",
+        "pred_0019",
+        "v3_outcome_0083"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 4,
+      "narrative_order": 4,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2071.609,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:5",
+      "source_material_id": "material:5",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 2077.752,
+      "media_out": 2082.78,
+      "event_ids": [
+        "atom_fill_0016_Assist_2077752",
+        "atom_fill_0017_Win_an_aerial_duel_2078978",
+        "atom_fill_0018_Shot_2080397",
+        "atom_fill_0019_Goal_2080780"
+      ],
+      "short_chain_ids": [
+        "pred_0017",
+        "pred_0018",
+        "pred_0019",
+        "v3_outcome_0083"
+      ],
+      "story_node_ids": [
+        "score:2"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 5,
+      "narrative_order": 5,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:2"
+      ],
+      "role": "winner_extend_lead_2_goal_action",
+      "beat": "winner_extend_lead_2_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2077.752,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:6",
+      "source_material_id": "material:6",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 3434.21,
+      "media_out": 3444.06,
+      "event_ids": [
+        "event_000239"
+      ],
+      "short_chain_ids": [
+        "pred_0033",
+        "pred_0034"
+      ],
+      "story_node_ids": [
+        "big_win:context:6"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 6,
+      "narrative_order": 6,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:6"
+      ],
+      "role": "big_win_opponent_attempt_only",
+      "beat": "big_win_opponent_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 3434.21,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:7",
+      "source_material_id": "material:7",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 4745.58,
+      "media_out": 4761.73,
+      "event_ids": [
+        "event_000301"
+      ],
+      "short_chain_ids": [
+        "pred_0046",
+        "pred_0047"
+      ],
+      "story_node_ids": [
+        "big_win:context:8"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 7,
+      "narrative_order": 7,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:8"
+      ],
+      "role": "big_win_winner_restart_opportunity",
+      "beat": "big_win_winner_restart_opportunity",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4745.58,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:8",
+      "source_material_id": "material:8",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 4812.59,
+      "media_out": 4833.97,
+      "event_ids": [
+        "event_000306"
+      ],
+      "short_chain_ids": [
+        "pred_0047",
+        "pred_0048"
+      ],
+      "story_node_ids": [
+        "big_win:context:9"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 8,
+      "narrative_order": 8,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:9"
+      ],
+      "role": "big_win_winner_defensive_response",
+      "beat": "big_win_winner_defensive_response",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 4812.59,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:9",
+      "source_material_id": "material:9",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5680.904,
+      "media_out": 5682.904,
+      "event_ids": [
+        "atom_fill_0093_Win_an_aerial_duel_5680904"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 9,
+      "narrative_order": 9,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5680.904,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:10",
+      "source_material_id": "material:10",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5683.594,
+      "media_out": 5685.594,
+      "event_ids": [
+        "atom_fill_0094_Defensive_action_5683594"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 10,
+      "narrative_order": 10,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5683.594,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:11",
+      "source_material_id": "material:11",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5686.329,
+      "media_out": 5688.329,
+      "event_ids": [
+        "atom_fill_0095_Assist_5686329"
+      ],
+      "short_chain_ids": [
+        "pred_0056",
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": false,
+      "include_in_cut": true,
+      "edl_index": 11,
+      "narrative_order": 11,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "big_win_goal_build_up_context",
+      "beat": "big_win_goal_build_up_context",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5686.329,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:12",
+      "source_material_id": "material:12",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 5690.415,
+      "media_out": 5692.415,
+      "event_ids": [
+        "atom_fill_0096_Goal_5690415"
+      ],
+      "short_chain_ids": [
+        "pred_0057",
+        "pred_0058"
+      ],
+      "story_node_ids": [
+        "score:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 12,
+      "narrative_order": 12,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "score:3"
+      ],
+      "role": "winner_extend_lead_3_goal_action",
+      "beat": "winner_extend_lead_3_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5690.415,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:13",
+      "source_material_id": "material:13",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 7528.38,
+      "media_out": 7538.73,
+      "event_ids": [
+        "event_000441"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "big_win:context:10"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 13,
+      "narrative_order": 13,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:context:10"
+      ],
+      "role": "big_win_opponent_attempt_only",
+      "beat": "big_win_opponent_attempt_only",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7528.38,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:14",
+      "source_material_id": "material:14",
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "media_in": 7539.13,
+      "media_out": 7549.26,
+      "event_ids": [
+        "event_000443"
+      ],
+      "short_chain_ids": [
+        "pred_0076",
+        "pred_0077"
+      ],
+      "story_node_ids": [
+        "big_win:full_time"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 14,
+      "narrative_order": 14,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "big_win:full_time"
+      ],
+      "role": "match_full_time",
+      "beat": "match_full_time",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7539.13,
+      "adapter_seed_basis": "r3_anchor_materials"
+    }
+  ],
+  "render_ready_edl": [],
+  "render_ready": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "verification_status": "not_render_ready",
+  "r3_adapter": {
+    "schema": "sportscausal_r3_legacy_adapter_v1",
+    "story_id": "big_win:1:long",
+    "seed_basis": "r3_anchor_materials",
+    "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+    "anchor_bindings": [
+      {
+        "node_id": "score:1",
+        "segment_id": "seg:1",
+        "all_segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "big_win:context:1",
+        "segment_id": "seg:2",
+        "all_segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "big_win:context:4",
+        "segment_id": "seg:3",
+        "all_segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "score:2",
+        "segment_id": "seg:5",
+        "all_segment_ids": [
+          "seg:4",
+          "seg:5"
+        ]
+      },
+      {
+        "node_id": "big_win:context:6",
+        "segment_id": "seg:6",
+        "all_segment_ids": [
+          "seg:6"
+        ]
+      },
+      {
+        "node_id": "big_win:context:8",
+        "segment_id": "seg:7",
+        "all_segment_ids": [
+          "seg:7"
+        ]
+      },
+      {
+        "node_id": "big_win:context:9",
+        "segment_id": "seg:8",
+        "all_segment_ids": [
+          "seg:8"
+        ]
+      },
+      {
+        "node_id": "score:3",
+        "segment_id": "seg:12",
+        "all_segment_ids": [
+          "seg:9",
+          "seg:10",
+          "seg:11",
+          "seg:12"
+        ]
+      },
+      {
+        "node_id": "big_win:context:10",
+        "segment_id": "seg:13",
+        "all_segment_ids": [
+          "seg:13"
+        ]
+      },
+      {
+        "node_id": "big_win:full_time",
+        "segment_id": "seg:14",
+        "all_segment_ids": [
+          "seg:14"
+        ]
+      }
+    ],
+    "missing_node_ids": []
+  }
+}

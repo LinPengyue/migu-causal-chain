@@ -1,0 +1,140 @@
+{
+  "schema": "sportscausal_L73I_FRA_INDEPENDENT_DISCOVERY_REPORT_v1",
+  "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+  "http_calls": 0,
+  "strip_profile": "production_rule_only",
+  "discovery_status": "CANDIDATE_READY",
+  "composition_status": "COMPOSITION_CANDIDATE_READY",
+  "n_discovery_candidates": 2,
+  "composition_candidate": {
+    "observed_interval": [
+      2404.91,
+      6759.52
+    ],
+    "covers_fh_early_goals": false,
+    "n_phases": 2,
+    "n_strict": 8,
+    "subjects": [
+      "team_1"
+    ],
+    "phase_boundary": [
+      "event_000249"
+    ],
+    "interruption_runs": [
+      {
+        "subjects": [
+          "team_2"
+        ],
+        "beat_ids": [
+          "phase_beat:10"
+        ],
+        "strict_beat_ids": [
+          "phase_beat:10"
+        ],
+        "n_independent_beats": 1,
+        "n_strict_threat_beats": 1,
+        "observed_interval": [
+          3605.75,
+          3616.39
+        ],
+        "event_ids": [
+          "event_000222"
+        ],
+        "unselected_context_event_ids": [],
+        "localized_score_context": [],
+        "adverse_score_context_ids": [],
+        "phase_semantics": "observed_same_team_attack_sequence_not_continuous_possession",
+        "causal_verified": false,
+        "first_live_verified": false,
+        "quality_verified": false,
+        "release_authorized": false,
+        "reason": "fewer_than_two_independent_strict_threats"
+      }
+    ],
+    "candidate_id": "sustained_multiphase:1"
+  },
+  "score_path_n": 6,
+  "provenance_status": "COMPLETE",
+  "artifacts": {
+    "match_native": "artifacts/FRA_sustained_threat_L73I_L73G_validation_v1/02_fanedit_primary/fra/full_pipeline/match_native.json",
+    "evidence": "artifacts/FRA_sustained_threat_L73I_L73G_validation_v1/02_fanedit_primary/fra/full_pipeline/evidence.json",
+    "discovery": "artifacts/FRA_sustained_threat_L73I_L73G_validation_v1/02_fanedit_primary/fra/full_pipeline/discovery.json",
+    "composition": "artifacts/FRA_sustained_threat_L73I_L73G_validation_v1/02_fanedit_primary/fra/full_pipeline/composition.json",
+    "score_path": "artifacts/FRA_sustained_threat_L73I_L73G_validation_v1/02_fanedit_primary/fra/full_pipeline/score_path.json"
+  },
+  "created_at": "2026-12-04T08:22:45.877134+00:00",
+  "discovery_candidates_summary": [
+    {
+      "candidate_id": "sustained_threat:1",
+      "subjects": [
+        "team_1"
+      ],
+      "observed_interval": [
+        2404.91,
+        3534.08
+      ],
+      "n_strict": 3,
+      "n_independent": 6
+    },
+    {
+      "candidate_id": "sustained_threat:2",
+      "subjects": [
+        "team_1"
+      ],
+      "observed_interval": [
+        4359.4,
+        6759.52
+      ],
+      "n_strict": 5,
+      "n_independent": 9
+    }
+  ],
+  "r3_multiphase": {
+    "status": "ANCHOR_PREVIEW_READY",
+    "n_segments": 13,
+    "duration_sec": 138.72000000000025,
+    "phase_count": 2,
+    "phase_boundary_event_ids": [
+      "event_000249"
+    ],
+    "selected_score_goal_ids": [
+      "event_000127",
+      "event_000311"
+    ],
+    "observed_interval": [
+      2404.91,
+      6759.52
+    ],
+    "selected_event_ids": [
+      "event_000100",
+      "event_000123",
+      "event_000127",
+      "event_000164",
+      "event_000165",
+      "event_000219",
+      "event_000222",
+      "event_000249",
+      "event_000260",
+      "event_000296",
+      "event_000300",
+      "event_000305",
+      "event_000306",
+      "event_000307",
+      "event_000310",
+      "event_000311",
+      "event_000329",
+      "event_000358",
+      "event_000359"
+    ]
+  },
+  "checks": {
+    "five_live_goals_structured_BallController": true,
+    "fh_france_goals_bound_via_attributes_not_score_beneficiary": true,
+    "score_path_complete_0_0_to_4_1": true,
+    "candidate_covers_fh_france_goals_from_2404": true,
+    "candidate_does_not_include_pre_2404_australia_goal_1351": true,
+    "discovery_rules_not_retuned": true,
+    "LIVE_not_first_live_certification": true,
+    "adapter_cli_mkdir_workaround": "post-convert steps inlined; shared algorithms unmodified"
+  }
+}
