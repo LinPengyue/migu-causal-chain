@@ -82,7 +82,23 @@ def test_shared_goal_same_physical_material():
     # Untyped but independently score-bound goal shares exactly the shot window.
     e["atoms"]["g"]["window"]=deepcopy(e["atoms"]["d"]["window"])
     e["atoms"]["g"]["t"]=50.5
+    # Co-window equality alone is NOT shared source membership. The R2a.4
+    # score outcome requires an adjacent predicted Shot->Goal chain to
+    # preserve the shot in its event_ids. Verify the unsupported case first.
     g=graph(e,score);b=project_roles(g);d=discover(e,g,b,score);c=compose(d,score)
+    assert g["goal_bindings"]["bindings"][0]["event_id"]=="g"
+    outcome=next(x for x in b["episodes"] if x["predicate"]=="scoring_outcome")
+    assert outcome["event_ids"]==["g"]
+    r,out,a=execute((d,c,e,g,b,score))
+    assert r["selected_score_goal_ids"]==[]
+    assert any(x["goal_event_id"]=="g" for x in r["unselected_localized_score_context"])
+    assert not a["plan"]["a_story_template_context"]["goal_actions"]
+    # Supply a synthetic predicted chain, not human gold or a reference.
+    from test_causal_episodes import chain
+    chain(e,["d","g"],subtype="team_buildup_goal")
+    g=graph(e,score);b=project_roles(g);d=discover(e,g,b,score);c=compose(d,score)
+    outcome=next(x for x in b["episodes"] if x["predicate"]=="scoring_outcome")
+    assert outcome["event_ids"]==["d","g"]
     r,out,a=execute((d,c,e,g,b,score))
     assert r["selected_score_goal_ids"]==["g"]
     assert r["shared_score_outcome_anchors"][0]["goal_event_id"]=="g"
