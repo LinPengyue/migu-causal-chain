@@ -21,7 +21,7 @@ TID="red_card_restructuring"
 SIDES={"team_1","team_2"}
 RED=re.compile(r"红牌|两黄变一红|两黄一红|第二张黄牌.{0,12}罚下|red[ _-]?card|second[ _-]?yellow",re.I)
 NEG=re.compile(r"取消|撤销|改判|没有红牌|未出示红牌|不是红牌|红牌争议|可能|疑似|要求红牌|cancel|rescinded|overturn",re.I)
-END=re.compile(r"全场(?:比赛)?结束|终场哨|full[_ -]?time",re.I)
+END=re.compile(r"全场(?:比赛)?结束|终场哨|full[_ -]?time|^\\s*比赛结束[。！!]?\\s*$",re.I)
 HALF=re.compile(r"[上下]半场|half[_ -]?time",re.I)
 RED_TYPES={"redcard","secondyellow","secondyellowcard","yellowredcard","红牌","两黄一红","两黄变一红"}
 YELLOW_TYPES={"yellowcard","黄牌"}
@@ -122,17 +122,35 @@ def audit(e,graph,bundle,score,*,allow_dev=False):
            and len(b["media_windows"])==1 and not any(_overlap(b["span"],w) for w in nonlive)]
     # Only the shared role-bound goalkeeper responses count as defensive
     # evidence at this stage; generic defensive atoms remain review context.
-    rescues=[ep for ep in bundle["episodes"] if ep["predicate"].startswith("goalkeeper")
+    rescues=[ep for ep in bundle["episodes"] if ep["predicate"]=="goalkeeper_rescue"
              and ep["actor_role"]=="goalkeeper_team" and ep["actor"] in SIDES
              and ep["media_windows"] and not any(_overlap(w,v) for w in ep["media_windows"] for v in nonlive)]
     bindings=graph["goal_bindings"]["bindings"];unresolved=graph["goal_bindings"]["unresolved"]
+    bound_ids={b["event_id"] for b in bindings}
+    unbound_goals=[{"event_id":a["event_id"],"t":a["t"],"window":deepcopy(a["window"]),
+        "goal_roles":deepcopy(a["goal_roles"])} for a in graph["atoms"]
+        if a["broadcast_phase"]=="LIVE" and (a.get("goal_roles") or {}).get("goal_kind")=="ordinary_goal_annotation"
+        and a["event_id"] not in bound_ids]
+    # A keeper rescue can establish pre-dismissal match context without
+    # implying a particular opponent shooter, territorial control, or shot.
+    # Keep set-piece executions as weaker context, never strict threats.
+    restarts=[{"event_id":a["event_id"],"actor":a["execution_actor"]["team"],
+               "window":deepcopy(a["window"]),"type":a["type"]} for a in graph["atoms"]
+              if a["broadcast_phase"]=="LIVE" and a["type"] in {"Corner_kick","Free_kick"}
+              and a["execution_actor"]["team"] in SIDES
+              and not any(_overlap(a["window"],w) for w in nonlive)]
     rows=[]
     for i,d in enumerate(ds):
         lo,hi=d["window"]
         start=ds[i-1]["window"][1] if i else 0
         end=min(terminal,ds[i+1]["window"][0]) if i+1<len(ds) else terminal
-        before=[b for b in clean if start<=b["span"][0] and b["span"][1]<=lo]
-        after=[b for b in clean if hi<=b["span"][0] and b["span"][1]<=end]
+        unbound_ids={x["event_id"] for x in unbound_goals}
+        eligible=[b for b in clean if not set(b["event_ids"]) & unbound_ids]
+        before=[b for b in eligible if start<=b["span"][0] and b["span"][1]<=lo]
+        after=[b for b in eligible if hi<=b["span"][0] and b["span"][1]<=end]
+        pre_rescues=[deepcopy(ep) for ep in rescues if all(start<=w[0]<w[1]<=lo for w in ep["media_windows"])]
+        post_rescues=[deepcopy(ep) for ep in rescues if all(hi<=w[0]<w[1]<=end for w in ep["media_windows"])]
+        phase_unbound=[x for x in unbound_goals if start<=x["t"]<=end]
         pre_score=[b for b in bindings if b["action_t_sec"]<lo]
         post_score=[b for b in bindings if hi<=b["action_t_sec"]<=end]
         inside=[b for b in bindings if lo<=b["action_t_sec"]<hi]
@@ -141,16 +159,20 @@ def audit(e,graph,bundle,score,*,allow_dev=False):
         blockers=[]
         if hi>terminal or hi>=end:blockers.append("no_post_dismissal_interval")
         if unresolved or inside:blockers.append("score_localization_uncertain")
-        if not before:blockers.append("missing_pre_action_evidence")
-        if not after:blockers.append("missing_post_action_evidence")
+        if phase_unbound:blockers.append("unbound_goal_annotation_requires_review")
+        if not before and not pre_rescues:blockers.append("missing_pre_action_evidence")
+        if not after and not post_rescues:blockers.append("missing_post_action_evidence")
         if any(x["broadcast_phase"]=="LIVE" and x["reason"] not in {"nonlive_red_mention","not_card_decision_atom"}
                for x in reject):blockers.append("unresolved_live_red_card_inventory")
         rows.append({"dismissal":d,"pre_interval":[start,lo],"post_interval":[hi,end],
             "pre_score":None if unresolved or inside else (pre_score[-1]["score_after"] if pre_score else score["score_path"][0]["score"]),
             "pre_score_bindings":deepcopy(pre_score),"post_score_bindings":deepcopy(post_score),
             "pre_attack_beats":deepcopy(before),"post_attack_beats":deepcopy(after),
-            "pre_keeper_responses":[deepcopy(ep) for ep in rescues if all(start<=w[0]<w[1]<=lo for w in ep["media_windows"])],
-            "post_keeper_responses":[deepcopy(ep) for ep in rescues if all(hi<=w[0]<w[1]<=end for w in ep["media_windows"])],
+            "pre_keeper_responses":pre_rescues,"post_keeper_responses":post_rescues,
+            "pre_restart_context":[x for x in restarts if start<=x["window"][0]<x["window"][1]<=lo],
+            "post_restart_context":[x for x in restarts if hi<=x["window"][0]<x["window"][1]<=end],
+            "unbound_goal_annotations":deepcopy(phase_unbound),
+            "pre_context_basis":"attack_or_role_bound_keeper_rescue_not_dominance",
             "post_defensive_context_event_ids":[a["event_id"] for a in sorted(atoms.values(),key=lambda x:(x["t"],x["event_id"]))
                 if a["broadcast_phase"]=="LIVE" and a["type"] in {"Defensive_action","Save","Goal_line_clearance"}
                 and hi<=a["window"][0]<a["window"][1]<=end and not any(_overlap(a["window"],w) for w in nonlive)],
@@ -162,7 +184,7 @@ def audit(e,graph,bundle,score,*,allow_dev=False):
         "category":"关键转折故事链","subtype":"红牌冲击与攻守重构","video_id":e["video_id"],"input_tier":e["input_tier"],
         "status":"EVIDENCE_READY_FOR_STORY_DESIGN" if any(not r["blockers"] for r in rows) else "EVIDENCE_INCOMPLETE",
         "dismissals":ds,"rejected_red_mentions":reject,"phase_evidence":rows,
-        "unresolved_score_bindings":deepcopy(unresolved),"terminal_t_sec":terminal,
+        "unresolved_score_bindings":deepcopy(unresolved),"unbound_goal_annotations":unbound_goals,"terminal_t_sec":terminal,
         "reference_used":False,"http_calls":0,"first_live_verified":False,"release_authorized":False}
 
 def main():
