@@ -1,0 +1,177 @@
+{
+  "schema": "v3_goal_recovery_v1",
+  "n_candidates": 1,
+  "n_single_goal": 1,
+  "n_with_goal_action_sec": 0,
+  "n_unresolved_single_goals": 1,
+  "pending_goal_video_search": [
+    {
+      "candidate_id": "goalcand_00_00_to_10",
+      "score_before": [
+        0,
+        0
+      ],
+      "score_after": [
+        1,
+        0
+      ],
+      "score_confirmation_sec": 6236.05,
+      "search_interval": {
+        "media_in": 6046.01,
+        "media_out": 6236.05
+      },
+      "observation_windows": [
+        {
+          "media_in": 6057.014,
+          "media_out": 6073.014,
+          "supporting_strip_clip_ids": [
+            "clip46"
+          ],
+          "visual_goal_action_confirmed": false,
+          "first_live_verified": false
+        },
+        {
+          "media_in": 6095.022,
+          "media_out": 6111.022,
+          "supporting_strip_clip_ids": [
+            "clip46"
+          ],
+          "visual_goal_action_confirmed": false,
+          "first_live_verified": false
+        },
+        {
+          "media_in": 6133.03,
+          "media_out": 6149.03,
+          "supporting_strip_clip_ids": [
+            "clip46"
+          ],
+          "visual_goal_action_confirmed": false,
+          "first_live_verified": false
+        },
+        {
+          "media_in": 6171.038,
+          "media_out": 6187.038,
+          "supporting_strip_clip_ids": [
+            "clip46"
+          ],
+          "visual_goal_action_confirmed": false,
+          "first_live_verified": false
+        },
+        {
+          "media_in": 6209.046,
+          "media_out": 6225.046,
+          "supporting_strip_clip_ids": [
+            "clip46",
+            "clip47"
+          ],
+          "visual_goal_action_confirmed": false,
+          "first_live_verified": false
+        }
+      ],
+      "status": "VIDEO_EVIDENCE_REQUIRED",
+      "no_action_time_inferred": true,
+      "no_automatic_edl_insertion": true,
+      "note": "Sampled windows are search requests, not verified goal shots; score board and strip class cannot certify first LIVE."
+    }
+  ],
+  "all_single_goal_actions_located": false,
+  "candidates": [
+    {
+      "candidate_id": "goalcand_00_00_to_10",
+      "score_before": [
+        0,
+        0
+      ],
+      "score_after": [
+        1,
+        0
+      ],
+      "delta": [
+        1,
+        0
+      ],
+      "single_goal_increment": true,
+      "scoring_side": "home_or_left",
+      "score_confirmation_sec": 6236.05,
+      "score_confirmation_reliability": "high",
+      "score_confirmation_event_id": "event_000189",
+      "score_confirmation_event_type": "Throw_in",
+      "last_before_score_obs_sec": 6046.01,
+      "last_before_live_score_obs_sec": 6046.01,
+      "first_after_score_obs_sec": 6236.05,
+      "possible_action_interval": {
+        "media_in": 6046.01,
+        "media_out": 6236.05,
+        "note": "Board lag window from Score_Recognition; NOT the action time itself"
+      },
+      "nearby_events": [
+        {
+          "event_id": "event_000180",
+          "event_type": "Corner_kick",
+          "media_sec": 6043.21,
+          "is_replay": false,
+          "media_start_sec": 6034.94,
+          "media_end_sec": 6045.31
+        },
+        {
+          "event_id": "event_000189",
+          "event_type": "Throw_in",
+          "media_sec": 6236.05,
+          "is_replay": false,
+          "media_start_sec": 6228.41,
+          "media_end_sec": 6238.69
+        }
+      ],
+      "goal_action_sec": null,
+      "goal_action_interval": null,
+      "is_replay": false,
+      "evidence_sources": [
+        "score_recognition"
+      ],
+      "verification_status": "unresolved_goal_action",
+      "linked_strip_chain_ids": [
+        {
+          "strip_index": 46,
+          "clip_id": "clip46",
+          "chain_category": "special",
+          "template_id": "throw_in_build_up_chain",
+          "t0_sec": 6065.72,
+          "t1_sec": 6240.15,
+          "event_ids": [
+            "event_000183",
+            "event_000186",
+            "event_000187",
+            "event_000188",
+            "event_000189",
+            "event_000190"
+          ]
+        },
+        {
+          "strip_index": 47,
+          "clip_id": "clip47",
+          "chain_category": "special",
+          "template_id": "throw_in_build_up_chain",
+          "t0_sec": 6191.9,
+          "t1_sec": 6329.46,
+          "event_ids": [
+            "event_000187",
+            "event_000188",
+            "event_000189",
+            "event_000190",
+            "event_000191",
+            "event_000192",
+            "event_000193"
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "paid_api_calls": 0,
+  "forbidden_inputs": [
+    "*_causal.json",
+    "strip_gold.json"
+  ],
+  "render_ready": false,
+  "note": "score_confirmation_sec is never copied into goal_action_sec"
+}
