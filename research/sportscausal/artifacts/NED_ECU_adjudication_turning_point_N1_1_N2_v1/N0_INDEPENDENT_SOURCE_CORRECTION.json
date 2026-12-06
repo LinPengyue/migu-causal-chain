@@ -1,0 +1,685 @@
+{
+  "schema": "sportscausal_class15_N0_INDEPENDENT_SOURCE_CORRECTION_v1",
+  "status": "CORRECTED",
+  "previous_error": {
+    "selected_match_id": "FH-0D857F26",
+    "note": "N0 incorrectly selected FH-0D857F26 FanEdit atoms for 荷兰vs厄瓜多尔 independent check",
+    "retained_path": "artifacts/NED_ECU_adjudication_turning_point_N0_N1_v1/N0_ADJUDICATION_EVIDENCE_AUDIT.json",
+    "retained_unchanged": true
+  },
+  "corrected_source": {
+    "match_id": "FH-1263FB6D",
+    "video_id": "FH-1263FB6D-V96b8dd664b20",
+    "benchmark": "FanEdit v1.2.8-player-review / 02b90ae",
+    "zip_sha256": "39eb8df7869ea9902b77e8e82f1b35b97e9008f2b05df33dee2b2ac4a6eb3d22",
+    "source_mp4": "/mnt/data4/migu/2022-11-26 荷兰vs厄瓜多尔.mp4",
+    "source_video_sha256": "81d11f228b766b000ca4f674dcf0da4a85cf542c8e81e6884f4f245b508cc022",
+    "extract_manifest": "artifacts/NED_ECU_adjudication_turning_point_N1_1_N2_v1/01_n1_1_correction/00_fanedit_v128_extract/EXTRACT_MANIFEST.json",
+    "adapter_out": "artifacts/NED_ECU_adjudication_turning_point_N1_1_N2_v1/01_n1_1_correction/01_adapter",
+    "n1_discovery": "artifacts/NED_ECU_adjudication_turning_point_N1_1_N2_v1/01_n1_1_correction/02_n1_discovery/discovery.json"
+  },
+  "reference_story_read": false,
+  "checks": [
+    {
+      "id": "cancel_cluster_208_209_210",
+      "pass": true,
+      "detail": {
+        "event_000208": {
+          "type": "Foul_Being_fouled",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "t": 3329.53,
+          "broadcast_phase": "LIVE",
+          "goal_roles": null
+        },
+        "event_000209": {
+          "type": "Shot",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "t": 3330.18,
+          "broadcast_phase": "LIVE",
+          "goal_roles": null
+        },
+        "event_000210": {
+          "type": "Goal",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "t": 3331.2,
+          "broadcast_phase": "LIVE",
+          "goal_roles": {
+            "score_beneficiary": null,
+            "goal_executor": null,
+            "attacking_team": null,
+            "goal_kind": "cancelled",
+            "execution_status": "UNRESOLVED",
+            "execution_claims": [],
+            "role_conflict": false,
+            "score_binding": null,
+            "first_live_verified": false
+          }
+        }
+      }
+    },
+    {
+      "id": "effective_000247",
+      "pass": true,
+      "detail": {
+        "type": "Goal",
+        "notes": "1队守门员扑救成功后球脱离手中，2队球员补射打进球门",
+        "window": [
+          3758.55,
+          3772.74
+        ],
+        "t": 3770.86,
+        "broadcast_phase": "LIVE",
+        "goal_roles": {
+          "score_beneficiary": "team_2",
+          "goal_executor": "team_2",
+          "attacking_team": "team_2",
+          "goal_kind": "ordinary_goal_annotation",
+          "execution_status": "EXPLICIT",
+          "execution_claims": [
+            {
+              "team": "team_2",
+              "player": null,
+              "keeper_explicit": false,
+              "source": "notes.role_action",
+              "text": "2队球员补射打进"
+            }
+          ],
+          "role_conflict": false,
+          "score_binding": {
+            "path_index": 2,
+            "score_beneficiary": "team_2",
+            "score_before": "1:0",
+            "score_after": "1:1",
+            "confirmation_t_sec": 4022.8,
+            "carrier_event_id": "event_000274",
+            "previous_score_observed_t_sec": 3770.86,
+            "candidate_ids": [
+              "event_000247"
+            ],
+            "search_interval": [
+              3770.86,
+              4037.8
+            ],
+            "localization_mode": "witnessed_delayed_score_confirmation",
+            "event_id": "event_000247",
+            "action_t_sec": 3770.86,
+            "media_window": [
+              3758.55,
+              3772.74
+            ],
+            "basis": "unique_native_goal_at_previous_score_observation",
+            "causal_verified": false,
+            "first_live_verified": false
+          },
+          "first_live_verified": false
+        }
+      }
+    },
+    {
+      "id": "identity_ledger_bijective_key_events",
+      "pass": true,
+      "detail": {
+        "event_000208": {
+          "in_ledger": true,
+          "fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000208",
+          "expected_fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000208",
+          "bijective_ok": true
+        },
+        "event_000209": {
+          "in_ledger": true,
+          "fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000209",
+          "expected_fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000209",
+          "bijective_ok": true
+        },
+        "event_000210": {
+          "in_ledger": true,
+          "fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000210",
+          "expected_fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000210",
+          "bijective_ok": true
+        },
+        "event_000247": {
+          "in_ledger": true,
+          "fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000247",
+          "expected_fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000247",
+          "bijective_ok": true
+        },
+        "event_000015": {
+          "in_ledger": true,
+          "fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000015",
+          "expected_fanedit_event_id": "FH-1263FB6D-V96b8dd664b20:E:event_000015",
+          "bijective_ok": true
+        }
+      }
+    },
+    {
+      "id": "n1_candidate_matches_expected",
+      "pass": true
+    }
+  ],
+  "all_checks_pass": true,
+  "n1_discovery_status": "CANDIDATE_READY",
+  "n1_candidate": {
+    "subjects": [
+      "team_2"
+    ],
+    "setback": {
+      "cancelled": "event_000210",
+      "shot": "event_000209",
+      "decisions": [
+        "event_000208"
+      ]
+    },
+    "effective": "event_000247",
+    "scores": [
+      "1:0",
+      "1:0",
+      "1:1"
+    ]
+  },
+  "input_sha256": {
+    "evidence.json": "3225e58d8b60c7215a5af91cab6348acf1e1e8d8334df4becd600b01647a910c",
+    "relation_graph.json": "5ee9c788c979f69300aa5d09313f9913e1d4371895f9063cf775aaad0073cbe1",
+    "causal_episodes.json": "da7a7f0b0923cec8af90ec63857e23a8d89df50f42fd79bb6d663e0c3f27812f",
+    "score_path.json": "9b7f339e075443d2f4d345ad8b49f55ee947f33a5a5f4de571477657c91486f9",
+    "discovery.json": "095c679ce843c8d9cf21a82863862bcfa8e1bdc8de1546da00fea7a01735975d",
+    "identity_ledger.json": "d9e4cb2399c475fe6a214ba10a61d1e9817f7cef4a04c1b6bb912f5356300a07"
+  },
+  "cross_match_var_count_correction": {
+    "rule": "Count only explicit VAR mentions or clear adjudication/penalty-decision events; do not count ordinary Shot/Foul merely because attributes dump contains Penalty/点球 tokens.",
+    "previous_n1g_loose_var_or_penalty_like_total": 209,
+    "stats": {
+      "packs": 21,
+      "strict_var_or_adjudication_events": 43,
+      "cancelled_goal_events": 4,
+      "ordinary_shot_or_foul_excluded_from_var_count": 168
+    },
+    "rows": [
+      {
+        "id": "NED_ECU_delayed_binding",
+        "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+        "n_cancelled_goals": 1,
+        "n_strict_var_or_adjudication": 2,
+        "n_previous_loose_var_or_penalty_like": 5,
+        "discovery_class": "POSITIVE_CANDIDATE",
+        "strict_sample": [
+          {
+            "event_id": "event_000152",
+            "type": "Referees_decision",
+            "t": 2674.0,
+            "notes": "1队球员对2队球员造成犯规，裁判判罚中场任意球",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000208",
+            "type": "Foul_Being_fouled",
+            "t": 3329.53,
+            "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "CRO_CAN_L73R",
+        "video_id": "FH-5DA0F989-V07b51a9276b3",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 16,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "JPN_CRO_L73R",
+        "video_id": "FH-C3E25598-V96e7452a4908",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 18,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "CRO_BEL_L73R",
+        "video_id": "FH-835FE2ED-V71b93b17858c",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 14,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "SRB_SUI_L73R",
+        "video_id": "FH-8CDA9D5C-V7c0b73bf5ee3",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 7,
+        "n_previous_loose_var_or_penalty_like": 11,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000044",
+            "type": "Referees_decision",
+            "t": 1492.37,
+            "notes": "裁判给2队3号黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000073",
+            "type": "Referees_decision",
+            "t": 2631.07,
+            "notes": "2队17号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000090",
+            "type": "Referees_decision",
+            "t": 4580.59,
+            "notes": "1队吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000097",
+            "type": "Referees_decision",
+            "t": 6612.83,
+            "notes": "1队球员吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000098",
+            "type": "Referees_decision",
+            "t": 6673.75,
+            "notes": "1队9号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000103",
+            "type": "Referees_decision",
+            "t": 7440.99,
+            "notes": "2队10号吃黄牌",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "FRA_AUS_L73R",
+        "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 2,
+        "n_previous_loose_var_or_penalty_like": 19,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000288",
+            "type": "Referees_decision",
+            "t": 5060.85,
+            "notes": "1队2队球员在禁区内有推搡动作裁判吹停比赛重新开球",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000372",
+            "type": "Referees_decision",
+            "t": 7180.21,
+            "notes": "主裁判吹停比赛判罚1队球员犯规",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "D_serbia_switzerland",
+        "video_id": "2022-12-03 塞尔维亚vs瑞士",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 7,
+        "n_previous_loose_var_or_penalty_like": 13,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000044",
+            "type": "Referees_decision",
+            "t": 1492.37,
+            "notes": "裁判给2队3号黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000073",
+            "type": "Referees_decision",
+            "t": 2631.07,
+            "notes": "2队17号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000090",
+            "type": "Referees_decision",
+            "t": 4580.59,
+            "notes": "1队吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000097",
+            "type": "Referees_decision",
+            "t": 6612.83,
+            "notes": "1队球员吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000098",
+            "type": "Referees_decision",
+            "t": 6673.75,
+            "notes": "1队9号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000103",
+            "type": "Referees_decision",
+            "t": 7440.99,
+            "notes": "2队10号吃黄牌",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "H_japan_croatia",
+        "video_id": "2022-12-05 日本vs克罗地亚",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 18,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "I_croatia_belgium",
+        "video_id": "2022-12-01 克罗地亚vs比利时",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 11,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "C_levante_rayo",
+        "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 3,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "D_post_repair",
+        "video_id": "2022-12-03 塞尔维亚vs瑞士",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 7,
+        "n_previous_loose_var_or_penalty_like": 11,
+        "discovery_class": null,
+        "strict_sample": [
+          {
+            "event_id": "event_000044",
+            "type": "Referees_decision",
+            "t": 1492.37,
+            "notes": "裁判给2队3号黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000073",
+            "type": "Referees_decision",
+            "t": 2631.07,
+            "notes": "2队17号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000090",
+            "type": "Referees_decision",
+            "t": 4580.59,
+            "notes": "1队吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000097",
+            "type": "Referees_decision",
+            "t": 6612.83,
+            "notes": "1队球员吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000098",
+            "type": "Referees_decision",
+            "t": 6673.75,
+            "notes": "1队9号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000103",
+            "type": "Referees_decision",
+            "t": 7440.99,
+            "notes": "2队10号吃黄牌",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "E_phase_change_raw",
+        "video_id": "2022-12-01 加拿大vs摩洛哥",
+        "n_cancelled_goals": 1,
+        "n_strict_var_or_adjudication": 1,
+        "n_previous_loose_var_or_penalty_like": 7,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000273",
+            "type": "Goal",
+            "t": 3444.24,
+            "notes": "2队19号球员恩内斯里射门入网，因队友越位干扰门将进球无效",
+            "has_explicit_var": true
+          }
+        ]
+      },
+      {
+        "id": "C_big_win_overlay",
+        "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+        "n_cancelled_goals": 1,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 3,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "CRO_CAN_v3r",
+        "video_id": "2022-11-28 克罗地亚vs加拿大",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 7,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "ALT_A",
+        "video_id": "10月12日 2025世预赛亚洲区 阿联酋VS阿曼 国语",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 9,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "ALT_B",
+        "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 6,
+        "n_previous_loose_var_or_penalty_like": 8,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000370",
+            "type": "Referees_decision",
+            "t": 2437.11,
+            "notes": "2队球员犯规，裁判做出判罚",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000379",
+            "type": "Referees_decision",
+            "t": 2492.82,
+            "notes": "2队12号犯规裁判判罚",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000392",
+            "type": "Referees_decision",
+            "t": 2707.05,
+            "notes": "1队球员犯规，裁判判罚",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000427",
+            "type": "Referees_decision",
+            "t": 2936.71,
+            "notes": "1队球员将2队球员碰到在地，裁判判罚任意球",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000465",
+            "type": "Referees_decision",
+            "t": 3309.01,
+            "notes": "2队球员在中场三区犯规1队球员倒地，裁判判罚",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000596",
+            "type": "Referees_decision",
+            "t": 6175.55,
+            "notes": "2队4号球员在禁区铲球犯规1队23号球员倒地裁判判罚点球",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "ALT_C",
+        "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 3,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "ALT_D",
+        "video_id": "2022-12-03 塞尔维亚vs瑞士",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 7,
+        "n_previous_loose_var_or_penalty_like": 13,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000044",
+            "type": "Referees_decision",
+            "t": 1492.37,
+            "notes": "裁判给2队3号黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000073",
+            "type": "Referees_decision",
+            "t": 2631.07,
+            "notes": "2队17号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000090",
+            "type": "Referees_decision",
+            "t": 4580.59,
+            "notes": "1队吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000097",
+            "type": "Referees_decision",
+            "t": 6612.83,
+            "notes": "1队球员吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000098",
+            "type": "Referees_decision",
+            "t": 6673.75,
+            "notes": "1队9号吃黄牌",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000103",
+            "type": "Referees_decision",
+            "t": 7440.99,
+            "notes": "2队10号吃黄牌",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "ALT_FRA",
+        "video_id": "2022年11月23日 法国vs澳大利亚",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 2,
+        "n_previous_loose_var_or_penalty_like": 13,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": [
+          {
+            "event_id": "event_000239",
+            "type": "Referees_decision",
+            "t": 5060.85,
+            "notes": "1队2队球员在禁区内有推搡动作裁判吹停比赛重新开球",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000299",
+            "type": "Referees_decision",
+            "t": 7180.21,
+            "notes": "主裁判吹停比赛判罚1队球员犯规",
+            "has_explicit_var": false
+          }
+        ]
+      },
+      {
+        "id": "ALT_CRO",
+        "video_id": "2022-11-28 克罗地亚vs加拿大",
+        "n_cancelled_goals": 0,
+        "n_strict_var_or_adjudication": 0,
+        "n_previous_loose_var_or_penalty_like": 7,
+        "discovery_class": "NEGATIVE_OR_UNSUPPORTED",
+        "strict_sample": []
+      },
+      {
+        "id": "NED_ECU_FH-1263FB6D_fanedit_independent",
+        "video_id": "FH-1263FB6D-V96b8dd664b20",
+        "n_cancelled_goals": 1,
+        "n_strict_var_or_adjudication": 2,
+        "n_previous_loose_var_or_penalty_like": null,
+        "discovery_class": "POSITIVE_CANDIDATE",
+        "strict_sample": [
+          {
+            "event_id": "event_000152",
+            "type": "Referees_decision",
+            "t": 2674.0,
+            "notes": "1队球员对2队球员造成犯规，裁判判罚中场任意球",
+            "has_explicit_var": false
+          },
+          {
+            "event_id": "event_000208",
+            "type": "Foul_Being_fouled",
+            "t": 3329.53,
+            "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+            "has_explicit_var": false
+          }
+        ]
+      }
+    ]
+  },
+  "http_calls": 0,
+  "created_at": "2026-12-06T15:15:40.127991+00:00"
+}
