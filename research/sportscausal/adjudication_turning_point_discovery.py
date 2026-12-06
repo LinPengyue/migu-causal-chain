@@ -20,14 +20,33 @@ from template_graph import check,read,write
 TID="adjudication_turning_point"
 SIDES={"team_1","team_2"}
 END=re.compile(r"全场(?:比赛)?结束|终场哨|full[_ -]?time",re.I)
-HALF=re.compile(r"上半场|half[_ -]?time",re.I)
+HALF=re.compile(r"[上下]半场|half[_ -]?time",re.I)
 REASON=re.compile(r"越位|犯规|手球|offside|foul|handball|VAR",re.I)
+SCORE=re.compile(r"^(\d+):(\d+)$")
 
 def _ids(rows):
     return [a["event_id"] for a in sorted(rows,key=lambda a:(a["t"],a["event_id"]))]
 
 def _overlap(a,b):
     return a[0]<b[1] and b[0]<a[1]
+
+def _observed_score(atom):
+    """Resolve board observation without changing shared normalization.
+
+    Prefer already-normalized score_observation; otherwise accept native
+    scores.score_recognition or attribute Score_Recognition tokens.
+    """
+    obs=atom.get("score_observation")
+    if isinstance(obs,(list,tuple)) and len(obs)==2:
+        return [int(obs[0]),int(obs[1])]
+    score=(atom.get("scores") or {}).get("score_recognition")
+    toks=[score] if isinstance(score,str) else []
+    toks+=[str(x) for x in values(atom,"Score_Recognition")]
+    toks+=[str(x) for x in values(atom,"Time_Score_Recognition")]
+    for tok in toks:
+        m=SCORE.fullmatch(tok or "")
+        if m:return [int(m.group(1)),int(m.group(2))]
+    return None
 
 def discover(e,graph,bundle,score,*,allow_dev=False):
     by=validate_sources(e,graph,bundle,score)
@@ -74,7 +93,7 @@ def discover(e,graph,bundle,score,*,allow_dev=False):
              "decision_event_ids":_ids(decisions),"actor":team,"media_window":deepcopy(w),
              "action_t_sec":a["t"],"score_increment":False,
              "decision_kind":"disallowed_goal",
-             "observed_score":deepcopy(by[eid].get("score_observation")),
+             "observed_score":_observed_score(by[eid]),
              "co_window_event_ids":_ids(co),"first_live_verified":False,
              "controversy_or_error_verified":False}
         rows.append(row)
@@ -91,7 +110,8 @@ def discover(e,graph,bundle,score,*,allow_dev=False):
         b=after[0];z=e["atoms"][b["event_id"]];zr=by[b["event_id"]].get("goal_roles") or {}
         state=before[-1]["score_after"] if before else score["score_path"][0]["score"]
         observed=list(_score({"score":state}))
-        if row["observed_score"]!=observed or by[shot["event_id"]].get("score_observation")!=observed or b["score_before"]!=state:
+        if (row["observed_score"]!=observed or _observed_score(by[shot["event_id"]])!=observed
+            or b["score_before"]!=state):
             reject("cancelled_action_score_state_unresolved");continue
         if (b["score_beneficiary"]!=team or zr.get("goal_executor")!=team
             or zr.get("attacking_team")!=team or zr.get("role_conflict")

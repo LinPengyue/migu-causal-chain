@@ -1,0 +1,315 @@
+{
+  "schema": "sportscausal_class15_N0_ADJUDICATION_EVIDENCE_AUDIT_v1",
+  "match": "荷兰 VS 厄瓜多尔",
+  "frozen_source": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1",
+  "input_sha256": {
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/evidence.json": "9367e71663470e0d637fdd0c87fa7de9f674365989d2998af2c27247fc6be282",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/score_path.json": "fa9fe0ab7d2726e762256cd3910157aea287a6839babe365d426f2d1cd42d0a9",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/06_r2a4/relation_graph.json": "56e9ed3af149d9bf22fbe9b99c0b4dc6ddafbaad82fc6c171ea6a3effcad0d9e",
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/06_r2a4/causal_episodes.json": "9bbeff51c7e4a51d706611337f44befa8d1d6698f1d0fed2f1d4e22f2b973f0c"
+  },
+  "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+  "match_id": null,
+  "input_tier": "RAW_EVENTS_ONLY",
+  "checks": [
+    {
+      "id": "1_event_000015_valid_goal_0_0_to_1_0",
+      "atom_key": "event_000015",
+      "atom_type": "Goal",
+      "notes": "1队8号射门打进",
+      "binding": {
+        "path_index": 1,
+        "score_beneficiary": "team_1",
+        "score_before": "0:0",
+        "score_after": "1:0",
+        "confirmation_t_sec": 1022.96,
+        "carrier_event_id": "event_000028",
+        "previous_score_observed_t_sec": 765.03,
+        "candidate_ids": [
+          "event_000015"
+        ],
+        "search_interval": [
+          765.03,
+          1037.96
+        ],
+        "localization_mode": "witnessed_delayed_score_confirmation",
+        "event_id": "event_000015",
+        "action_t_sec": 765.03,
+        "media_window": [
+          755.66,
+          767.59
+        ],
+        "basis": "unique_native_goal_at_previous_score_observation",
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "pass": true
+    },
+    {
+      "id": "2_events_000208_209_210_cancellation_cluster",
+      "cluster": {
+        "000208": {
+          "key": "event_000208",
+          "type": "Foul_Being_fouled",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "t": 3329.53,
+          "phase": "LIVE"
+        },
+        "000209": {
+          "key": "event_000209",
+          "type": "Shot",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "t": 3330.18,
+          "phase": "LIVE"
+        },
+        "000210": {
+          "key": "event_000210",
+          "type": "Goal",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消",
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "t": 3331.2,
+          "phase": "LIVE"
+        }
+      },
+      "types": {
+        "000208": "Foul_Being_fouled",
+        "000209": "Shot",
+        "000210": "Goal"
+      },
+      "pass": true
+    },
+    {
+      "id": "3_event_000210_cancelled_no_valid_score_binding",
+      "goal_kind": "cancelled",
+      "score_binding": null,
+      "in_bindings": false,
+      "pass": true
+    },
+    {
+      "id": "4_event_000209_independent_team2_shot_identity",
+      "shooter": {
+        "team": "team_2",
+        "team_status": "EXPLICIT",
+        "player_number": null,
+        "player_status": "UNRESOLVED",
+        "claims": [
+          {
+            "team": "team_2",
+            "player": null,
+            "keeper_explicit": false,
+            "source": "notes.role_action",
+            "text": "2队球员射门"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "5_event_000247_valid_goal_1_0_to_1_1",
+      "atom_key": "event_000247",
+      "binding": {
+        "path_index": 2,
+        "score_beneficiary": "team_2",
+        "score_before": "1:0",
+        "score_after": "1:1",
+        "confirmation_t_sec": 4022.8,
+        "carrier_event_id": "event_000274",
+        "previous_score_observed_t_sec": 3770.86,
+        "candidate_ids": [
+          "event_000247"
+        ],
+        "search_interval": [
+          3770.86,
+          4037.8
+        ],
+        "localization_mode": "witnessed_delayed_score_confirmation",
+        "event_id": "event_000247",
+        "action_t_sec": 3770.86,
+        "media_window": [
+          3758.55,
+          3772.74
+        ],
+        "basis": "unique_native_goal_at_previous_score_observation",
+        "causal_verified": false,
+        "first_live_verified": false
+      },
+      "pass": true
+    },
+    {
+      "id": "6_event_000247_action_vs_confirmation_not_confused",
+      "action_t_sec": 3770.86,
+      "confirmation_t_sec": 4022.8,
+      "expected_action_approx": 3770.86,
+      "expected_confirmation_approx": 4022.8,
+      "action_ok": true,
+      "confirmation_ok": true,
+      "pass": true
+    },
+    {
+      "id": "7_shared_adjudication_window_and_replay_risk",
+      "shared_window": [
+        3297.07,
+        3358.7
+      ],
+      "duration_sec": 61.629999999999654,
+      "expected_duration_approx": 61.63,
+      "duration_ok": true,
+      "action_localization": {
+        "000208": {
+          "t": 3329.53,
+          "type": "Foul_Being_fouled"
+        },
+        "000209": {
+          "t": 3330.18,
+          "type": "Shot"
+        },
+        "000210": {
+          "t": 3331.2,
+          "type": "Goal"
+        }
+      },
+      "nonlive_overlaps": [],
+      "n_nonlive_overlaps": 0,
+      "replay_risk_recorded": true,
+      "pass": true
+    }
+  ],
+  "all_checks_pass": true,
+  "fanedit_v128_independent_atoms": {
+    "benchmark": "FanEdit v1.2.8-player-review",
+    "zip_sha256": "39eb8df7869ea9902b77e8e82f1b35b97e9008f2b05df33dee2b2ac4a6eb3d22",
+    "st115_not_read": true,
+    "candidate_matches": [
+      {
+        "match_id": "FH-0D857F26",
+        "match_name": "2022-11-22 塞内加尔vs荷兰",
+        "video_ids": [
+          "FH-0D857F26-V40a4a6d4fd34",
+          "FH-0D857F26-Ve2afaac58bfc"
+        ],
+        "causal_eval_video_ids": [
+          "FH-0D857F26-V40a4a6d4fd34",
+          "FH-0D857F26-Ve2afaac58bfc"
+        ],
+        "causal_chain_count": 5,
+        "story_chain_count": 1,
+        "development_exposure": "unverified",
+        "evaluation_split": "not_assigned"
+      },
+      {
+        "match_id": "FH-1263FB6D",
+        "match_name": "2022-11-26 荷兰vs厄瓜多尔",
+        "video_ids": [
+          "FH-1263FB6D-V96b8dd664b20"
+        ],
+        "causal_eval_video_ids": [
+          "FH-1263FB6D-V96b8dd664b20"
+        ],
+        "causal_chain_count": 6,
+        "story_chain_count": 2,
+        "development_exposure": "known_development",
+        "evaluation_split": "not_assigned"
+      },
+      {
+        "match_id": "FH-7A6BEAE7",
+        "match_name": "2022-12-10 荷兰vs阿根廷",
+        "video_ids": [
+          "FH-7A6BEAE7-Va2446d8b621e"
+        ],
+        "causal_eval_video_ids": [
+          "FH-7A6BEAE7-Va2446d8b621e"
+        ],
+        "causal_chain_count": 22,
+        "story_chain_count": 1,
+        "development_exposure": "unverified",
+        "evaluation_split": "not_assigned"
+      },
+      {
+        "match_id": "FH-96A65499",
+        "match_name": "2022-11-29 厄瓜多尔vs塞内加尔",
+        "video_ids": [
+          "FH-96A65499-V55c5b42fff6e"
+        ],
+        "causal_eval_video_ids": [
+          "FH-96A65499-V55c5b42fff6e"
+        ],
+        "causal_chain_count": 10,
+        "story_chain_count": 1,
+        "development_exposure": "unverified",
+        "evaluation_split": "not_assigned"
+      },
+      {
+        "match_id": "FH-BEC0C0D1",
+        "match_name": "2022-12-03 荷兰vs美国",
+        "video_ids": [
+          "FH-BEC0C0D1-V43a6fa50003f"
+        ],
+        "causal_eval_video_ids": [
+          "FH-BEC0C0D1-V43a6fa50003f"
+        ],
+        "causal_chain_count": 12,
+        "story_chain_count": 2,
+        "development_exposure": "unverified",
+        "evaluation_split": "not_assigned"
+      }
+    ],
+    "target_match_id": "FH-0D857F26",
+    "n_atoms_in_match": 376,
+    "cancelled_like_atoms_n": 1,
+    "cancelled_like_sample": [
+      {
+        "event_id": "FH-0D857F26-V40a4a6d4fd34:E:event_000061",
+        "type": "Foul_Being_fouled",
+        "description": "1队队员越位犯规",
+        "start_sec": 1395.28,
+        "end_sec": 1409.45,
+        "broadcast": {
+          "broadcast_phase": "LIVE",
+          "is_replay": false,
+          "is_slow_motion": false,
+          "replay_of_event_id": null
+        }
+      }
+    ],
+    "native_source_event_id_mapping": {
+      "000015": [
+        "FH-0D857F26-V40a4a6d4fd34:E:event_000015",
+        "FH-0D857F26-Ve2afaac58bfc:E:event_000015"
+      ],
+      "000208": [
+        "FH-0D857F26-V40a4a6d4fd34:E:event_000208",
+        "FH-0D857F26-Ve2afaac58bfc:E:event_000208"
+      ],
+      "000209": [
+        "FH-0D857F26-V40a4a6d4fd34:E:event_000209",
+        "FH-0D857F26-Ve2afaac58bfc:E:event_000209"
+      ],
+      "000210": [
+        "FH-0D857F26-V40a4a6d4fd34:E:event_000210",
+        "FH-0D857F26-Ve2afaac58bfc:E:event_000210"
+      ],
+      "000247": null
+    },
+    "has_complete_cancellation_triplet": true,
+    "input_source_distinction": {
+      "sports_causal_evidence": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/evidence.json",
+      "sports_causal_tier": "RAW_EVENTS_ONLY",
+      "fanedit_public_atoms": "atomic_events.jsonl in v1.2.8 zip",
+      "identity_mapping": "source_event_id bridge only; no ST-115 story reference used"
+    }
+  },
+  "no_st115_reference_read": true,
+  "http_calls": 0,
+  "created_at": "2026-12-06T14:46:13.511362+00:00"
+}

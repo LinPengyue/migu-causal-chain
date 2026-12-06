@@ -1,0 +1,1558 @@
+{
+  "schema": "sportscausal_class15_N1_CROSS_MATCH_VALIDATION_v1",
+  "n_packs_attempted": 20,
+  "n_packs_scored": 19,
+  "stats": {
+    "cancelled_goal_events": 3,
+    "var_or_penalty_cancel_like": 209,
+    "positive_candidates": 1,
+    "negative_no_candidate": 18,
+    "errors": 1,
+    "identity_or_score_unresolved": 6,
+    "missing_inputs": 0
+  },
+  "rejection_histogram": {
+    "missing_unique_cancelled_shot_witness": 2
+  },
+  "positive_ids": [
+    "NED_ECU_delayed_binding"
+  ],
+  "cancelled_but_negative_ids": [
+    "E_phase_change_raw",
+    "C_big_win_overlay"
+  ],
+  "rows": [
+    {
+      "id": "NED_ECU_delayed_binding",
+      "paths": {
+        "evidence": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/evidence.json",
+        "score": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "9367e71663470e0d637fdd0c87fa7de9f674365989d2998af2c27247fc6be282",
+        "score": "fa9fe0ab7d2726e762256cd3910157aea287a6839babe365d426f2d1cd42d0a9",
+        "graph": "56e9ed3af149d9bf22fbe9b99c0b4dc6ddafbaad82fc6c171ea6a3effcad0d9e",
+        "episodes": "9bbeff51c7e4a51d706611337f44befa8d1d6698f1d0fed2f1d4e22f2b973f0c"
+      },
+      "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "n_cancelled_goals": 1,
+      "cancelled_goals_sample": [
+        {
+          "event_id": "event_000210",
+          "t": 3331.2,
+          "window": [
+            3297.07,
+            3358.7
+          ],
+          "type": "Goal",
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消"
+        }
+      ],
+      "n_var_or_penalty_cancel_like": 5,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000209",
+          "type": "Shot",
+          "t": 3330.18,
+          "notes": "2队球员射门打进，但2队球员处于越位位置，进球取消"
+        },
+        {
+          "event_id": "event_000244",
+          "type": "Shot",
+          "t": 3768.99,
+          "notes": "2队球员射门被扑"
+        },
+        {
+          "event_id": "event_000304",
+          "type": "Shot",
+          "t": 4371.8,
+          "notes": "2队球员射门"
+        },
+        {
+          "event_id": "event_000306",
+          "type": "Shot",
+          "t": 4374.27,
+          "notes": "2队球员补射击中门柱"
+        },
+        {
+          "event_id": "event_000424",
+          "type": "Shot",
+          "t": 6360.5,
+          "notes": "2队球员头球射门被扑"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "CANDIDATE_READY",
+      "n_candidates": 1,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [
+        {
+          "candidate_id": "adjudication_turning_point:1",
+          "subjects": [
+            "team_2"
+          ],
+          "score_function": "equalize",
+          "cancelled": "event_000210",
+          "shot": "event_000209",
+          "decisions": [
+            "event_000208"
+          ],
+          "effective": "event_000247",
+          "score_before_decision": "1:0",
+          "score_after_decision": "1:0",
+          "score_after_effective_goal": "1:1",
+          "causal_verified": false,
+          "first_live_verified": false
+        }
+      ],
+      "class": "POSITIVE_CANDIDATE"
+    },
+    {
+      "id": "CRO_CAN_L73R",
+      "paths": {
+        "evidence": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_canada/pipeline/evidence.json",
+        "score": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_canada/pipeline/score_path.json",
+        "graph": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_canada/pipeline/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_canada/pipeline/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "e7cfe1f6660d0edecd79755df0d672059b165c8837f4d4c01ef2054912a8b770",
+        "score": "72840b93930aa346f096b6e77cef0aecdb2fe9f8aa0cd1da17a2dcca15512c72",
+        "graph": "04c3eb39b63c37e73ea0bbd14dd1c0dbd6dfa0138d2d7e4d306efd811d171ec3",
+        "episodes": "a61746d0587fd7ee6c46e997be96281066ebfcb3cefebaaff6842b6a74532e30"
+      },
+      "video_id": "FH-5DA0F989-V07b51a9276b3",
+      "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 16,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000007",
+          "type": "Goal",
+          "t": 980.14,
+          "notes": "2队19号头球破门"
+        },
+        {
+          "event_id": "event_000014",
+          "type": "Shot",
+          "t": 1279.96,
+          "notes": "1队9号射门"
+        },
+        {
+          "event_id": "event_000043",
+          "type": "Foul_Being_fouled",
+          "t": 1917.94,
+          "notes": "1队14号犯规"
+        },
+        {
+          "event_id": "event_000053",
+          "type": "Shot",
+          "t": 2204.2,
+          "notes": "1队10号打门"
+        },
+        {
+          "event_id": "event_000060",
+          "type": "Goal",
+          "t": 2451.5,
+          "notes": "1队19号进球但犯规了"
+        },
+        {
+          "event_id": "event_000065",
+          "type": "Foul_Being_fouled",
+          "t": 2594.22,
+          "notes": "2队22号被1队14号犯规"
+        },
+        {
+          "event_id": "event_000084",
+          "type": "Shot",
+          "t": 3004.39,
+          "notes": "1队10号射门"
+        },
+        {
+          "event_id": "event_000090",
+          "type": "Shot",
+          "t": 3065.92,
+          "notes": "1队9号接球射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "JPN_CRO_L73R",
+      "paths": {
+        "evidence": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/JPN_CRO/pipeline/evidence.json",
+        "score": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/JPN_CRO/pipeline/score_path.json",
+        "graph": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/JPN_CRO/pipeline/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/JPN_CRO/pipeline/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "b381f5df587b4e608303d70f0f6160c504ee431240e2c6b9482e5d73100af0e9",
+        "score": "2e14595e6fb68c4a11a94127f4f9f729240062024a71180c36e455a42221947a",
+        "graph": "42e7cf9524090124ee3d332a083dca9dd845d70c55fdd92f400c0bd4f206d64d",
+        "episodes": "a00181f31c61eb7d1bb13952bcb9a216923c81b40302e772a3dae68ecde161da"
+      },
+      "video_id": "FH-C3E25598-V96e7452a4908",
+      "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 18,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000018",
+          "type": "Shot",
+          "t": 983.6,
+          "notes": "2队球员射门被扑"
+        },
+        {
+          "event_id": "event_000071",
+          "type": "Shot",
+          "t": 3107.24,
+          "notes": "1队球员射门打进"
+        },
+        {
+          "event_id": "event_000209",
+          "type": "Shot",
+          "t": 4891.7,
+          "notes": "2队球员射门打进"
+        },
+        {
+          "event_id": "event_000240",
+          "type": "Shot",
+          "t": 5189.12,
+          "notes": "1队球员射门被扑"
+        },
+        {
+          "event_id": "event_000328",
+          "type": "Foul_Being_fouled",
+          "t": 7070.33,
+          "notes": "2队球员对1队球员造成犯规"
+        },
+        {
+          "event_id": "event_000374",
+          "type": "Shot",
+          "t": 8408.22,
+          "notes": "1队球员射门被扑"
+        },
+        {
+          "event_id": "event_000414",
+          "type": "Shot",
+          "t": 10011.91,
+          "notes": "1队球员点球被扑"
+        },
+        {
+          "event_id": "event_000419",
+          "type": "Shot",
+          "t": 10050.53,
+          "notes": "2队球员点球打进"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "CRO_BEL_L73R",
+      "paths": {
+        "evidence": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_BEL/pipeline/evidence.json",
+        "score": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_BEL/pipeline/score_path.json",
+        "graph": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_BEL/pipeline/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/CRO_BEL/pipeline/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "4794cadf48d01d69aa81385c83571831d621ce35219bb2cf694a470368137602",
+        "score": "6480d80237b83b4f03b428d165059feb828bcd91944d909c6d5b9239c850557d",
+        "graph": "f2ce6455482b17ce9e9541360bdc2bad070ddaef3ff083983a42a66f9c03a515",
+        "episodes": "46d502062765a1229c763e5bb36cb47fa11247d5b32b7b442b637c60e2d3a204"
+      },
+      "video_id": "FH-835FE2ED-V71b93b17858c",
+      "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 14,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000014",
+          "type": "Shot",
+          "t": 608.4,
+          "notes": "2队队员射门打偏"
+        },
+        {
+          "event_id": "event_000030",
+          "type": "Shot",
+          "t": 1251.7,
+          "notes": "2队队员射门射正"
+        },
+        {
+          "event_id": "event_000039",
+          "type": "Shot",
+          "t": 1376.57,
+          "notes": "2队队员射门打偏"
+        },
+        {
+          "event_id": "event_000045",
+          "type": "Foul_Being_fouled",
+          "t": 1472.16,
+          "notes": "2队队员防守犯规1队队员"
+        },
+        {
+          "event_id": "event_000069",
+          "type": "Shot",
+          "t": 2548.34,
+          "notes": "1队队员头球破门打偏"
+        },
+        {
+          "event_id": "event_000097",
+          "type": "Shot",
+          "t": 3536.66,
+          "notes": "1队队员射门打偏"
+        },
+        {
+          "event_id": "event_000262",
+          "type": "Shot",
+          "t": 4719.94,
+          "notes": "1队队员射门射正"
+        },
+        {
+          "event_id": "event_000277",
+          "type": "Shot",
+          "t": 4994.62,
+          "notes": "1队队员射门打偏"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "SRB_SUI_L73R",
+      "paths": {
+        "evidence": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/SRB_SUI/pipeline/evidence.json",
+        "score": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/SRB_SUI/pipeline/score_path.json",
+        "graph": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/SRB_SUI/pipeline/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/FRA_sustained_threat_L73R_validation_v1/06_cross_match/SRB_SUI/pipeline/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "743bd39f433d9d6ed6010043410af95b9435ead1fa2c844b4fdaac6388b60b79",
+        "score": "76375b1f0da378745310f05289c025c1177ca2c77196eb91f7dc37fd287d3ece",
+        "graph": "3240581a3a77bf4e146a900b9657a39fa9c91a401fd65d4a25ae05e9e17a0179",
+        "episodes": "c75c9206cf6d6d4bbd0c42b055e9df6ceb3ad1f874f9b1c0e451b5e790ef6174"
+      },
+      "video_id": "FH-8CDA9D5C-V7c0b73bf5ee3",
+      "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 11,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000009",
+          "type": "Shot",
+          "t": 641.4,
+          "notes": "2队带球到1队禁区射门"
+        },
+        {
+          "event_id": "event_000011",
+          "type": "Shot",
+          "t": 643.12,
+          "notes": "2队球员在禁区内挣到球后直接起脚射门"
+        },
+        {
+          "event_id": "event_000042",
+          "type": "Shot",
+          "t": 1435.32,
+          "notes": "2队球员禁区内射门"
+        },
+        {
+          "event_id": "event_000054",
+          "type": "Goal",
+          "t": 1771.43,
+          "notes": "2队球员禁区射门进球"
+        },
+        {
+          "event_id": "event_000061",
+          "type": "Goal",
+          "t": 2176.5,
+          "notes": "1队球员挣顶成功头球破门"
+        },
+        {
+          "event_id": "event_000069",
+          "type": "Shot",
+          "t": 2412.64,
+          "notes": "2队球员接球后一对一射门"
+        },
+        {
+          "event_id": "event_000075",
+          "type": "Shot",
+          "t": 2686,
+          "notes": "1队禁区内射门"
+        },
+        {
+          "event_id": "event_000109",
+          "type": "Goal",
+          "t": 2688,
+          "notes": "1队球员射门进球"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 2,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "FRA_AUS_L73R",
+      "paths": {
+        "evidence": "artifacts/FRA_sustained_threat_L73R_validation_v1/01_fra_primary_cli/evidence.json",
+        "score": "artifacts/FRA_sustained_threat_L73R_validation_v1/01_fra_primary_cli/score_path.json",
+        "graph": "artifacts/FRA_sustained_threat_L73R_validation_v1/01_fra_primary_cli/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/FRA_sustained_threat_L73R_validation_v1/01_fra_primary_cli/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "f383008060aef2648dc65d32d0959e6bdc92d02ede8b8d1b7a7312444a93ab61",
+        "score": "f75e854556666579b159bfeb646bf41e09d6955371182301323df1cb8a5644c5",
+        "graph": "c1028d1ee686acd72272af892773175d44ea577ac41d8d8d92b9108af8b362f5",
+        "episodes": "a621d5b73ff8c566c04e7d3bb4cfada34cd4828aaceb4b095a82c6977fec0285"
+      },
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 19,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000030",
+          "type": "Shot",
+          "t": 1351.43,
+          "notes": "2队球员后点推射破门帮助球队取得领先优势"
+        },
+        {
+          "event_id": "event_000100",
+          "type": "Shot",
+          "t": 2409.24,
+          "notes": "1队球员中路头球攻门帮助球队扳平比分"
+        },
+        {
+          "event_id": "event_000117",
+          "type": "Shot",
+          "t": 2585.92,
+          "notes": "1队球员头球顶偏位置足球高出球门范围"
+        },
+        {
+          "event_id": "event_000126",
+          "type": "Shot",
+          "t": 2725.1,
+          "notes": "1队9号球员接队友传球推射破门帮助球队扩大比分"
+        },
+        {
+          "event_id": "event_000164",
+          "type": "Shot",
+          "t": 3010.74,
+          "notes": "1队球员起脚打门打在2队防守球员身上反弹回来"
+        },
+        {
+          "event_id": "event_000165",
+          "type": "Shot",
+          "t": 3011.71,
+          "notes": "1队球员起脚劲射足球高出球门范围"
+        },
+        {
+          "event_id": "event_000189",
+          "type": "Shot",
+          "t": 3216.57,
+          "notes": "1队球员中路挑射打门足球高出球门范围"
+        },
+        {
+          "event_id": "event_000219",
+          "type": "Shot",
+          "t": 3526.09,
+          "notes": "1队球员中路包抄射门足球高出球门范围"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "D_serbia_switzerland",
+      "paths": {
+        "evidence": "artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/04_evidence/evidence.json",
+        "score": "artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/04_evidence/score_path.json",
+        "graph": "artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/v3r_general_D_serbia_switzerland/fresh_general_v1/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+        "score": "2bf400f172a44dc2ef2d0944b05967775b831a2baad122b1395b41e7e2dd2819",
+        "graph": "c0490bea0a2cb83d739926b9ba99f4ba146619a49ee3c31e7b693facc014fd5e",
+        "episodes": "08f9bdf1dd60f65e0d10888765cf90b030c49bb94b74f73b760380ba92840387"
+      },
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 13,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000009",
+          "type": "Shot",
+          "t": 641.4,
+          "notes": "2队带球到1队禁区射门"
+        },
+        {
+          "event_id": "event_000011",
+          "type": "Shot",
+          "t": 643.12,
+          "notes": "2队球员在禁区内挣到球后直接起脚射门"
+        },
+        {
+          "event_id": "event_000042",
+          "type": "Shot",
+          "t": 1435.32,
+          "notes": "2队球员禁区内射门"
+        },
+        {
+          "event_id": "event_000054",
+          "type": "Goal",
+          "t": 1771.43,
+          "notes": "2队球员禁区射门进球"
+        },
+        {
+          "event_id": "event_000061",
+          "type": "Goal",
+          "t": 2176.5,
+          "notes": "1队球员挣顶成功头球破门"
+        },
+        {
+          "event_id": "event_000065",
+          "type": "Goal",
+          "t": 2374.67,
+          "notes": "1队球员头球进球"
+        },
+        {
+          "event_id": "event_000067",
+          "type": "Goal",
+          "t": 2381.39,
+          "notes": "1队头球进球"
+        },
+        {
+          "event_id": "event_000069",
+          "type": "Shot",
+          "t": 2412.64,
+          "notes": "2队球员接球后一对一射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 4,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "H_japan_croatia",
+      "paths": {
+        "evidence": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/04_evidence/evidence.json",
+        "score": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/04_evidence/score_path.json",
+        "graph": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/v3r_general_H_japan_croatia/fresh_general_v1/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "618e0b9ef3cc17b8fb8ea30763de598323b29b50d7ed70492ffd163f08fe8253",
+        "score": "968bb9a5991d8bd0c1bcdb09747066b29ce705e20d430d96fa97bce1bbf44088",
+        "graph": "428d6494c0192bd1769a2fb8331ef21a4173069fa2030b9af836a66b19d9ea5b",
+        "episodes": "b31eb056cfa7bbb623a22e973b375e1061b6a9990d39e00d157f6cc292ab8c94"
+      },
+      "video_id": "2022-12-05 日本vs克罗地亚",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 18,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000018",
+          "type": "Shot",
+          "t": 983.6,
+          "notes": "2队球员射门被扑"
+        },
+        {
+          "event_id": "event_000071",
+          "type": "Shot",
+          "t": 3107.24,
+          "notes": "1队球员射门打进"
+        },
+        {
+          "event_id": "event_000209",
+          "type": "Shot",
+          "t": 4891.7,
+          "notes": "2队球员射门打进"
+        },
+        {
+          "event_id": "event_000240",
+          "type": "Shot",
+          "t": 5189.12,
+          "notes": "1队球员射门被扑"
+        },
+        {
+          "event_id": "event_000328",
+          "type": "Foul_Being_fouled",
+          "t": 7070.33,
+          "notes": "2队球员对1队球员造成犯规"
+        },
+        {
+          "event_id": "event_000374",
+          "type": "Shot",
+          "t": 8408.22,
+          "notes": "1队球员射门被扑"
+        },
+        {
+          "event_id": "event_000414",
+          "type": "Shot",
+          "t": 10011.91,
+          "notes": "1队球员点球被扑"
+        },
+        {
+          "event_id": "event_000419",
+          "type": "Shot",
+          "t": 10050.53,
+          "notes": "2队球员点球打进"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "I_croatia_belgium",
+      "paths": {
+        "evidence": "artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/04_evidence/evidence.json",
+        "score": "artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/04_evidence/score_path.json",
+        "graph": "artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/v3r_general_I_croatia_belgium/fresh_general_v1/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "1fc0e91d3535f9e0df399b8bf7920449cbe813fb7ddcd2728d728c4a1e7b3957",
+        "score": "429f9aa0edbb392ec48dfa892a5c39afe9c77ef14d8bcf178ff0f91c74cc6275",
+        "graph": "a915b4003e7026a9d6d4abc150a9b68169297e223b70afa72116fa63f78211c2",
+        "episodes": "b31226de7d0ae0b15bf8d4d61331fbfa1c73474d76473384352a738e4364636f"
+      },
+      "video_id": "2022-12-01 克罗地亚vs比利时",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 11,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000014",
+          "type": "Shot",
+          "t": 608.4,
+          "notes": "2队队员射门打偏"
+        },
+        {
+          "event_id": "event_000030",
+          "type": "Shot",
+          "t": 1251.7,
+          "notes": "2队队员射门射正"
+        },
+        {
+          "event_id": "event_000039",
+          "type": "Shot",
+          "t": 1376.57,
+          "notes": "2队队员射门打偏"
+        },
+        {
+          "event_id": "event_000045",
+          "type": "Foul_Being_fouled",
+          "t": 1472.16,
+          "notes": "2队队员防守犯规1队队员"
+        },
+        {
+          "event_id": "event_000067",
+          "type": "Shot",
+          "t": 2548.34,
+          "notes": "1队队员头球破门打偏"
+        },
+        {
+          "event_id": "event_000095",
+          "type": "Shot",
+          "t": 3536.66,
+          "notes": "1队队员射门打偏"
+        },
+        {
+          "event_id": "event_000189",
+          "type": "Shot",
+          "t": 4994.62,
+          "notes": "1队队员射门打偏"
+        },
+        {
+          "event_id": "event_000195",
+          "type": "Shot",
+          "t": 5353.86,
+          "notes": "2队队员射门打偏"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "C_levante_rayo",
+      "paths": {
+        "evidence": "artifacts/v3r_general_C_levante_rayo/fresh_general_v1/04_evidence/evidence.json",
+        "score": "artifacts/v3r_general_C_levante_rayo/fresh_general_v1/04_evidence/score_path.json",
+        "graph": "artifacts/v3r_general_C_levante_rayo/fresh_general_v1/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/v3r_general_C_levante_rayo/fresh_general_v1/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "69b1c04072bd6d63f1b709096d6ddeebd302906f75c94074f83794f4eff24548",
+        "score": "90569755a344af8f3884b3c1892c02d45c85be1b0f83bea0081be04c7e5d8b91",
+        "graph": "7a30ba233424ed4dc26bb55098249f41f87a5833875e1bfd56e1932f1634ab83",
+        "episodes": "9e2677719d3b55ca85fcaa817694ae16c0b76d34fe4ae36951f680f530b7dee2"
+      },
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 3,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000244",
+          "type": "Shot",
+          "t": 3513.02,
+          "notes": "1队前锋接1队16号下底传中头球射偏"
+        },
+        {
+          "event_id": "event_000403",
+          "type": "Shot",
+          "t": 6718.63,
+          "notes": "1队球员"
+        },
+        {
+          "event_id": "event_000441",
+          "type": "Shot",
+          "t": 7528.84,
+          "notes": "1队8号球员禁区起脚射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "D_post_repair",
+      "paths": {
+        "evidence": "artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/04_evidence/evidence.json",
+        "score": "artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/04_evidence/score_path.json",
+        "graph": "artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_post_repair_validation_v1/01_fresh_v3r_general/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "22fbd2c835381cb53b1d139c035f646b2c4e8a6055a52ffb62928b6b3cbdaf96",
+        "score": "7fe77f8e864e3bffb0ef5322867da6d7f544d9d9383dd435a51131a84204ad6b",
+        "graph": "eb8116a1dd80513e7e736f8c71fa185299d9fdadb9f21e9ea5f9f0223a20e712",
+        "episodes": "4e9cf3ea80883ee49a6a37b5c364a8780b7765841c47759df6d6b867a5219a2d"
+      },
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 11,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000009",
+          "type": "Shot",
+          "t": 641.4,
+          "notes": "2队带球到1队禁区射门"
+        },
+        {
+          "event_id": "event_000011",
+          "type": "Shot",
+          "t": 643.12,
+          "notes": "2队球员在禁区内挣到球后直接起脚射门"
+        },
+        {
+          "event_id": "event_000042",
+          "type": "Shot",
+          "t": 1435.32,
+          "notes": "2队球员禁区内射门"
+        },
+        {
+          "event_id": "event_000054",
+          "type": "Goal",
+          "t": 1771.43,
+          "notes": "2队球员禁区射门进球"
+        },
+        {
+          "event_id": "event_000061",
+          "type": "Goal",
+          "t": 2176.5,
+          "notes": "1队球员挣顶成功头球破门"
+        },
+        {
+          "event_id": "event_000069",
+          "type": "Shot",
+          "t": 2412.64,
+          "notes": "2队球员接球后一对一射门"
+        },
+        {
+          "event_id": "event_000075",
+          "type": "Shot",
+          "t": 2686,
+          "notes": "1队禁区内射门"
+        },
+        {
+          "event_id": "event_000109",
+          "type": "Goal",
+          "t": 2688,
+          "notes": "1队球员射门进球"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 3,
+      "status": "DISCOVER_FAIL",
+      "error": "score binding source mismatch",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 80, in <module>\n  File \"/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/adjudication_turning_point_discovery.py\", line 56, in discover\n    check(bind_score_outcomes(fresh,score)==graph[\"goal_bindings\"],\"score binding source mismatch\")\n  File \"/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/template_graph.py\", line 17, in check\n    raise ValueError(message)\nValueError: score binding source mismatch\n"
+    },
+    {
+      "id": "E_phase_change_raw",
+      "paths": {
+        "evidence": "artifacts/E_phase_change_source_preflight_v1/01_fresh_raw_events_only/04_evidence/evidence.json",
+        "score": "artifacts/E_phase_change_source_preflight_v1/01_fresh_raw_events_only/04_evidence/score_path.json",
+        "graph": "artifacts/E_phase_change_source_preflight_v1/01_fresh_raw_events_only/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/E_phase_change_source_preflight_v1/01_fresh_raw_events_only/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "657362fd0e0f3f72f9ad561fcfa7c92ecfd3b6e10983abb102b3b432f05c93f2",
+        "score": "7cfd3ddd1c69d1cdb94639b4c0b4e58ac4d71e72bb2f52e6b8b03112e41ca269",
+        "graph": "05eb8acf3837333b764bae30ce3bdf542509ed269a19cbe27951eccd25060d17",
+        "episodes": "de73d5a7cc2517a096bc58adbd2f3f97008b1c9797e1aa8aaf52c7ad13c1bc48"
+      },
+      "video_id": "2022-12-01 加拿大vs摩洛哥",
+      "input_tier": "RAW_EVENTS_ONLY",
+      "n_cancelled_goals": 1,
+      "cancelled_goals_sample": [
+        {
+          "event_id": "event_000273",
+          "t": 3444.24,
+          "window": [
+            3437.59,
+            3449.28
+          ],
+          "type": "Goal",
+          "notes": "2队19号球员恩内斯里射门入网，因队友越位干扰门将进球无效"
+        }
+      ],
+      "n_var_or_penalty_cancel_like": 7,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000024",
+          "type": "Shot",
+          "t": 1154.78,
+          "notes": "2队球员射门打偏"
+        },
+        {
+          "event_id": "event_000102",
+          "type": "Shot",
+          "t": 2570.76,
+          "notes": "2队球员射门被1队球员挡出"
+        },
+        {
+          "event_id": "event_000103",
+          "type": "Shot",
+          "t": 2587.33,
+          "notes": "2队球员射门被1队球员挡出"
+        },
+        {
+          "event_id": "event_000104",
+          "type": "Shot",
+          "t": 2593.25,
+          "notes": "2队11号射门被1队球员挡出"
+        },
+        {
+          "event_id": "event_000273",
+          "type": "Goal",
+          "t": 3444.24,
+          "notes": "2队19号球员恩内斯里射门入网，因队友越位干扰门将进球无效"
+        },
+        {
+          "event_id": "event_000170",
+          "type": "Shot",
+          "t": 5267.43,
+          "notes": "1队球员射门打偏"
+        },
+        {
+          "event_id": "event_000196",
+          "type": "Shot",
+          "t": 6096.84,
+          "notes": "1队球员头球射门，打到球门上，弹出未进球"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 1,
+      "rejection_reasons": {
+        "missing_unique_cancelled_shot_witness": 1
+      },
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "cancelled_present_but_no_turning_point_or_gates"
+    },
+    {
+      "id": "C_big_win_overlay",
+      "paths": {
+        "evidence": "artifacts/C_big_win_source_preflight_v1/08_human_review_overlay/04_evidence/evidence.json",
+        "score": "artifacts/C_big_win_source_preflight_v1/08_human_review_overlay/04_evidence/score_path.json",
+        "graph": "artifacts/C_big_win_source_preflight_v1/08_human_review_overlay/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/C_big_win_source_preflight_v1/08_human_review_overlay/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "e4ce1b730d2cf2094a9507c2b71fde8e68bc1d4495ad8116aa6a6d8f29311081",
+        "score": "90569755a344af8f3884b3c1892c02d45c85be1b0f83bea0081be04c7e5d8b91",
+        "graph": "190976c60787e37cfb7d490170059a897de6740caa1cd3350b2c33f250be35db",
+        "episodes": "67f86a54394d44f3be6f4862b5f900c61be80b798d78da8569c4d2290a21479c"
+      },
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 1,
+      "cancelled_goals_sample": [
+        {
+          "event_id": "atom_fill_0014_Goal_1411009",
+          "t": 1411.009,
+          "window": [
+            1411.009,
+            1413.009
+          ],
+          "type": "Goal",
+          "notes": "越位在先，进球取消（人工源视频核验）"
+        }
+      ],
+      "n_var_or_penalty_cancel_like": 3,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000244",
+          "type": "Shot",
+          "t": 3513.02,
+          "notes": "1队前锋接1队16号下底传中头球射偏"
+        },
+        {
+          "event_id": "event_000403",
+          "type": "Shot",
+          "t": 6718.63,
+          "notes": "1队球员"
+        },
+        {
+          "event_id": "event_000441",
+          "type": "Shot",
+          "t": 7528.84,
+          "notes": "1队8号球员禁区起脚射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 1,
+      "rejection_reasons": {
+        "missing_unique_cancelled_shot_witness": 1
+      },
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "cancelled_present_but_no_turning_point_or_gates"
+    },
+    {
+      "id": "CRO_CAN_v3r",
+      "paths": {
+        "evidence": "artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/04_evidence/evidence.json",
+        "score": "artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/04_evidence/score_path.json",
+        "graph": "artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/v3r_general_CRO_croatia_canada/fresh_general_v1/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "2447c8dfb057f32ab95d7b3f0b928ecf24c5f1b2e755441cef21878bd7700159",
+        "score": "0f65d8419355e9e4ffe8126cb5eadf4c8c035bf9928d65386841bd8de694d408",
+        "graph": "dbcf4dc7d54489a79c32f008f1a51882ca0e64bb676bec741bba829d5b21c2ca",
+        "episodes": "ff0ec0631ffac676413af1605898fb212b0e766cff239996893147328dad76d1"
+      },
+      "video_id": "2022-11-28 克罗地亚vs加拿大",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 7,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000010",
+          "type": "Shot",
+          "t": 1279.96,
+          "notes": "1队9号射门"
+        },
+        {
+          "event_id": "event_000034",
+          "type": "Foul_Being_fouled",
+          "t": 1917.94,
+          "notes": "1队14号犯规"
+        },
+        {
+          "event_id": "event_000040",
+          "type": "Shot",
+          "t": 2204.2,
+          "notes": "1队10号打门"
+        },
+        {
+          "event_id": "event_000050",
+          "type": "Foul_Being_fouled",
+          "t": 2594.22,
+          "notes": "2队22号被1队14号犯规"
+        },
+        {
+          "event_id": "event_000118",
+          "type": "Foul_Being_fouled",
+          "t": 6408.7,
+          "notes": "1队4号犯规"
+        },
+        {
+          "event_id": "event_000128",
+          "type": "Shot",
+          "t": 6811.36,
+          "notes": "1队4号射门"
+        },
+        {
+          "event_id": "event_000153",
+          "type": "Goal",
+          "t": 7747.43,
+          "notes": "1队10号进球"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "ALT_A",
+      "paths": {
+        "evidence": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/A/00_frozen_inputs/evidence.json",
+        "score": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/A/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/A/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/A/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "9322933a9c3ef15a990c9377ed498e97b73cb20350bbfe279114bf2f3b4043fc",
+        "score": "0c55b3a03dabda4ec14eeed150bf6ef22342f14503a82c5ef369770d2b5782ac",
+        "graph": "fd8443cad482bada5523f47dc23172234c109fb534d0f5379a1303079379d2fa",
+        "episodes": "9f54e404a18c0c4d95f5b9ffd2fcd3af193f9784d5aa003f6e48d7cdf1bd3b62"
+      },
+      "video_id": "10月12日 2025世预赛亚洲区 阿联酋VS阿曼 国语",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 9,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000340",
+          "type": "Shot",
+          "t": 2542.06,
+          "notes": "1队14号带球突破并射门"
+        },
+        {
+          "event_id": "event_000472",
+          "type": "Shot",
+          "t": 4710.45,
+          "notes": "1队9号接球后打门"
+        },
+        {
+          "event_id": "event_000488",
+          "type": "Foul_Being_fouled",
+          "t": 4836.81,
+          "notes": "1队7号把2队6号铲倒，造成犯规"
+        },
+        {
+          "event_id": "event_000617",
+          "type": "Foul_Being_fouled",
+          "t": 6020.63,
+          "notes": "2队3号踢到1队7号，造成犯规"
+        },
+        {
+          "event_id": "event_000640",
+          "type": "Shot",
+          "t": 6557.14,
+          "notes": "1队球员带球射门"
+        },
+        {
+          "event_id": "event_000655",
+          "type": "Shot",
+          "t": 6703.22,
+          "notes": "2队球员带球射门"
+        },
+        {
+          "event_id": "event_000661",
+          "type": "Shot",
+          "t": 6774.49,
+          "notes": "2队15号射门打偏"
+        },
+        {
+          "event_id": "event_000681",
+          "type": "Shot",
+          "t": 7140.13,
+          "notes": "2队球员射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "ALT_B",
+      "paths": {
+        "evidence": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/B/00_frozen_inputs/evidence.json",
+        "score": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/B/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/B/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/B/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "a673769fe1b81f93a34f9c987302af49f8988cbf02c429ad97b1317bf7b33292",
+        "score": "fef9d22228d34f5348bc771b752470cd96da5a1c7ff5c2baf146284cfc6fb635",
+        "graph": "9ec4815c71f887f1f6b15fb023a03aa2cd794177fefb882714c44393e2588744",
+        "episodes": "91610d0cd3517f399dd4a5e5287444c7d77c4b46d4ff806db44d4716ba824d40"
+      },
+      "video_id": "10月27日 25-26赛季西甲第10轮 奥萨苏纳VS塞尔塔 国语",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 8,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000051",
+          "type": "Shot",
+          "t": 632.3,
+          "notes": "1队球员在禁区起脚射门"
+        },
+        {
+          "event_id": "event_000330",
+          "type": "Shot",
+          "t": 2171.41,
+          "notes": "2队9号球员在禁区射门射偏，球飞出边界"
+        },
+        {
+          "event_id": "event_000367",
+          "type": "Shot",
+          "t": 2404.04,
+          "notes": "1队球员在禁区内头球射门射偏"
+        },
+        {
+          "event_id": "event_000378",
+          "type": "Foul_Being_fouled",
+          "t": 2490.03,
+          "notes": "2队12号在禁区将1队17号拽到在地"
+        },
+        {
+          "event_id": "event_000458",
+          "type": "Shot",
+          "t": 3208.75,
+          "notes": "2队球员在禁区起脚射门射偏球飞出边界"
+        },
+        {
+          "event_id": "event_000595",
+          "type": "Foul_Being_fouled",
+          "t": 6173.56,
+          "notes": "2队4号球员在禁区铲球犯规1队23号球员倒地"
+        },
+        {
+          "event_id": "event_000596",
+          "type": "Referees_decision",
+          "t": 6175.55,
+          "notes": "2队4号球员在禁区铲球犯规1队23号球员倒地裁判判罚点球"
+        },
+        {
+          "event_id": "event_000615",
+          "type": "Shot",
+          "t": 6424.82,
+          "notes": "1队球员在禁区，起脚射门，球经过折射飞出底线"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 1,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "ALT_C",
+      "paths": {
+        "evidence": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/C/00_frozen_inputs/evidence.json",
+        "score": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/C/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/C/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/C/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "69b1c04072bd6d63f1b709096d6ddeebd302906f75c94074f83794f4eff24548",
+        "score": "90569755a344af8f3884b3c1892c02d45c85be1b0f83bea0081be04c7e5d8b91",
+        "graph": "7a30ba233424ed4dc26bb55098249f41f87a5833875e1bfd56e1932f1634ab83",
+        "episodes": "9e2677719d3b55ca85fcaa817694ae16c0b76d34fe4ae36951f680f530b7dee2"
+      },
+      "video_id": "10月20日 25-26赛季西甲第9轮 莱万特VS巴列卡诺 国语",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 3,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000244",
+          "type": "Shot",
+          "t": 3513.02,
+          "notes": "1队前锋接1队16号下底传中头球射偏"
+        },
+        {
+          "event_id": "event_000403",
+          "type": "Shot",
+          "t": 6718.63,
+          "notes": "1队球员"
+        },
+        {
+          "event_id": "event_000441",
+          "type": "Shot",
+          "t": 7528.84,
+          "notes": "1队8号球员禁区起脚射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "ALT_D",
+      "paths": {
+        "evidence": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/evidence.json",
+        "score": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/D/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "2ab777d37c5382da417ab362d34e2802394ff76fbd74b395f42de47ab15b30cf",
+        "score": "2bf400f172a44dc2ef2d0944b05967775b831a2baad122b1395b41e7e2dd2819",
+        "graph": "e5494699843e4936d7f4c0444f178b76dc845a0d4546aa796794e5abccab10ae",
+        "episodes": "56d5fc5c38b7e9697f52f7b0089e42c94ac8daf7b18d992a6dacf676d581696d"
+      },
+      "video_id": "2022-12-03 塞尔维亚vs瑞士",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 13,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000009",
+          "type": "Shot",
+          "t": 641.4,
+          "notes": "2队带球到1队禁区射门"
+        },
+        {
+          "event_id": "event_000011",
+          "type": "Shot",
+          "t": 643.12,
+          "notes": "2队球员在禁区内挣到球后直接起脚射门"
+        },
+        {
+          "event_id": "event_000042",
+          "type": "Shot",
+          "t": 1435.32,
+          "notes": "2队球员禁区内射门"
+        },
+        {
+          "event_id": "event_000054",
+          "type": "Goal",
+          "t": 1771.43,
+          "notes": "2队球员禁区射门进球"
+        },
+        {
+          "event_id": "event_000061",
+          "type": "Goal",
+          "t": 2176.5,
+          "notes": "1队球员挣顶成功头球破门"
+        },
+        {
+          "event_id": "event_000065",
+          "type": "Goal",
+          "t": 2374.67,
+          "notes": "1队球员头球进球"
+        },
+        {
+          "event_id": "event_000067",
+          "type": "Goal",
+          "t": 2381.39,
+          "notes": "1队头球进球"
+        },
+        {
+          "event_id": "event_000069",
+          "type": "Shot",
+          "t": 2412.64,
+          "notes": "2队球员接球后一对一射门"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 4,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "ALT_FRA",
+      "paths": {
+        "evidence": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/FRA/00_frozen_inputs/evidence.json",
+        "score": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/FRA/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/FRA/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/FRA/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "3da16ffb6c96173d079a583c9feaf2b9cea009ec03fbd26fc0d0ce7ab3be5239",
+        "score": "29d91ab21484d94c03951d47e091b5835c94e314c5d1918ac86702d26657892c",
+        "graph": "e9751b264d1abd8ef0a042923a5c1fe7efd7af4aba12f0315abc646afec94183",
+        "episodes": "cfa8a519fa291252b642aafa9580bd5fa256f91807952b1ac2142692195de48d"
+      },
+      "video_id": "2022年11月23日 法国vs澳大利亚",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 13,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000085",
+          "type": "Shot",
+          "t": 2585.92,
+          "notes": "1队球员头球顶偏位置足球高出球门范围"
+        },
+        {
+          "event_id": "event_000115",
+          "type": "Shot",
+          "t": 3010.74,
+          "notes": "1队球员起脚打门打在2队防守球员身上反弹回来"
+        },
+        {
+          "event_id": "event_000116",
+          "type": "Shot",
+          "t": 3011.71,
+          "notes": "1队球员起脚劲射足球高出球门范围"
+        },
+        {
+          "event_id": "event_000140",
+          "type": "Shot",
+          "t": 3216.57,
+          "notes": "1队球员中路挑射打门足球高出球门范围"
+        },
+        {
+          "event_id": "event_000170",
+          "type": "Shot",
+          "t": 3526.09,
+          "notes": "1队球员中路包抄射门足球高出球门范围"
+        },
+        {
+          "event_id": "event_000173",
+          "type": "Shot",
+          "t": 3609.46,
+          "notes": "2队球员接队友传中球头球攻门足球击中球门立柱偏出球门范围"
+        },
+        {
+          "event_id": "event_000212",
+          "type": "Shot",
+          "t": 4379.48,
+          "notes": "1队9号球员禁区内倒钩射门足球偏出球门范围"
+        },
+        {
+          "event_id": "event_000215",
+          "type": "Foul_Being_fouled",
+          "t": 4447.55,
+          "notes": "2队14号将1队8号绊倒造成犯规"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 1,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    },
+    {
+      "id": "ALT_CRO",
+      "paths": {
+        "evidence": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/CRO/00_frozen_inputs/evidence.json",
+        "score": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/CRO/00_frozen_inputs/score_path.json",
+        "graph": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/CRO/06_r2a4/relation_graph.json",
+        "episodes": "artifacts/D_alternating_threats_semantic_repair_v1/rerun_from_frozen_evidence/CRO/06_r2a4/causal_episodes.json"
+      },
+      "input_sha256": {
+        "evidence": "2447c8dfb057f32ab95d7b3f0b928ecf24c5f1b2e755441cef21878bd7700159",
+        "score": "0f65d8419355e9e4ffe8126cb5eadf4c8c035bf9928d65386841bd8de694d408",
+        "graph": "dbcf4dc7d54489a79c32f008f1a51882ca0e64bb676bec741bba829d5b21c2ca",
+        "episodes": "ff0ec0631ffac676413af1605898fb212b0e766cff239996893147328dad76d1"
+      },
+      "video_id": "2022-11-28 克罗地亚vs加拿大",
+      "input_tier": "HUMAN_ATOM_ENRICHED_DEV",
+      "n_cancelled_goals": 0,
+      "cancelled_goals_sample": [],
+      "n_var_or_penalty_cancel_like": 7,
+      "var_or_penalty_sample": [
+        {
+          "event_id": "event_000010",
+          "type": "Shot",
+          "t": 1279.96,
+          "notes": "1队9号射门"
+        },
+        {
+          "event_id": "event_000034",
+          "type": "Foul_Being_fouled",
+          "t": 1917.94,
+          "notes": "1队14号犯规"
+        },
+        {
+          "event_id": "event_000040",
+          "type": "Shot",
+          "t": 2204.2,
+          "notes": "1队10号打门"
+        },
+        {
+          "event_id": "event_000050",
+          "type": "Foul_Being_fouled",
+          "t": 2594.22,
+          "notes": "2队22号被1队14号犯规"
+        },
+        {
+          "event_id": "event_000118",
+          "type": "Foul_Being_fouled",
+          "t": 6408.7,
+          "notes": "1队4号犯规"
+        },
+        {
+          "event_id": "event_000128",
+          "type": "Shot",
+          "t": 6811.36,
+          "notes": "1队4号射门"
+        },
+        {
+          "event_id": "event_000153",
+          "type": "Goal",
+          "t": 7747.43,
+          "notes": "1队10号进球"
+        }
+      ],
+      "n_identity_conflicts": 0,
+      "identity_conflicts_sample": [],
+      "n_unresolved_score_bindings": 0,
+      "discovery_status": "NO_SUPPORTED_ADJUDICATION_STORY",
+      "n_candidates": 0,
+      "n_rejections": 0,
+      "rejection_reasons": {},
+      "candidates": [],
+      "class": "NEGATIVE_OR_UNSUPPORTED",
+      "negative_kind": "var_or_penalty_like_without_cancelled_goal_seed"
+    }
+  ],
+  "notes": [
+    "No reference-story selection or prediction edits.",
+    "Discovery reused frozen evidence/graph/episodes/score only; HTTP=0.",
+    "Negatives include cancelled material without a later same-team bound score change, or missing adjudication witnesses."
+  ],
+  "http_calls": 0,
+  "created_at": "2026-12-06T14:47:18.918601+00:00"
+}
