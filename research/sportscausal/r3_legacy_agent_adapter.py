@@ -40,6 +40,15 @@ def validate_source_events(evidence,doc):
     return events
 
 def _role(n, template_id=None):
+    if template_id=="player_threat_to_goal" and n.get("node_type")=="anchor":
+        if n.get("kind")=="player_goal":
+            b=n["goal_roles"][0]["score_binding"]
+            check(b["event_id"]==n.get("goal_event_id") and b["event_id"] in n["event_ids"]
+                  and b["score_after"]==n["score"] and b["score_beneficiary"]==n["actor"],
+                  "player goal binding mismatch")
+            return "player_"+b["event_id"]+"_goal_action"
+        if n.get("kind")=="player_attack":
+            return n["predicate"]
     if template_id=="penalty_shootout" and n.get("node_type")=="anchor":
         if n.get("kind")=="shootout_attempt":
             a=n["attempt"]
@@ -218,6 +227,10 @@ def _sustained_threat(graph):
         "sustained_threat_role_bound_development","sustained_threat_multiphase_development"}
 
 
+def _player_story(graph):
+    return (graph["template_id"]=="player_threat_to_goal"
+            and graph.get("composition_policy")=="player_identity_bound_threat_then_goal")
+
 def _phase_goal_ids(n,evidence):
     if not (n.get("required") and n.get("node_type")=="anchor"):
         return []
@@ -368,6 +381,21 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 if eid in event_ids and w[0]<=evidence["atoms"][eid]["t"]<=w[1]))
             check(len(goal_atom_ids)<=1,"multiple distinct goals in sustained threat row")
             if goal_atom_ids:role="sustained_"+goal_atom_ids[0]+"_goal_action"
+        if not use_legacy and _player_story(graph):
+            from goal_role_semantics import is_goal,cancelled_goal
+            goal_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("kind")=="player_goal"]
+            for n in goal_nodes:
+                eid=n["goal_event_id"]
+                check(n["focal_player"]==graph["focal_player"] and eid in n["event_ids"]
+                      and is_goal(evidence["atoms"][eid]) and not cancelled_goal(evidence["atoms"][eid])
+                      and evidence["atoms"][eid]["broadcast_phase"]=="LIVE",
+                      "invalid focal player goal")
+            goal_nodes=[n for n in goal_nodes if n["goal_event_id"] in event_ids
+                        and w[0]<=evidence["atoms"][n["goal_event_id"]]["t"]<=w[1]]
+            check(len(goal_nodes)<=1,"multiple distinct focal player goals in one row")
+            if goal_nodes:
+                n=goal_nodes[0];goal_atom_ids=[n["goal_event_id"]]
+                role=_role(n,graph["template_id"])
         # Only the physical row containing the bound goal may carry its
         # goal role. Other disjoint members retain context and protection.
         if not use_legacy and graph.get("operator")=="long_relation_narrative":
@@ -444,7 +472,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         if goal_atom_ids:
             row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
                        goal_event_id=goal_atom_ids[0],tactical_role=(
-                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or
+                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or _player_story(graph) or
                                (_layered_phase(graph) and any(
                                nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)) or
                                (_sustained_threat(graph) and any(nodes[nid].get("kind")=="sustained_score_outcome" for nid in anchors)))
@@ -635,6 +663,28 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             essential["context_policy"]+=" Preserve explicit opponent interruption and phase boundary anchors. Treat subsequent attacks as observed resumption, not direct causal effects or continuous possession."
             agent_context.update({k:deepcopy(essential[k]) for k in
                 ("phase_structure","phase_boundary_event_ids","interruption_structure","context_policy")})
+    if _player_story(graph):
+        c=graph["source_candidate"];p=graph["focal_player"]
+        check(c["player"]==p and graph["subjects"]==[p["team"]],"focal player source mismatch")
+        essential["focal_player"]=deepcopy(p)
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["goal_actions"]=[{"event_id":r["goal_event_id"],"segment_id":r["segment_id"],
+            "action_t_sec":r["goal_anchor_t_sec"],"role":r["role"],"first_live_verified":False}
+            for r in rows if r.get("goal_identity_basis")]
+        check({x["event_id"] for x in essential["goal_actions"]}==
+              {g["event_id"] for g in c["scoring_goals"]},"focal goals not preserved")
+        essential["initial_story_structure"]=[{"node_id":n["node_id"],"role":_native_node_role(n,graph,evidence),
+            "player_action_event_ids":deepcopy(n["player_action_event_ids"]),
+            "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]]}
+            for n in nodes.values() if n["required"]]
+        essential["other_score_context"]=[{k:deepcopy(b[k]) for k in
+            ("event_id","score_beneficiary","score_before","score_after","action_t_sec")}
+            for b in c["other_score_context"]]
+        essential["observed_interval"]=deepcopy(c["observed_interval"])
+        essential["context_policy"]="Develop the focal player (team and shirt number), not the whole team's highlights. Keep independent earlier threats and the focal player's valid scoring actions. Teammate or opponent goals are optional match context, not focal goals. Search for role-supported buildup, responses and setbacks with genuine narrative value; do not attribute co-window context to the player or infer identity from score, adjacency or elapsed time. Verify first-live action and player identity independently."
+        agent_context.update({k:deepcopy(essential[k]) for k in ("focal_player","goal_actions",
+            "initial_story_structure","other_score_context","observed_interval","context_policy")})
+        protagonist["player_number"]=p["number"]
     if hypotheses:
         essential["unverified_actor_hypotheses"]=hypotheses
         essential["hypothesis_policy"]="Hypothesized team is not observed execution; verify from source footage independently before accepting."
