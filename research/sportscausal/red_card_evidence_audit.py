@@ -120,6 +120,11 @@ def audit(e,graph,bundle,score,*,allow_dev=False):
     nonlive=[a["window"] for a in atoms.values() if a["broadcast_phase"]!="LIVE"]
     clean=[b for b in beats if b["actor"] in SIDES and not b.get("order_ambiguous")
            and len(b["media_windows"])==1 and not any(_overlap(b["span"],w) for w in nonlive)]
+    # Only the shared role-bound goalkeeper responses count as defensive
+    # evidence at this stage; generic defensive atoms remain review context.
+    rescues=[ep for ep in bundle["episodes"] if ep["predicate"].startswith("goalkeeper")
+             and ep["actor_role"]=="goalkeeper_team" and ep["actor"] in SIDES
+             and ep["media_windows"] and not any(_overlap(w,v) for w in ep["media_windows"] for v in nonlive)]
     bindings=graph["goal_bindings"]["bindings"];unresolved=graph["goal_bindings"]["unresolved"]
     rows=[]
     for i,d in enumerate(ds):
@@ -144,6 +149,11 @@ def audit(e,graph,bundle,score,*,allow_dev=False):
             "pre_score":None if unresolved or inside else (pre_score[-1]["score_after"] if pre_score else score["score_path"][0]["score"]),
             "pre_score_bindings":deepcopy(pre_score),"post_score_bindings":deepcopy(post_score),
             "pre_attack_beats":deepcopy(before),"post_attack_beats":deepcopy(after),
+            "pre_keeper_responses":[deepcopy(ep) for ep in rescues if all(start<=w[0]<w[1]<=lo for w in ep["media_windows"])],
+            "post_keeper_responses":[deepcopy(ep) for ep in rescues if all(hi<=w[0]<w[1]<=end for w in ep["media_windows"])],
+            "post_defensive_context_event_ids":[a["event_id"] for a in sorted(atoms.values(),key=lambda x:(x["t"],x["event_id"]))
+                if a["broadcast_phase"]=="LIVE" and a["type"] in {"Defensive_action","Save","Goal_line_clearance"}
+                and hi<=a["window"][0]<a["window"][1]<=end and not any(_overlap(a["window"],w) for w in nonlive)],
             "pre_attack_counts":{s:sum(b["actor"]==s for b in before) for s in sorted(SIDES)},
             "post_attack_counts":{s:sum(b["actor"]==s for b in after) for s in sorted(SIDES)},
             "blockers":blockers,"status":"EVIDENCE_READY_FOR_STORY_DESIGN" if not blockers else "EVIDENCE_INCOMPLETE",
