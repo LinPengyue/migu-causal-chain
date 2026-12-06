@@ -1,0 +1,80 @@
+{
+  "schema": "sportscausal_r3_legacy_adapter_v1",
+  "status": "ADAPTER_PREPARED_ZERO_HTTP",
+  "video_id": "2022-11-26 荷兰vs厄瓜多尔",
+  "story_id": "adjudication_turning_point:1",
+  "seed_basis": "r3_anchor_materials",
+  "n_segments": 3,
+  "duration_sec": 87.74999999999932,
+  "n_anchor_bindings": 3,
+  "n_observation_tasks": 1,
+  "annotated_nonlive_overlaps": [],
+  "input_hashes": {
+    "artifacts/F_equalization_source_preflight_v1/04_delayed_goal_binding/01_F_field_resume_from_r1/00_frozen_inputs/evidence.json": "9367e71663470e0d637fdd0c87fa7de9f674365989d2998af2c27247fc6be282",
+    "artifacts/F_equalization_source_preflight_v1/01_native_events/match_events_native.json": "064eef8013c6f1c2885c77c05ad523af677b64877df0f72b8f8f956472c5015a",
+    "artifacts/NED_ECU_adjudication_turning_point_N3_N4_v1/01_n3_raw/story_graph.json": "6481b2553986c7314556a6d97ba4db18dd4ce1d2c1cd28f67bb1849fae41d63a",
+    "artifacts/NED_ECU_adjudication_turning_point_N3_N4_v1/01_n3_raw/initial_edl.json": "9acb848bc0166ee950306a132ab4db71198651e500d127b95cf0aae2e96c6e3e",
+    "artifacts/NED_ECU_adjudication_turning_point_N3_N4_v1/01_n3_raw/observation_tasks.json": "3db2dcdf03a18e02f89eb9d9a5c0e462a35d8abc916763ba6aed76ca986a64b1",
+    "artifacts/NED_ECU_adjudication_turning_point_N3_N4_v1/01_n3_raw/context_pool.json": "9c8e02267c66957701bb7f97e47555f58858e9571a410e5fb5c888fa25c52832"
+  },
+  "original_p1": {
+    "pairs": [
+      [
+        "seg:1",
+        "seg:2"
+      ],
+      [
+        "seg:2",
+        "seg:3"
+      ]
+    ],
+    "intervals": [
+      {
+        "interval_id": "interval_01",
+        "from_segment_id": "seg:1",
+        "to_segment_id": "seg:2",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:1",
+          "from_role": "adjudication_prior_1_goal_action",
+          "to_segment_id": "seg:2",
+          "to_role": "adjudication_cancelled_attempt",
+          "source_interval_sec": [
+            767.59,
+            3297.07
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "PREPARED_ONLY",
+        "reason": null
+      },
+      {
+        "interval_id": "interval_02",
+        "from_segment_id": "seg:2",
+        "to_segment_id": "seg:3",
+        "score_status": "OFFLINE_RESEARCH_ONLY",
+        "scope": {
+          "from_segment_id": "seg:2",
+          "from_role": "adjudication_cancelled_attempt",
+          "to_segment_id": "seg:3",
+          "to_role": "adjudication_effective_2_goal_action",
+          "source_interval_sec": [
+            3358.7,
+            3758.55
+          ],
+          "anchor_source": "existing_v3r_edl",
+          "no_assumed_causality": true
+        },
+        "status": "PREPARED_ONLY",
+        "reason": null
+      }
+    ],
+    "proposals": 0,
+    "http_calls": 0,
+    "p1_function": "story_first_search.discover_story_first",
+    "missing_nodes_not_p1_anchors": []
+  },
+  "first_live_verified": false,
+  "release_authorized": false
+}

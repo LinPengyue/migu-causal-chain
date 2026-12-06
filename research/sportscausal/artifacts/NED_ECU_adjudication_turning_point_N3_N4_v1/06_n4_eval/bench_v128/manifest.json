@@ -1,0 +1,549 @@
+{
+  "status": "V1_2_8_PLAYER_REVIEW_CANDIDATE",
+  "source_commit": "db25a77fe7d6b66f28abf8e9ae20ade67df1be98",
+  "parent_input_sha256": {
+    "validation.json": "536c3780b5231012ed3d175ff96c86e6124356aa6b22656aed923d8c5ac8d667",
+    "event_inputs.jsonl": "34d5de3722c3431deac1cc6d23d2d51da266549d15f5a8180b937a12836966a4",
+    "taxonomy.json": "f9f717a57b3cae6d52178ec9c64d875c1ac133adbe2b1b32b5246a37937c80cf",
+    "manifest.json": "0badd73ac55b1f10f9917a7c359ac5b8476991507c8603ce0e6cc6e1178ae7db",
+    "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+    "causal_chains.jsonl": "f3fc7a80797b9a9b6ef9fb00ab931b6ae3b0797c88f2b3eab7cbfac361ccda1f",
+    "matches.jsonl": "4f7eec9e1ba98bade149e6f9ee0f40a141dd686569f249fc127f97cbd004a376",
+    "story_chains.jsonl": "fb5167b0915560ac44a50142f860a78f575407847f09338d13b952deb2f60b8b",
+    "atomic_events.jsonl": "ccf6f3f20edd0a2cc8917e206c274d3f091e5a965f9473df50860cc77a33d6ab"
+  },
+  "counts": {
+    "matches": 84,
+    "video_sources": 105,
+    "atomic_events": 24626,
+    "causal_chains": 674,
+    "story_chains": 173,
+    "story_segments": 1539,
+    "quarantined_events": 399,
+    "quarantined_causal": 78,
+    "quarantined_stories": 5,
+    "reconstructed_causal": 2,
+    "reconstructed_stories_provisional": 4,
+    "reconstructed_story_segments": 20,
+    "user_verified_reconstructed_story_segments": 7,
+    "score_patches_new": 14,
+    "score_patches_total": 44,
+    "score_context_only": 9,
+    "remaining_score_queue": 22,
+    "remaining_score_causal_impacts": 9,
+    "remaining_score_story_impacts": 7,
+    "quarantine_human_phase_evidence": 150,
+    "remaining_reconstructed_story_segment_occurrences": 13,
+    "new_user_verified_story_segment_occurrences": 4,
+    "new_user_reviewed_unique_clips": 3,
+    "known_development_matches": 10,
+    "story_subtypes_observed": 16,
+    "causal_subtypes_observed": 15,
+    "optional_exclude_known_dev_matches": 74,
+    "story_subtypes_defined": 16
+  },
+  "all_matches_have_both_tasks": true,
+  "reference_errors": [],
+  "deduplicated_legacy_causal_event_arrays": 58,
+  "legacy_causal_duplicate_event_id_chains": 0,
+  "nonmatch_quarantine_overlap": 0,
+  "formal_eval_eligible": false,
+  "full_video_verified": false,
+  "eval_v2_regression": "PASS_12_CASES_EXACT_FROZEN_BLOB",
+  "api_calls": 0,
+  "notes": [
+    "Comparison reference frozen after user authorized proceeding with all 84 matches; provisional labels are retained, not upgraded to fully verified gold.",
+    "22 ambiguous score candidates retained; 44 context-inferred score repairs are not scoreboard OCR verification.",
+    "Four reconstructed C03 stories contain 20 segment occurrences, seven user-verified and thirteen annotation-supported only. D source correction also retains provisional story labels; first two original goal windows and exact replay-of links remain unverified independently.",
+    "No model prediction used to reconstruct reference annotations; no paid model calls in this merge.",
+    "Frozen Eval v2 Git blob unchanged; 12/12 synthetic regression cases pass for 84 and 79 matches.",
+    "The 79-match subset is not a certified unseen test set. Reference stories are non-exhaustive.",
+    "D correction reconstructed from actual pinned GitHub payload with matching canonical semantic fingerprints; source JSON byte formatting not claimed identical.",
+    "Historical v1.2 notes above describe the parent only.",
+    "E: ST-053 5 to 10 segments; ST-054 10 to 12. Only native source event windows and original event IDs used; no new atom or short-chain label.",
+    "E was reviewed after Agent development. Source annotations, not generated EDLs, supply the replacement segments. E is marked known_development; 78-match optional subset.",
+    "New full-archive frozen evaluator regression passed. This is not model performance or full visual verification.",
+    "Earlier notes describe parent versions only.",
+    "F: ST-114 5 to 7 segments, ST-115 5 to 4. Removed overlong/out-of-scope terminal footage; added source-annotated pursuit episodes and clarified cancellation.",
+    "E and F marked known_development. F source-event windows unchanged. No new gold or first-live claims.",
+    "Parent notes and score patch counters describe historical versions.",
+    "C: one confirmed offside score/description correction in atoms and public input; four story records repaired. Complete original goal windows and all causal labels retained.",
+    "VRR protocol inherited unchanged. Recompute VRR and cost/time from actual requests on the chosen input version.",
+    "A ST-080: 7 to 9 segments, independent source-annotated equalizer and winner attack added; original seven windows preserved, same-window event membership enriched. A reference-only correction, no public input changes beyond inherited C.",
+    "H ST-194: 10 to 15 segments; independent tied-game attacks and regulation/extra-time transition evidence added, original ten windows and bindings retained. One description-only atom/public event correction. No new visual certification.",
+    "Retired unsupported 苦守保平 from active story taxonomy; no evaluated story removed. Historical quarantine preserved. FH-835FE2ED marked known_development after draw-preservation development.",
+    "ST-066: 12 to 16 segments; two-phase French attack narrative, with actual counterthreat/half-time boundary, native attack-response evidence and corrected ending. No visual certification.",
+    "Added Croatia #10 story, ST-047B, based on native annotations and user-confirmed story validity. All preexisting reference rows unchanged."
+  ],
+  "candidate02_input_sha256": {
+    "manifest.json": "947bd7cca664a387a37b8e5957b9471eb1c3ff32e283bf112c4eb4b80e485a24",
+    "matches.jsonl": "4a3a2e224c8c27c8bd5a8189a111f9a6d20ac2ff951c67e9e0295ae93373a0a4",
+    "causal_chains.jsonl": "6f4c2f4569aa2557212919681475b65ee1751f11b56077f3fa9e5a3b7ba6208d",
+    "validation.json": "aad480d7b71eb69bb9a10ccb8844e6373fdbafc081f7264c459b7cf5ae435301",
+    "event_inputs.jsonl": "23a730a773174436ee35658eea6ba782bd4956ff39b085ca97b7354c0b673147",
+    "atomic_events.jsonl": "6b275e70fd5fe4b7096cd0d13720809fa5eded6f8cd467c31f95f88e2d0ff27d",
+    "story_chains.jsonl": "b366172fdf2b9d6f5e2e8f980266d3fa04aa6a32ff930caa87f2957977a9e562",
+    "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+    "taxonomy.json": "f9f717a57b3cae6d52178ec9c64d875c1ac133adbe2b1b32b5246a37937c80cf"
+  },
+  "local_reference_validity_check": {
+    "atomic_events": 24626,
+    "active_nonlive_overlap": 0,
+    "all_repaired_segments_exact_native_windows": true,
+    "first_live_visually_verified": false,
+    "c_atoms": 409,
+    "counts": {
+      "matches": 84,
+      "video_sources": 105,
+      "atomic_events": 24626,
+      "causal_chains": 674,
+      "story_chains": 172,
+      "story_segments": 1522,
+      "quarantined_events": 399,
+      "quarantined_causal": 78,
+      "quarantined_stories": 5,
+      "reconstructed_causal": 2,
+      "reconstructed_stories_provisional": 4,
+      "reconstructed_story_segments": 20,
+      "user_verified_reconstructed_story_segments": 7,
+      "score_patches_new": 14,
+      "score_patches_total": 44,
+      "score_context_only": 9,
+      "remaining_score_queue": 22,
+      "remaining_score_causal_impacts": 9,
+      "remaining_score_story_impacts": 7,
+      "quarantine_human_phase_evidence": 150,
+      "remaining_reconstructed_story_segment_occurrences": 13,
+      "new_user_verified_story_segment_occurrences": 4,
+      "new_user_reviewed_unique_clips": 3,
+      "known_development_matches": 8,
+      "story_subtypes_observed": 16,
+      "causal_subtypes_observed": 15,
+      "optional_exclude_known_dev_matches": 76
+    },
+    "changed_story_ids_relative_to_v12": [
+      "ST-041-35DA83FD",
+      "ST-042-35DA83FD",
+      "ST-043-35DA83FD",
+      "ST-044-35DA83FD",
+      "ST-053-32D51E0B",
+      "ST-054-32D51E0B",
+      "ST-114-1263FB6D",
+      "ST-115-1263FB6D"
+    ],
+    "changed_atom_ids": [
+      "FH-35DA83FD-Vf6d7ce5566bc:E:event_000152"
+    ],
+    "changed_public_video_ids": [
+      "FH-35DA83FD-Vf6d7ce5566bc"
+    ],
+    "changed_public_event_ids": [
+      "FH-35DA83FD-Vf6d7ce5566bc:E:event_000152"
+    ],
+    "immutable_files_sha256": {
+      "causal_chains.jsonl": "a975f28b661e8f24809da2637168c75c9585526345ebfca7917c3ab4f8522a5f",
+      "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+      "taxonomy.json": "f9f717a57b3cae6d52178ec9c64d875c1ac133adbe2b1b32b5246a37937c80cf",
+      "eval_v2/evaluate.py": "7f236fd9d9d287a7e56b2689340e35126e628ae59cd08ad40697cfd7605bff9d"
+    },
+    "c_human_score_corrections": 1,
+    "eval_v2_regression_cases": 12,
+    "eval_v2_status": "PASS",
+    "full_video_verified": false
+  },
+  "eval_v2_blob_sha": "2313cc9a8b98181788880fd58e14a7c5cf1bf9b8",
+  "eval_v2_regression_cases": 12,
+  "version": "1.2.8-player-review",
+  "candidate03_input_sha256": {
+    "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+    "validation.json": "09cffe22bc962ba922c14ee7f4a90763163e2d3d383dd719d5d1b6571d727439",
+    "taxonomy.json": "f9f717a57b3cae6d52178ec9c64d875c1ac133adbe2b1b32b5246a37937c80cf",
+    "atomic_events.jsonl": "6b275e70fd5fe4b7096cd0d13720809fa5eded6f8cd467c31f95f88e2d0ff27d",
+    "matches.jsonl": "4a3a2e224c8c27c8bd5a8189a111f9a6d20ac2ff951c67e9e0295ae93373a0a4",
+    "causal_chains.jsonl": "6f4c2f4569aa2557212919681475b65ee1751f11b56077f3fa9e5a3b7ba6208d",
+    "story_chains.jsonl": "b1e51aa5f59b7a4311b8762ca5254afa972b7b44add59c23038c129a89744dc9",
+    "manifest.json": "4870812ce3de5fbe14c6af4038a33eec8a562edee00b68f0727f4d0f7d49d582",
+    "event_inputs.jsonl": "23a730a773174436ee35658eea6ba782bd4956ff39b085ca97b7354c0b673147"
+  },
+  "d_source_commit": "e621268f212cb62d67cd5fd0315e5efc831a6e72",
+  "d_source_correction_git_blob_sha": "a764767decfec75afb563a42d3f2f3ec6bdff918",
+  "d_source_correction_semantic_fingerprint": "4b830c20",
+  "formal_eval_scope": "Post-development character-reference addition; rescore frozen predictions separately. Not a blind or held-out annotation.",
+  "annotation_gold_verified": false,
+  "release_date": "2026-12-01",
+  "parent_v1_2_archive_sha256": "bb597e5edb3805c53ee61604bc38eeba014796751964f642621e8429774d5de7",
+  "input_change_scope": {
+    "matches": [
+      "FH-35DA83FD",
+      "FH-C3E25598"
+    ],
+    "video_ids": [
+      "FH-35DA83FD-Vf6d7ce5566bc",
+      "FH-C3E25598-V96e7452a4908"
+    ],
+    "event_ids": [
+      "FH-35DA83FD-Vf6d7ce5566bc:E:event_000152",
+      "FH-C3E25598-V96e7452a4908:E:event_000437"
+    ]
+  },
+  "a_late_winner_reference_review": {
+    "atomic_events": 24626,
+    "active_nonlive_overlap": 0,
+    "all_repaired_segments_exact_native_windows": true,
+    "first_live_visually_verified": false,
+    "a_atoms": 663,
+    "changed_story_ids": [
+      "ST-080-E57877ED"
+    ],
+    "immutable_files_sha256": {
+      "atomic_events.jsonl": "ba52e51a36dd78c3a3c6118fdc8b002c9ca0f01967d7ffea2af876bf1b4ab0eb",
+      "event_inputs.jsonl": "172de4ab4df13ce938ef8f11ad016f633d658b3df6db14737da28f173bfe01de",
+      "causal_chains.jsonl": "a975f28b661e8f24809da2637168c75c9585526345ebfca7917c3ab4f8522a5f",
+      "matches.jsonl": "9bf7b8b8fa5093eef8241084a62ad43177b0accb9f48f653f82dc8ecdd7ab36d",
+      "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+      "taxonomy.json": "f9f717a57b3cae6d52178ec9c64d875c1ac133adbe2b1b32b5246a37937c80cf",
+      "eval_v2/evaluate.py": "7f236fd9d9d287a7e56b2689340e35126e628ae59cd08ad40697cfd7605bff9d"
+    },
+    "eval_v2_status": "PASS",
+    "eval_v2_regression_cases": 12,
+    "full_video_verified": false
+  },
+  "h_shootout_reference_review": {
+    "changed_story_ids": [
+      "ST-194-C3E25598"
+    ],
+    "changed_atom_ids": [
+      "FH-C3E25598-V96e7452a4908:E:event_000437"
+    ],
+    "changed_public_video_ids": [
+      "FH-C3E25598-V96e7452a4908"
+    ],
+    "changed_public_event_ids": [
+      "FH-C3E25598-V96e7452a4908:E:event_000437"
+    ],
+    "changed_match_ids": [
+      "FH-C3E25598"
+    ],
+    "added_segments": 5,
+    "added_duration_sec": 60.88,
+    "added_known_nonlive_overlaps": 0,
+    "original_reference_bindings_preserved": true,
+    "other_story_links_to_corrected_atom": [],
+    "immutable_files_sha256": {
+      "causal_chains.jsonl": "a975f28b661e8f24809da2637168c75c9585526345ebfca7917c3ab4f8522a5f",
+      "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+      "taxonomy.json": "f9f717a57b3cae6d52178ec9c64d875c1ac133adbe2b1b32b5246a37937c80cf",
+      "eval_v2/evaluate.py": "7f236fd9d9d287a7e56b2689340e35126e628ae59cd08ad40697cfd7605bff9d"
+    },
+    "eval_v2_status": "PASS",
+    "eval_v2_regression_cases": 12,
+    "full_video_verified": false,
+    "first_live_verified": false,
+    "counts": {
+      "matches": 84,
+      "video_sources": 105,
+      "atomic_events": 24626,
+      "causal_chains": 674,
+      "story_chains": 172,
+      "story_segments": 1529,
+      "quarantined_events": 399,
+      "quarantined_causal": 78,
+      "quarantined_stories": 5,
+      "reconstructed_causal": 2,
+      "reconstructed_stories_provisional": 4,
+      "reconstructed_story_segments": 20,
+      "user_verified_reconstructed_story_segments": 7,
+      "score_patches_new": 14,
+      "score_patches_total": 44,
+      "score_context_only": 9,
+      "remaining_score_queue": 22,
+      "remaining_score_causal_impacts": 9,
+      "remaining_score_story_impacts": 7,
+      "quarantine_human_phase_evidence": 150,
+      "remaining_reconstructed_story_segment_occurrences": 13,
+      "new_user_verified_story_segment_occurrences": 4,
+      "new_user_reviewed_unique_clips": 3,
+      "known_development_matches": 9,
+      "story_subtypes_observed": 16,
+      "causal_subtypes_observed": 15,
+      "optional_exclude_known_dev_matches": 75
+    }
+  },
+  "story_defined_subtypes": 16,
+  "story_subtype_counts": {
+    "同一球员先参与威胁后得分": 3,
+    "同队门将多次化险": 28,
+    "判罚争议与战局转折": 13,
+    "定位球战术执行与破局": 27,
+    "攻守转换与关键破门": 22,
+    "红牌冲击与攻守重构": 7,
+    "大比分完胜": 5,
+    "末段制胜": 7,
+    "比分拉锯": 2,
+    "点球大战决胜": 5,
+    "落后追平": 6,
+    "逆风翻盘": 7,
+    "领先守成": 10,
+    "一方连续威胁": 19,
+    "双方交替威胁": 8,
+    "攻势换手": 3
+  },
+  "story_category_counts": {
+    "战局故事链": 42,
+    "攻防战术故事链": 30,
+    "人物故事链": 31,
+    "关键转折故事链": 69
+  },
+  "taxonomy_revision": {
+    "schema": "fanedit_v126_16class_acceptance_v1",
+    "parent_zip_sha256": "57873c6505a494b70c92ac891f7d1796cccbee42d3822f663c85ce2077da06c1",
+    "removed_story_subtype": "苦守保平",
+    "removed_reference_stories": 0,
+    "historical_quarantined_reference": "ST-037-BD7F78A9",
+    "historical_excluded_match": "FH-BD7F78A9",
+    "historical_exclusion_reason": "no_eligible_paired_causal_chains",
+    "defined_story_subtypes_before": 17,
+    "defined_story_subtypes_after": 16,
+    "observed_story_subtypes": 16,
+    "story_counts_by_subtype": {
+      "同一球员先参与威胁后得分": 3,
+      "同队门将多次化险": 28,
+      "判罚争议与战局转折": 13,
+      "定位球战术执行与破局": 27,
+      "攻守转换与关键破门": 22,
+      "红牌冲击与攻守重构": 7,
+      "大比分完胜": 5,
+      "末段制胜": 7,
+      "比分拉锯": 2,
+      "点球大战决胜": 5,
+      "落后追平": 6,
+      "逆风翻盘": 7,
+      "领先守成": 10,
+      "一方连续威胁": 19,
+      "双方交替威胁": 8,
+      "攻势换手": 3
+    },
+    "counts": {
+      "matches": 84,
+      "video_sources": 105,
+      "atomic_events": 24626,
+      "causal_chains": 674,
+      "story_chains": 172,
+      "story_segments": 1529,
+      "quarantined_events": 399,
+      "quarantined_causal": 78,
+      "quarantined_stories": 5,
+      "reconstructed_causal": 2,
+      "reconstructed_stories_provisional": 4,
+      "reconstructed_story_segments": 20,
+      "user_verified_reconstructed_story_segments": 7,
+      "score_patches_new": 14,
+      "score_patches_total": 44,
+      "score_context_only": 9,
+      "remaining_score_queue": 22,
+      "remaining_score_causal_impacts": 9,
+      "remaining_score_story_impacts": 7,
+      "quarantine_human_phase_evidence": 150,
+      "remaining_reconstructed_story_segment_occurrences": 13,
+      "new_user_verified_story_segment_occurrences": 4,
+      "new_user_reviewed_unique_clips": 3,
+      "known_development_matches": 10,
+      "story_subtypes_observed": 16,
+      "causal_subtypes_observed": 15,
+      "optional_exclude_known_dev_matches": 74,
+      "story_subtypes_defined": 16
+    },
+    "changed_match_metadata_ids": [
+      "FH-835FE2ED"
+    ],
+    "development_exposure_before": "unverified",
+    "development_exposure_after": "known_development",
+    "changed_public_event_ids": [],
+    "changed_reference_story_ids": [],
+    "changed_causal_ids": [],
+    "eval_v2_status": "PASS",
+    "eval_v2_regression_cases": 12,
+    "http_calls": 0,
+    "full_video_verified": false,
+    "annotation_gold_verified": false
+  },
+  "st066_reference_review": {
+    "schema": "fanedit_v127_st066_acceptance_v1",
+    "parent_zip_sha256": "3943b638c706d15554b7632e1629b9c9c5da6566993036faccccac475e4c91ba",
+    "changed_story_ids": [
+      "ST-066-34B9C8A4"
+    ],
+    "changed_atom_ids": [],
+    "changed_public_event_ids": [],
+    "changed_match_ids": [],
+    "changed_causal_ids": [],
+    "old_segments": 12,
+    "new_segments": 16,
+    "removed_segments": [
+      {
+        "source_id": "event_000155",
+        "window": [
+          2965.39,
+          2975.82
+        ],
+        "reason": "单独解围缺少明确前序攻势归属；保留其他有直接攻防证据的回合。"
+      },
+      {
+        "source_id": "event_000321",
+        "window": [
+          5604.02,
+          5613.77
+        ],
+        "reason": "一般犯规，与后续进球的直接战术联系未获证实。"
+      },
+      {
+        "source_id": "event_000327",
+        "window": [
+          5638.46,
+          5648.61
+        ],
+        "reason": "向本方防守半场回传控制球权，尚不能证明属于后续进球的必要前序。"
+      },
+      {
+        "source_id": "event_000373",
+        "window": [
+          7190.89,
+          7200.91
+        ],
+        "reason": "澳大利亚末段任意球，缺少推动法国进攻主线的证据。"
+      },
+      {
+        "source_id": "event_000374",
+        "window": [
+          7228,
+          7238.54
+        ],
+        "reason": "法国门将普通没收球不构成法国进攻高潮；改以真实法国攻门及澳大利亚扑救收束。"
+      }
+    ],
+    "added_source_ids": [
+      "event_000117",
+      "event_000222",
+      "event_000249",
+      "event_000261",
+      "event_000284",
+      "event_000286",
+      "event_000300",
+      "event_000305",
+      "event_000358"
+    ],
+    "counts": {
+      "matches": 84,
+      "video_sources": 105,
+      "atomic_events": 24626,
+      "causal_chains": 674,
+      "story_chains": 172,
+      "story_segments": 1533,
+      "quarantined_events": 399,
+      "quarantined_causal": 78,
+      "quarantined_stories": 5,
+      "reconstructed_causal": 2,
+      "reconstructed_stories_provisional": 4,
+      "reconstructed_story_segments": 20,
+      "user_verified_reconstructed_story_segments": 7,
+      "score_patches_new": 14,
+      "score_patches_total": 44,
+      "score_context_only": 9,
+      "remaining_score_queue": 22,
+      "remaining_score_causal_impacts": 9,
+      "remaining_score_story_impacts": 7,
+      "quarantine_human_phase_evidence": 150,
+      "remaining_reconstructed_story_segment_occurrences": 13,
+      "new_user_verified_story_segment_occurrences": 4,
+      "new_user_reviewed_unique_clips": 3,
+      "known_development_matches": 10,
+      "story_subtypes_observed": 16,
+      "causal_subtypes_observed": 15,
+      "optional_exclude_known_dev_matches": 74,
+      "story_subtypes_defined": 16
+    },
+    "old_duration_sec": 128.51999999999998,
+    "new_duration_sec": 168.3199999999997,
+    "source_witnesses": 29,
+    "known_nonlive_overlaps_in_retained_atom_inventory": 0,
+    "known_delivery_nonlive_overlap_count": 0,
+    "eval_v2_status": "PASS",
+    "eval_v2_regression_cases": 12,
+    "full_video_verified": false,
+    "first_live_verified": false,
+    "annotation_gold_verified": false,
+    "http_calls": 0,
+    "immutable_core_sha256": {
+      "atomic_events.jsonl": "75df75b070f9b5d3a93d0ec5019956796f0fc0b260dcf568ee5484f8efa77d11",
+      "event_inputs.jsonl": "9e8270d7fb04ac8ed5783016753538bb52f7c0945bf70ed794a27de95633482a",
+      "causal_chains.jsonl": "a975f28b661e8f24809da2637168c75c9585526345ebfca7917c3ab4f8522a5f",
+      "matches.jsonl": "3c7aa9d6939d43f143469373f53adde13308936c433d5792bf272666863655a2",
+      "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+      "taxonomy.json": "10f600633749b7d5a557460542ae6d4a03203ce1d665e553368bdcc191a4a31f",
+      "eval_v2/evaluate.py": "7f236fd9d9d287a7e56b2689340e35126e628ae59cd08ad40697cfd7605bff9d"
+    }
+  },
+  "player_reference_review": {
+    "schema": "fanedit_v128_player_acceptance_v1",
+    "parent_zip_sha256": "01a03035167cc88f0fcb7b3fc8eea5669ff9c54e74781836946919f4b8060c69",
+    "added_story_ids": [
+      "ST-047B-5DA0F989"
+    ],
+    "changed_existing_story_ids": [],
+    "changed_atom_ids": [],
+    "changed_public_event_ids": [],
+    "changed_match_ids": [],
+    "changed_causal_ids": [],
+    "counts": {
+      "matches": 84,
+      "video_sources": 105,
+      "atomic_events": 24626,
+      "causal_chains": 674,
+      "story_chains": 173,
+      "story_segments": 1539,
+      "quarantined_events": 399,
+      "quarantined_causal": 78,
+      "quarantined_stories": 5,
+      "reconstructed_causal": 2,
+      "reconstructed_stories_provisional": 4,
+      "reconstructed_story_segments": 20,
+      "user_verified_reconstructed_story_segments": 7,
+      "score_patches_new": 14,
+      "score_patches_total": 44,
+      "score_context_only": 9,
+      "remaining_score_queue": 22,
+      "remaining_score_causal_impacts": 9,
+      "remaining_score_story_impacts": 7,
+      "quarantine_human_phase_evidence": 150,
+      "remaining_reconstructed_story_segment_occurrences": 13,
+      "new_user_verified_story_segment_occurrences": 4,
+      "new_user_reviewed_unique_clips": 3,
+      "known_development_matches": 10,
+      "story_subtypes_observed": 16,
+      "causal_subtypes_observed": 15,
+      "optional_exclude_known_dev_matches": 74,
+      "story_subtypes_defined": 16
+    },
+    "new_segments": 6,
+    "source_witnesses": 8,
+    "new_duration_sec": 80.21999999999935,
+    "known_nonlive_overlaps_in_retained_atom_inventory": 0,
+    "user_confirmed_character_story": true,
+    "full_video_verified": false,
+    "first_live_verified": false,
+    "annotation_gold_verified": false,
+    "post_development_reference_addition": true,
+    "http_calls": 0,
+    "eval_v2_status": "PASS",
+    "eval_v2_regression_cases": 12,
+    "immutable_core_sha256": {
+      "atomic_events.jsonl": "75df75b070f9b5d3a93d0ec5019956796f0fc0b260dcf568ee5484f8efa77d11",
+      "event_inputs.jsonl": "9e8270d7fb04ac8ed5783016753538bb52f7c0945bf70ed794a27de95633482a",
+      "causal_chains.jsonl": "a975f28b661e8f24809da2637168c75c9585526345ebfca7917c3ab4f8522a5f",
+      "matches.jsonl": "3c7aa9d6939d43f143469373f53adde13308936c433d5792bf272666863655a2",
+      "videos.jsonl": "86568db1776bd44b4b1619f7f3c9aa7fcc65d01c801bc998efdcb972f04577e1",
+      "taxonomy.json": "10f600633749b7d5a557460542ae6d4a03203ce1d665e553368bdcc191a4a31f",
+      "eval_v2/evaluate.py": "7f236fd9d9d287a7e56b2689340e35126e628ae59cd08ad40697cfd7605bff9d"
+    }
+  }
+}
