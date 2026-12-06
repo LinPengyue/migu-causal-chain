@@ -71,3 +71,25 @@ def test_dev_gate():
     with pytest.raises(ValueError,match="development input"):
         run(tier="HUMAN_ATOM_ENRICHED_DEV")
     assert run(tier="HUMAN_ATOM_ENRICHED_DEV",allow_dev=True)["dismissals"]
+
+def test_pre_keeper_rescue_is_context_not_attack():
+    e,s=fixture(atom("save",100,"1队门将扑救成功","Save"),
+                red(),shot("after",300,1))
+    g=graph(e,s);b=project_roles(g)
+    row=audit(e,g,b,s)["phase_evidence"][0]
+    assert row["pre_attack_counts"]=={"team_1":0,"team_2":0}
+    assert len(row["pre_keeper_responses"])==1
+    assert "missing_pre_action_evidence" not in row["blockers"]
+
+def test_unbound_goal_is_blocker_not_score_or_threat():
+    d=run(atom("unbound",400,"1队球员进球","Goal"))
+    row=d["phase_evidence"][0]
+    assert [x["event_id"] for x in row["unbound_goal_annotations"]]==["unbound"]
+    assert "unbound_goal_annotation_requires_review" in row["blockers"]
+    assert all("unbound" not in x["event_ids"] for x in row["post_attack_beats"])
+    assert not row["post_score_bindings"]
+
+def test_generic_terminal_marker_not_duration():
+    d=run(atom("end",250,"比赛结束","Full_time"))
+    assert d["terminal_t_sec"]==250
+    assert "missing_post_action_evidence" in d["phase_evidence"][0]["blockers"]
