@@ -1,0 +1,280 @@
+{
+  "trial": {
+    "trial_id": "0295c8b165639f7cfd7ce65b",
+    "proposal_ids": [
+      "interval_01:H2"
+    ],
+    "events": [
+      {
+        "event_id": "event_000069",
+        "source_pts_sec": 2703.11,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队19号争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000070",
+        "source_pts_sec": 2704.48,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000071",
+        "source_pts_sec": 2713.63,
+        "event_type": "Foul_Being_fouled",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队6号犯规2队19号"
+        }
+      },
+      {
+        "event_id": "event_000075",
+        "source_pts_sec": 2801.22,
+        "event_type": "Defensive_action",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队20号头球解围成功"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_01:H2:r1",
+        "source_event_id": "event_000070",
+        "target_event_id": "event_000075",
+        "relation_type": "causal_hypothesis",
+        "claim": "连续争顶后出现防守解围，因果关系未证实",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_01:H2",
+        "summary": "短时间内连续争顶与犯规交替出现，随后出现防守动作，可能反映一次空中对抗后的解围转折。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若视频显示争顶与防守动作分属不同回合且无球权延续，则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000069",
+          "event_000070",
+          "event_000071"
+        ],
+        "source_pts_start": 2695.11,
+        "source_pts_end": 2721.63,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_0295c8b165639f7cfd7ce65b_01",
+        "issue_id": "story_first:0295c8b165639f7cfd7ce65b"
+      },
+      {
+        "event_ids": [
+          "event_000075"
+        ],
+        "source_pts_start": 2793.22,
+        "source_pts_end": 2809.22,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_0295c8b165639f7cfd7ce65b_02",
+        "issue_id": "story_first:0295c8b165639f7cfd7ce65b"
+      }
+    ],
+    "narrative_purpose": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent."
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000069",
+      "event_000070",
+      "event_000071",
+      "event_000075"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000069",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in black (Team 2) #19 jumping to head the ball against a white-shirted opponent, matching the annotation for winning an aerial duel.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000070",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures a player in white (Team 1) heading the ball immediately after the previous challenge, consistent with the annotation of a Team 1 player winning the duel.",
+        "frame_ids": [
+          "f3"
+        ]
+      },
+      {
+        "event_id": "event_000071",
+        "status": "SUPPORTED",
+        "reason": "Frame f4 depicts physical contact between a white-shirted player and black-shirted player #19 near the penalty area, supporting the foul annotation.",
+        "frame_ids": [
+          "f4"
+        ]
+      },
+      {
+        "event_id": "event_000075",
+        "status": "SUPPORTED",
+        "reason": "Frame f7 shows a player in white (Team 1) executing a defensive header clearance inside the penalty box, aligning with the defensive action annotation.",
+        "frame_ids": [
+          "f7"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000069",
+          "event_000070",
+          "event_000071"
+        ],
+        "source_pts_start": 2695.11,
+        "source_pts_end": 2721.63,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_0295c8b165639f7cfd7ce65b_01",
+        "issue_id": "story_first:0295c8b165639f7cfd7ce65b",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "0295c8b165639f7cfd7ce65b",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000075"
+        ],
+        "source_pts_start": 2793.22,
+        "source_pts_end": 2809.22,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_0295c8b165639f7cfd7ce65b_02",
+        "issue_id": "story_first:0295c8b165639f7cfd7ce65b",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "0295c8b165639f7cfd7ce65b",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_0295c8b165639f7cfd7ce65b_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:0295c8b165639f7cfd7ce65b",
+        "story_first_trial_id": "0295c8b165639f7cfd7ce65b",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_0295c8b165639f7cfd7ce65b_02",
+        "new_segment_id": "seg_story_first_0295c8b165639f7cfd7ce65b_02",
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "bound_source_window": {
+          "start": 2793.22,
+          "end": 2809.22
+        },
+        "event_ids": [
+          "event_000075"
+        ],
+        "narrative_purpose": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000075",
+            "status": "SUPPORTED",
+            "reason": "Frame f7 shows a player in white (Team 1) executing a defensive header clearance inside the penalty box, aligning with the defensive action annotation.",
+            "frame_ids": [
+              "f7"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_0295c8b165639f7cfd7ce65b_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_0295c8b165639f7cfd7ce65b_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:0295c8b165639f7cfd7ce65b",
+        "story_first_trial_id": "0295c8b165639f7cfd7ce65b",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_0295c8b165639f7cfd7ce65b_01",
+        "new_segment_id": "seg_story_first_0295c8b165639f7cfd7ce65b_01",
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "bound_source_window": {
+          "start": 2695.11,
+          "end": 2721.63
+        },
+        "event_ids": [
+          "event_000069",
+          "event_000070",
+          "event_000071"
+        ],
+        "narrative_purpose": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000069",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in black (Team 2) #19 jumping to head the ball against a white-shirted opponent, matching the annotation for winning an aerial duel.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "event_000070",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures a player in white (Team 1) heading the ball immediately after the previous challenge, consistent with the annotation of a Team 1 player winning the duel.",
+            "frame_ids": [
+              "f3"
+            ]
+          },
+          {
+            "event_id": "event_000071",
+            "status": "SUPPORTED",
+            "reason": "Frame f4 depicts physical contact between a white-shirted player and black-shirted player #19 near the penalty area, supporting the foul annotation.",
+            "frame_ids": [
+              "f4"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_0295c8b165639f7cfd7ce65b_01"
+          }
+        ]
+      }
+    ]
+  }
+}

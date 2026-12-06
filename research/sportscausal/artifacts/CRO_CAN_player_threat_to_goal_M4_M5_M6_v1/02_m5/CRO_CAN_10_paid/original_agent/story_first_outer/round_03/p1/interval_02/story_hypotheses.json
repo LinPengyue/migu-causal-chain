@@ -1,0 +1,128 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查7632秒任意球后是否直接形成7745秒传递"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "late_free_kick_buildup_before_goal",
+      "narrative_summary": "进球前连续定位球与传递构成攻势铺垫，但因果关系未证实。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "任意球落点与接球队员",
+          "question": "该任意球开出后球权与推进方向如何?",
+          "target_id": "event:event_000190"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "定位球后传递可能推进至进球",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000190",
+          "target_event_id": "event_000193"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000189",
+        "event_000190",
+        "event_000191",
+        "event_000193"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "对比换人前后射门与传递频率是否变化"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitution_then_late_pressure",
+      "narrative_summary": "换人后球队在末段制造射门与传递，可能改变进攻节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人前后进攻事件密度",
+          "question": "换人后球队进攻组织是否明显变化?",
+          "target_id": "event:event_000178"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人或与末段射门增多相关",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000178",
+          "target_event_id": "event_000184"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000178",
+        "event_000184",
+        "event_000191",
+        "event_000193"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查黄牌后是否立即出现射门或攻势变化"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "card_and_fouls_precede_goal",
+      "narrative_summary": "末段犯规与黄牌打断节奏，随后出现射门与进球，或为转折铺垫。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "黄牌后首次进攻事件类型",
+          "question": "黄牌后比赛节奏与球权是否改变?",
+          "target_id": "event:event_000175"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "黄牌后比赛节奏或影响后续射门",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000175",
+          "target_event_id": "event_000191"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000174",
+        "event_000175",
+        "event_000177",
+        "event_000191"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 0,
+      "reason": "unrecognized_event_id"
+    },
+    {
+      "index": 3,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

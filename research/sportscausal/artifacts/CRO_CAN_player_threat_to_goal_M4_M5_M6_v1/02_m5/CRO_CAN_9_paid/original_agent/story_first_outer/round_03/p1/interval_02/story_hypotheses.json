@@ -1,0 +1,190 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查event_000098到event_000099间是否无连续控球"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "setpiece_sequence_to_goal",
+      "narrative_summary": "定位球与界外球反复中断后，一次传球配合转化为进球，攻势在中断中延续。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传球前是否有定位球重开",
+          "question": "该传球是否紧接任意球后的连续进攻？",
+          "target_id": "event:event_000099"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "任意球后可能衔接传球配合，但不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000098",
+          "target_event_id": "event_000099"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000092",
+        "event_000094",
+        "event_000098",
+        "event_000099"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查两次任意球间是否均为同一队且无运动战"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_free_kick_pressure_cycle",
+      "narrative_summary": "犯规与任意球交替出现，可能形成重复的定位球施压节奏，而非连续运动战。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规与任意球是否同队连续",
+          "question": "此任意球是否延续早先犯规后的定位球模式？",
+          "target_id": "event:event_000098"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规后多次任意球，或为重复定位球模式",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000093",
+          "target_event_id": "event_000098"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000093",
+        "event_000094",
+        "event_000097",
+        "event_000098"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查event_000095后是否无同队连续推进至进球"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "possession_shift_before_goal",
+      "narrative_summary": "一次控球权记录后，攻势可能经界外球与任意球过渡，最终形成进球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "控球方与进球方是否一致",
+          "question": "进球前是否由该控球方持续推进？",
+          "target_id": "event:event_000100"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "控球权后攻势或过渡为进球，但关联不确定",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000095",
+          "target_event_id": "event_000100"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000095",
+        "event_000097",
+        "event_000099",
+        "event_000100"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查两界外球间是否无球权易手记录"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "throw_in_chain_alternation",
+      "narrative_summary": "两次界外球之间夹着犯规与任意球，可能显示球权反复易手的中断节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球间是否含犯规或任意球",
+          "question": "此界外球前是否经历多次球权中断？",
+          "target_id": "event:event_000097"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次界外球间或为球权反复中断，非持续进攻",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000092",
+          "target_event_id": "event_000097"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000092",
+        "event_000093",
+        "event_000094",
+        "event_000097"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查传球与进球间是否无同一球员触球链"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "pass_goal_link_uncertain",
+      "narrative_summary": "一次高评分传球紧接进球，可能构成助攻式衔接，但因果关系未验证。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "传球与进球间触球是否连续",
+          "question": "进球是否直接源于该传球？",
+          "target_id": "event:event_000100"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "该传球或直接导致进球，但仅为未验证假设",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000099",
+          "target_event_id": "event_000100"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000099",
+        "event_000100",
+        "event_000098"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

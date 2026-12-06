@@ -1,0 +1,532 @@
+{
+  "a_story_template_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "player_threat_to_goal",
+    "category": "人物故事链",
+    "subtype": "同一球员先参与威胁后得分",
+    "narrative_goal": [
+      "呈现同一球员独立威胁、攻势发展及后续有效进球；区分队友和对手的行为及比分背景，不虚构直接因果或连续控球"
+    ],
+    "subjects": [
+      "team_1"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "法国",
+        "color": "蓝色"
+      },
+      "team_2": {
+        "name": "澳大利亚",
+        "color": "黄色"
+      }
+    },
+    "focal_player": {
+      "team": "team_1",
+      "number": "10"
+    },
+    "goal_targets": [
+      {
+        "node_id": "player_goal:event_000311",
+        "score_before": "2:1",
+        "score_after": "3:1",
+        "confirmation_t_sec": 5594.3,
+        "action_t_sec": 5434.74,
+        "event_id": "event_000311"
+      }
+    ],
+    "goal_actions": [
+      {
+        "event_id": "event_000311",
+        "segment_id": "seg:2",
+        "action_t_sec": 5434.74,
+        "role": "player_event_000311_goal_action",
+        "first_live_verified": false
+      }
+    ],
+    "initial_story_structure": [
+      {
+        "node_id": "phase_beat:15",
+        "role": "player_independent_threat",
+        "player_action_event_ids": [
+          "event_000300"
+        ],
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000311",
+        "role": "player_event_000311_goal_action",
+        "player_action_event_ids": [
+          "event_000311"
+        ],
+        "segment_ids": [
+          "seg:2"
+        ]
+      }
+    ],
+    "other_score_context": [],
+    "observed_interval": [
+      5239.09,
+      5437.43
+    ],
+    "context_policy": "Develop the focal player (team and shirt number), not the whole team's highlights. Keep independent earlier threats and the focal player's valid scoring actions. Teammate or opponent goals are optional match context, not focal goals. Search for role-supported buildup, responses and setbacks with genuine narrative value; do not attribute co-window context to the player or infer identity from score, adjacency or elapsed time. Verify first-live action and player identity independently."
+  },
+  "agent_story_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "player_threat_to_goal",
+    "category": "人物故事链",
+    "subtype": "同一球员先参与威胁后得分",
+    "narrative_goal": [
+      "呈现同一球员独立威胁、攻势发展及后续有效进球；区分队友和对手的行为及比分背景，不虚构直接因果或连续控球"
+    ],
+    "subjects": [
+      "team_1"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "法国",
+        "color": "蓝色"
+      },
+      "team_2": {
+        "name": "澳大利亚",
+        "color": "黄色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "player_goal:event_000311",
+        "score_before": "2:1",
+        "score_after": "3:1",
+        "confirmation_t_sec": 5594.3,
+        "action_t_sec": 5434.74,
+        "event_id": "event_000311"
+      }
+    ],
+    "required_nodes": [
+      {
+        "node_id": "phase_beat:15",
+        "type": "anchor",
+        "role": "player_independent_threat",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000311",
+        "type": "anchor",
+        "role": "player_event_000311_goal_action",
+        "actor": "team_1",
+        "score": "3:1",
+        "segment_ids": [
+          "seg:2"
+        ]
+      }
+    ],
+    "chain_ids": [
+      "pred_0045",
+      "pred_0046",
+      "pred_0047",
+      "v3_outcome_0068"
+    ],
+    "observation_task_ids": [
+      "observe:player:player_threat_to_goal:1"
+    ],
+    "causal_relations_are_hypotheses": true,
+    "focal_player": {
+      "team": "team_1",
+      "number": "10"
+    },
+    "goal_actions": [
+      {
+        "event_id": "event_000311",
+        "segment_id": "seg:2",
+        "action_t_sec": 5434.74,
+        "role": "player_event_000311_goal_action",
+        "first_live_verified": false
+      }
+    ],
+    "initial_story_structure": [
+      {
+        "node_id": "phase_beat:15",
+        "role": "player_independent_threat",
+        "player_action_event_ids": [
+          "event_000300"
+        ],
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000311",
+        "role": "player_event_000311_goal_action",
+        "player_action_event_ids": [
+          "event_000311"
+        ],
+        "segment_ids": [
+          "seg:2"
+        ]
+      }
+    ],
+    "other_score_context": [],
+    "observed_interval": [
+      5239.09,
+      5437.43
+    ],
+    "context_policy": "Develop the focal player (team and shirt number), not the whole team's highlights. Keep independent earlier threats and the focal player's valid scoring actions. Teammate or opponent goals are optional match context, not focal goals. Search for role-supported buildup, responses and setbacks with genuine narrative value; do not attribute co-window context to the player or infer identity from score, adjacency or elapsed time. Verify first-live action and player identity independently."
+  },
+  "schema_version": "r3_legacy_agent_input_v1",
+  "algorithm": "R3",
+  "template_id": "player_threat_to_goal",
+  "template_name": "同一球员先参与威胁后得分",
+  "template": {
+    "category": "人物故事链",
+    "subtype": "同一球员先参与威胁后得分",
+    "narrative_goal": [
+      "呈现同一球员独立威胁、攻势发展及后续有效进球；区分队友和对手的行为及比分背景，不虚构直接因果或连续控球"
+    ],
+    "subjects": [
+      "team_1"
+    ],
+    "narrative_edges": [
+      {
+        "from": "phase_beat:15",
+        "to": "player_goal:event_000311",
+        "edge_type": "same_player_observed_development_order",
+        "relation": "same_player_observed_development_order",
+        "causal_verified": false
+      }
+    ]
+  },
+  "title": "同一球员先参与威胁后得分",
+  "match_id": "FH-34B9C8A4-Vdb63a4c31513",
+  "protagonist": {
+    "side": "left",
+    "team_name": "法国",
+    "teams": {
+      "left": "法国",
+      "right": "澳大利亚"
+    },
+    "player_number": "10"
+  },
+  "beats": [
+    {
+      "node_id": "phase_beat:15",
+      "node_type": "anchor",
+      "kind": "player_attack",
+      "predicate": "player_independent_threat",
+      "actor": "team_1",
+      "actor_role": "attacking_team",
+      "required": true,
+      "event_ids": [
+        "event_000300"
+      ],
+      "media_windows": [
+        [
+          5239.09,
+          5249.03
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "player_independent_threat"
+    },
+    {
+      "node_id": "player_goal:event_000311",
+      "node_type": "anchor",
+      "kind": "player_goal",
+      "predicate": "player_scoring_outcome",
+      "actor": "team_1",
+      "actor_role": "goal_executor_team",
+      "required": true,
+      "score": "3:1",
+      "score_beneficiary": "team_1",
+      "event_ids": [
+        "event_000310",
+        "event_000311"
+      ],
+      "media_windows": [
+        [
+          5420.16,
+          5437.43
+        ]
+      ],
+      "observation_task_ids": [],
+      "role": "player_event_000311_goal_action"
+    }
+  ],
+  "story_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+  "missing_evidence": [],
+  "segments": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "media_in": 5239.09,
+      "media_out": 5249.03,
+      "event_ids": [
+        "event_000300"
+      ],
+      "short_chain_ids": [
+        "pred_0045",
+        "pred_0046"
+      ],
+      "story_node_ids": [
+        "phase_beat:15"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "phase_beat:15"
+      ],
+      "role": "player_independent_threat",
+      "beat": "player_independent_threat",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5239.09,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "media_in": 5420.16,
+      "media_out": 5437.43,
+      "event_ids": [
+        "event_000310",
+        "event_000311"
+      ],
+      "short_chain_ids": [
+        "pred_0047",
+        "v3_outcome_0068"
+      ],
+      "story_node_ids": [
+        "player_goal:event_000311"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "player_goal:event_000311"
+      ],
+      "role": "player_event_000311_goal_action",
+      "beat": "player_event_000311_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5420.16,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 5434.74,
+      "goal_event_id": "event_000311",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    }
+  ],
+  "edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "media_in": 5239.09,
+      "media_out": 5249.03,
+      "event_ids": [
+        "event_000300"
+      ],
+      "short_chain_ids": [
+        "pred_0045",
+        "pred_0046"
+      ],
+      "story_node_ids": [
+        "phase_beat:15"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "phase_beat:15"
+      ],
+      "role": "player_independent_threat",
+      "beat": "player_independent_threat",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5239.09,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "media_in": 5420.16,
+      "media_out": 5437.43,
+      "event_ids": [
+        "event_000310",
+        "event_000311"
+      ],
+      "short_chain_ids": [
+        "pred_0047",
+        "v3_outcome_0068"
+      ],
+      "story_node_ids": [
+        "player_goal:event_000311"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "player_goal:event_000311"
+      ],
+      "role": "player_event_000311_goal_action",
+      "beat": "player_event_000311_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5420.16,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 5434.74,
+      "goal_event_id": "event_000311",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    }
+  ],
+  "candidate_edl": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "media_in": 5239.09,
+      "media_out": 5249.03,
+      "event_ids": [
+        "event_000300"
+      ],
+      "short_chain_ids": [
+        "pred_0045",
+        "pred_0046"
+      ],
+      "story_node_ids": [
+        "phase_beat:15"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "phase_beat:15"
+      ],
+      "role": "player_independent_threat",
+      "beat": "player_independent_threat",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5239.09,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "FH-34B9C8A4-Vdb63a4c31513",
+      "media_in": 5420.16,
+      "media_out": 5437.43,
+      "event_ids": [
+        "event_000310",
+        "event_000311"
+      ],
+      "short_chain_ids": [
+        "pred_0047",
+        "v3_outcome_0068"
+      ],
+      "story_node_ids": [
+        "player_goal:event_000311"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "player_goal:event_000311"
+      ],
+      "role": "player_event_000311_goal_action",
+      "beat": "player_event_000311_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 5420.16,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 5434.74,
+      "goal_event_id": "event_000311",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    }
+  ],
+  "render_ready_edl": [],
+  "render_ready": false,
+  "first_live_verified": false,
+  "release_authorized": false,
+  "verification_status": "not_render_ready",
+  "r3_adapter": {
+    "schema": "sportscausal_r3_legacy_adapter_v1",
+    "story_id": "player_threat_to_goal:1:long",
+    "seed_basis": "r3_anchor_materials",
+    "input_tier": "INDEPENDENT_ATOMIC_ANNOTATED",
+    "anchor_bindings": [
+      {
+        "node_id": "phase_beat:15",
+        "segment_id": "seg:1",
+        "all_segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000311",
+        "segment_id": "seg:2",
+        "all_segment_ids": [
+          "seg:2"
+        ]
+      }
+    ],
+    "missing_node_ids": []
+  }
+}

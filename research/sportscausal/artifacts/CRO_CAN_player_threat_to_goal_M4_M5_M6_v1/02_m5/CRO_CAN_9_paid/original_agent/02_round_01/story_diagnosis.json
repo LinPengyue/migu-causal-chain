@@ -1,0 +1,2177 @@
+{
+  "schema": "v3a_story_diagnosis_v1",
+  "critic_mode": "structural_plus_file_probes+semantic_hypothesis_layer",
+  "inputs": {
+    "initial_story_mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/01_initial_story/story_clean.mp4",
+    "source_video": "/mnt/data4/migu/2022-11-28 克罗地亚vs加拿大.mp4",
+    "story_mp4_duration_sec": 59.36,
+    "plan_role_hints": [
+      "player_independent_threat",
+      "player_event_000091_goal_action",
+      "player_independent_attempt",
+      "player_event_000148_goal_action",
+      "player_independent_threat",
+      "player_event_000091_goal_action",
+      "player_independent_attempt",
+      "player_event_000148_goal_action"
+    ]
+  },
+  "timeline": {
+    "schema": "v3a_story_timeline_v1",
+    "story_duration_sec": 59.27,
+    "media_duration_sec": 59.27,
+    "placeholder_duration_sec": 0.0,
+    "segment_count": 4,
+    "media_segment_count": 4,
+    "placeholder_segment_count": 0,
+    "segments": [
+      {
+        "index": 0,
+        "segment_id": "seg:1",
+        "role": "player_independent_threat",
+        "beat": "player_independent_threat",
+        "story_in": 0.0,
+        "story_out": 10.77,
+        "duration_sec": 10.77,
+        "media_in": 1269.97,
+        "media_out": 1280.74,
+        "has_media_window": true,
+        "is_placeholder": false,
+        "placeholder_sec": null,
+        "is_replay": false,
+        "first_live_status": "NOT_VERIFIED",
+        "shot_kind": "live"
+      },
+      {
+        "index": 1,
+        "segment_id": "seg:2",
+        "role": "player_event_000091_goal_action",
+        "beat": "player_event_000091_goal_action",
+        "story_in": 10.77,
+        "story_out": 29.27,
+        "duration_sec": 18.5,
+        "media_in": 3057.94,
+        "media_out": 3076.44,
+        "has_media_window": true,
+        "is_placeholder": false,
+        "placeholder_sec": null,
+        "is_replay": false,
+        "first_live_status": "NOT_VERIFIED",
+        "shot_kind": "live"
+      },
+      {
+        "index": 2,
+        "segment_id": "seg:3",
+        "role": "player_independent_attempt",
+        "beat": "player_independent_attempt",
+        "story_in": 29.27,
+        "story_out": 39.83,
+        "duration_sec": 10.56,
+        "media_in": 3693.68,
+        "media_out": 3704.24,
+        "has_media_window": true,
+        "is_placeholder": false,
+        "placeholder_sec": null,
+        "is_replay": false,
+        "first_live_status": "NOT_VERIFIED",
+        "shot_kind": "live"
+      },
+      {
+        "index": 3,
+        "segment_id": "seg:4",
+        "role": "player_event_000148_goal_action",
+        "beat": "player_event_000148_goal_action",
+        "story_in": 39.83,
+        "story_out": 59.27,
+        "duration_sec": 19.44,
+        "media_in": 6305.86,
+        "media_out": 6325.3,
+        "has_media_window": true,
+        "is_placeholder": false,
+        "placeholder_sec": null,
+        "is_replay": false,
+        "first_live_status": "NOT_VERIFIED",
+        "shot_kind": "live"
+      }
+    ],
+    "note": "story_duration_sec includes placeholder title cards using placeholder_sec (or renderer default 2.5s). Compare MP4 duration to story_duration_sec, not media_duration_sec alone."
+  },
+  "coverage": {
+    "has_title_open": false,
+    "has_opponent_opening": false,
+    "has_deficit_or_setup": false,
+    "has_equalizer": false,
+    "has_go_ahead": false,
+    "has_wrap_or_close": false,
+    "roles": [
+      "player_independent_threat",
+      "player_event_000091_goal_action",
+      "player_independent_attempt",
+      "player_event_000148_goal_action"
+    ]
+  },
+  "protected_goal_segment_ids": [
+    "seg:2",
+    "seg:4"
+  ],
+  "issues": [
+    {
+      "issue_id": "goal_coverage_01_to_11",
+      "story_time_range": [
+        7.77,
+        13.77
+      ],
+      "segment_ids": [
+        "seg:1",
+        "seg:2"
+      ],
+      "observation": "Observed broadcast score transition (0, 1) -> (1, 1) at score-confirmation PTS 3067.650s, but no distinct active non-replay goal_action cut covers the bounded preceding scoreboard-lag interval.",
+      "narrative_problem": "A game-state change may be missing its on-ball action in the edited story. Locate and verify original first-live source footage before proposing an EDL insertion.",
+      "severity": "major",
+      "suggested_fix": "source_goal_action_search_then_video_verify",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "goal_coverage",
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "score_before": [
+        0,
+        1
+      ],
+      "score_after": [
+        1,
+        1
+      ],
+      "score_confirmation_sec": 3067.65,
+      "score_confirmation_carrier_event_id": "event_000091",
+      "source_search_interval": {
+        "media_in": 3035.92,
+        "media_out": 3067.15,
+        "source": "last_old_score_observation_with_30s_lag_pad",
+        "note": "Source search prior only, not the goal timestamp."
+      },
+      "possible_action_interval": {
+        "media_in": 2887.65,
+        "media_out": 3067.15,
+        "source": "score_recognition_bounded_180s_not_goal_action"
+      },
+      "score_transition_source": "raw_or_permitted_enriched_event_scoreboard",
+      "action_timestamp_known": false,
+      "first_live_verified": false,
+      "auto_insert_authorized": false,
+      "board_confirmation_is_not_action": true,
+      "r3_goal_target": {
+        "node_id": "player_goal:event_000091",
+        "score_before": "0:1",
+        "score_after": "1:1",
+        "confirmation_t_sec": 3067.65,
+        "action_t_sec": 3067.65,
+        "event_id": "event_000091"
+      },
+      "story_role": "missing_key_action_hypothesis",
+      "observed_evidence": "Observed broadcast score transition (0, 1) -> (1, 1) at score-confirmation PTS 3067.650s, but no distinct active non-replay goal_action cut covers the bounded preceding scoreboard-lag interval.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "A game-state change may be missing its on-ball action in the edited story. Locate and verify original first-live source footage before proposing an EDL insertion.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect.",
+      "critic_video_evidence": {
+        "status": "CITED_SHOT_NET_CANDIDATE_FIRST_LIVE_UNVERIFIED",
+        "source_sha256": "6640b236677be804c116efe8b506715bfdd8a0b2896ad7a6b5d63897d7a77725",
+        "issue_id": "goal_coverage_01_to_11",
+        "candidate_id": "goal_gap_goal_coverage_01_to_11_score_unknown_core_3057",
+        "source_window": [
+          3057.92,
+          3069.65
+        ],
+        "shot_sec": 3064.62,
+        "net_sec": 3066.28,
+        "cited_frame_ids": [
+          "f_0004_3064616",
+          "f_0005_3066277",
+          "f_0006_3067939",
+          "f_0007_3069600"
+        ],
+        "model_frame_ids": [
+          "f_0000_3057970",
+          "f_0001_3059631",
+          "f_0002_3061293",
+          "f_0003_3062954",
+          "f_0004_3064616",
+          "f_0005_3066277",
+          "f_0006_3067939",
+          "f_0007_3069600"
+        ],
+        "evidence_kind": "real_source_video_vlm_observation",
+        "first_live_verified": false,
+        "auto_edit_authorized": false
+      }
+    },
+    {
+      "issue_id": "large_source_jump_seg:1_to_seg:2",
+      "story_time_range": [
+        10.27,
+        11.27
+      ],
+      "segment_ids": [
+        "seg:1",
+        "seg:2"
+      ],
+      "observation": "Adjacent cuts jump 1777.2s in source PTS (1280.74 → 3057.94) while contiguous on story timeline.",
+      "narrative_problem": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "severity": "info",
+      "suggested_fix": "verify_story_state_before_and_after;keep_if_coherent",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "transition",
+      "temporal_discontinuity_only": true,
+      "source_gap_sec": 1777.2,
+      "required_missing_information_evidence": "specific_unexplained_story_state_change_observed_in_both_adjacent_cuts",
+      "story_role": "transition_break",
+      "observed_evidence": "Adjacent cuts jump 1777.2s in source PTS (1280.74 → 3057.94) while contiguous on story timeline.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect."
+    },
+    {
+      "issue_id": "large_source_jump_seg:3_to_seg:4",
+      "story_time_range": [
+        39.33,
+        40.33
+      ],
+      "segment_ids": [
+        "seg:3",
+        "seg:4"
+      ],
+      "observation": "Adjacent cuts jump 2601.6s in source PTS (3704.24 → 6305.86) while contiguous on story timeline.",
+      "narrative_problem": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "severity": "info",
+      "suggested_fix": "verify_story_state_before_and_after;keep_if_coherent",
+      "evidence_sufficiency": "needs_video_verify",
+      "category": "transition",
+      "temporal_discontinuity_only": true,
+      "source_gap_sec": 2601.62,
+      "required_missing_information_evidence": "specific_unexplained_story_state_change_observed_in_both_adjacent_cuts",
+      "story_role": "transition_break",
+      "observed_evidence": "Adjacent cuts jump 2601.6s in source PTS (3704.24 → 6305.86) while contiguous on story timeline.",
+      "missing_information": "Whether the structural gap actually harms audience story understanding is unknown without video semantic observation.",
+      "causal_explanation": "Source-time compression alone is not a story defect. Only propose an insert if video shows specific omitted causal, emotional, or game-state information necessary to understand the next beat.",
+      "confidence": 0.35,
+      "confirmation_basis": [],
+      "model_confidence_alone_insufficient": true,
+      "frame_cited_alone_insufficient": true,
+      "diagnosis_status": "HYPOTHESIS_NEEDS_VIDEO",
+      "story_defect_confirmed": false,
+      "note": "Structural anomaly is a hypothesis only; not a confirmed story-quality defect."
+    }
+  ],
+  "notes": [
+    "story_mp4_duration=59.360s timeline_media=59.270s delta=0.090s"
+  ],
+  "disclaimer": "Structural/file probes are not multimodal story understanding. Issues marked needs_video_verify require layered video observation before revision.",
+  "r3_story_context": {
+    "schema": "r3_agent_story_context_v1",
+    "template_id": "player_threat_to_goal",
+    "category": "人物故事链",
+    "subtype": "同一球员先参与威胁后得分",
+    "narrative_goal": [
+      "呈现同一球员独立威胁、攻势发展及后续有效进球；区分队友和对手的行为及比分背景，不虚构直接因果或连续控球"
+    ],
+    "subjects": [
+      "team_1"
+    ],
+    "teams": {
+      "team_1": {
+        "name": "克罗地亚",
+        "color": "白色"
+      },
+      "team_2": {
+        "name": "加拿大",
+        "color": "黑色"
+      }
+    },
+    "goal_targets": [
+      {
+        "node_id": "player_goal:event_000091",
+        "score_before": "0:1",
+        "score_after": "1:1",
+        "confirmation_t_sec": 3067.65,
+        "action_t_sec": 3067.65,
+        "event_id": "event_000091"
+      },
+      {
+        "node_id": "player_goal:event_000148",
+        "score_before": "2:1",
+        "score_after": "3:1",
+        "confirmation_t_sec": 6408.7,
+        "action_t_sec": 6318.3,
+        "event_id": "event_000148"
+      }
+    ],
+    "required_nodes": [
+      {
+        "node_id": "phase_beat:2",
+        "type": "anchor",
+        "role": "player_independent_threat",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000091",
+        "type": "anchor",
+        "role": "player_event_000091_goal_action",
+        "actor": "team_1",
+        "score": "1:1",
+        "segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "phase_beat:8",
+        "type": "anchor",
+        "role": "player_independent_attempt",
+        "actor": "team_1",
+        "score": null,
+        "segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000148",
+        "type": "anchor",
+        "role": "player_event_000148_goal_action",
+        "actor": "team_1",
+        "score": "3:1",
+        "segment_ids": [
+          "seg:4"
+        ]
+      }
+    ],
+    "chain_ids": [
+      "pred_0002",
+      "pred_0003",
+      "pred_0021",
+      "v3_outcome_0057",
+      "pred_0024",
+      "pred_0025",
+      "pred_0039",
+      "v3_outcome_0059"
+    ],
+    "observation_task_ids": [
+      "observe:player:player_threat_to_goal:2"
+    ],
+    "causal_relations_are_hypotheses": true,
+    "focal_player": {
+      "team": "team_1",
+      "number": "9"
+    },
+    "goal_actions": [
+      {
+        "event_id": "event_000091",
+        "segment_id": "seg:2",
+        "action_t_sec": 3067.65,
+        "role": "player_event_000091_goal_action",
+        "first_live_verified": false
+      },
+      {
+        "event_id": "event_000148",
+        "segment_id": "seg:4",
+        "action_t_sec": 6318.3,
+        "role": "player_event_000148_goal_action",
+        "first_live_verified": false
+      }
+    ],
+    "initial_story_structure": [
+      {
+        "node_id": "phase_beat:2",
+        "role": "player_independent_threat",
+        "player_action_event_ids": [
+          "event_000014"
+        ],
+        "segment_ids": [
+          "seg:1"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000091",
+        "role": "player_event_000091_goal_action",
+        "player_action_event_ids": [
+          "event_000091"
+        ],
+        "segment_ids": [
+          "seg:2"
+        ]
+      },
+      {
+        "node_id": "phase_beat:8",
+        "role": "player_independent_attempt",
+        "player_action_event_ids": [
+          "event_000101"
+        ],
+        "segment_ids": [
+          "seg:3"
+        ]
+      },
+      {
+        "node_id": "player_goal:event_000148",
+        "role": "player_event_000148_goal_action",
+        "player_action_event_ids": [
+          "event_000148"
+        ],
+        "segment_ids": [
+          "seg:4"
+        ]
+      }
+    ],
+    "other_score_context": [
+      {
+        "event_id": "event_000100",
+        "score_beneficiary": "team_1",
+        "score_before": "1:1",
+        "score_after": "2:1",
+        "action_t_sec": 3523.57
+      }
+    ],
+    "observed_interval": [
+      1269.97,
+      6325.3
+    ],
+    "context_policy": "Develop the focal player (team and shirt number), not the whole team's highlights. Keep independent earlier threats and the focal player's valid scoring actions. Teammate or opponent goals are optional match context, not focal goals. Search for role-supported buildup, responses and setbacks with genuine narrative value; do not attribute co-window context to the player or infer identity from score, adjacency or elapsed time. Verify first-live action and player identity independently."
+  },
+  "protected_story_segment_ids": [
+    "seg:1",
+    "seg:2",
+    "seg:3",
+    "seg:4"
+  ],
+  "r3_scope_audit": {
+    "excluded_legacy_issues": [
+      {
+        "issue_id": "goal_coverage_00_to_01",
+        "reason": "score_transition_outside_story_goal"
+      },
+      {
+        "issue_id": "goal_coverage_11_to_21",
+        "reason": "score_transition_outside_story_goal"
+      },
+      {
+        "issue_id": "goal_coverage_31_to_41",
+        "reason": "score_transition_outside_story_goal"
+      }
+    ],
+    "goal_targets": [
+      {
+        "node_id": "player_goal:event_000091",
+        "score_before": "0:1",
+        "score_after": "1:1",
+        "confirmation_t_sec": 3067.65,
+        "action_t_sec": 3067.65,
+        "event_id": "event_000091"
+      },
+      {
+        "node_id": "player_goal:event_000148",
+        "score_before": "2:1",
+        "score_after": "3:1",
+        "confirmation_t_sec": 6408.7,
+        "action_t_sec": 6318.3,
+        "event_id": "event_000148"
+      }
+    ],
+    "missing_goal_tasks_without_native_issue": [],
+    "original_goal_recovery_algorithm_unchanged": true
+  },
+  "agent_narrative_graph": {
+    "schema": "v3a_agent_inferred_narrative_graph_v1",
+    "data_role": "AGENT_INFERRED",
+    "edl_sha256": "2dff52b24c18e3f578a3c5e807258e9aa8abdfab3fd273cb3b241565217d29ad",
+    "source_sha256": "6640b236677be804c116efe8b506715bfdd8a0b2896ad7a6b5d63897d7a77725",
+    "story_plan_sha256": "d924af3ad1eb450594c0e3e7b27266b5112ca0ae1b0f396a6f70a334182d915f",
+    "story_goal_hint": "同一球员先参与威胁后得分",
+    "nodes": [
+      {
+        "node_id": "edl:seg:1",
+        "segment_id": "seg:1",
+        "role_hint": "player_independent_threat",
+        "narrative_slot_hint": "other",
+        "story_time_range": [
+          0.0,
+          10.77
+        ],
+        "source_window": [
+          1269.97,
+          1280.74
+        ],
+        "event_ids": [
+          "event_000014"
+        ],
+        "short_chain_ids": [
+          "pred_0002",
+          "pred_0003"
+        ],
+        "typed_reference_provenance": [
+          {
+            "ref_type": "atom_event",
+            "ref_id": "event_000014",
+            "raw_source_ref": "event_000014",
+            "extraction": "explicit_edl_or_plan_event_id",
+            "validated_against_event_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "pred_0002",
+            "raw_source_ref": "pred_0002",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "pred_0003",
+            "raw_source_ref": "pred_0003",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          }
+        ],
+        "unclassified_source_refs": [],
+        "source_binding": "EDL_WINDOW_NOT_LIVE_VERIFIED",
+        "semantic_status": "UNOBSERVED_ROLE_HYPOTHESIS",
+        "protected_goal_action_hint": false
+      },
+      {
+        "node_id": "edl:seg:2",
+        "segment_id": "seg:2",
+        "role_hint": "player_event_000091_goal_action",
+        "narrative_slot_hint": "climax",
+        "story_time_range": [
+          10.77,
+          29.27
+        ],
+        "source_window": [
+          3057.94,
+          3076.44
+        ],
+        "event_ids": [
+          "event_000090",
+          "event_000091"
+        ],
+        "short_chain_ids": [
+          "pred_0021",
+          "v3_outcome_0057"
+        ],
+        "typed_reference_provenance": [
+          {
+            "ref_type": "atom_event",
+            "ref_id": "event_000090",
+            "raw_source_ref": "event_000090",
+            "extraction": "explicit_edl_or_plan_event_id",
+            "validated_against_event_inventory": false
+          },
+          {
+            "ref_type": "atom_event",
+            "ref_id": "event_000091",
+            "raw_source_ref": "event_000091",
+            "extraction": "explicit_edl_or_plan_event_id",
+            "validated_against_event_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "pred_0021",
+            "raw_source_ref": "pred_0021",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "v3_outcome_0057",
+            "raw_source_ref": "v3_outcome_0057",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          }
+        ],
+        "unclassified_source_refs": [],
+        "source_binding": "EDL_WINDOW_NOT_LIVE_VERIFIED",
+        "semantic_status": "UNOBSERVED_ROLE_HYPOTHESIS",
+        "protected_goal_action_hint": true
+      },
+      {
+        "node_id": "edl:seg:3",
+        "segment_id": "seg:3",
+        "role_hint": "player_independent_attempt",
+        "narrative_slot_hint": "other",
+        "story_time_range": [
+          29.27,
+          39.83
+        ],
+        "source_window": [
+          3693.68,
+          3704.24
+        ],
+        "event_ids": [
+          "event_000101"
+        ],
+        "short_chain_ids": [
+          "pred_0024",
+          "pred_0025"
+        ],
+        "typed_reference_provenance": [
+          {
+            "ref_type": "atom_event",
+            "ref_id": "event_000101",
+            "raw_source_ref": "event_000101",
+            "extraction": "explicit_edl_or_plan_event_id",
+            "validated_against_event_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "pred_0024",
+            "raw_source_ref": "pred_0024",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "pred_0025",
+            "raw_source_ref": "pred_0025",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          }
+        ],
+        "unclassified_source_refs": [],
+        "source_binding": "EDL_WINDOW_NOT_LIVE_VERIFIED",
+        "semantic_status": "UNOBSERVED_ROLE_HYPOTHESIS",
+        "protected_goal_action_hint": false
+      },
+      {
+        "node_id": "edl:seg:4",
+        "segment_id": "seg:4",
+        "role_hint": "player_event_000148_goal_action",
+        "narrative_slot_hint": "climax",
+        "story_time_range": [
+          39.83,
+          59.27
+        ],
+        "source_window": [
+          6305.86,
+          6325.3
+        ],
+        "event_ids": [
+          "event_000147",
+          "event_000148"
+        ],
+        "short_chain_ids": [
+          "pred_0039",
+          "v3_outcome_0059"
+        ],
+        "typed_reference_provenance": [
+          {
+            "ref_type": "atom_event",
+            "ref_id": "event_000147",
+            "raw_source_ref": "event_000147",
+            "extraction": "explicit_edl_or_plan_event_id",
+            "validated_against_event_inventory": false
+          },
+          {
+            "ref_type": "atom_event",
+            "ref_id": "event_000148",
+            "raw_source_ref": "event_000148",
+            "extraction": "explicit_edl_or_plan_event_id",
+            "validated_against_event_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "pred_0039",
+            "raw_source_ref": "pred_0039",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          },
+          {
+            "ref_type": "predicted_short_chain",
+            "ref_id": "v3_outcome_0059",
+            "raw_source_ref": "v3_outcome_0059",
+            "extraction": "explicit_edl_or_plan_short_chain_id",
+            "validated_against_short_chain_inventory": false
+          }
+        ],
+        "unclassified_source_refs": [],
+        "source_binding": "EDL_WINDOW_NOT_LIVE_VERIFIED",
+        "semantic_status": "UNOBSERVED_ROLE_HYPOTHESIS",
+        "protected_goal_action_hint": true
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "adj:ad0c1deba694a1f1",
+        "from_node": "edl:seg:1",
+        "to_node": "edl:seg:2",
+        "relation": "editorial_adjacency",
+        "relation_status": "EDL_ORDER_ONLY",
+        "narrative_transition_hypothesis": false,
+        "narrative_evidence_status": "NOT_REVIEWED",
+        "semantic_evidence": [],
+        "is_match_causal_claim": false
+      },
+      {
+        "edge_id": "adj:505f992bf4c39913",
+        "from_node": "edl:seg:2",
+        "to_node": "edl:seg:3",
+        "relation": "editorial_adjacency",
+        "relation_status": "EDL_ORDER_ONLY",
+        "narrative_transition_hypothesis": false,
+        "narrative_evidence_status": "NOT_REVIEWED",
+        "semantic_evidence": [],
+        "is_match_causal_claim": false
+      },
+      {
+        "edge_id": "adj:5ad2814dd041256c",
+        "from_node": "edl:seg:3",
+        "to_node": "edl:seg:4",
+        "relation": "editorial_adjacency",
+        "relation_status": "EDL_ORDER_ONLY",
+        "narrative_transition_hypothesis": false,
+        "narrative_evidence_status": "NOT_REVIEWED",
+        "semantic_evidence": [],
+        "is_match_causal_claim": false
+      }
+    ],
+    "evidence_links": [
+      {
+        "from_node": "event:event_000014",
+        "to_node": "edl:seg:1",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "event_000014",
+        "extraction": "explicit_edl_or_plan_event_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:pred_0002",
+        "to_node": "edl:seg:1",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "pred_0002",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:pred_0003",
+        "to_node": "edl:seg:1",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "pred_0003",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "event:event_000090",
+        "to_node": "edl:seg:2",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "event_000090",
+        "extraction": "explicit_edl_or_plan_event_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "event:event_000091",
+        "to_node": "edl:seg:2",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "event_000091",
+        "extraction": "explicit_edl_or_plan_event_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:pred_0021",
+        "to_node": "edl:seg:2",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "pred_0021",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:v3_outcome_0057",
+        "to_node": "edl:seg:2",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "v3_outcome_0057",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "event:event_000101",
+        "to_node": "edl:seg:3",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "event_000101",
+        "extraction": "explicit_edl_or_plan_event_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:pred_0024",
+        "to_node": "edl:seg:3",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "pred_0024",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:pred_0025",
+        "to_node": "edl:seg:3",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "pred_0025",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "event:event_000147",
+        "to_node": "edl:seg:4",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "event_000147",
+        "extraction": "explicit_edl_or_plan_event_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "event:event_000148",
+        "to_node": "edl:seg:4",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "event_000148",
+        "extraction": "explicit_edl_or_plan_event_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:pred_0039",
+        "to_node": "edl:seg:4",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "pred_0039",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      },
+      {
+        "from_node": "short_chain:v3_outcome_0059",
+        "to_node": "edl:seg:4",
+        "relation": "referenced_as_story_material",
+        "relation_status": "INPUT_REFERENCE_ONLY",
+        "raw_source_ref": "v3_outcome_0059",
+        "extraction": "explicit_edl_or_plan_short_chain_id",
+        "validated_against_source_inventory": false,
+        "is_match_causal_claim": false
+      }
+    ],
+    "summary": {
+      "node_count": 4,
+      "edge_count": 3,
+      "event_or_short_chain_reference_links": 14,
+      "event_reference_links": 6,
+      "short_chain_prediction_reference_links": 8,
+      "unclassified_reference_count": 0,
+      "unreviewed_narrative_transitions": 0,
+      "model_reviewed_transitions": 0
+    },
+    "limitations": [
+      "EDL adjacency/role annotations are not verified match causality or narrative quality.",
+      "Embedded causal:pred_*:atom_fill_* references yield unverified predicted-chain and atom pointers, NOT confirmed 18-class causal labels.",
+      "No Benchmark gold chain, annotated test EDL or human review is an Agent input.",
+      "This graph alone never confirms a story defect or authorizes an edit."
+    ],
+    "prior_graph_reused": false
+  },
+  "graph_observation_targets": [],
+  "layered_observations": {
+    "schema": "v3a_layered_story_observe_v1",
+    "fixture_or_offline": true,
+    "semantic_provider_used": false,
+    "observation_methods": [
+      "global_ordered_multi_frame_spans",
+      "paragraph_ordered_frames",
+      "local_source_boundary_frames"
+    ],
+    "claims_full_video_watch": false,
+    "disclaimer": "Observation uses time-ordered multi-frame sampling and/or short spans. Unless a video-native provider ingested continuous footage, this is not full-video watching. Do not equate sparse frames with complete story comprehension.",
+    "layers": {
+      "global": {
+        "scope": "finished_story_mp4",
+        "story_duration_sec": 59.27,
+        "sample_spans_story_sec": [
+          {
+            "start": 0.0,
+            "end": 10.6686
+          },
+          {
+            "start": 20.7445,
+            "end": 32.5985
+          },
+          {
+            "start": 42.6744,
+            "end": 59.27
+          }
+        ],
+        "sample_times_story_sec": [
+          0.0,
+          3.556,
+          7.112,
+          10.669,
+          20.744,
+          24.696,
+          28.647,
+          32.599,
+          42.674,
+          48.206,
+          53.738,
+          59.27
+        ],
+        "frame_count": 12,
+        "frames": [
+          {
+            "frame_id": "f_0000_0",
+            "gap_id": "global_span_0",
+            "requested_media_sec": 0.0,
+            "actual_media_sec": 0.0,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0000_0.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 0.0,
+            "segment_id": "seg:1",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0001_3556",
+            "gap_id": "global_span_0",
+            "requested_media_sec": 3.5562,
+            "actual_media_sec": 3.56,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0001_3556.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 3.556,
+            "segment_id": "seg:1",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0002_7112",
+            "gap_id": "global_span_0",
+            "requested_media_sec": 7.1124,
+            "actual_media_sec": 7.12,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0002_7112.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 7.112,
+            "segment_id": "seg:1",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0003_10669",
+            "gap_id": "global_span_0",
+            "requested_media_sec": 10.6686,
+            "actual_media_sec": 10.68,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0003_10669.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 10.669,
+            "segment_id": "seg:1",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0004_20744",
+            "gap_id": "global_span_1",
+            "requested_media_sec": 20.7445,
+            "actual_media_sec": 20.76,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0004_20744.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 20.744,
+            "segment_id": "seg:2",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0005_24696",
+            "gap_id": "global_span_1",
+            "requested_media_sec": 24.695833333333333,
+            "actual_media_sec": 24.72,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0005_24696.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 24.696,
+            "segment_id": "seg:2",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0006_28647",
+            "gap_id": "global_span_1",
+            "requested_media_sec": 28.647166666666667,
+            "actual_media_sec": 28.68,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0006_28647.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 28.647,
+            "segment_id": "seg:2",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0007_32598",
+            "gap_id": "global_span_1",
+            "requested_media_sec": 32.5985,
+            "actual_media_sec": 32.6,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0007_32598.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 32.599,
+            "segment_id": "seg:3",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0008_42674",
+            "gap_id": "global_span_2",
+            "requested_media_sec": 42.6744,
+            "actual_media_sec": 42.68,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0008_42674.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 42.674,
+            "segment_id": "seg:4",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0009_48206",
+            "gap_id": "global_span_2",
+            "requested_media_sec": 48.206266666666664,
+            "actual_media_sec": 48.24,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0009_48206.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 48.206,
+            "segment_id": "seg:4",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0010_53738",
+            "gap_id": "global_span_2",
+            "requested_media_sec": 53.73813333333334,
+            "actual_media_sec": 53.76,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0010_53738.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 53.738,
+            "segment_id": "seg:4",
+            "sample_provenance": "global_finished_cut"
+          },
+          {
+            "frame_id": "f_0011_58360",
+            "gap_id": "global_span_2",
+            "requested_media_sec": 58.36,
+            "actual_media_sec": 58.36,
+            "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/global_frames/f_0011_58360.jpg",
+            "tool": "story_layered_observe",
+            "pts_status": "pts",
+            "cached": false,
+            "match_logic_sec": null,
+            "match_logic_status": "uncalibrated",
+            "media_start_time_sec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "story_sec": 59.27,
+            "segment_id": "seg:4",
+            "sample_provenance": "global_finished_cut"
+          }
+        ],
+        "frame_budget_exhausted": false,
+        "errors": null,
+        "observation_method": "ordered_multi_frame_spans",
+        "claims_full_video_watch": false,
+        "note": "Global layer samples open/mid/late contiguous spans of the finished cut; not equivalent to watching every frame. FrameBudgetExhausted is soft-fail."
+      },
+      "paragraph": [
+        {
+          "issue_id": "goal_coverage_01_to_11",
+          "category": "goal_coverage",
+          "story_time_range": [
+            7.77,
+            13.77
+          ],
+          "sample_times_story_sec": [
+            7.77,
+            8.97,
+            10.17,
+            11.37,
+            12.57,
+            13.77
+          ],
+          "frame_count": 6,
+          "frames": [
+            {
+              "frame_id": "f_0000_7770",
+              "gap_id": "para_goal_coverage_01_to_11",
+              "requested_media_sec": 7.77,
+              "actual_media_sec": 7.8,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0000_7770.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 7.77,
+              "segment_id": "seg:1",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0001_8970",
+              "gap_id": "para_goal_coverage_01_to_11",
+              "requested_media_sec": 8.969999999999999,
+              "actual_media_sec": 9.0,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0001_8970.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 8.97,
+              "segment_id": "seg:1",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0002_10170",
+              "gap_id": "para_goal_coverage_01_to_11",
+              "requested_media_sec": 10.17,
+              "actual_media_sec": 10.2,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0002_10170.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 10.17,
+              "segment_id": "seg:1",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0003_11370",
+              "gap_id": "para_goal_coverage_01_to_11",
+              "requested_media_sec": 11.37,
+              "actual_media_sec": 11.4,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0003_11370.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 11.37,
+              "segment_id": "seg:2",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0004_12570",
+              "gap_id": "para_goal_coverage_01_to_11",
+              "requested_media_sec": 12.57,
+              "actual_media_sec": 12.6,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0004_12570.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 12.57,
+              "segment_id": "seg:2",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0005_13770",
+              "gap_id": "para_goal_coverage_01_to_11",
+              "requested_media_sec": 13.77,
+              "actual_media_sec": 13.8,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0005_13770.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 13.77,
+              "segment_id": "seg:2",
+              "sample_provenance": "paragraph_finished_cut"
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_multi_frame_paragraph",
+          "claims_full_video_watch": false
+        },
+        {
+          "issue_id": "large_source_jump_seg:1_to_seg:2",
+          "category": "transition",
+          "story_time_range": [
+            10.27,
+            11.27
+          ],
+          "sample_times_story_sec": [
+            10.27,
+            10.47,
+            10.67,
+            10.87,
+            11.07,
+            11.27
+          ],
+          "frame_count": 6,
+          "frames": [
+            {
+              "frame_id": "f_0006_10270",
+              "gap_id": "para_large_source_jump_seg:1_to_seg:2",
+              "requested_media_sec": 10.27,
+              "actual_media_sec": 10.28,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0006_10270.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 10.27,
+              "segment_id": "seg:1",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0007_10470",
+              "gap_id": "para_large_source_jump_seg:1_to_seg:2",
+              "requested_media_sec": 10.469999999999999,
+              "actual_media_sec": 10.48,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0007_10470.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 10.47,
+              "segment_id": "seg:1",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0008_10670",
+              "gap_id": "para_large_source_jump_seg:1_to_seg:2",
+              "requested_media_sec": 10.67,
+              "actual_media_sec": 10.68,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0008_10670.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 10.67,
+              "segment_id": "seg:1",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0009_10870",
+              "gap_id": "para_large_source_jump_seg:1_to_seg:2",
+              "requested_media_sec": 10.87,
+              "actual_media_sec": 10.88,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0009_10870.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 10.87,
+              "segment_id": "seg:2",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0010_11070",
+              "gap_id": "para_large_source_jump_seg:1_to_seg:2",
+              "requested_media_sec": 11.07,
+              "actual_media_sec": 11.08,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0010_11070.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 11.07,
+              "segment_id": "seg:2",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0011_11270",
+              "gap_id": "para_large_source_jump_seg:1_to_seg:2",
+              "requested_media_sec": 11.27,
+              "actual_media_sec": 11.28,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0011_11270.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 11.27,
+              "segment_id": "seg:2",
+              "sample_provenance": "paragraph_finished_cut"
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_multi_frame_paragraph",
+          "claims_full_video_watch": false
+        },
+        {
+          "issue_id": "large_source_jump_seg:3_to_seg:4",
+          "category": "transition",
+          "story_time_range": [
+            39.33,
+            40.33
+          ],
+          "sample_times_story_sec": [
+            39.33,
+            39.53,
+            39.73,
+            39.93,
+            40.13,
+            40.33
+          ],
+          "frame_count": 6,
+          "frames": [
+            {
+              "frame_id": "f_0012_39330",
+              "gap_id": "para_large_source_jump_seg:3_to_seg:4",
+              "requested_media_sec": 39.33,
+              "actual_media_sec": 39.36,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0012_39330.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 39.33,
+              "segment_id": "seg:3",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0013_39530",
+              "gap_id": "para_large_source_jump_seg:3_to_seg:4",
+              "requested_media_sec": 39.53,
+              "actual_media_sec": 39.56,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0013_39530.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 39.53,
+              "segment_id": "seg:3",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0014_39730",
+              "gap_id": "para_large_source_jump_seg:3_to_seg:4",
+              "requested_media_sec": 39.73,
+              "actual_media_sec": 39.76,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0014_39730.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 39.73,
+              "segment_id": "seg:3",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0015_39930",
+              "gap_id": "para_large_source_jump_seg:3_to_seg:4",
+              "requested_media_sec": 39.93,
+              "actual_media_sec": 39.96,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0015_39930.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 39.93,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0016_40130",
+              "gap_id": "para_large_source_jump_seg:3_to_seg:4",
+              "requested_media_sec": 40.129999999999995,
+              "actual_media_sec": 40.16,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0016_40130.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 40.13,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0017_40330",
+              "gap_id": "para_large_source_jump_seg:3_to_seg:4",
+              "requested_media_sec": 40.33,
+              "actual_media_sec": 40.36,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0017_40330.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 40.33,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_multi_frame_paragraph",
+          "claims_full_video_watch": false
+        },
+        {
+          "issue_id": "targeted_post_climax_tail",
+          "category": "ending",
+          "story_time_range": [
+            46.2306,
+            59.27
+          ],
+          "sample_times_story_sec": [
+            46.231,
+            48.838,
+            51.446,
+            54.054,
+            56.662,
+            59.27
+          ],
+          "frame_count": 6,
+          "frames": [
+            {
+              "frame_id": "f_0018_46231",
+              "gap_id": "para_targeted_post_climax_tail",
+              "requested_media_sec": 46.2306,
+              "actual_media_sec": 46.24,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0018_46231.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 46.231,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0019_48838",
+              "gap_id": "para_targeted_post_climax_tail",
+              "requested_media_sec": 48.838480000000004,
+              "actual_media_sec": 48.84,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0019_48838.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 48.838,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0020_51446",
+              "gap_id": "para_targeted_post_climax_tail",
+              "requested_media_sec": 51.446360000000006,
+              "actual_media_sec": 51.48,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0020_51446.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 51.446,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0021_54054",
+              "gap_id": "para_targeted_post_climax_tail",
+              "requested_media_sec": 54.05424,
+              "actual_media_sec": 54.08,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0021_54054.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 54.054,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0022_56662",
+              "gap_id": "para_targeted_post_climax_tail",
+              "requested_media_sec": 56.66212,
+              "actual_media_sec": 56.68,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0022_56662.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 56.662,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            },
+            {
+              "frame_id": "f_0023_58360",
+              "gap_id": "para_targeted_post_climax_tail",
+              "requested_media_sec": 58.36,
+              "actual_media_sec": 58.36,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/paragraph_frames/f_0023_58360.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1280,
+              "height": 720,
+              "story_sec": 59.27,
+              "segment_id": "seg:4",
+              "sample_provenance": "paragraph_finished_cut"
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_multi_frame_paragraph",
+          "claims_full_video_watch": false
+        }
+      ],
+      "local": [
+        {
+          "segment_id": "seg:1",
+          "role": "player_independent_threat",
+          "media_window": [
+            1269.97,
+            1280.74
+          ],
+          "story_time_range": [
+            0.0,
+            10.77
+          ],
+          "sample_times_media_sec": [
+            1270.27,
+            1275.355,
+            1280.44
+          ],
+          "frame_count": 3,
+          "frames": [
+            {
+              "frame_id": "f_0000_1270270",
+              "gap_id": "local_seg:1",
+              "requested_media_sec": 1270.27,
+              "actual_media_sec": 1270.28,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0000_1270270.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0001_1275355",
+              "gap_id": "local_seg:1",
+              "requested_media_sec": 1275.355,
+              "actual_media_sec": 1275.36,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0001_1275355.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0002_1280440",
+              "gap_id": "local_seg:1",
+              "requested_media_sec": 1280.44,
+              "actual_media_sec": 1280.44,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0002_1280440.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_boundary_and_mid_frames",
+          "claims_full_video_watch": false
+        },
+        {
+          "segment_id": "seg:2",
+          "role": "player_event_000091_goal_action",
+          "media_window": [
+            3057.94,
+            3076.44
+          ],
+          "story_time_range": [
+            10.77,
+            29.27
+          ],
+          "sample_times_media_sec": [
+            3058.24,
+            3067.19,
+            3076.14
+          ],
+          "frame_count": 3,
+          "frames": [
+            {
+              "frame_id": "f_0003_3058240",
+              "gap_id": "local_seg:2",
+              "requested_media_sec": 3058.2400000000002,
+              "actual_media_sec": 3058.24,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0003_3058240.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0004_3067190",
+              "gap_id": "local_seg:2",
+              "requested_media_sec": 3067.19,
+              "actual_media_sec": 3067.2,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0004_3067190.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0005_3076140",
+              "gap_id": "local_seg:2",
+              "requested_media_sec": 3076.14,
+              "actual_media_sec": 3076.14,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0005_3076140.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_boundary_and_mid_frames",
+          "claims_full_video_watch": false
+        },
+        {
+          "segment_id": "seg:3",
+          "role": "player_independent_attempt",
+          "media_window": [
+            3693.68,
+            3704.24
+          ],
+          "story_time_range": [
+            29.27,
+            39.83
+          ],
+          "sample_times_media_sec": [
+            3693.98,
+            3698.96,
+            3703.94
+          ],
+          "frame_count": 3,
+          "frames": [
+            {
+              "frame_id": "f_0006_3693980",
+              "gap_id": "local_seg:3",
+              "requested_media_sec": 3693.98,
+              "actual_media_sec": 3693.98,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0006_3693980.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0007_3698960",
+              "gap_id": "local_seg:3",
+              "requested_media_sec": 3698.96,
+              "actual_media_sec": 3698.96,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0007_3698960.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0008_3703940",
+              "gap_id": "local_seg:3",
+              "requested_media_sec": 3703.9399999999996,
+              "actual_media_sec": 3703.94,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0008_3703940.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_boundary_and_mid_frames",
+          "claims_full_video_watch": false
+        },
+        {
+          "segment_id": "seg:4",
+          "role": "player_event_000148_goal_action",
+          "media_window": [
+            6305.86,
+            6325.3
+          ],
+          "story_time_range": [
+            39.83,
+            59.27
+          ],
+          "sample_times_media_sec": [
+            6306.16,
+            6315.58,
+            6325.0
+          ],
+          "frame_count": 3,
+          "frames": [
+            {
+              "frame_id": "f_0009_6306160",
+              "gap_id": "local_seg:4",
+              "requested_media_sec": 6306.16,
+              "actual_media_sec": 6306.16,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0009_6306160.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0010_6315580",
+              "gap_id": "local_seg:4",
+              "requested_media_sec": 6315.58,
+              "actual_media_sec": 6315.58,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0010_6315580.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "frame_id": "f_0011_6325000",
+              "gap_id": "local_seg:4",
+              "requested_media_sec": 6325.0,
+              "actual_media_sec": 6325.0,
+              "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/observe/local_frames/f_0011_6325000.jpg",
+              "tool": "story_layered_observe",
+              "pts_status": "pts",
+              "cached": false,
+              "match_logic_sec": null,
+              "match_logic_status": "uncalibrated",
+              "media_start_time_sec": 0.0,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "frame_budget_exhausted": false,
+          "error": null,
+          "observation_method": "ordered_boundary_and_mid_frames",
+          "claims_full_video_watch": false
+        }
+      ]
+    },
+    "vlm_results": [],
+    "derived_issues": [],
+    "story_to_media_map_sample": [
+      {
+        "segment_id": "seg:1",
+        "role": "player_independent_threat",
+        "story_sec": 0.0,
+        "media_sec": 1269.97,
+        "is_placeholder": false,
+        "segment": {
+          "index": 0,
+          "segment_id": "seg:1",
+          "role": "player_independent_threat",
+          "beat": "player_independent_threat",
+          "story_in": 0.0,
+          "story_out": 10.77,
+          "duration_sec": 10.77,
+          "media_in": 1269.97,
+          "media_out": 1280.74,
+          "has_media_window": true,
+          "is_placeholder": false,
+          "placeholder_sec": null,
+          "is_replay": false,
+          "first_live_status": "NOT_VERIFIED",
+          "shot_kind": "live"
+        }
+      },
+      {
+        "segment_id": "seg:2",
+        "role": "player_event_000091_goal_action",
+        "story_sec": 14.818,
+        "media_sec": 3061.988,
+        "is_placeholder": false,
+        "segment": {
+          "index": 1,
+          "segment_id": "seg:2",
+          "role": "player_event_000091_goal_action",
+          "beat": "player_event_000091_goal_action",
+          "story_in": 10.77,
+          "story_out": 29.27,
+          "duration_sec": 18.5,
+          "media_in": 3057.94,
+          "media_out": 3076.44,
+          "has_media_window": true,
+          "is_placeholder": false,
+          "placeholder_sec": null,
+          "is_replay": false,
+          "first_live_status": "NOT_VERIFIED",
+          "shot_kind": "live"
+        }
+      },
+      {
+        "segment_id": "seg:3",
+        "role": "player_independent_attempt",
+        "story_sec": 29.635,
+        "media_sec": 3694.045,
+        "is_placeholder": false,
+        "segment": {
+          "index": 2,
+          "segment_id": "seg:3",
+          "role": "player_independent_attempt",
+          "beat": "player_independent_attempt",
+          "story_in": 29.27,
+          "story_out": 39.83,
+          "duration_sec": 10.56,
+          "media_in": 3693.68,
+          "media_out": 3704.24,
+          "has_media_window": true,
+          "is_placeholder": false,
+          "placeholder_sec": null,
+          "is_replay": false,
+          "first_live_status": "NOT_VERIFIED",
+          "shot_kind": "live"
+        }
+      },
+      {
+        "segment_id": "seg:4",
+        "role": "player_event_000148_goal_action",
+        "story_sec": 44.453,
+        "media_sec": 6310.483,
+        "is_placeholder": false,
+        "segment": {
+          "index": 3,
+          "segment_id": "seg:4",
+          "role": "player_event_000148_goal_action",
+          "beat": "player_event_000148_goal_action",
+          "story_in": 39.83,
+          "story_out": 59.27,
+          "duration_sec": 19.44,
+          "media_in": 6305.86,
+          "media_out": 6325.3,
+          "has_media_window": true,
+          "is_placeholder": false,
+          "placeholder_sec": null,
+          "is_replay": false,
+          "first_live_status": "NOT_VERIFIED",
+          "shot_kind": "live"
+        }
+      },
+      {
+        "segment_id": "seg:4",
+        "role": "player_event_000148_goal_action",
+        "story_sec": 59.27,
+        "media_sec": 6325.3,
+        "is_placeholder": false,
+        "segment": {
+          "index": 3,
+          "segment_id": "seg:4",
+          "role": "player_event_000148_goal_action",
+          "beat": "player_event_000148_goal_action",
+          "story_in": 39.83,
+          "story_out": 59.27,
+          "duration_sec": 19.44,
+          "media_in": 6305.86,
+          "media_out": 6325.3,
+          "has_media_window": true,
+          "is_placeholder": false,
+          "placeholder_sec": null,
+          "is_replay": false,
+          "first_live_status": "NOT_VERIFIED",
+          "shot_kind": "live"
+        }
+      }
+    ]
+  },
+  "story_diagnosis_valid": true,
+  "semantic_observation_claimed": false,
+  "semantic_diagnosis_layer": {
+    "schema": "v3a_semantic_diagnosis_layer_v1",
+    "hypothesis_count": 3,
+    "confirmed_story_defect_count": 0,
+    "confirmed_structure_defect_count": 0,
+    "rule": "Without video semantic evidence, structural anomalies remain HYPOTHESIS_NEEDS_VIDEO and must not drive story-quality ACCEPT/IMPROVED."
+  },
+  "goal_video_critic_handoff": {
+    "status": "BOUND_OBSERVATION_NOT_FIRST_LIVE_CERTIFICATION",
+    "source_issue_id": "goal_coverage_01_to_11",
+    "first_live_verified": false,
+    "auto_edit_authorized": false
+  },
+  "goal_video_semantic_observation": {
+    "status": "GOAL_SEMANTIC_CANDIDATE_OBSERVED_FIRST_LIVE_UNVERIFIED",
+    "source_issue_id": "goal_coverage_01_to_11",
+    "candidate_id": "goal_gap_goal_coverage_01_to_11_score_unknown_core_3057",
+    "source_window": [
+      3057.92,
+      3069.65
+    ],
+    "frame_ids_sent": [
+      "f_0000_3057970",
+      "f_0001_3059631",
+      "f_0002_3061293",
+      "f_0003_3062954",
+      "f_0004_3064616",
+      "f_0005_3066277",
+      "f_0006_3067939",
+      "f_0007_3069600"
+    ],
+    "source_video_crosscheck": {
+      "vlm_claims": {
+        "observed_shot": true,
+        "observed_net": true,
+        "live_or_replay": "live",
+        "attacking_team_match": true,
+        "confidence": null,
+        "claims_continuous_live": true
+      },
+      "derived_times": {
+        "shot_sec": 3064.62,
+        "net_sec": 3066.28
+      },
+      "visible_crosscheck": {
+        "frames_have_pts_or_requested": true,
+        "window_nonempty": true,
+        "continuous_clip_ok": true,
+        "continuous_clip_path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/source_goal_video_review/goal_coverage_01_to_11/roles/goal_gap_goal_coverage_01_to_11/clips/goal_gap_goal_coverage_01_to_11_score_unknown_core_3057_continuous_accurate.mp4",
+        "shot_before_net_ok": true,
+        "cited_frames_exist": true,
+        "replay_excluded": true,
+        "score_order_ok": true
+      },
+      "evidence_gaps": [],
+      "auto_upgrade_from_confidence_blocked": true,
+      "block_reasons": [
+        "vlm_booleans_alone_insufficient",
+        "require_shot_net_pts_order",
+        "require_continuous_clip",
+        "require_cited_frame_files_exist",
+        "require_replay_excluded_live_only",
+        "require_score_order_and_empty_uncertain",
+        "possible_first_live_cannot_auto_upgrade_from_vlm_confidence",
+        "first_real_trial_forces_observation_only"
+      ],
+      "structurally_ready_for_automated_verify": true,
+      "note": "VLM inference ≠ verified fact. Legal frame_ids + shot/net=true are NOT enough. Need shot→net PTS order, continuous clip, visible cited frames, LIVE (not replay), score-order, and empty uncertain. First real trial keeps observation_only."
+    },
+    "first_live_verified": false,
+    "n_real_vlm_calls": 1
+  }
+}

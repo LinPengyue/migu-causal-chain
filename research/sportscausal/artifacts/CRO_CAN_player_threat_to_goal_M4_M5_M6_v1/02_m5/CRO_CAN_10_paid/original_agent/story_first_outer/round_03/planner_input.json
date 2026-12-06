@@ -1,0 +1,928 @@
+{
+  "story_template": {
+    "template_id": "player_threat_to_goal",
+    "template": {
+      "category": "人物故事链",
+      "subtype": "同一球员先参与威胁后得分",
+      "narrative_goal": [
+        "呈现同一球员独立威胁、攻势发展及后续有效进球；区分队友和对手的行为及比分背景，不虚构直接因果或连续控球"
+      ],
+      "subjects": [
+        "team_1"
+      ],
+      "narrative_edges": [
+        {
+          "from": "phase_beat:3",
+          "to": "phase_beat:5",
+          "edge_type": "same_player_observed_development_order",
+          "relation": "same_player_observed_development_order",
+          "causal_verified": false
+        },
+        {
+          "from": "phase_beat:5",
+          "to": "player_goal:event_000194",
+          "edge_type": "same_player_observed_development_order",
+          "relation": "same_player_observed_development_order",
+          "causal_verified": false
+        }
+      ]
+    },
+    "template_name": "同一球员先参与威胁后得分",
+    "title": "同一球员先参与威胁后得分",
+    "beats": [
+      {
+        "node_id": "phase_beat:3",
+        "node_type": "anchor",
+        "kind": "player_attack",
+        "predicate": "player_independent_threat",
+        "actor": "team_1",
+        "actor_role": "attacking_team",
+        "required": true,
+        "event_ids": [
+          "event_000053"
+        ],
+        "media_windows": [
+          [
+            2185.4,
+            2204.53
+          ]
+        ],
+        "observation_task_ids": [],
+        "role": "player_independent_threat"
+      },
+      {
+        "node_id": "phase_beat:5",
+        "node_type": "anchor",
+        "kind": "player_attack",
+        "predicate": "player_independent_threat",
+        "actor": "team_1",
+        "actor_role": "attacking_team",
+        "required": true,
+        "event_ids": [
+          "event_000083",
+          "event_000084",
+          "event_000085"
+        ],
+        "media_windows": [
+          [
+            2995.75,
+            3009.42
+          ]
+        ],
+        "observation_task_ids": [],
+        "role": "player_independent_threat"
+      },
+      {
+        "node_id": "player_goal:event_000194",
+        "node_type": "anchor",
+        "kind": "player_goal",
+        "predicate": "player_scoring_outcome",
+        "actor": "team_1",
+        "actor_role": "goal_executor_team",
+        "required": true,
+        "score": "4:1",
+        "score_beneficiary": "team_1",
+        "event_ids": [
+          "event_000194"
+        ],
+        "media_windows": [
+          [
+            7746.13,
+            7757.49
+          ]
+        ],
+        "observation_task_ids": [],
+        "role": "player_event_000194_goal_action"
+      }
+    ]
+  },
+  "accepted_cut": [
+    {
+      "segment_id": "seg:1",
+      "source_material_id": "material:1",
+      "video_id": "FH-5DA0F989-V07b51a9276b3",
+      "media_in": 2185.4,
+      "media_out": 2204.53,
+      "event_ids": [
+        "event_000053"
+      ],
+      "short_chain_ids": [
+        "pred_0012",
+        "pred_0013"
+      ],
+      "story_node_ids": [
+        "phase_beat:3"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 1,
+      "narrative_order": 1,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "phase_beat:3"
+      ],
+      "role": "player_independent_threat",
+      "beat": "player_independent_threat",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2185.4,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg_story_first_0295c8b165639f7cfd7ce65b_01",
+      "role": "buildup_bridge_action",
+      "media_in": 2695.11,
+      "media_out": 2721.63,
+      "include_in_cut": true,
+      "is_replay": false,
+      "shot_kind": "search_bridge",
+      "goal_action_complete": false,
+      "event_ids": [
+        "event_000069",
+        "event_000070",
+        "event_000071"
+      ],
+      "agent_bound": true,
+      "agent_search_bound": true,
+      "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+      "first_live_status": "NOT_VERIFIED",
+      "agent_auto_verified": false,
+      "anchor_id": "search:story_first_0295c8b165639f7cfd7ce65b_01",
+      "narrative_purpose": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+      "search_issue_id": "story_first:0295c8b165639f7cfd7ce65b"
+    },
+    {
+      "segment_id": "seg_story_first_0295c8b165639f7cfd7ce65b_02",
+      "role": "buildup_bridge_action",
+      "media_in": 2793.22,
+      "media_out": 2809.22,
+      "include_in_cut": true,
+      "is_replay": false,
+      "shot_kind": "search_bridge",
+      "goal_action_complete": false,
+      "event_ids": [
+        "event_000075"
+      ],
+      "agent_bound": true,
+      "agent_search_bound": true,
+      "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+      "first_live_status": "NOT_VERIFIED",
+      "agent_auto_verified": false,
+      "anchor_id": "search:story_first_0295c8b165639f7cfd7ce65b_02",
+      "narrative_purpose": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+      "search_issue_id": "story_first:0295c8b165639f7cfd7ce65b"
+    },
+    {
+      "segment_id": "seg_story_first_c34d0178371c239089bffc46_01",
+      "role": "buildup_bridge_action",
+      "media_in": 2964.73,
+      "media_out": 2980.73,
+      "include_in_cut": true,
+      "is_replay": false,
+      "shot_kind": "search_bridge",
+      "goal_action_complete": false,
+      "event_ids": [
+        "event_000080"
+      ],
+      "agent_bound": true,
+      "agent_search_bound": true,
+      "evidence_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+      "first_live_status": "NOT_VERIFIED",
+      "agent_auto_verified": false,
+      "anchor_id": "search:story_first_c34d0178371c239089bffc46_01",
+      "narrative_purpose": "The accepted cut already preserves the two threat anchors and the goal. Between seg:1 and seg:2, the existing bridge segments cover event_000069, event_000070, event_000071, and event_000075, so those are tried and cannot be used as new footage. Among the fresh P1 candidates, interval_01:H1 offers the only untried, uncovered event in that gap: event_000080, a throw-in at 2972.73s, immediately before the second threat window. It is not a replay and is not in the tried event list. The proposal's relation is hypothetical, so I include only the event itself without asserting the unverified aerial-",
+      "search_issue_id": "story_first:c34d0178371c239089bffc46"
+    },
+    {
+      "segment_id": "seg:2",
+      "source_material_id": "material:2",
+      "video_id": "FH-5DA0F989-V07b51a9276b3",
+      "media_in": 2995.75,
+      "media_out": 3009.42,
+      "event_ids": [
+        "event_000083",
+        "event_000084",
+        "event_000085"
+      ],
+      "short_chain_ids": [
+        "pred_0020",
+        "pred_0021",
+        "v3_outcome_0057"
+      ],
+      "story_node_ids": [
+        "phase_beat:5"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 2,
+      "narrative_order": 2,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "phase_beat:5"
+      ],
+      "role": "player_independent_threat",
+      "beat": "player_independent_threat",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 2995.75,
+      "adapter_seed_basis": "r3_anchor_materials"
+    },
+    {
+      "segment_id": "seg:3",
+      "source_material_id": "material:3",
+      "video_id": "FH-5DA0F989-V07b51a9276b3",
+      "media_in": 7746.13,
+      "media_out": 7757.49,
+      "event_ids": [
+        "event_000194"
+      ],
+      "short_chain_ids": [
+        "pred_0053",
+        "pred_0054"
+      ],
+      "story_node_ids": [
+        "player_goal:event_000194"
+      ],
+      "story_anchor": true,
+      "include_in_cut": true,
+      "edl_index": 3,
+      "narrative_order": 3,
+      "time_provenance": {
+        "basis": "union_of_source_atomic_windows"
+      },
+      "verification_status": "draft",
+      "first_live_status": "NOT_VERIFIED",
+      "first_live_verified": false,
+      "preview_only": true,
+      "required_story_node_ids": [
+        "player_goal:event_000194"
+      ],
+      "role": "player_event_000194_goal_action",
+      "beat": "player_event_000194_goal_action",
+      "shot_kind": "live",
+      "is_replay": false,
+      "source_media_order": 7746.13,
+      "adapter_seed_basis": "r3_anchor_materials",
+      "goal_anchor_t_sec": 7747.43,
+      "goal_event_id": "event_000194",
+      "tactical_role": "scoring_outcome",
+      "goal_identity_basis": "live_goal_annotation_not_visual_verification"
+    }
+  ],
+  "fresh_p1_candidates": [
+    {
+      "proposal_id": "interval_01:H2",
+      "scope": {
+        "from_segment_id": "seg:1",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:2",
+        "to_role": "player_independent_threat",
+        "source_interval_sec": [
+          2204.53,
+          2995.75
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "两次高评分防守动作打断进攻，界外球与任意球成为节奏重置点，攻势未能连续。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000073",
+          "source_pts_sec": 2772.54,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队球员解围"
+          }
+        },
+        {
+          "event_id": "event_000075",
+          "source_pts_sec": 2801.22,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队20号头球解围成功"
+          }
+        },
+        {
+          "event_id": "event_000077",
+          "source_pts_sec": 2876.31,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队4号截获传球"
+          }
+        },
+        {
+          "event_id": "event_000079",
+          "source_pts_sec": 2929.09,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队22发界外球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000073",
+          "target_event_id": "event_000079",
+          "relation_type": "state_transition",
+          "claim": "防守动作后攻势转为定位球重启，状态转变未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示防守动作后立即形成射门而非定位球，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000079",
+          "question": "该界外球前是否紧接一次防守解围？",
+          "discriminating_signal": "界外球前最后触球方"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H3",
+      "scope": {
+        "from_segment_id": "seg:1",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:2",
+        "to_role": "player_independent_threat",
+        "source_interval_sec": [
+          2204.53,
+          2995.75
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "被犯规与任意球交替出现，形成犯规—定位球—再犯规的重复中断模式。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000065",
+          "source_pts_sec": 2594.22,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队22号被1队14号犯规"
+          }
+        },
+        {
+          "event_id": "event_000071",
+          "source_pts_sec": 2713.63,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队6号犯规2队19号"
+          }
+        },
+        {
+          "event_id": "event_000072",
+          "source_pts_sec": 2771.45,
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队19号发任意球"
+          }
+        },
+        {
+          "event_id": "event_000076",
+          "source_pts_sec": 2841.77,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队2号发界外球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000065",
+          "target_event_id": "event_000072",
+          "relation_type": "narrative_association",
+          "claim": "两次被犯规后均出现任意球，重复模式未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示任意球并非由被犯规事件直接产生，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000072",
+          "question": "该任意球是否由前一次被犯规赢得？",
+          "discriminating_signal": "犯规地点与任意球位置一致性"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H4",
+      "scope": {
+        "from_segment_id": "seg:1",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:2",
+        "to_role": "player_independent_threat",
+        "source_interval_sec": [
+          2204.53,
+          2995.75
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "短时间内多次界外球密集出现，标志比赛进入频繁停顿的碎片化阶段。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000057",
+          "source_pts_sec": 2378.96,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队22号发界外球"
+          }
+        },
+        {
+          "event_id": "event_000063",
+          "source_pts_sec": 2524.95,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队22号发球"
+          }
+        },
+        {
+          "event_id": "event_000068",
+          "source_pts_sec": 2683.46,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队8号发球"
+          }
+        },
+        {
+          "event_id": "event_000078",
+          "source_pts_sec": 2900.44,
+          "event_type": "Throw_in",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队9号发球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000057",
+          "target_event_id": "event_000078",
+          "relation_type": "narrative_association",
+          "claim": "界外球密集出现反映比赛碎片化，关联未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示界外球之间有明显连续控球推进，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000078",
+          "question": "该界外球前是否有连续传球推进？",
+          "discriminating_signal": "界外球前传球次数"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_01:H5",
+      "scope": {
+        "from_segment_id": "seg:1",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:2",
+        "to_role": "player_independent_threat",
+        "source_interval_sec": [
+          2204.53,
+          2995.75
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "争顶获胜后紧接防守动作，形成争顶—解围—再争顶的攻防拉锯循环。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000064",
+          "source_pts_sec": 2526.89,
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队9号争顶成功"
+          }
+        },
+        {
+          "event_id": "event_000074",
+          "source_pts_sec": 2793.96,
+          "event_type": "Win_an_aerial_duel",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队2号头球争顶成功"
+          }
+        },
+        {
+          "event_id": "event_000075",
+          "source_pts_sec": 2801.22,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队20号头球解围成功"
+          }
+        },
+        {
+          "event_id": "event_000077",
+          "source_pts_sec": 2876.31,
+          "event_type": "Defensive_action",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队4号截获传球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000064",
+          "target_event_id": "event_000077",
+          "relation_type": "narrative_association",
+          "claim": "争顶与防守动作交替构成拉锯，循环关系未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "若视频显示争顶后直接形成射门而非防守动作，则假设不成立"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000077",
+          "question": "该防守动作是否紧接一次争顶？",
+          "discriminating_signal": "防守动作前是否发生空中争抢"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H2",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:3",
+        "to_role": "player_event_000194_goal_action",
+        "source_interval_sec": [
+          3009.42,
+          7746.13
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "进球前连续定位球与传递构成攻势铺垫，但因果关系未证实。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000189",
+          "source_pts_sec": 7605.51,
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队11号发任意球"
+          }
+        },
+        {
+          "event_id": "event_000190",
+          "source_pts_sec": 7632.52,
+          "event_type": "Free_kick",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队5号发任意球"
+          }
+        },
+        {
+          "event_id": "event_000191",
+          "source_pts_sec": 7675.11,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队10号射门"
+          }
+        },
+        {
+          "event_id": "event_000193",
+          "source_pts_sec": 7745.65,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队18号传球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000190",
+          "target_event_id": "event_000193",
+          "relation_type": "causal_hypothesis",
+          "claim": "定位球后传递可能推进至进球",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "检查7632秒任意球后是否直接形成7745秒传递"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000190",
+          "question": "该任意球开出后球权与推进方向如何?",
+          "discriminating_signal": "任意球落点与接球队员"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H3",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:3",
+        "to_role": "player_event_000194_goal_action",
+        "source_interval_sec": [
+          3009.42,
+          7746.13
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "换人后球队在末段制造射门与传递，可能改变进攻节奏。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000178",
+          "source_pts_sec": 7261.69,
+          "event_type": "Substitution",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队4号换上18号"
+          }
+        },
+        {
+          "event_id": "event_000184",
+          "source_pts_sec": 7503.42,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队15号打门"
+          }
+        },
+        {
+          "event_id": "event_000191",
+          "source_pts_sec": 7675.11,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队10号射门"
+          }
+        },
+        {
+          "event_id": "event_000193",
+          "source_pts_sec": 7745.65,
+          "event_type": "Pass",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队18号传球"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000178",
+          "target_event_id": "event_000184",
+          "relation_type": "narrative_association",
+          "claim": "换人或与末段射门增多相关",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "对比换人前后射门与传递频率是否变化"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000178",
+          "question": "换人后球队进攻组织是否明显变化?",
+          "discriminating_signal": "换人前后进攻事件密度"
+        }
+      ]
+    },
+    {
+      "proposal_id": "interval_02:H5",
+      "scope": {
+        "from_segment_id": "seg:2",
+        "from_role": "player_independent_threat",
+        "to_segment_id": "seg:3",
+        "to_role": "player_event_000194_goal_action",
+        "source_interval_sec": [
+          3009.42,
+          7746.13
+        ],
+        "anchor_source": "existing_v3r_edl",
+        "no_assumed_causality": true
+      },
+      "evidence_status": "UNVERIFIED",
+      "summary": "末段犯规与黄牌打断节奏，随后出现射门与进球，或为转折铺垫。",
+      "expected_story_contribution": "",
+      "events": [
+        {
+          "event_id": "event_000174",
+          "source_pts_sec": 7172.43,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队"
+          }
+        },
+        {
+          "event_id": "event_000175",
+          "source_pts_sec": 7183.15,
+          "event_type": "Receive_a_card",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队10和2队4号黄牌"
+          }
+        },
+        {
+          "event_id": "event_000177",
+          "source_pts_sec": 7254.1,
+          "event_type": "Foul_Being_fouled",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "1队11号犯规"
+          }
+        },
+        {
+          "event_id": "event_000191",
+          "source_pts_sec": 7675.11,
+          "event_type": "Shot",
+          "known_replay_or_slowmo": false,
+          "annotation": {
+            "description": "",
+            "notes": "2队10号射门"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "relation_id": "r1",
+          "source_event_id": "event_000175",
+          "target_event_id": "event_000191",
+          "relation_type": "narrative_association",
+          "claim": "黄牌后比赛节奏或影响后续射门",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+        }
+      ],
+      "falsification_conditions": [
+        "检查黄牌后是否立即出现射门或攻势变化"
+      ],
+      "observation_queries": [
+        {
+          "target_id": "event:event_000175",
+          "question": "黄牌后比赛节奏与球权是否改变?",
+          "discriminating_signal": "黄牌后首次进攻事件类型"
+        }
+      ]
+    }
+  ],
+  "prior_round_feedback": {
+    "previous_rounds": [
+      {
+        "round": 1,
+        "status": "ACCEPTED_PREVIEW",
+        "source_advisory": [],
+        "p3_stop_reason": "PLANNER_KEEP",
+        "local_trims": 0,
+        "accepted_source_windows_sec": [
+          [
+            2695.11,
+            2721.63
+          ],
+          [
+            2793.22,
+            2809.22
+          ]
+        ],
+        "local_decisions": [
+          {
+            "action": "KEEP",
+            "rationale": "The bridge segment seg_story_first_0295c8b165639f7cfd7ce65b_01 provides setup and context between the first threat (seg:1) and the second threat (seg:2). The visible observation at the join [14.13, 19.13] shows Croatia in possession and passing forward, which maintains the attacking narrative. The MISSING insert phase [19.13, 45.65] preserves uncertainty about the intervening action, and the described after phase [45.65, 60.65] shows a stoppage and free kick reset, which is a legitimate transition without claiming causality. No concrete pacing or clarity improvement justifies a trim."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "parent_mp4_sha256": "766703f1c00ef372d8350014ed7f8d141a787e94b4b65ed37b85216731d56158",
+        "p1_proposals": 10,
+        "new_proposals": 10,
+        "trial_id": "c34d0178371c239089bffc46",
+        "source_windows_sec": [
+          [
+            2964.73,
+            2980.73
+          ]
+        ],
+        "event_ids": [
+          "event_000080"
+        ],
+        "status": "ACCEPTED_PREVIEW",
+        "source_feedback": [],
+        "source_advisory": [],
+        "p3_stop_reason": "PLANNER_KEEP",
+        "local_trims": 0,
+        "accepted_source_windows_sec": [
+          [
+            2964.73,
+            2980.73
+          ]
+        ],
+        "local_decisions": [
+          {
+            "action": "KEEP",
+            "rationale": "The bridge segment seg_story_first_c34d0178371c239089bffc46_01 provides setup and context between the second threat (seg:2) and the goal (seg:3). The visible observation at the join [56.65, 61.65] shows a Croatia throw-in with the scoreboard reading Croatia 0 - 1 Canada, which establishes the match state before the goal. The insert phase [61.65, 77.65] shows a throw-in leading to a goal, and the after phase [77.65, 91.32] shows a later moment with Croatia 3 - 1 Canada. This bridge preserves the chronological order and does not claim causality between the threat and the goal. No concrete pacing or clarity improvement justifies a trim."
+          }
+        ]
+      }
+    ],
+    "tried_source_windows_sec": [
+      [
+        2695.11,
+        2721.63
+      ],
+      [
+        2793.22,
+        2809.22
+      ],
+      [
+        2964.73,
+        2980.73
+      ]
+    ],
+    "tried_event_ids": [
+      "event_000069",
+      "event_000070",
+      "event_000071",
+      "event_000075",
+      "event_000080"
+    ],
+    "instruction": "Propose new story footage. Covered and tried events may provide context, but every story must include an untried uncovered event."
+  }
+}

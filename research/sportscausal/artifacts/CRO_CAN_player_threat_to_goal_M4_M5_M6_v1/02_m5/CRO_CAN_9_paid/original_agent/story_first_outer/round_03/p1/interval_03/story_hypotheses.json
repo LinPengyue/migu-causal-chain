@@ -1,0 +1,128 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若射门与角球分属不同球队控球阶段则证伪"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "shot_then_card_then_corner_sequence",
+      "narrative_summary": "一次射门后紧接出牌与角球，可能构成同一波攻势的延续或中断后的再起。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "射门球员球衣颜色",
+          "question": "射门由哪队完成？",
+          "target_id": "event:event_000117"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "射门后紧接角球，或属同一波攻势延续",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000117",
+          "target_event_id": "event_000119"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000112",
+        "event_000117",
+        "event_000118",
+        "event_000119"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人前后争顶频率无差异则证伪"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "substitution_then_aerial_duel_shift",
+      "narrative_summary": "两次换人后连续出现争顶与界外球，可能标志比赛节奏或对抗方式的转变。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶球员球衣颜色",
+          "question": "争顶由哪队球员赢得？",
+          "target_id": "event:event_000133"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后争顶增多，或为对抗方式转变",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000128",
+          "target_event_id": "event_000138"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000123",
+        "event_000128",
+        "event_000133",
+        "event_000138"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若防守与任意球分属不同半场区域则证伪"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "defensive_actions_then_free_kick_chain",
+      "narrative_summary": "连续防守动作后出现任意球与扑救，可能构成对方施压被化解的片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "主罚球员球衣颜色",
+          "question": "任意球由哪队主罚？",
+          "target_id": "event:event_000130"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "防守动作后任意球，或为攻防转换片段",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000106",
+          "target_event_id": "event_000130"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000105",
+        "event_000106",
+        "event_000130",
+        "event_000132"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 0,
+      "reason": "unrecognized_event_id"
+    },
+    {
+      "index": 2,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

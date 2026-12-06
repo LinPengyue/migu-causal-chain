@@ -1,0 +1,289 @@
+{
+  "schema": "story_first_outer_comparison_v1",
+  "preview_only": true,
+  "release_authorized": false,
+  "requested_outer_rounds": 3,
+  "attempted_outer_rounds": 3,
+  "accepted_changes": 2,
+  "http_calls_added_by_continuation": 11,
+  "api_usage": {
+    "http_attempts": 18,
+    "max_calls": 24,
+    "max_cost_usd": 0.1,
+    "est_cost_usd_real": 0.049577,
+    "by_role": {
+      "revision_planner": {
+        "http_attempts": 1,
+        "tokens": 14196,
+        "est_cost_usd": 0.00228,
+        "output_budget_exceeded": false
+      },
+      "story_first_generator": {
+        "http_attempts": 9,
+        "tokens": 102373,
+        "est_cost_usd": 0.019335,
+        "output_budget_exceeded": false
+      },
+      "story_first_p35_planner": {
+        "http_attempts": 2,
+        "tokens": 19511,
+        "est_cost_usd": 0.003238,
+        "output_budget_exceeded": false
+      },
+      "story_first_p3_caption": {
+        "http_attempts": 2,
+        "tokens": 71734,
+        "est_cost_usd": 0.011805,
+        "output_budget_exceeded": true
+      },
+      "story_first_p3_planner": {
+        "http_attempts": 1,
+        "tokens": 12048,
+        "est_cost_usd": 0.001988,
+        "output_budget_exceeded": false
+      },
+      "vision": {
+        "http_attempts": 3,
+        "tokens": 69051,
+        "est_cost_usd": 0.010931,
+        "output_budget_exceeded": false
+      }
+    },
+    "cost_is_estimate_not_invoice_cap": true,
+    "max_retries": 0,
+    "request_preflight": {
+      "planner": {
+        "model": "DeepSeek-V4-Pro-0813",
+        "thinking_in_body": {
+          "type": "disabled"
+        },
+        "max_tokens_in_body": 1200,
+        "max_completion_tokens_in_body": null,
+        "enable_thinking_in_body": null,
+        "thinking_budget_in_body": null,
+        "request_audit": {
+          "role": "planner",
+          "model": "DeepSeek-V4-Pro-0813",
+          "request_profile": "default",
+          "token_param_configured": "max_tokens",
+          "token_param_sent": "max_tokens",
+          "token_limit_sent": 1200,
+          "temperature_sent": 0.0,
+          "stream_sent": false,
+          "thinking_params_sent": false,
+          "thinking_object_disabled_sent": true,
+          "enable_thinking_sent": null,
+          "thinking_budget_sent": null,
+          "sends_both_token_params": false,
+          "sends_both_thinking_formats": false,
+          "message_count": 1,
+          "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+          "paratera_thinking_object_documented": false
+        },
+        "thinking_object_disabled_cfg": true,
+        "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+      },
+      "vision": {
+        "model": "Qwen3.7-Plus",
+        "thinking_in_body": {
+          "type": "disabled"
+        },
+        "max_tokens_in_body": 1200,
+        "max_completion_tokens_in_body": null,
+        "enable_thinking_in_body": null,
+        "thinking_budget_in_body": null,
+        "request_audit": {
+          "role": "vision",
+          "model": "Qwen3.7-Plus",
+          "request_profile": "video_rsi",
+          "token_param_configured": "max_tokens",
+          "token_param_sent": "max_tokens",
+          "token_limit_sent": 1200,
+          "temperature_sent": 0.0,
+          "stream_sent": false,
+          "thinking_params_sent": false,
+          "thinking_object_disabled_sent": true,
+          "enable_thinking_sent": null,
+          "thinking_budget_sent": null,
+          "sends_both_token_params": false,
+          "sends_both_thinking_formats": false,
+          "message_count": 1,
+          "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+          "paratera_thinking_object_documented": false
+        },
+        "thinking_object_disabled_cfg": true,
+        "note": "Paratera docs do not document thinking object; we still send thinking={type:disabled} via STORY_*_THINKING_OBJECT_DISABLED / video_rsi because prior Qwen runs returned text_tokens without reasoning_tokens when this was set."
+      }
+    },
+    "env_thinking_overrides": {
+      "before": {
+        "STORY_API_MAX_CALLS": "2",
+        "STORY_API_MAX_COST_USD": "0.10",
+        "STORY_API_MAX_COMPLETION_TOKENS": "512",
+        "STORY_VLM_MAX_COMPLETION_TOKENS": null,
+        "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+        "STORY_VLM_SEND_THINKING": null,
+        "STORY_VLM_ENABLE_THINKING": null,
+        "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+        "STORY_VLM_TOKEN_PARAM": "max_tokens",
+        "STORY_API_TOKEN_PARAM": "max_tokens"
+      },
+      "after": {
+        "STORY_API_MAX_CALLS": "24",
+        "STORY_API_MAX_COST_USD": "0.1",
+        "STORY_API_MAX_COMPLETION_TOKENS": "1200",
+        "STORY_VLM_MAX_COMPLETION_TOKENS": "1200",
+        "STORY_VLM_REQUEST_PROFILE": "video_rsi",
+        "STORY_VLM_SEND_THINKING": null,
+        "STORY_VLM_ENABLE_THINKING": null,
+        "STORY_VLM_THINKING_OBJECT_DISABLED": "1",
+        "STORY_VLM_TOKEN_PARAM": "max_tokens",
+        "STORY_API_TOKEN_PARAM": "max_tokens",
+        "STORY_VERIFIER_THINKING_OBJECT_DISABLED": "1",
+        "STORY_PLANNER_THINKING_OBJECT_DISABLED": "1",
+        "STORY_REVISION_PLANNER_THINKING_OBJECT_DISABLED": "1"
+      },
+      "disable_thinking": true
+    }
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "status": "ACCEPTED_PREVIEW",
+      "source_advisory": [],
+      "p3_stop_reason": "CAPTION_UNAVAILABLE",
+      "local_trims": 0,
+      "accepted_source_windows_sec": [
+        [
+          3137.98,
+          3153.98
+        ],
+        [
+          3182.18,
+          3198.18
+        ],
+        [
+          3485.7,
+          3501.7
+        ],
+        [
+          3515.57,
+          3531.57
+        ]
+      ],
+      "local_decisions": []
+    },
+    {
+      "round": 2,
+      "parent_mp4_sha256": "ecbdcbf0bd6b780b3a224d09dacb57d35264654861450f35e8aa7103f6201671",
+      "p1_proposals": 14,
+      "new_proposals": 12,
+      "trial_id": "fe341e4b82c39c3f9f8e4d27",
+      "source_windows_sec": [
+        [
+          2695.11,
+          2712.48
+        ],
+        [
+          2785.96,
+          2801.96
+        ],
+        [
+          2996.39,
+          3012.39
+        ]
+      ],
+      "event_ids": [
+        "event_000069",
+        "event_000070",
+        "event_000074",
+        "event_000084"
+      ],
+      "status": "ACCEPTED_PREVIEW",
+      "source_feedback": [],
+      "source_advisory": [],
+      "p3_stop_reason": "PLANNER_KEEP",
+      "local_trims": 0,
+      "accepted_source_windows_sec": [
+        [
+          2695.11,
+          2712.48
+        ],
+        [
+          2785.96,
+          2801.96
+        ],
+        [
+          2996.39,
+          3012.39
+        ]
+      ],
+      "local_decisions": [
+        {
+          "action": "KEEP",
+          "rationale": "The working cut's first bridge segment (seg_story_first_fe341e4b82c39c3f9f8e4d27_01) provides a clear visual transition from the initial threat to a different match moment, showing a tackle and possession shift. This establishes context and maintains chronological flow without claiming causality. The observation confirms a white-jersey player is tackled and possession shifts to black jerseys, which is a concrete, visible event that supports the narrative of continued match development. No trim is warranted as the full 17.37s window is needed to convey the possession change and clock context (~29:41)."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "parent_mp4_sha256": "2d67c90e01254361f0dd98f81389d200cecfe9e0f8846dcdba8d8db4fe7137cc",
+      "p1_proposals": 8,
+      "new_proposals": 6,
+      "status": "ROUND_NOT_APPLIED",
+      "error": "JSONDecodeError: Expecting ',' delimiter: line 11 column 5 (char 829)"
+    }
+  ],
+  "comparison": [
+    {
+      "outer_rounds": 0,
+      "status": "V3_R",
+      "accepted_changes": 0,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/v0_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/01_initial_story/story_clean.mp4",
+      "mp4_sha256": "a477708acd80363137f967e43a675aaafc768602a77e67e623310414d993ebd0",
+      "duration_sec": 59.36
+    },
+    {
+      "outer_rounds": 1,
+      "status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 1,
+      "local_trims": 0,
+      "p3_stop_reason": "CAPTION_UNAVAILABLE",
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/v1_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/02_round_01/candidate_render/story_clean.mp4",
+      "mp4_sha256": "ecbdcbf0bd6b780b3a224d09dacb57d35264654861450f35e8aa7103f6201671",
+      "duration_sec": 123.48
+    },
+    {
+      "outer_rounds": 2,
+      "status": "ACCEPTED_PREVIEW",
+      "accepted_changes": 2,
+      "changed_from_previous_round": true,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/v2_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "mp4_sha256": "2d67c90e01254361f0dd98f81389d200cecfe9e0f8846dcdba8d8db4fe7137cc",
+      "duration_sec": 172.92
+    },
+    {
+      "outer_rounds": 3,
+      "status": "ROUND_NOT_APPLIED",
+      "accepted_changes": 2,
+      "changed_from_previous_round": false,
+      "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/v3_edl.json",
+      "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+      "mp4_sha256": "2d67c90e01254361f0dd98f81389d200cecfe9e0f8846dcdba8d8db4fe7137cc",
+      "duration_sec": 172.92
+    }
+  ],
+  "selected_preview": {
+    "outer_rounds": 3,
+    "status": "ROUND_NOT_APPLIED",
+    "accepted_changes": 2,
+    "changed_from_previous_round": false,
+    "edl": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/v3_edl.json",
+    "mp4": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/CRO_CAN_player_threat_to_goal_M4_M5_M6_v1/02_m5/CRO_CAN_9_paid/original_agent/story_first_outer/round_02/trial_render/story_clean.mp4",
+    "mp4_sha256": "2d67c90e01254361f0dd98f81389d200cecfe9e0f8846dcdba8d8db4fe7137cc",
+    "duration_sec": 172.92
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "trial": {
+    "trial_id": "fe341e4b82c39c3f9f8e4d27",
+    "proposal_ids": [
+      "interval_01:H2"
+    ],
+    "events": [
+      {
+        "event_id": "event_000069",
+        "source_pts_sec": 2703.11,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队19号争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000070",
+        "source_pts_sec": 2704.48,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000074",
+        "source_pts_sec": 2793.96,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队2号头球争顶成功"
+        }
+      },
+      {
+        "event_id": "event_000084",
+        "source_pts_sec": 3004.39,
+        "event_type": "Shot",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队10号射门"
+        }
+      }
+    ],
+    "relations": [],
+    "story_context": [
+      {
+        "proposal_id": "interval_01:H2",
+        "summary": "多次争顶成功后形成射门机会，可能构成从对抗到进攻的叙事过渡。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若争顶与射门之间无同一队控球推进画面则关联不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000069",
+          "event_000070"
+        ],
+        "source_pts_start": 2695.11,
+        "source_pts_end": 2712.48,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_fe341e4b82c39c3f9f8e4d27_01",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27"
+      },
+      {
+        "event_ids": [
+          "event_000074"
+        ],
+        "source_pts_start": 2785.96,
+        "source_pts_end": 2801.96,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_fe341e4b82c39c3f9f8e4d27_02",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27"
+      },
+      {
+        "event_ids": [
+          "event_000084"
+        ],
+        "source_pts_start": 2996.39,
+        "source_pts_end": 3012.39,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_fe341e4b82c39c3f9f8e4d27_03",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27"
+      }
+    ],
+    "narrative_purpose": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。"
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000069",
+      "event_000070",
+      "event_000074",
+      "event_000084"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000069",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in black (Team 2) wearing number 19 jumping to head the ball against a white-shirted opponent, matching the annotation for Team 2 #19 winning an aerial duel.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000070",
+        "status": "SUPPORTED",
+        "reason": "Frame f3 captures the immediate aftermath of the duel where a player in white (Team 1) is positioned to control the ball, consistent with the annotation of a Team 1 player winning the subsequent header or possession.",
+        "frame_ids": [
+          "f3"
+        ]
+      },
+      {
+        "event_id": "event_000074",
+        "status": "SUPPORTED",
+        "reason": "Frame f6 clearly depicts a player in black (Team 2) wearing number 2 jumping higher than an opponent to head the ball, visually confirming the annotation for Team 2 #2 winning an aerial duel.",
+        "frame_ids": [
+          "f6"
+        ]
+      },
+      {
+        "event_id": "event_000084",
+        "status": "SUPPORTED",
+        "reason": "Frame f9 shows a player in white (Team 1) striking the ball towards the goal inside the penalty area, which aligns with the annotation for a shot by Team 1 #10.",
+        "frame_ids": [
+          "f9"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000069",
+          "event_000070"
+        ],
+        "source_pts_start": 2695.11,
+        "source_pts_end": 2712.48,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_fe341e4b82c39c3f9f8e4d27_01",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "fe341e4b82c39c3f9f8e4d27",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000074"
+        ],
+        "source_pts_start": 2785.96,
+        "source_pts_end": 2801.96,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_fe341e4b82c39c3f9f8e4d27_02",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "fe341e4b82c39c3f9f8e4d27",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000084"
+        ],
+        "source_pts_start": 2996.39,
+        "source_pts_end": 3012.39,
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "candidate_id": "story_first_fe341e4b82c39c3f9f8e4d27_03",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "fe341e4b82c39c3f9f8e4d27",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_fe341e4b82c39c3f9f8e4d27_03",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27",
+        "story_first_trial_id": "fe341e4b82c39c3f9f8e4d27",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_fe341e4b82c39c3f9f8e4d27_03",
+        "new_segment_id": "seg_story_first_fe341e4b82c39c3f9f8e4d27_03",
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "bound_source_window": {
+          "start": 2996.39,
+          "end": 3012.39
+        },
+        "event_ids": [
+          "event_000084"
+        ],
+        "narrative_purpose": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000084",
+            "status": "SUPPORTED",
+            "reason": "Frame f9 shows a player in white (Team 1) striking the ball towards the goal inside the penalty area, which aligns with the annotation for a shot by Team 1 #10.",
+            "frame_ids": [
+              "f9"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_fe341e4b82c39c3f9f8e4d27_03"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_fe341e4b82c39c3f9f8e4d27_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27",
+        "story_first_trial_id": "fe341e4b82c39c3f9f8e4d27",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_fe341e4b82c39c3f9f8e4d27_02",
+        "new_segment_id": "seg_story_first_fe341e4b82c39c3f9f8e4d27_02",
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "bound_source_window": {
+          "start": 2785.96,
+          "end": 2801.96
+        },
+        "event_ids": [
+          "event_000074"
+        ],
+        "narrative_purpose": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000074",
+            "status": "SUPPORTED",
+            "reason": "Frame f6 clearly depicts a player in black (Team 2) wearing number 2 jumping higher than an opponent to head the ball, visually confirming the annotation for Team 2 #2 winning an aerial duel.",
+            "frame_ids": [
+              "f6"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_fe341e4b82c39c3f9f8e4d27_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_fe341e4b82c39c3f9f8e4d27_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:fe341e4b82c39c3f9f8e4d27",
+        "story_first_trial_id": "fe341e4b82c39c3f9f8e4d27",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_fe341e4b82c39c3f9f8e4d27_01",
+        "new_segment_id": "seg_story_first_fe341e4b82c39c3f9f8e4d27_01",
+        "insert_after_segment_id": "seg:1",
+        "before_segment_id": "seg:2",
+        "bound_source_window": {
+          "start": 2695.11,
+          "end": 2712.48
+        },
+        "event_ids": [
+          "event_000069",
+          "event_000070"
+        ],
+        "narrative_purpose": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。",
+        "source_event_observations": [
+          {
+            "event_id": "event_000069",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in black (Team 2) wearing number 19 jumping to head the ball against a white-shirted opponent, matching the annotation for Team 2 #19 winning an aerial duel.",
+            "frame_ids": [
+              "f2"
+            ]
+          },
+          {
+            "event_id": "event_000070",
+            "status": "SUPPORTED",
+            "reason": "Frame f3 captures the immediate aftermath of the duel where a player in white (Team 1) is positioned to control the ball, consistent with the annotation of a Team 1 player winning the subsequent header or possession.",
+            "frame_ids": [
+              "f3"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "选择 interval_01:H2，因为它位于 seg:1（player_independent_threat）与 seg:2（player_goal:event_000091）之间，能够为现有模板补充从对抗到进攻的过渡素材。该候选包含多个未覆盖且非重播的争顶事件（event_000069、event_000070、event_000074）以及一次射门（event_000084），其中 event_000084 的注释明确为“1队10号射门”，与模板中 team_1 的进攻叙事一致。相比 interval_01:H3（涉及对手进球和犯规争议）、interval_01:H4（犯规与任意球循环）和 interval_01:H5（防守到射门对比），H2 更直接地服务于“同一球员先参与威胁后得分”的进攻发展线，且不引入对手进球或犯规等可能分散叙事焦点的元素。所有事件均来自 fresh P1 池，未被 prior_round_feedback 中的 tried_event_ids 覆盖，且未标注为 replay。关系保持假设性，不输出 relation_ids，符合指令要求。",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_fe341e4b82c39c3f9f8e4d27_01"
+          }
+        ]
+      }
+    ]
+  }
+}

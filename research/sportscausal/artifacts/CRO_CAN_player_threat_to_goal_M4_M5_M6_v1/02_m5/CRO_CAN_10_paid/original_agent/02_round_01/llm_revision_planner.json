@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "provider_mode": "real",
+  "decision": "UNRESOLVED",
+  "revision_intents": [
+    {
+      "intent_id": "unresolved_verify_transition_seg2_seg3",
+      "action": "mark_unresolved",
+      "target_segment_id": "seg:3",
+      "role": "player_event_000194_goal_action",
+      "narrative_purpose": "Flag the transition between seg:2 and seg:3 for video verification before any edit is proposed.",
+      "rationale": "The large source jump (4736.7s) is a temporal discontinuity only. The diagnosis explicitly states that source-time compression alone is not a story defect and that specific unexplained story-state change must be observed in both adjacent cuts before an insert is justified. Video critic observations are UNAVAILABLE, so no such evidence exists.",
+      "expected_improvement": "Avoids an unjustified insert that could break the threat-to-goal narrative coherence.",
+      "risk": "None; no edit is applied. The story remains as-is pending video review.",
+      "evidence_refs": [
+        "large_source_jump_seg:2_to_seg:3"
+      ],
+      "anchor_id": null,
+      "search_windows": null
+    }
+  ],
+  "story_first_trial": {
+    "selections": [
+      {
+        "proposal_id": "interval_01:H2",
+        "event_ids": [
+          "event_000069",
+          "event_000070",
+          "event_000071",
+          "event_000075"
+        ],
+        "relation_ids": [
+          "r1"
+        ]
+      }
+    ],
+    "rationale": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+    "revised_relations": [
+      {
+        "source_event_id": "event_000070",
+        "target_event_id": "event_000075",
+        "relation_type": "causal_hypothesis",
+        "claim": "连续争顶后出现防守解围，因果关系未证实"
+      }
+    ]
+  },
+  "exploratory_intents": [],
+  "rationale": "The only diagnosed issue is a source-time jump between seg:2 and seg:3, which is explicitly flagged as a structural hypothesis (diagnosis_status=HYPOTHESIS_NEEDS_VIDEO, story_defect_confirmed=false). Source-time compression alone is not a story defect. Video critic observations are UNAVAILABLE, so no visual evidence confirms any omitted causal, emotional, or game-state information. All search candidates have narrative_fit_status=NEEDS_VIDEO_REVIEW and first_live_status=NOT_VERIFIED, so no search_add is permitted. No confirmed redundancy issue names a preferred drop segment. The existing three segments are protected goal segments and remain coherent as a threat-to-goal story chain.",
+  "est_cost_usd": 0.0017369999999999998,
+  "usage": {
+    "prompt_tokens": 8996,
+    "completion_tokens": 646,
+    "total_tokens": 9642,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "The only diagnosed issue is a source-time jump between seg:2 and seg:3, which is explicitly flagged as a structural hypothesis (diagnosis_status=HYPOTHESIS_NEEDS_VIDEO, story_defect_confirmed=false). Source-time compression alone is not a story defect. Video critic observations are UNAVAILABLE, so no visual evidence confirms any omitted causal, emotional, or game-state information. All search candidates have narrative_fit_status=NEEDS_VIDEO_REVIEW and first_live_status=NOT_VERIFIED, so no search_add is permitted. No confirmed redundancy issue names a preferred drop segment. The existing three segments are protected goal segments and remain coherent as a threat-to-goal story chain.",
+    "revision_intents": [
+      {
+        "intent_id": "unresolved_verify_transition_seg2_seg3",
+        "action": "mark_unresolved",
+        "target_segment_id": "seg:3",
+        "role": "player_event_000194_goal_action",
+        "narrative_purpose": "Flag the transition between seg:2 and seg:3 for video verification before any edit is proposed.",
+        "rationale": "The large source jump (4736.7s) is a temporal discontinuity only. The diagnosis explicitly states that source-time compression alone is not a story defect and that specific unexplained story-state change must be observed in both adjacent cuts before an insert is justified. Video critic observations are UNAVAILABLE, so no such evidence exists.",
+        "expected_improvement": "Avoids an unjustified insert that could break the threat-to-goal narrative coherence.",
+        "risk": "None; no edit is applied. The story remains as-is pending video review.",
+        "evidence_refs": [
+          "large_source_jump_seg:2_to_seg:3"
+        ],
+        "anchor_id": null,
+        "search_windows": null
+      }
+    ],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_01:H2",
+          "event_ids": [
+            "event_000069",
+            "event_000070",
+            "event_000071",
+            "event_000075"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "H2 offers a compact, concrete observation question about whether a defensive action follows consecutive aerial duels, which could reveal a genuine transition beat between seg:1 and seg:2. All events are in new_window_events, none are known replay/slow-mo, and the falsification condition is checkable via video. This trial requests observation only and does not appear as a revision intent.",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000070",
+          "target_event_id": "event_000075",
+          "relation_type": "causal_hypothesis",
+          "claim": "连续争顶后出现防守解围，因果关系未证实"
+        }
+      ]
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 8996,
+    "completion_tokens": 646,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 2639,
+    "est_cost_usd": 0.0017369999999999998,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 2639,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 646,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

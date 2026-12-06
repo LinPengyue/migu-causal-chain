@@ -1,0 +1,396 @@
+{
+  "trial": {
+    "trial_id": "8c293c80668420225792471b",
+    "proposal_ids": [
+      "interval_02:H1"
+    ],
+    "events": [
+      {
+        "event_id": "event_000092",
+        "source_pts_sec": 3145.98,
+        "event_type": "Throw_in",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队2号发界外球"
+        }
+      },
+      {
+        "event_id": "event_000094",
+        "source_pts_sec": 3190.18,
+        "event_type": "Free_kick",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队19号发任意球"
+        }
+      },
+      {
+        "event_id": "event_000098",
+        "source_pts_sec": 3493.7,
+        "event_type": "Free_kick",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队8号发任意球"
+        }
+      },
+      {
+        "event_id": "event_000100",
+        "source_pts_sec": 3523.57,
+        "event_type": "Goal",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队14号进球"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_02:H1:r1",
+        "source_event_id": "event_000098",
+        "target_event_id": "event_000100",
+        "relation_type": "causal_hypothesis",
+        "claim": "任意球可能为随后的进球做铺垫，尚未证实",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_02:H1",
+        "summary": "克罗地亚在进球后连续通过界外球与任意球组织，最终由队友完成得分。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若event_000098与event_000100之间无同一队连续控球则假设不成立"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000092"
+        ],
+        "source_pts_start": 3137.98,
+        "source_pts_end": 3153.98,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_01",
+        "issue_id": "story_first:8c293c80668420225792471b"
+      },
+      {
+        "event_ids": [
+          "event_000094"
+        ],
+        "source_pts_start": 3182.18,
+        "source_pts_end": 3198.18,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_02",
+        "issue_id": "story_first:8c293c80668420225792471b"
+      },
+      {
+        "event_ids": [
+          "event_000098"
+        ],
+        "source_pts_start": 3485.7,
+        "source_pts_end": 3501.7,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_03",
+        "issue_id": "story_first:8c293c80668420225792471b"
+      },
+      {
+        "event_ids": [
+          "event_000100"
+        ],
+        "source_pts_start": 3515.57,
+        "source_pts_end": 3531.57,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_04",
+        "issue_id": "story_first:8c293c80668420225792471b"
+      }
+    ],
+    "narrative_purpose": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit."
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000092",
+      "event_000094",
+      "event_000098",
+      "event_000100"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000092",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows a player in a black kit (Team 2) performing a throw-in from the sideline at the exact annotated timestamp.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000094",
+        "status": "SUPPORTED",
+        "reason": "Frame f5 captures a player in a black kit (Team 2) striking the ball for a free kick, consistent with the annotation and live broadcast phase.",
+        "frame_ids": [
+          "f5"
+        ]
+      },
+      {
+        "event_id": "event_000098",
+        "status": "SUPPORTED",
+        "reason": "Frame f8 shows a player in a white kit (Team 1) placing the ball and preparing to take a free kick at the annotated time.",
+        "frame_ids": [
+          "f8"
+        ]
+      },
+      {
+        "event_id": "event_000100",
+        "status": "SUPPORTED",
+        "reason": "Frame f11 shows the ball entering the net and the goalkeeper diving, confirming a goal scored by Team 1 (white kit) at the annotated timestamp.",
+        "frame_ids": [
+          "f11",
+          "f12"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000092"
+        ],
+        "source_pts_start": 3137.98,
+        "source_pts_end": 3153.98,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_01",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000094"
+        ],
+        "source_pts_start": 3182.18,
+        "source_pts_end": 3198.18,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_02",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000098"
+        ],
+        "source_pts_start": 3485.7,
+        "source_pts_end": 3501.7,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_03",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000100"
+        ],
+        "source_pts_start": 3515.57,
+        "source_pts_end": 3531.57,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_8c293c80668420225792471b_04",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_8c293c80668420225792471b_04",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_8c293c80668420225792471b_04",
+        "new_segment_id": "seg_story_first_8c293c80668420225792471b_04",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3515.57,
+          "end": 3531.57
+        },
+        "event_ids": [
+          "event_000100"
+        ],
+        "narrative_purpose": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000100",
+            "status": "SUPPORTED",
+            "reason": "Frame f11 shows the ball entering the net and the goalkeeper diving, confirming a goal scored by Team 1 (white kit) at the annotated timestamp.",
+            "frame_ids": [
+              "f11",
+              "f12"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_8c293c80668420225792471b_04"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_8c293c80668420225792471b_03",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_8c293c80668420225792471b_03",
+        "new_segment_id": "seg_story_first_8c293c80668420225792471b_03",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3485.7,
+          "end": 3501.7
+        },
+        "event_ids": [
+          "event_000098"
+        ],
+        "narrative_purpose": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000098",
+            "status": "SUPPORTED",
+            "reason": "Frame f8 shows a player in a white kit (Team 1) placing the ball and preparing to take a free kick at the annotated time.",
+            "frame_ids": [
+              "f8"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_8c293c80668420225792471b_03"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_8c293c80668420225792471b_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_8c293c80668420225792471b_02",
+        "new_segment_id": "seg_story_first_8c293c80668420225792471b_02",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3182.18,
+          "end": 3198.18
+        },
+        "event_ids": [
+          "event_000094"
+        ],
+        "narrative_purpose": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000094",
+            "status": "SUPPORTED",
+            "reason": "Frame f5 captures a player in a black kit (Team 2) striking the ball for a free kick, consistent with the annotation and live broadcast phase.",
+            "frame_ids": [
+              "f5"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_8c293c80668420225792471b_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_8c293c80668420225792471b_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:8c293c80668420225792471b",
+        "story_first_trial_id": "8c293c80668420225792471b",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_8c293c80668420225792471b_01",
+        "new_segment_id": "seg_story_first_8c293c80668420225792471b_01",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3137.98,
+          "end": 3153.98
+        },
+        "event_ids": [
+          "event_000092"
+        ],
+        "narrative_purpose": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000092",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows a player in a black kit (Team 2) performing a throw-in from the sideline at the exact annotated timestamp.",
+            "frame_ids": [
+              "f2"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between seg:2 and seg:3 contains a teammate goal (event_000100) that is listed in other_score_context and may provide useful match context for the focal player's story. The selected events include new_window_events and a causal hypothesis linking a free kick to the goal. This trial requests video observation to verify whether the free kick and goal form a coherent sequence, without proposing an edit.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_8c293c80668420225792471b_01"
+          }
+        ]
+      }
+    ]
+  }
+}
