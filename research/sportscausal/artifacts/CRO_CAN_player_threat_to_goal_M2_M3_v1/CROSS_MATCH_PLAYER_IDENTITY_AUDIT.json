@@ -1,0 +1,100 @@
+{
+  "schema": "sportscausal_class14_CROSS_MATCH_PLAYER_IDENTITY_AUDIT_v1",
+  "insufficient_evidence_samples_retained": [
+    {
+      "match": "CRO_BEL",
+      "status": "NO_SUPPORTED_PLAYER_STORY",
+      "n_candidates": 0,
+      "player_identity_coverage_shots_goals": {
+        "n_relevant": 23,
+        "n_explicit_player": 0,
+        "coverage": 0.0
+      },
+      "rejection_reason_counts": {
+        "unresolved_or_conflicting_shooter": 21
+      }
+    },
+    {
+      "match": "JPN_CRO",
+      "status": "NO_SUPPORTED_PLAYER_STORY",
+      "n_candidates": 0,
+      "player_identity_coverage_shots_goals": {
+        "n_relevant": 22,
+        "n_explicit_player": 0,
+        "coverage": 0.0
+      },
+      "rejection_reason_counts": {
+        "missing_or_conflicting_player_execution": 2,
+        "after_explicit_match_end": 4,
+        "unresolved_or_conflicting_shooter": 5
+      }
+    },
+    {
+      "match": "SRB_SUI",
+      "status": "NO_SUPPORTED_PLAYER_STORY",
+      "n_candidates": 0,
+      "player_identity_coverage_shots_goals": {
+        "n_relevant": 18,
+        "n_explicit_player": 0,
+        "coverage": 0.0
+      },
+      "rejection_reason_counts": {
+        "missing_or_conflicting_player_execution": 3,
+        "missing_effective_score_binding": 2,
+        "unresolved_or_conflicting_shooter": 10
+      }
+    }
+  ],
+  "note_insufficient": "CRO_BEL/JPN_CRO/SRB_SUI remain 0-identity-coverage evidence-shortage samples; NOT positive generalization.",
+  "positive_coverage_extra_match": {
+    "match": "FRA_primary_FRA_vs_AUS",
+    "pipeline": "artifacts/FRA_sustained_threat_L73R_validation_v1/01_fra_primary_cli",
+    "selection_reason": "explicit numbered shots AND valid numbered goals with player overlap",
+    "m1": {
+      "status": "CANDIDATE_READY",
+      "n_candidates": 1,
+      "candidates": [
+        {
+          "id": "player_threat_to_goal:1",
+          "player": {
+            "team": "team_1",
+            "number": "10"
+          },
+          "goals": [
+            "event_000311"
+          ]
+        }
+      ]
+    },
+    "m2": {
+      "player": {
+        "team": "team_1",
+        "number": "10"
+      },
+      "n_segments": 2,
+      "duration_sec": 27.210000000000036,
+      "shots": [
+        "event_000300"
+      ],
+      "goals": [
+        "event_000311"
+      ]
+    },
+    "m3": {
+      "focal_player": {
+        "team": "team_1",
+        "number": "10"
+      },
+      "goal_targets": [
+        "event_000311"
+      ],
+      "protagonist_player_number": "10",
+      "p1_essential_chars": 1658
+    },
+    "rules_unchanged": true
+  },
+  "cro_canada_primary_unchanged": true,
+  "http_calls": 0,
+  "created_at": "2026-12-06T08:30:25.943715+00:00",
+  "code_tip": "813a1f7cf0f2611e249f068510c80ed96f73d006"
+}
