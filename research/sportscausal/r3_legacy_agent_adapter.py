@@ -40,6 +40,15 @@ def validate_source_events(evidence,doc):
     return events
 
 def _role(n, template_id=None):
+    if template_id=="adjudication_turning_point" and n.get("node_type")=="anchor":
+        if n.get("kind")=="adjudication_setback":
+            check(n.get("score_increment") is False and n.get("cancelled_goal_context_ids"),"invalid adjudication setback")
+            return "adjudication_cancelled_attempt"
+        if n.get("kind") in {"prior_score_context","effective_score_outcome"}:
+            b=n["goal_roles"][0]["score_binding"]
+            check(b["event_id"]==n.get("goal_event_id") and b["event_id"] in n["event_ids"]
+                  and b["score_after"]==n["score"] and b["score_beneficiary"]==n["actor"],"adjudication score binding mismatch")
+            return ("adjudication_prior" if n["kind"]=="prior_score_context" else "adjudication_effective")+"_"+str(b["path_index"])+"_goal_action"
     if template_id=="player_threat_to_goal" and n.get("node_type")=="anchor":
         if n.get("kind")=="player_goal":
             b=n["goal_roles"][0]["score_binding"]
@@ -227,6 +236,9 @@ def _sustained_threat(graph):
         "sustained_threat_role_bound_development","sustained_threat_multiphase_development"}
 
 
+def _adjudication_story(graph):
+    return graph["template_id"]=="adjudication_turning_point" and graph.get("composition_policy")=="adjudication_reviewed_window_turning_point"
+
 def _player_story(graph):
     return (graph["template_id"]=="player_threat_to_goal"
             and graph.get("composition_policy")=="player_identity_bound_threat_then_goal")
@@ -324,6 +336,10 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
     check(graph.get("first_live_verified") is False and graph.get("release_authorized") is False,
           "unexpected R3 release state")
     check(seed in {"auto","r3","legacy"},"unknown seed option")
+    if graph["template_id"]=="adjudication_turning_point":
+        check(_adjudication_story(graph) and graph.get("adapter_authorized") is True
+              and graph.get("historical_review_reuse",{}).get("first_live_verified") is False
+              and not any(n["node_type"]=="missing" for n in graph["nodes"]), "adjudication localization/reuse gate closed")
     use_legacy=seed=="legacy" or (seed=="auto" and graph["agent_seed"]["file"]=="legacy_seed.json")
     if use_legacy:
         check(graph["template_id"]=="comeback" and isinstance(legacy,dict),"native comeback seed required")
@@ -381,6 +397,24 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 if eid in event_ids and w[0]<=evidence["atoms"][eid]["t"]<=w[1]))
             check(len(goal_atom_ids)<=1,"multiple distinct goals in sustained threat row")
             if goal_atom_ids:role="sustained_"+goal_atom_ids[0]+"_goal_action"
+        if not use_legacy and _adjudication_story(graph):
+            from goal_role_semantics import is_goal,cancelled_goal
+            ns=[nodes[nid] for nid in anchors]
+            ds=[n for n in ns if n.get("kind")=="adjudication_setback"]
+            gs=[n for n in ns if n.get("kind") in {"prior_score_context","effective_score_outcome"}]
+            check(len(ds)+len(gs)==1,"mixed or missing adjudication anchor")
+            if ds:
+                n=ds[0];reuse=graph["historical_review_reuse"]
+                check(n["historical_review_reuse"]==reuse and r.get("historical_review_reuse")==reuse
+                      and w==reuse["media_window"] and set(n["event_ids"])==set(event_ids)
+                      and all(cancelled_goal(evidence["atoms"][x]) for x in n["cancelled_goal_context_ids"])
+                      and n["score_increment"] is False,"adjudication reviewed material mismatch")
+            else:
+                n=gs[0];eid=n["goal_event_id"];a=evidence["atoms"][eid]
+                check(eid in event_ids and is_goal(a) and not cancelled_goal(a)
+                      and a["broadcast_phase"]=="LIVE" and w[0]<=a["t"]<=w[1], "invalid adjudication effective goal")
+                goal_atom_ids=[eid]
+            role=_role(n,graph["template_id"])
         if not use_legacy and _player_story(graph):
             from goal_role_semantics import is_goal,cancelled_goal
             goal_nodes=[nodes[nid] for nid in anchors if nodes[nid].get("kind")=="player_goal"]
@@ -472,7 +506,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         if goal_atom_ids:
             row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
                        goal_event_id=goal_atom_ids[0],tactical_role=(
-                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or _player_story(graph) or
+                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or _player_story(graph) or _adjudication_story(graph) or
                                (_layered_phase(graph) and any(
                                nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)) or
                                (_sustained_threat(graph) and any(nodes[nid].get("kind")=="sustained_score_outcome" for nid in anchors)))
@@ -663,6 +697,25 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             essential["context_policy"]+=" Preserve explicit opponent interruption and phase boundary anchors. Treat subsequent attacks as observed resumption, not direct causal effects or continuous possession."
             agent_context.update({k:deepcopy(essential[k]) for k in
                 ("phase_structure","phase_boundary_event_ids","interruption_structure","context_policy")})
+    if _adjudication_story(graph):
+        c=graph["source_candidate"];d=c["decision_setback"]
+        ns=[n for n in nodes.values() if n.get("kind")=="adjudication_setback"]
+        check(len(ns)==1 and graph["subjects"]==[d["actor"]],"adjudication actor mismatch")
+        n=ns[0];cancelled=d["cancelled_goal_event_id"]
+        expected={q["goal_event_id"] for q in nodes.values() if q.get("kind") in {"prior_score_context","effective_score_outcome"}}
+        check({x["event_id"] for x in agent_context["goal_targets"]}==expected and cancelled not in expected,
+              "cancelled goal in score targets or valid goals missing")
+        check({r["goal_event_id"] for r in rows if r.get("goal_event_id")}==expected,"adjudication goal rows missing")
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["cancelled_attempts"]=[{"node_id":n["node_id"],"event_ids":n["cancelled_goal_context_ids"],
+            "decision_event_ids":n["decision_event_ids"],"score_increment":False,
+            "score_before":c["score_before_decision"],"score_after":c["score_after_decision"],
+            "segment_ids":[r["segment_id"] for r in rows if n["node_id"] in r["required_story_node_ids"]]}]
+        essential["adjudication_score_development"]=[c["score_before_decision"],c["score_after_decision"],c["score_after_effective_goal"]]
+        essential["historical_review_reuse"]=deepcopy(graph["historical_review_reuse"])
+        essential["context_policy"]="Tell the adjudication setback and subsequent observed score change, not just the equalizer. Preserve the actual decision and disallowed goal as a non-scoring event. Preserve valid score anchors. Explore meaningful intervening developments without inventing referee error, controversy, causal effects, or continuous possession. Do not add replay or slow motion. Historical human review applies to the exact old window, not first-live certification or newly added material."
+        agent_context.update({k:deepcopy(essential[k]) for k in ("initial_story_structure","cancelled_attempts","adjudication_score_development","historical_review_reuse","context_policy")})
     if _player_story(graph):
         c=graph["source_candidate"];p=graph["focal_player"]
         check(c["player"]==p and graph["subjects"]==[p["team"]],"focal player source mismatch")
