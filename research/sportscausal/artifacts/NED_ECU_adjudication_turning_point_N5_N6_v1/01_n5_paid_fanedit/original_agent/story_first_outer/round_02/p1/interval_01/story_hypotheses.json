@@ -1,0 +1,160 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "检查event_000023至event_000122间是否均为厄瓜多尔控球推进"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "restart_sequence_after_cancelled_goal",
+      "narrative_summary": "判罚取消后，厄瓜多尔通过多次界外球与任意球重启进攻，逐步推进至有效进球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "角球归属方与进攻方向",
+          "question": "该角球是否由厄瓜多尔进攻造成？",
+          "target_id": "event:event_000100"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "多次定位球重启或与后续射门相关，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000023",
+          "target_event_id": "event_000122"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000023",
+        "event_000032",
+        "event_000100",
+        "event_000122"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "核对各次犯规与任意球是否属同一队连续进攻"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "foul_free_kick_escalation_chain",
+      "narrative_summary": "判罚后犯规与任意球反复出现，形成断续的定位球施压节奏，直至有效进球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规地点与进攻方向",
+          "question": "该犯规是否发生在进攻三区？",
+          "target_id": "event:event_000151"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "犯规-任意球序列或构成断续施压，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000030",
+          "target_event_id": "event_000197"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000030",
+        "event_000070",
+        "event_000151",
+        "event_000197"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "统计争顶事件是否分属两队而非单方"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "aerial_duel_contest_pattern",
+      "narrative_summary": "判罚后双方多次争顶与角球交替，呈现空中对抗反复的场面，而非单方持续压制。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "争顶与角球的时间邻近",
+          "question": "该争顶是否紧接角球？",
+          "target_id": "event:event_000130"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "争顶事件反复出现或反映空中对抗，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000068",
+          "target_event_id": "event_000198"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000068",
+        "event_000105",
+        "event_000130",
+        "event_000198"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "核对各判罚是否涉及同一队或同一区域"
+      ],
+      "hypothesis_id": "H5",
+      "mechanism_key": "referee_decision_recurrence",
+      "narrative_summary": "判罚取消后，场上又出现裁判判罚与任意球，判罚相关事件在区间内反复出现。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "判罚类型与犯规地点",
+          "question": "该判罚是否与犯规直接相关？",
+          "target_id": "event:event_000152"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "判罚与犯规事件反复出现或为节奏特征，未证实",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000152",
+          "target_event_id": "event_000182"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000152",
+        "event_000154",
+        "event_000163",
+        "event_000182"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 3,
+      "reason": "unrecognized_event_id"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

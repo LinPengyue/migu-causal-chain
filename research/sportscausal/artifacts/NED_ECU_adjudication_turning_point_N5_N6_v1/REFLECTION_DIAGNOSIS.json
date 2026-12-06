@@ -1,0 +1,43 @@
+{
+  "schema": "sportscausal_class15_N5_N6_REFLECTION_DIAGNOSIS_v1",
+  "observations": {
+    "story_first_added_buildup_bridge_actions": 6,
+    "retained_cancelled_attempt": true,
+    "retained_prior_1_goal": true,
+    "retained_effective_2_goal": true,
+    "cancelled_role_relabeled_as_valid_goal": false,
+    "cancel_event_ids_in_v3": [
+      "event_000206",
+      "event_000207",
+      "event_000208",
+      "event_000209",
+      "event_000210"
+    ],
+    "v3_segment_roles": [
+      "adjudication_prior_1_goal_action",
+      "adjudication_cancelled_attempt",
+      "buildup_bridge_action",
+      "buildup_bridge_action",
+      "buildup_bridge_action",
+      "buildup_bridge_action",
+      "buildup_bridge_action",
+      "buildup_bridge_action",
+      "adjudication_effective_2_goal_action"
+    ],
+    "formal_final_equals_v0_native_seed": true,
+    "benchmark_not_used_to_select_formal_final": true
+  },
+  "metric_vs_narrative": {
+    "metric_lift_observed": true,
+    "narrative_quality_human_verified": false,
+    "note": "Metric deltas are offline ST-115 scores only; narrative value of added buildup/bridge clips requires human review."
+  },
+  "focus_checklist": {
+    "1_autonomous_valid_plot_supplements": "buildup_bridge_action inserts between cancelled attempt and effective goal; human review required for mainline relevance",
+    "2_retain_cancel_and_adjudication": "cancelled_attempt segment retained with decision events",
+    "3_false_valid_goal_for_cancel": "no; cancelled role preserved",
+    "4_narrative_value_cross_half": "prior goal (1H) + cancel + 2H buildup + effective goal retained/extended",
+    "5_redundancy_ordinary_fouls": "possible — multiple buildup_bridge_action stacks; human review",
+    "6_replay_slowmo_fiction": "no explicit is_replay seed; first_live unverified on new windows"
+  }
+}

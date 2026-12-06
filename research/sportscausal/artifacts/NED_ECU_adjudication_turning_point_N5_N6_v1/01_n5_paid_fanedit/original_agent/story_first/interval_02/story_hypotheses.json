@@ -1,0 +1,158 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若开球后至任意球间无犯规或定位球画面则不支持"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "restart_sequence_after_stoppage",
+      "narrative_summary": "判罚取消后经历换人与重新开球，随后出现犯规与任意球等重启序列，最终导向有效进球。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "犯规与任意球连续出现",
+          "question": "犯规是否发生在开球后的重启阶段？",
+          "target_id": "event:event_000229"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "重新开球后出现犯规与任意球，或为重启序列",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000223",
+          "target_event_id": "event_000233"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000222",
+        "event_000223",
+        "event_000229",
+        "event_000233"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若两次争顶之间无界外球或争顶画面则不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "aerial_duel_chain_to_throw_in",
+      "narrative_summary": "多次争顶与界外球交替出现，形成一段空中对抗与边线重启的连续片段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "界外球后立即争顶",
+          "question": "第二次争顶是否紧随界外球之后？",
+          "target_id": "event:event_000238"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "两次争顶之间夹界外球，或为空中对抗链",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000234",
+          "target_event_id": "event_000238"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000234",
+        "event_000237",
+        "event_000238",
+        "event_000240"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若换人后无重新开球画面则不支持阶段转换"
+      ],
+      "hypothesis_id": "H3",
+      "mechanism_key": "substitution_then_restart_phase",
+      "narrative_summary": "换人后球员重新入场并开球，标志比赛从停顿转入新的进行阶段。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "换人后随即开球",
+          "question": "开球是否紧接换人之后发生？",
+          "target_id": "event:event_000223"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "换人后重新开球，或标志比赛阶段转换",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000222",
+          "target_event_id": "event_000223"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000221",
+        "event_000222",
+        "event_000223"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若任意球后无争顶画面则不支持该序列"
+      ],
+      "hypothesis_id": "H4",
+      "mechanism_key": "foul_free_kick_aerial_sequence",
+      "narrative_summary": "犯规导致任意球，随后出现争顶，构成定位球后的空中对抗序列。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "任意球后紧接争顶",
+          "question": "争顶是否发生在任意球开出之后？",
+          "target_id": "event:event_000234"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "任意球开出后可能形成争顶，但因果未验证",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "causal_hypothesis",
+          "source_event_id": "event_000233",
+          "target_event_id": "event_000234"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000229",
+        "event_000233",
+        "event_000234"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [
+    {
+      "index": 4,
+      "reason": "unverifiable_relation"
+    }
+  ],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}

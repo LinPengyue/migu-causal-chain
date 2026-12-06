@@ -1,0 +1,97 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"The only diagnosed issue is a source-time jump between seg:1 and seg:2, which is explicitly flagged as a structural hypothesis only (diagnosis_status=HYPOTHESIS_NEEDS_VIDEO, story_defect_confirmed=false). No VLM critic observations are available, and no search candidate has FIRST_LIVE_VERIFIED or narrative_fit_status=REVIEW_SUPPORTED. Per constraints, a source-time jump alone is normal highlight compression and must not trigger an insert. No confirmed redundancy issue names a preferred drop segment. Therefore no executable edit is justified.\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_02:H4\",\n        \"event_ids\": [\n          \"event_000229\",\n          \"event_000233\",\n          \"event_000234\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc.\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"event_000233\",\n        \"target_event_id\": \"event_000234\",\n        \"relation_type\": \"causal_hypothesis\",\n        \"claim\": \"任意球开出后可能形成争顶，但因果未验证\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "The only diagnosed issue is a source-time jump between seg:1 and seg:2, which is explicitly flagged as a structural hypothesis only (diagnosis_status=HYPOTHESIS_NEEDS_VIDEO, story_defect_confirmed=false). No VLM critic observations are available, and no search candidate has FIRST_LIVE_VERIFIED or narrative_fit_status=REVIEW_SUPPORTED. Per constraints, a source-time jump alone is normal highlight compression and must not trigger an insert. No confirmed redundancy issue names a preferred drop segment. Therefore no executable edit is justified.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_02:H4",
+          "event_ids": [
+            "event_000229",
+            "event_000233",
+            "event_000234"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc.",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000233",
+          "target_event_id": "event_000234",
+          "relation_type": "causal_hypothesis",
+          "claim": "任意球开出后可能形成争顶，但因果未验证"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 12476,
+    "completion_tokens": 392,
+    "total_tokens": 12868,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 12476,
+    "completion_tokens": 392,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1614,
+    "est_cost_usd": 0.0021065999999999997,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1614,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 392,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

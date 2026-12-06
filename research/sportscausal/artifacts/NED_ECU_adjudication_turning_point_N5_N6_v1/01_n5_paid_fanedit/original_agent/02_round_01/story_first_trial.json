@@ -1,0 +1,250 @@
+{
+  "trial": {
+    "trial_id": "7950e0abdd3f29a70653ff29",
+    "proposal_ids": [
+      "interval_02:H4"
+    ],
+    "events": [
+      {
+        "event_id": "event_000229",
+        "source_pts_sec": 3612.8,
+        "event_type": "Foul_Being_fouled",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "1队球员对2队球员造成犯规"
+        }
+      },
+      {
+        "event_id": "event_000233",
+        "source_pts_sec": 3666.31,
+        "event_type": "Free_kick",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队7号发任意球"
+        }
+      },
+      {
+        "event_id": "event_000234",
+        "source_pts_sec": 3668.15,
+        "event_type": "Win_an_aerial_duel",
+        "known_replay_or_slowmo": false,
+        "annotation": {
+          "description": "",
+          "notes": "2队球员争顶成功"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "interval_02:H4:r1",
+        "source_event_id": "event_000233",
+        "target_event_id": "event_000234",
+        "relation_type": "causal_hypothesis",
+        "claim": "任意球开出后可能形成争顶，但因果未验证",
+        "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS"
+      }
+    ],
+    "story_context": [
+      {
+        "proposal_id": "interval_02:H4",
+        "summary": "犯规导致任意球，随后出现争顶，构成定位球后的空中对抗序列。",
+        "expected_story_contribution": "",
+        "falsification_conditions": [
+          "若任意球后无争顶画面则不支持该序列"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "event_ids": [
+          "event_000229"
+        ],
+        "source_pts_start": 3604.8,
+        "source_pts_end": 3620.8,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_7950e0abdd3f29a70653ff29_01",
+        "issue_id": "story_first:7950e0abdd3f29a70653ff29"
+      },
+      {
+        "event_ids": [
+          "event_000233",
+          "event_000234"
+        ],
+        "source_pts_start": 3658.31,
+        "source_pts_end": 3676.15,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_7950e0abdd3f29a70653ff29_02",
+        "issue_id": "story_first:7950e0abdd3f29a70653ff29"
+      }
+    ],
+    "narrative_purpose": "The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc."
+  },
+  "review": {
+    "status": "READY_FOR_TRIAL",
+    "feedback": [],
+    "advisory": [],
+    "annotation_supported_event_ids": [
+      "event_000229",
+      "event_000233",
+      "event_000234"
+    ],
+    "event_observations": [
+      {
+        "event_id": "event_000229",
+        "status": "SUPPORTED",
+        "reason": "Frame f2 shows players stopped and reacting to a foul incident involving an orange (Team 1) and blue (Team 2) player, consistent with the annotation.",
+        "frame_ids": [
+          "f2"
+        ]
+      },
+      {
+        "event_id": "event_000233",
+        "status": "SUPPORTED",
+        "reason": "Frame f5 clearly depicts a player in a blue kit (Team 2) taking a free kick from a wide angle, matching the event description.",
+        "frame_ids": [
+          "f5"
+        ]
+      },
+      {
+        "event_id": "event_000234",
+        "status": "SUPPORTED",
+        "reason": "Frame f6 shows the immediate aftermath of the free kick with players jumping for a header in the penalty area, supporting the aerial duel event.",
+        "frame_ids": [
+          "f6"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "event_ids": [
+          "event_000229"
+        ],
+        "source_pts_start": 3604.8,
+        "source_pts_end": 3620.8,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_7950e0abdd3f29a70653ff29_01",
+        "issue_id": "story_first:7950e0abdd3f29a70653ff29",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "7950e0abdd3f29a70653ff29",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      },
+      {
+        "event_ids": [
+          "event_000233",
+          "event_000234"
+        ],
+        "source_pts_start": 3658.31,
+        "source_pts_end": 3676.15,
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "candidate_id": "story_first_7950e0abdd3f29a70653ff29_02",
+        "issue_id": "story_first:7950e0abdd3f29a70653ff29",
+        "evidence_tier": "EVENT_PTS_CANDIDATE",
+        "first_live_status": "NOT_VERIFIED",
+        "first_live_available": false,
+        "executable_safe_revision": false,
+        "reject_or_defer_reason": "no_first_live_evidence_pack_for_window",
+        "story_first_trial_id": "7950e0abdd3f29a70653ff29",
+        "replay_overlap_status": "NO_ANNOTATED_REPLAY_OVERLAP",
+        "preview_only": true
+      }
+    ],
+    "intents": [
+      {
+        "intent_id": "story_first_7950e0abdd3f29a70653ff29_02",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:7950e0abdd3f29a70653ff29",
+        "story_first_trial_id": "7950e0abdd3f29a70653ff29",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_7950e0abdd3f29a70653ff29_02",
+        "new_segment_id": "seg_story_first_7950e0abdd3f29a70653ff29_02",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3658.31,
+          "end": 3676.15
+        },
+        "event_ids": [
+          "event_000233",
+          "event_000234"
+        ],
+        "narrative_purpose": "The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000233",
+            "status": "SUPPORTED",
+            "reason": "Frame f5 clearly depicts a player in a blue kit (Team 2) taking a free kick from a wide angle, matching the event description.",
+            "frame_ids": [
+              "f5"
+            ]
+          },
+          {
+            "event_id": "event_000234",
+            "status": "SUPPORTED",
+            "reason": "Frame f6 shows the immediate aftermath of the free kick with players jumping for a header in the penalty area, supporting the aerial duel event.",
+            "frame_ids": [
+              "f6"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_7950e0abdd3f29a70653ff29_02"
+          }
+        ]
+      },
+      {
+        "intent_id": "story_first_7950e0abdd3f29a70653ff29_01",
+        "action": "search_add",
+        "role": "buildup_bridge_action",
+        "issue_id": "story_first:7950e0abdd3f29a70653ff29",
+        "story_first_trial_id": "7950e0abdd3f29a70653ff29",
+        "story_first_preview_only": true,
+        "anchor_id": "search:story_first_7950e0abdd3f29a70653ff29_01",
+        "new_segment_id": "seg_story_first_7950e0abdd3f29a70653ff29_01",
+        "insert_after_segment_id": "seg:2",
+        "before_segment_id": "seg:3",
+        "bound_source_window": {
+          "start": 3604.8,
+          "end": 3620.8
+        },
+        "event_ids": [
+          "event_000229"
+        ],
+        "narrative_purpose": "The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc.",
+        "source_event_observations": [
+          {
+            "event_id": "event_000229",
+            "status": "SUPPORTED",
+            "reason": "Frame f2 shows players stopped and reacting to a foul incident involving an orange (Team 1) and blue (Team 2) player, consistent with the annotation.",
+            "frame_ids": [
+              "f2"
+            ]
+          }
+        ],
+        "expected_observable_improvement": "The interval between the cancelled attempt (seg:2) and the effective equalizer (seg:3) is the most story-relevant gap for the adjudication_turning_point template: a foul, free kick, and aerial duel sequence could show how play restarted and led toward the observed score change. This compact selection asks a concrete video question (does the aerial duel follow the free kick?) without assuming causality. Other proposals are weaker or less tied to the score-development arc.",
+        "falsification_evidence": "Added footage does not convey the expected story information, duplicates an existing beat, or breaks the continuity of the full cut.",
+        "evidence_refs": [
+          {
+            "kind": "story_first_source_review",
+            "ref": "story_first_7950e0abdd3f29a70653ff29_01"
+          }
+        ]
+      }
+    ]
+  }
+}
