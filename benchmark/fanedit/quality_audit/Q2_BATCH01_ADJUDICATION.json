@@ -1,0 +1,161 @@
+{
+  "schema": "fanedit_q2_batch01_adjudication_v1",
+  "status": "SEMANTIC_DECISIONS_RECORDED_NOT_APPLIED",
+  "benchmark_ref": "5938a7da",
+  "parent_review": "08b9f814",
+  "scope": {
+    "matches": 5,
+    "target_stories": 7,
+    "release_records_read": {
+      "atoms": 24626,
+      "causal": 674,
+      "stories": 173
+    }
+  },
+  "evidence": {
+    "cameroon": "https://www.fifa.com/en/articles/world-cup-qatar-2022-cameroon-v-serbia-match-review-report-highlights-press-conference-reaction-analysis-stats",
+    "brazil_fourth": "https://collect.fifa.com/marketplace/S2D02-05",
+    "korea_consolation": "https://collect.fifa.com/marketplace/S2D01-15",
+    "croatia": "https://www.fifa.com/en/tournaments/mens/worldcup/qatar2022/articles/croatia-world-cup-qatar-modric-importance-of-family",
+    "city": "https://www.premierleague.com/en/news/4455018/manchester-city-3-0-liverpool-match-report",
+    "chelsea": "https://www.premierleague.com/en/news/4634193/match-report-chelsea-0-1-manchester-united"
+  },
+  "decisions": [
+    {
+      "match_id": "FH-263137F8",
+      "stories": [
+        "ST-090-263137F8",
+        "ST-091-263137F8"
+      ],
+      "confirmed": [
+        {
+          "event": "FH-263137F8-V91e387a3f4f4:E:event_000169",
+          "action": "Correct description to headed ball into net, disallowed for offside; score remained 1:0. Preserve physical event and score observation; do not introduce new type or fields without taxonomy check."
+        },
+        {
+          "story": "ST-090-263137F8",
+          "action": "Merge seg_006 and seg_007 as one physical window, preserving distinct events 165 and 169, explicitly label disallowed equalizer; update summary/outcome. Retain ordered two-source narrative (first source 1st/2nd City goals; second source 3rd goal and final whistle). Do not sort by global media seconds."
+        },
+        {
+          "story": "ST-091-263137F8",
+          "action": "Remove duplicate seg_004 since its event and window are wholly contained in seg_003; correct title/summary/segment semantics."
+        }
+      ],
+      "pending": [
+        {
+          "chain": "FH-263137F8-V91e387a3f4f4:C:ann_0011",
+          "action": "Correct successful corner-goal classification to disallowed-goal chain if frozen short taxonomy permits; check story subtype eligibility before final disposition; no invented valid goal."
+        }
+      ]
+    },
+    {
+      "match_id": "FH-F3477843",
+      "stories": [
+        "ST-116-F3477843",
+        "ST-118-F3477843"
+      ],
+      "confirmed": [
+        {
+          "event": "FH-F3477843-Vee707be57727:E:event_000167",
+          "action": "Change goal actor from team_1 to team_2 (Serbia), including description and Related_Player; score observation 1:0 is pre-goal and stays. Sequence 165/166 team_2, 181 pre-goal 1:1 corroborates."
+        },
+        {
+          "story": "ST-116-F3477843",
+          "action": "Set protagonist Cameroon; title/summary describe leading 1:0, falling behind 1:3, then recovering 3:3. Merge same window seg_005/006 preserving both IDs (and associated causal context if supported). Set 269 as recovery turning point and 279 as equalizing climax; 376 final resolution. ST-117 is a distinct VAR-turnaround story; retain it."
+        },
+        {
+          "story": "ST-118-F3477843",
+          "action": "Remove seg_003 fully duplicated by seg_002; correct seg_005 to Serbian free-kick equalizer. Frame as both teams scoring from set pieces, as allowed by existing dual-team ST-144 precedent. Keep physical windows until visual evidence supports localization."
+        }
+      ],
+      "pending": [
+        {
+          "chain": "FH-F3477843-Vee707be57727:C:ann_0006",
+          "action": "Reassess short subtype against frozen taxonomy; retain event linkage, correct goal semantics."
+        }
+      ]
+    },
+    {
+      "match_id": "FH-2CEA1F51",
+      "stories": [
+        "ST-137-2CEA1F51"
+      ],
+      "confirmed": [
+        {
+          "story": "ST-137-2CEA1F51",
+          "action": "Use ann_0038 (101–115) for one third-goal segment in place of duplicate seg_008/009 window; preserve unique evidence. Fourth Brazil goal event_000150 is climax; Korea event_000283 is consolation/development not climax. Update title/summary/outcome to 4:1; final whistle event_000330 available as resolution if required by frozen class. Keep existing four Brazil goals."
+        }
+      ]
+    },
+    {
+      "match_id": "FH-7799FF5D",
+      "stories": [
+        "ST-143-7799FF5D"
+      ],
+      "confirmed": [
+        {
+          "story": "ST-143-7799FF5D",
+          "action": "Retitle around Morocco goalkeeper repeated successful saves; prioritize events 76,83,153,452. Treat conceded goals/failed saves as context, not successful saves or climax. seg_010 and seg_011 same coarse window but events 150 and 153 are distinct opposite-team actions; do not duplicate full physical window."
+        },
+        {
+          "event": "FH-7799FF5D-V1068f2f97fd6:E:event_000461",
+          "action": "Cannot represent additional valid Croatia goal: official result 2:1 and three earlier goals account for final score. Remove as valid-goal climax from ST-143; do not infer replay versus disallowance without footage."
+        }
+      ],
+      "pending": [
+        {
+          "window": [
+            4770.81,
+            4780.64
+          ],
+          "event_ids": [
+            "event_000457",
+            "event_000458",
+            "event_000459",
+            "event_000460",
+            "event_000461"
+          ],
+          "chain": "ann_0253",
+          "action": "Verify replay/other invalidity using source video; if replay, quarantine affected events/chain and reconcile dependent inputs; if disallowed live attempt, preserve action with correct semantics."
+        },
+        {
+          "window": [
+            2866.93,
+            2980.2
+          ],
+          "action": "Localize Moroccan save 153 and halftime 154 only with first-live visual evidence; avoid fabricated timestamps."
+        }
+      ]
+    },
+    {
+      "match_id": "FH-62898B12",
+      "stories": [
+        "ST-206-62898B12"
+      ],
+      "confirmed": [
+        {
+          "story": "ST-206-62898B12",
+          "action": "Preserve Chelsea attacking opportunities and opponent defensive reactions. Event 85 and 95/96 describe United attacking and Chelsea defending; remove from main attack arc unless explicit transition link can be established. Seg_008/009 duplicate physical window with distinct events; do not blindly merge unrelated attacks. Keep United clearance 98 only if linked to Chelsea attack; check window evidence. Retain later shots 99,123,128,131,185 as applicable."
+        }
+      ],
+      "pending": [
+        {
+          "window": [
+            1261.16,
+            1290.35
+          ],
+          "action": "If keeping event 98, localize distinct relevant attack using actual footage; no invented subwindow."
+        }
+      ]
+    }
+  ],
+  "constraints": {
+    "paid_model_http_calls": 0,
+    "agent_predictions_used": false,
+    "benchmark_modified": false,
+    "core_algorithm_modified": false,
+    "video_verified": false,
+    "release_authorized": false
+  },
+  "next": "Review remaining risk matches in batches, prioritizing goal validity, score identity, full-time phase semantics and true duplicate windows."
+}
