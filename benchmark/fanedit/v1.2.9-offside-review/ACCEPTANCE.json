@@ -1,61 +1,3483 @@
 {
   "schema": "fanedit_v129_offside_ACCEPTANCE_v1",
-  "created_at": "2026-12-07T02:57:33.238331+00:00",
+  "created_at": "2026-12-07T03:55:06.677281+00:00",
   "version": "1.2.9-offside-review",
-  "status": "DEPENDENT_REFERENCE_REVIEW_REQUIRED",
-  "publish_zip": false,
-  "zip_path": null,
-  "zip_sha256": null,
+  "status": "V1_2_9_OFFSIDE_REVIEW_CANDIDATE",
+  "publish_zip": true,
+  "zip_path": "benchmark/fanedit/v1.2.9-offside-review/FanEdit_Benchmark84_v1.2.9-offside-review.zip",
+  "zip_sha256": "64b1d532c6ca69d0e4d5f068372ab86bdf48502ae06850260ed19d47c7c576a6",
   "parent_zip_sha256": "39eb8df7869ea9902b77e8e82f1b35b97e9008f2b05df33dee2b2ac4a6eb3d22",
-  "gate": "assemble_release fail-closed: linked_story_rows non-empty",
   "human_goal_validity_confirmed": true,
-  "event_000222": "offside_cancellation_confirmed",
-  "affected_reference_archive": "benchmark/fanedit/v1.2.9-offside-review/_affected_reference_archive",
-  "linked_story_ids": [
+  "changed_atom_ids": [
+    "FH-13B2AD5B-V1f1edb514be3:E:event_000222"
+  ],
+  "changed_public_event_ids": [
+    "FH-13B2AD5B-V1f1edb514be3:E:event_000222"
+  ],
+  "changed_story_ids": [
     "ST-166-13B2AD5B"
   ],
-  "erroneous_valid_goal_descriptions": [
-    {
-      "story_id": "ST-166-13B2AD5B",
-      "segment_id": "seg_006",
-      "description": "爱尔兰球员进球",
-      "source_id": "event_000222",
-      "source_type": "source_event",
-      "start_sec": 7186.97,
-      "end_sec": 7197.2,
-      "score_observed": "1:0",
-      "issue": "describes valid goal / score progress while human confirmed offside cancellation for event_000222"
-    }
+  "changed_match_ids": [
+    "FH-13B2AD5B"
   ],
-  "story_level_claims": {
-    "story_id": "ST-166-13B2AD5B",
-    "story_title": "亚美尼亚少打一人后门将屡次化险，爱尔兰两次破门",
-    "story_summary": "0:0时亚美尼亚球员吃红牌。其门将随后连续三次扑救，爱尔兰在0:0时得分，又在1:0时取得第二球，比赛结束。",
-    "story_outcome": "红牌后长期防守并两次失球",
-    "n_segments": 7,
-    "likely_stale_two_goal_narrative": true
+  "changed_causal_ids": [],
+  "reference_membership_unchanged": true,
+  "st166_segments_retained": 7,
+  "terminal_window_limitation": {
+    "segment_id": "seg_007",
+    "window": [
+      7309.72,
+      7630.11
+    ],
+    "status": "coarse annotation retained; not localized first-live footage",
+    "note": "seg_007 remains a coarse full-time annotation; precise video localization not completed"
   },
-  "n_linked_causal": 0,
-  "n_linked_story": 1,
-  "parent_cardinality": {
+  "counts": {
     "matches": 84,
-    "videos": 105,
+    "video_sources": 105,
     "atomic_events": 24626,
-    "known_development_matches_parent": 10,
-    "FH-13B2AD5B_development_exposure_parent": "unverified"
+    "causal_chains": 674,
+    "story_chains": 173,
+    "story_segments": 1539,
+    "story_subtypes_observed": 16,
+    "known_development_matches": 11,
+    "optional_exclude_known_dev_matches": 73
   },
-  "unchanged_until_disposition": [
-    "story_chains.jsonl",
-    "causal_chains.jsonl",
-    "official ZIP"
-  ],
-  "notes": [
-    "Human confirmed event_000222 offside cancellation; atom description patch ready.",
-    "ST-166-13B2AD5B seg_006 still labels event_000222 as valid 爱尔兰球员进球 with score_observed 1:0; title/summary claim two goals.",
-    "Per release gate: archive linked reference content; do not publish ZIP until explicit reviewed disposition of ST-166.",
-    "Prediction/O1.2 must not read ST-166 or this dependency audit as model input."
-  ],
+  "eval_v2_status": "PASS",
+  "eval_v2_regression_cases": 12,
+  "eval_v2_regression": {
+    "status": "PASS",
+    "cases": 12,
+    "evaluator_git_blob_sha": "2313cc9a8b98181788880fd58e14a7c5cf1bf9b8",
+    "results": {
+      "causal_all84_self": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "causal",
+        "matches": 84,
+        "predictions": 674,
+        "references": 674,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "event_f1_threshold": 0.5,
+        "by_threshold": {
+          "0.3": {
+            "tp": 674,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 11,
+                "ref": 11,
+                "tp": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 109,
+                "ref": 109,
+                "tp": 109,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 36,
+                "ref": 36,
+                "tp": 36,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 53,
+                "ref": 53,
+                "tp": 53,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 25,
+                "ref": 25,
+                "tp": 25,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 8,
+                "ref": 8,
+                "tp": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 319,
+                "ref": 319,
+                "tp": 319,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 67,
+                "ref": 67,
+                "tp": 67,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ]
+          },
+          "0.5": {
+            "tp": 674,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 11,
+                "ref": 11,
+                "tp": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 109,
+                "ref": 109,
+                "tp": 109,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 36,
+                "ref": 36,
+                "tp": 36,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 53,
+                "ref": 53,
+                "tp": 53,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 25,
+                "ref": 25,
+                "tp": 25,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 8,
+                "ref": 8,
+                "tp": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 319,
+                "ref": 319,
+                "tp": 319,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 67,
+                "ref": 67,
+                "tp": 67,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ]
+          },
+          "0.7": {
+            "tp": 674,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 11,
+                "ref": 11,
+                "tp": 11,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 109,
+                "ref": 109,
+                "tp": 109,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 36,
+                "ref": 36,
+                "tp": 36,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 53,
+                "ref": 53,
+                "tp": 53,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 25,
+                "ref": 25,
+                "tp": 25,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 8,
+                "ref": 8,
+                "tp": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 319,
+                "ref": 319,
+                "tp": 319,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 67,
+                "ref": 67,
+                "tp": 67,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ]
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "causal_all84_empty": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "causal",
+        "matches": 84,
+        "predictions": 0,
+        "references": 674,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "event_f1_threshold": 0.5,
+        "by_threshold": {
+          "0.3": {
+            "tp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 0,
+                "ref": 11,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 0,
+                "ref": 109,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 0,
+                "ref": 36,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 0,
+                "ref": 53,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 0,
+                "ref": 25,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 0,
+                "ref": 8,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 0,
+                "ref": 319,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 0,
+                "ref": 67,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            ]
+          },
+          "0.5": {
+            "tp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 0,
+                "ref": 11,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 0,
+                "ref": 109,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 0,
+                "ref": 36,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 0,
+                "ref": 53,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 0,
+                "ref": 25,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 0,
+                "ref": 8,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 0,
+                "ref": 319,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 0,
+                "ref": 67,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            ]
+          },
+          "0.7": {
+            "tp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 0,
+                "ref": 11,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 0,
+                "ref": 109,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 0,
+                "ref": 36,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 0,
+                "ref": 53,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 0,
+                "ref": 25,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 0,
+                "ref": 8,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 0,
+                "ref": 319,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 0,
+                "ref": 67,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            ]
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "causal_all84_duplicate": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "causal",
+        "matches": 84,
+        "predictions": 1348,
+        "references": 674,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "event_f1_threshold": 0.5,
+        "by_threshold": {
+          "0.3": {
+            "tp": 674,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.6666666666666665,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 22,
+                "ref": 11,
+                "tp": 11,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 218,
+                "ref": 109,
+                "tp": 109,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 72,
+                "ref": 36,
+                "tp": 36,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 106,
+                "ref": 53,
+                "tp": 53,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 50,
+                "ref": 25,
+                "tp": 25,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 16,
+                "ref": 8,
+                "tp": 8,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 638,
+                "ref": 319,
+                "tp": 319,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 134,
+                "ref": 67,
+                "tp": 67,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              }
+            ]
+          },
+          "0.5": {
+            "tp": 674,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.6666666666666665,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 22,
+                "ref": 11,
+                "tp": 11,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 218,
+                "ref": 109,
+                "tp": 109,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 72,
+                "ref": 36,
+                "tp": 36,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 106,
+                "ref": 53,
+                "tp": 53,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 50,
+                "ref": 25,
+                "tp": 25,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 16,
+                "ref": 8,
+                "tp": 8,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 638,
+                "ref": 319,
+                "tp": 319,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 134,
+                "ref": 67,
+                "tp": 67,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              }
+            ]
+          },
+          "0.7": {
+            "tp": 674,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.6666666666666665,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 22,
+                "ref": 11,
+                "tp": 11,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 218,
+                "ref": 109,
+                "tp": 109,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 72,
+                "ref": 36,
+                "tp": 36,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 106,
+                "ref": 53,
+                "tp": 53,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 50,
+                "ref": 25,
+                "tp": 25,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 16,
+                "ref": 8,
+                "tp": 8,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 638,
+                "ref": 319,
+                "tp": 319,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 134,
+                "ref": 67,
+                "tp": 67,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              }
+            ]
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "causal_exclude_known_dev_self": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "causal",
+        "matches": 73,
+        "predictions": 597,
+        "references": 597,
+        "ignored_known_development_predictions": 77,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "event_f1_threshold": 0.5,
+        "by_threshold": {
+          "0.3": {
+            "tp": 597,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 8,
+                "ref": 8,
+                "tp": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 94,
+                "ref": 94,
+                "tp": 94,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 1,
+                "ref": 1,
+                "tp": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 32,
+                "ref": 32,
+                "tp": 32,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 49,
+                "ref": 49,
+                "tp": 49,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 21,
+                "ref": 21,
+                "tp": 21,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 5,
+                "ref": 5,
+                "tp": 5,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 285,
+                "ref": 285,
+                "tp": 285,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 60,
+                "ref": 60,
+                "tp": 60,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ]
+          },
+          "0.5": {
+            "tp": 597,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 8,
+                "ref": 8,
+                "tp": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 94,
+                "ref": 94,
+                "tp": 94,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 1,
+                "ref": 1,
+                "tp": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 32,
+                "ref": 32,
+                "tp": 32,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 49,
+                "ref": 49,
+                "tp": 49,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 21,
+                "ref": 21,
+                "tp": 21,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 5,
+                "ref": 5,
+                "tp": 5,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 285,
+                "ref": 285,
+                "tp": 285,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 60,
+                "ref": 60,
+                "tp": 60,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ]
+          },
+          "0.7": {
+            "tp": 597,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 8,
+                "ref": 8,
+                "tp": 8,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 16,
+                "ref": 16,
+                "tp": 16,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 2,
+                "ref": 2,
+                "tp": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 94,
+                "ref": 94,
+                "tp": 94,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 1,
+                "ref": 1,
+                "tp": 1,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 32,
+                "ref": 32,
+                "tp": 32,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 49,
+                "ref": 49,
+                "tp": 49,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 4,
+                "ref": 4,
+                "tp": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 21,
+                "ref": 21,
+                "tp": 21,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 5,
+                "ref": 5,
+                "tp": 5,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 285,
+                "ref": 285,
+                "tp": 285,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 60,
+                "ref": 60,
+                "tp": 60,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ]
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "causal_exclude_known_dev_empty": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "causal",
+        "matches": 73,
+        "predictions": 0,
+        "references": 597,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "event_f1_threshold": 0.5,
+        "by_threshold": {
+          "0.3": {
+            "tp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 0,
+                "ref": 8,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 0,
+                "ref": 94,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 0,
+                "ref": 1,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 0,
+                "ref": 32,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 0,
+                "ref": 49,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 0,
+                "ref": 21,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 0,
+                "ref": 5,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 0,
+                "ref": 285,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 0,
+                "ref": 60,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            ]
+          },
+          "0.5": {
+            "tp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 0,
+                "ref": 8,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 0,
+                "ref": 94,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 0,
+                "ref": 1,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 0,
+                "ref": 32,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 0,
+                "ref": 49,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 0,
+                "ref": 21,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 0,
+                "ref": 5,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 0,
+                "ref": 285,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 0,
+                "ref": 60,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            ]
+          },
+          "0.7": {
+            "tp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 0,
+                "ref": 8,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 0,
+                "ref": 16,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 0,
+                "ref": 2,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 0,
+                "ref": 94,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 0,
+                "ref": 1,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 0,
+                "ref": 32,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 0,
+                "ref": 49,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 0,
+                "ref": 4,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 0,
+                "ref": 21,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 0,
+                "ref": 5,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 0,
+                "ref": 285,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 0,
+                "ref": 60,
+                "tp": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            ]
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "causal_exclude_known_dev_duplicate": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "causal",
+        "matches": 73,
+        "predictions": 1194,
+        "references": 597,
+        "ignored_known_development_predictions": 154,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "event_f1_threshold": 0.5,
+        "by_threshold": {
+          "0.3": {
+            "tp": 597,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.6666666666666665,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 16,
+                "ref": 8,
+                "tp": 8,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 188,
+                "ref": 94,
+                "tp": 94,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 2,
+                "ref": 1,
+                "tp": 1,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 64,
+                "ref": 32,
+                "tp": 32,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 98,
+                "ref": 49,
+                "tp": 49,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 42,
+                "ref": 21,
+                "tp": 21,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 10,
+                "ref": 5,
+                "tp": 5,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 570,
+                "ref": 285,
+                "tp": 285,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 120,
+                "ref": 60,
+                "tp": 60,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              }
+            ]
+          },
+          "0.5": {
+            "tp": 597,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.6666666666666665,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 16,
+                "ref": 8,
+                "tp": 8,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 188,
+                "ref": 94,
+                "tp": 94,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 2,
+                "ref": 1,
+                "tp": 1,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 64,
+                "ref": 32,
+                "tp": 32,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 98,
+                "ref": 49,
+                "tp": 49,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 42,
+                "ref": 21,
+                "tp": 21,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 10,
+                "ref": 5,
+                "tp": 5,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 570,
+                "ref": 285,
+                "tp": 285,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 120,
+                "ref": 60,
+                "tp": 60,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              }
+            ]
+          },
+          "0.7": {
+            "tp": 597,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.6666666666666665,
+            "by_type": [
+              {
+                "category": "修正链",
+                "subtype": "VAR改判链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "修正链",
+                "subtype": "进球无效链",
+                "pred": 16,
+                "ref": 8,
+                "tp": 8,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "乌龙球致因链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "快发定位球链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "手抛球发动进攻链",
+                "pred": 32,
+                "ref": 16,
+                "tp": 16,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "特殊链",
+                "subtype": "折射/变线入网链",
+                "pred": 4,
+                "ref": 2,
+                "tp": 2,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "其他",
+                "pred": 188,
+                "ref": 94,
+                "tp": 94,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "射门被扑后补射进球链",
+                "pred": 2,
+                "ref": 1,
+                "tp": 1,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "抢断/反击/失误后直接进球链",
+                "pred": 64,
+                "ref": 32,
+                "tp": 32,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "点球命中链",
+                "pred": 98,
+                "ref": 49,
+                "tp": 49,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "红牌判罚链",
+                "pred": 8,
+                "ref": 4,
+                "tp": 4,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "结果链",
+                "subtype": "角球传中进球链",
+                "pred": 42,
+                "ref": 21,
+                "tp": 21,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射中门柱/横梁链",
+                "pred": 10,
+                "ref": 5,
+                "tp": 5,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "射门扑救链",
+                "pred": 570,
+                "ref": 285,
+                "tp": 285,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              },
+              {
+                "category": "险情链",
+                "subtype": "门线极限救险链",
+                "pred": 120,
+                "ref": 60,
+                "tp": 60,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6666666666666666
+              }
+            ]
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "story_all84_self": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "story",
+        "matches": 84,
+        "predictions": 173,
+        "references": 173,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "predicted_segments": 1539,
+        "reference_segments": 1539,
+        "paired_stories": 173,
+        "miou": 1.0,
+        "event_f1": 1.0,
+        "by_threshold": {
+          "0.3": {
+            "segment": {
+              "tp": 1539,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "story_recall": 1.0,
+            "story_tp": 173
+          },
+          "0.5": {
+            "segment": {
+              "tp": 1539,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "story_recall": 1.0,
+            "story_tp": 173
+          },
+          "0.7": {
+            "segment": {
+              "tp": 1539,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "story_recall": 1.0,
+            "story_tp": 173
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "story_all84_empty": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "story",
+        "matches": 84,
+        "predictions": 0,
+        "references": 173,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "predicted_segments": 0,
+        "reference_segments": 1539,
+        "paired_stories": 0,
+        "miou": 0.0,
+        "event_f1": 0.0,
+        "by_threshold": {
+          "0.3": {
+            "segment": {
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "story_recall": 0.0,
+            "story_tp": 0
+          },
+          "0.5": {
+            "segment": {
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "story_recall": 0.0,
+            "story_tp": 0
+          },
+          "0.7": {
+            "segment": {
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "story_recall": 0.0,
+            "story_tp": 0
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "story_all84_duplicate": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "story",
+        "matches": 84,
+        "predictions": 346,
+        "references": 173,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "predicted_segments": 3078,
+        "reference_segments": 1539,
+        "paired_stories": 173,
+        "miou": 0.5,
+        "event_f1": 0.6666666666666666,
+        "by_threshold": {
+          "0.3": {
+            "segment": {
+              "tp": 1539,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "story_recall": 1.0,
+            "story_tp": 173
+          },
+          "0.5": {
+            "segment": {
+              "tp": 1539,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "story_recall": 1.0,
+            "story_tp": 173
+          },
+          "0.7": {
+            "segment": {
+              "tp": 1539,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "story_recall": 1.0,
+            "story_tp": 173
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "story_exclude_known_dev_self": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "story",
+        "matches": 73,
+        "predictions": 145,
+        "references": 145,
+        "ignored_known_development_predictions": 28,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "predicted_segments": 1281,
+        "reference_segments": 1281,
+        "paired_stories": 145,
+        "miou": 1.0,
+        "event_f1": 1.0,
+        "by_threshold": {
+          "0.3": {
+            "segment": {
+              "tp": 1281,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "story_recall": 1.0,
+            "story_tp": 145
+          },
+          "0.5": {
+            "segment": {
+              "tp": 1281,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "story_recall": 1.0,
+            "story_tp": 145
+          },
+          "0.7": {
+            "segment": {
+              "tp": 1281,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "story_recall": 1.0,
+            "story_tp": 145
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "story_exclude_known_dev_empty": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "story",
+        "matches": 73,
+        "predictions": 0,
+        "references": 145,
+        "ignored_known_development_predictions": 0,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "predicted_segments": 0,
+        "reference_segments": 1281,
+        "paired_stories": 0,
+        "miou": 0.0,
+        "event_f1": 0.0,
+        "by_threshold": {
+          "0.3": {
+            "segment": {
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "story_recall": 0.0,
+            "story_tp": 0
+          },
+          "0.5": {
+            "segment": {
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "story_recall": 0.0,
+            "story_tp": 0
+          },
+          "0.7": {
+            "segment": {
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "story_recall": 0.0,
+            "story_tp": 0
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      },
+      "story_exclude_known_dev_duplicate": {
+        "protocol": "fanedit-eval-v2",
+        "status": "PROVISIONAL_DIAGNOSTIC_NOT_GOLD",
+        "task": "story",
+        "matches": 73,
+        "predictions": 290,
+        "references": 145,
+        "ignored_known_development_predictions": 56,
+        "thresholds": [
+          0.3,
+          0.5,
+          0.7
+        ],
+        "efficiency": {
+          "time_min_per_match": null,
+          "api_cost_usd_per_match": null,
+          "logged_matches": 0,
+          "complete": false
+        },
+        "predicted_segments": 2562,
+        "reference_segments": 1281,
+        "paired_stories": 145,
+        "miou": 0.5,
+        "event_f1": 0.6666666666666666,
+        "by_threshold": {
+          "0.3": {
+            "segment": {
+              "tp": 1281,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "story_recall": 1.0,
+            "story_tp": 145
+          },
+          "0.5": {
+            "segment": {
+              "tp": 1281,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "story_recall": 1.0,
+            "story_tp": 145
+          },
+          "0.7": {
+            "segment": {
+              "tp": 1281,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "story_recall": 1.0,
+            "story_tp": 145
+          }
+        },
+        "caveat": "Non-exhaustive provisional references; not human narrative or first-live evaluation."
+      }
+    },
+    "note": "Synthetic evaluator regression, not model performance."
+  },
+  "first_live_verified": false,
+  "full_video_verified": false,
+  "annotation_gold_verified": false,
+  "formal_eval_eligible": false,
   "http_calls": 0,
-  "all_pass": false,
-  "eval_v2_status": "NOT_RUN_ZIP_HELD"
+  "all_pass": true,
+  "offside_review": {
+    "schema": "fanedit_v129_offside_acceptance_v1",
+    "parent_zip_sha256": "39eb8df7869ea9902b77e8e82f1b35b97e9008f2b05df33dee2b2ac4a6eb3d22",
+    "changed_atom_ids": [
+      "FH-13B2AD5B-V1f1edb514be3:E:event_000222"
+    ],
+    "changed_public_event_ids": [
+      "FH-13B2AD5B-V1f1edb514be3:E:event_000222"
+    ],
+    "changed_public_video_ids": [
+      "FH-13B2AD5B-V1f1edb514be3"
+    ],
+    "changed_match_ids": [
+      "FH-13B2AD5B"
+    ],
+    "changed_story_ids": [
+      "ST-166-13B2AD5B"
+    ],
+    "changed_causal_ids": [],
+    "counts": {
+      "matches": 84,
+      "video_sources": 105,
+      "atomic_events": 24626,
+      "causal_chains": 674,
+      "story_chains": 173,
+      "story_segments": 1539,
+      "quarantined_events": 399,
+      "quarantined_causal": 78,
+      "quarantined_stories": 5,
+      "reconstructed_causal": 2,
+      "reconstructed_stories_provisional": 4,
+      "reconstructed_story_segments": 20,
+      "user_verified_reconstructed_story_segments": 7,
+      "score_patches_new": 14,
+      "score_patches_total": 44,
+      "score_context_only": 9,
+      "remaining_score_queue": 22,
+      "remaining_score_causal_impacts": 9,
+      "remaining_score_story_impacts": 7,
+      "quarantine_human_phase_evidence": 150,
+      "remaining_reconstructed_story_segment_occurrences": 13,
+      "new_user_verified_story_segment_occurrences": 4,
+      "new_user_reviewed_unique_clips": 3,
+      "known_development_matches": 11,
+      "story_subtypes_observed": 16,
+      "causal_subtypes_observed": 15,
+      "optional_exclude_known_dev_matches": 73,
+      "story_subtypes_defined": 16
+    },
+    "reference_membership_unchanged": true,
+    "terminal_window_limitation": {
+      "segment_id": "seg_007",
+      "window": [
+        7309.72,
+        7630.11
+      ],
+      "status": "coarse annotation retained; not localized first-live footage"
+    },
+    "human_goal_validity_confirmed": true,
+    "first_live_verified": false,
+    "full_video_verified": false,
+    "annotation_gold_verified": false,
+    "eval_v2_status": "PASS",
+    "eval_v2_regression_cases": 12,
+    "http_calls": 0,
+    "all_pass": true
+  }
 }
