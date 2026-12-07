@@ -1,0 +1,46 @@
+{
+  "schema": "sportscausal_class16_O5_R0_RECOVERY_PLAN_v1",
+  "audited_at": "2026-12-07T08:30:27+00:00",
+  "verdict_stage4": "RECOVERY_BLOCKED",
+  "disk_gate_required_before_any_run": true,
+  "o5_r0_consumes_api_budget": false,
+  "blocked_reasons": [
+    "Path A: no persisted agent checkpoint at ENOSPC site (missing phase8 files + corrupt round_result.json).",
+    "Path B: sixteen call artifacts are complete but no production replay provider/harness exists.",
+    "Path C: isolated rebuild+continue runner not implemented; out of scope for audit-only O5-R0."
+  ],
+  "if_unblocked_future_work": [
+    {
+      "step": 1,
+      "action": "Implement disk-backed FileReplayProvider mapped 1:1 to PAID_AUDIT usage_rows + saved request/response files; initialize counters http_attempts=16, est_cost_usd=0.03612405."
+    },
+    {
+      "step": 2,
+      "action": "Create isolated resume workdir on /mnt/data4; HTTP=0 dry-run must prove zero duplicate calls for stages 1-16 before any paid continuation."
+    },
+    {
+      "step": 3,
+      "action": "Entry: story_first_p3_cli --resume-trim-artifacts 02_round_01/story_first_p3 --resume-mp4 <v1_mp4> --outer-rounds 3 with replay-wrapped api, or equivalent continue_story_first entry after outer partial tree repair."
+    },
+    {
+      "step": 4,
+      "action": "Local ffmpeg re-render of outer_r02 trial_edl (no API), then outer P3 within remaining budget."
+    }
+  ],
+  "recovery_entry_points": {
+    "native": null,
+    "replay": "future: replay provider + story_first_p3_cli / continue_story_first",
+    "manual_rebuild": "future: data4 isolated copy + budget-seeded provider"
+  },
+  "estimated_additional_http_calls_if_continued_to_formal_final": {
+    "lower_bound": 4,
+    "upper_bound": 8,
+    "assumption": "outer r02 P3 + outer r03 + partial main r2-r3 within remaining 8-call cap; not executed in O5-R0"
+  },
+  "forbidden_recovery_shortcuts": [
+    "manual V2 selection",
+    "edit planner JSON outputs",
+    "fabricate round_result.json without agent-equivalent steps",
+    "promote frozen V0 as Formal Final"
+  ]
+}

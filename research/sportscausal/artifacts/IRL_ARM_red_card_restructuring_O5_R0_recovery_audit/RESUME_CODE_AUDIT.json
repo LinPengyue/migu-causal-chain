@@ -1,0 +1,59 @@
+{
+  "schema": "sportscausal_class16_O5_R0_RESUME_CODE_AUDIT_v1",
+  "audited_at": "2026-12-07T08:30:27+00:00",
+  "benchmark_git": "ec749a8f2dbf8cfec340b88a42c15c199aebde07",
+  "sources_read": [
+    "research/sportscausal/run_r3_original_agent.py",
+    "11.20sstory_chain/algo/story_video_agent_v3/story_e2e_agent.py",
+    "11.20sstory_chain/algo/story_video_agent_v3/story_first_outer.py",
+    "11.20sstory_chain/algo/story_video_agent_v3/story_first_p3_cli.py",
+    "11.20sstory_chain/algo/story_video_agent_v3/story_paid_eval.py",
+    "research/sportscausal/resume_story_first_after_adapter.py"
+  ],
+  "canonical_algo": "11.20sstory_chain/algo/story_video_agent_v3",
+  "o5_overlay_note": "Paid O5 run staged an overlay copy under 01_o5_paid_fanedit/overlay; resume audit uses canonical tip at ec749a8f unless O5 overlay SHAs are explicitly pinned for continuation.",
+  "prepared_dir_semantics": {
+    "flag": "--prepared-dir",
+    "file": "research/sportscausal/run_r3_original_agent.py",
+    "lines": "96,161-165",
+    "meaning": "Reuse frozen V0 render + provenance fields only; does not restore in-flight Story-First / outer-loop state or API budget counters."
+  },
+  "paths": {
+    "A_native_checkpoint": {
+      "ready": false,
+      "label": "NATIVE_RESUME_READY",
+      "evidence": [
+        "story_e2e_agent.run_story_e2e persists phase8_loop_state.json / story_e2e_audit.json on successful completion; all absent in O5 abort.",
+        "story_first_outer.continue_story_first (story_first_outer.py:87-252) runs outer rounds sequentially; round_result.json is written once per round at L236 after trial_render + P3, with no mid-round checkpoint.",
+        "O5 failure left story_first_outer/round_02/round_result.json at 0 bytes (ENOSPC); corrupt state cannot be resumed natively.",
+        "story_first_p3_cli.py:56-141 supports --resume-trim-artifacts for P3 local-trim checkpoint only, not ENOSPC partial outer round.",
+        "resume_story_first_after_adapter.py is template-specific (alternating_threats planner STOP_NO_ACTION) and requires prior report.json + phase8_loop_state with empty story_first_outer; incompatible with O5 red_card partial outer r02."
+      ]
+    },
+    "B_deterministic_replay": {
+      "ready": false,
+      "label": "DETERMINISTIC_REPLAY_READY",
+      "partial_forensics_ready": true,
+      "evidence": [
+        "build_capped_provider (story_paid_eval.py:59-121) always builds live ApiProvider(require_real=True); no disk-backed response replay for run_story_e2e.",
+        "PAID_AUDIT.json lists 16 http rows; all 16 usage/call artifacts exist under original_agent/ with http_ok true.",
+        "Forensic zero-HTTP check: outer round_02 trial_edl.json rebuilds bit-identically from v1_edl + p2_review intents via apply_candidate_revision (see REPLAY_VERIFICATION.json).",
+        "No runner flag wires saved generator_response.txt / planner_response / review_response into provider.chat for full end-to-end replay."
+      ]
+    },
+    "C_isolated_state_rebuild": {
+      "ready": false,
+      "evidence": [
+        "Theoretically copy V0/V1 + partial story_first_outer to /mnt/data4 workdir, seed budget at 16 calls / $0.03612405, re-render trial_mp4 locally, then call continue_story_first.",
+        "Not implemented in repo; would be new research entry script with anti-forgery guards.",
+        "Forbidden: hand-specified V2, edited planner outputs, fabricated round_result, promoting frozen V0 as Formal Final."
+      ]
+    }
+  },
+  "preferred_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "selected_for_o5_r0": null
+}

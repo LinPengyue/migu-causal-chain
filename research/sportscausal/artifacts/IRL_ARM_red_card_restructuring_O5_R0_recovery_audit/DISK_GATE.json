@@ -1,0 +1,54 @@
+{
+  "schema": "sportscausal_class16_O5_R0_DISK_GATE_v1",
+  "audited_at": "2026-12-07T08:30:27+00:00",
+  "cleanup_prerequisite": {
+    "task": "DISK_CLEANUP_20261207_v1",
+    "completed": true,
+    "o5_archive_integrity_ok": true
+  },
+  "gate_pass": true,
+  "gate_pass_conditions": [
+    "Future resume/run MUST use --out-dir under /mnt/data4 with >=5 GiB headroom.",
+    "Avoid large render scratch on /data2 (ENOSPC caused round_result corruption)."
+  ],
+  "data2": {
+    "filesystem": "/dev/nvme1n1",
+    "size_bytes": 3936820731904,
+    "used_bytes": 3721306726400,
+    "avail_bytes": 15457878016,
+    "use_pct": "100%",
+    "mounted": "/data2",
+    "inodes": 233000000,
+    "iused": 5200000,
+    "ifree": 228000000,
+    "iuse_pct": "3%",
+    "user_quota_queryable": false,
+    "resume_write_risk": "HIGH"
+  },
+  "data4": {
+    "filesystem": "/dev/sdb4",
+    "size_bytes": 3936046055424,
+    "used_bytes": 1061341728768,
+    "avail_bytes": 2674687565824,
+    "use_pct": "29%",
+    "mounted": "/mnt/data4"
+  },
+  "o5_interrupt_site": {
+    "path": "/data2/lpy1/worktrees/migu-sportscausal-template-gen/research/sportscausal/artifacts/IRL_ARM_red_card_restructuring_O5_O6_v1",
+    "failure": {
+      "error": "OSError: [Errno 28] No space left on device",
+      "where": "story_first_outer.continue_story_first → write_json(round_02/round_result.json)",
+      "filesystem": "/data2",
+      "paid_retry": false,
+      "fake_video": false,
+      "partial_artifacts_retained": true
+    }
+  },
+  "estimated_future_artifacts": {
+    "total_recommended_free_gb": 5,
+    "render_temp_scratch_gb": 2,
+    "note_mb_per_candidate_mp4": 35
+  },
+  "benchmark_git": "ec749a8f2dbf8cfec340b88a42c15c199aebde07",
+  "http_calls_this_stage": 0
+}

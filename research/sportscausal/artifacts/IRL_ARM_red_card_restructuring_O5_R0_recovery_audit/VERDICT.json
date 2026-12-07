@@ -1,0 +1,46 @@
+{
+  "schema": "sportscausal_class16_O5_R0_VERDICT_v1",
+  "audited_at": "2026-12-07T08:30:27+00:00",
+  "status": "RECOVERY_BLOCKED",
+  "disk_gate_pass": true,
+  "disk_gate_note": "Pass conditional: future run output/scratch on /mnt/data4 (>=5 GiB). /data2 ~15 GiB free at df 100% — high ENOSPC risk for renders.",
+  "benchmark": {
+    "fanedit": "FanEdit v1.2.9-offside-review",
+    "zip_sha256_prefix": "5938a7da"
+  },
+  "git_dual_branch_tip": "ec749a8f2dbf8cfec340b88a42c15c199aebde07",
+  "http_calls_this_stage": 0,
+  "budget": {
+    "historical_http_calls": 16,
+    "historical_est_cost_usd": 0.03612405,
+    "remaining_calls_under_cap": 8,
+    "remaining_cost_usd_under_cap": 0.06387595,
+    "cap_http_calls": 24,
+    "cap_cost_usd": 0.1
+  },
+  "evidence_summary": {
+    "complete": [
+      "V0/V1 EDL+MP4",
+      "main P1-P3",
+      "outer r02 P1/P2/planner/trial_edl",
+      "16/16 API usage artifacts"
+    ],
+    "corrupt": [
+      "story_first_outer/round_02/round_result.json (0 bytes)"
+    ],
+    "missing": [
+      "outer r02 trial_mp4",
+      "outer r02 p3",
+      "story_first_outer_comparison.json",
+      "phase8_loop_state.json",
+      "story_e2e_audit.json",
+      "report.json",
+      "status_gates.json"
+    ],
+    "deterministic_forensics_ok": [
+      "trial_edl rebuild matches archived trial_edl.json",
+      "v1 EDL SHA consistent across candidate_edl / v1_edl / selected_preview_edl"
+    ]
+  },
+  "next_stage_requirement": "Deliver replay-capable resume harness (Path B) before consuming remaining 8 API calls."
+}
