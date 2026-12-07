@@ -40,6 +40,16 @@ def validate_source_events(evidence,doc):
     return events
 
 def _role(n, template_id=None):
+    if template_id=="red_card_restructuring" and n.get("node_type")=="anchor":
+        kind=n.get("kind")
+        if kind in {"pre_score","post_score"}:
+            b=n["goal_roles"][0]["score_binding"]
+            check(b["event_id"]==n.get("goal_event_id") and b["event_id"] in n["event_ids"]
+                  and b["score_after"]==n["score"] and b["score_beneficiary"]==n["actor"],
+                  "red-card score binding mismatch")
+            return "red_card_"+kind+"_"+str(b["path_index"])+"_goal_action"
+        if kind=="dismissal":return "red_card_dismissal"
+        if kind in {"pre_attack","pre_keeper","post_attack","post_keeper"}:return "red_card_"+kind
     if template_id=="adjudication_turning_point" and n.get("node_type")=="anchor":
         if n.get("kind")=="adjudication_setback":
             check(n.get("score_increment") is False and n.get("cancelled_goal_context_ids"),"invalid adjudication setback")
@@ -239,6 +249,9 @@ def _sustained_threat(graph):
 def _adjudication_story(graph):
     return graph["template_id"]=="adjudication_turning_point" and graph.get("composition_policy")=="adjudication_reviewed_window_turning_point"
 
+def _red_card_story(graph):
+    return graph["template_id"]=="red_card_restructuring" and graph.get("composition_policy")=="red_card_observed_response_arc"
+
 def _player_story(graph):
     return (graph["template_id"]=="player_threat_to_goal"
             and graph.get("composition_policy")=="player_identity_bound_threat_then_goal")
@@ -340,6 +353,9 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         check(_adjudication_story(graph) and graph.get("adapter_authorized") is True
               and graph.get("historical_review_reuse",{}).get("first_live_verified") is False
               and not any(n["node_type"]=="missing" for n in graph["nodes"]), "adjudication localization/reuse gate closed")
+    if graph["template_id"]=="red_card_restructuring":
+        check(_red_card_story(graph) and graph.get("adapter_authorized") is True
+              and not any(n["node_type"]=="missing" for n in graph["nodes"]), "red-card preview gate closed")
     use_legacy=seed=="legacy" or (seed=="auto" and graph["agent_seed"]["file"]=="legacy_seed.json")
     if use_legacy:
         check(graph["template_id"]=="comeback" and isinstance(legacy,dict),"native comeback seed required")
@@ -397,6 +413,29 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
                 if eid in event_ids and w[0]<=evidence["atoms"][eid]["t"]<=w[1]))
             check(len(goal_atom_ids)<=1,"multiple distinct goals in sustained threat row")
             if goal_atom_ids:role="sustained_"+goal_atom_ids[0]+"_goal_action"
+        if not use_legacy and _red_card_story(graph):
+            from goal_role_semantics import is_goal,cancelled_goal
+            from story_materializer import windows_for
+            ns=[nodes[nid] for nid in anchors]
+            check(ns and [z["window"] for z in windows_for(evidence,event_ids)]==[w],"red-card source windows mismatch")
+            gs=[n for n in ns if n.get("kind") in {"pre_score","post_score"}]
+            ds=[n for n in ns if n.get("kind")=="dismissal"]
+            check(len(gs)<=1 and len(ds)<=1 and not (gs and ds),"mixed red-card score/dismissal")
+            check(not any(cancelled_goal(evidence["atoms"][eid]) or evidence["atoms"][eid]["type"]=="Full_time" for eid in event_ids),
+                  "unlocalized cancellation or terminal marker in red-card seed")
+            if gs:
+                n=gs[0];eid=n["goal_event_id"]
+                check(eid in event_ids and is_goal(evidence["atoms"][eid]) and not cancelled_goal(evidence["atoms"][eid])
+                      and w[0]<=evidence["atoms"][eid]["t"]<=w[1],"red-card score anchor mismatch")
+                goal_atom_ids=[eid];role=_role(n,graph["template_id"])
+            elif ds:
+                n=ds[0]
+                check(n["dismissal"]["dismissed_team"]==n["actor"] and set(n["event_ids"])<=set(event_ids)
+                      and n["dismissal"]==graph["source_candidate"]["dismissal"],"red-card dismissal mismatch")
+                role=_role(n,graph["template_id"])
+            else:
+                n=next((n for n in ns if n.get("kind") in {"pre_keeper","post_keeper"}),ns[0])
+                role=_role(n,graph["template_id"])
         if not use_legacy and _adjudication_story(graph):
             from goal_role_semantics import is_goal,cancelled_goal
             ns=[nodes[nid] for nid in anchors]
@@ -506,7 +545,7 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
         if goal_atom_ids:
             row.update(goal_anchor_t_sec=evidence["atoms"][goal_atom_ids[0]]["t"],
                        goal_event_id=goal_atom_ids[0],tactical_role=(
-                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or _player_story(graph) or _adjudication_story(graph) or
+                           "scoring_outcome" if (graph["template_id"] in {"score_seesaw","penalty_shootout"} or _player_story(graph) or _adjudication_story(graph) or _red_card_story(graph) or
                                (_layered_phase(graph) and any(
                                nodes[nid].get("kind")=="phase_transition_score" for nid in anchors)) or
                                (_sustained_threat(graph) and any(nodes[nid].get("kind")=="sustained_score_outcome" for nid in anchors)))
@@ -697,6 +736,24 @@ def adapt(graph,initial,legacy,tasks,context,evidence,events,*,seed="auto"):
             essential["context_policy"]+=" Preserve explicit opponent interruption and phase boundary anchors. Treat subsequent attacks as observed resumption, not direct causal effects or continuous possession."
             agent_context.update({k:deepcopy(essential[k]) for k in
                 ("phase_structure","phase_boundary_event_ids","interruption_structure","context_policy")})
+    if _red_card_story(graph):
+        c=graph["source_candidate"];d=c["dismissal"]
+        check(graph["subjects"]==[d["dismissed_team"]] and len([n for n in nodes.values() if n.get("kind")=="dismissal"])==1,
+              "red-card protagonist or dismissal mismatch")
+        expected={n["goal_event_id"] for n in nodes.values() if n.get("kind") in {"pre_score","post_score"}}
+        check(expected=={x["event_id"] for x in agent_context["goal_targets"]}==
+              {r["goal_event_id"] for r in rows if r.get("goal_event_id")},"red-card valid goal targets mismatch")
+        check(not conflicts,"red-card preview overlaps known nonlive")
+        essential["goal_targets"]=deepcopy(agent_context["goal_targets"])
+        essential["initial_story_structure"]=deepcopy(agent_context["required_nodes"])
+        essential["dismissal"]={k:deepcopy(d[k]) for k in ("event_ids","dismissed_team","dismissed_player_number",
+            "opposing_team","window","action_t_sec","annotated_manpower_delta","absolute_player_counts")}
+        essential["score_development"]=deepcopy(c["score_development"])
+        essential["cancelled_attempts"]=deepcopy(c["cancelled_context"])
+        essential["terminal_context"]=deepcopy(c["terminal_context"])
+        essential["context_policy"]="Develop the dismissed team's match background, actual dismissal, independently observed attacking and defensive responses and valid score changes. Do not infer absolute player counts, uninterrupted dominance or causal effects. A keeper rescue need not imply an identified opposing shot. Cancelled goals are not scoring targets; do not add one unless both action and actual decision are localized. Never use a coarse full-time annotation as a clip; locate the actual whistle separately. Add only meaningful first-live material; no replay or slow motion."
+        agent_context.update({k:deepcopy(essential[k]) for k in ("initial_story_structure","dismissal","score_development",
+            "cancelled_attempts","terminal_context","context_policy")})
     if _adjudication_story(graph):
         c=graph["source_candidate"];d=c["decision_setback"]
         ns=[n for n in nodes.values() if n.get("kind")=="adjudication_setback"]
