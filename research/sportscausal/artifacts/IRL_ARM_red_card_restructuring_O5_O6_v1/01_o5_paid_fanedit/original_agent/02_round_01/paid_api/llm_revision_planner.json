@@ -1,0 +1,98 @@
+{
+  "raw_excerpt": "{\n  \"decision\": \"UNRESOLVED\",\n  \"rationale\": \"The only diagnosed issue is a source-time jump between seg:1 and seg:2, which is explicitly classified as a temporal discontinuity only, with severity info and story_defect_confirmed=false. The VLM critic summary is empty and video observations are UNAVAILABLE, so no confirmed story defect exists. No search candidate has FIRST_LIVE_VERIFIED or REVIEW_SUPPORTED status, so no search_add is permitted. All existing segments are protected goal segments. Per constraints, a source-time jump alone is normal highlight compression and must not trigger an edit.\",\n  \"revision_intents\": [],\n  \"story_first_trial\": {\n    \"selections\": [\n      {\n        \"proposal_id\": \"interval_05:H1\",\n        \"event_ids\": [\n          \"event_000176\",\n          \"event_000177\",\n          \"event_000178\",\n          \"event_000180\"\n        ],\n        \"relation_ids\": [\n          \"r1\"\n        ]\n      }\n    ],\n    \"rationale\": \"The interval between seg:5 and seg:6 is the closest to the goal action and contains a compact, concrete sequence (aerial duel, foul, card, corner kick) that could clarify the immediate pre-goal game state. This is the most story-relevant unobserved window for the red-card restructuring goal, and the events are all new_window_events with no known replay or slow-mo. The hypothesis is explicitly unverified and requests video observation only.\",\n    \"revised_relations\": [\n      {\n        \"source_event_id\": \"event_000177\",\n        \"target_event_id\": \"event_000180\",\n        \"relation_type\": \"narrative_association\",\n        \"claim\": \"犯规出牌后角球或为后续攻势铺垫，尚属推测\"\n      }\n    ]\n  }\n}",
+  "parsed": {
+    "decision": "UNRESOLVED",
+    "rationale": "The only diagnosed issue is a source-time jump between seg:1 and seg:2, which is explicitly classified as a temporal discontinuity only, with severity info and story_defect_confirmed=false. The VLM critic summary is empty and video observations are UNAVAILABLE, so no confirmed story defect exists. No search candidate has FIRST_LIVE_VERIFIED or REVIEW_SUPPORTED status, so no search_add is permitted. All existing segments are protected goal segments. Per constraints, a source-time jump alone is normal highlight compression and must not trigger an edit.",
+    "revision_intents": [],
+    "story_first_trial": {
+      "selections": [
+        {
+          "proposal_id": "interval_05:H1",
+          "event_ids": [
+            "event_000176",
+            "event_000177",
+            "event_000178",
+            "event_000180"
+          ],
+          "relation_ids": [
+            "r1"
+          ]
+        }
+      ],
+      "rationale": "The interval between seg:5 and seg:6 is the closest to the goal action and contains a compact, concrete sequence (aerial duel, foul, card, corner kick) that could clarify the immediate pre-goal game state. This is the most story-relevant unobserved window for the red-card restructuring goal, and the events are all new_window_events with no known replay or slow-mo. The hypothesis is explicitly unverified and requests video observation only.",
+      "revised_relations": [
+        {
+          "source_event_id": "event_000177",
+          "target_event_id": "event_000180",
+          "relation_type": "narrative_association",
+          "claim": "犯规出牌后角球或为后续攻势铺垫，尚属推测"
+        }
+      ]
+    }
+  },
+  "usage": {
+    "prompt_tokens": 17550,
+    "completion_tokens": 393,
+    "total_tokens": 17943,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "call_audit": {
+    "model": "DeepSeek-V4-Pro-0813",
+    "provider_mode": "real",
+    "logical_role": "revision_planner",
+    "thinking_object_disabled_sent": true,
+    "thinking_params_sent": false,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "prompt_tokens": 17550,
+    "completion_tokens": 393,
+    "reasoning_tokens": 0,
+    "text_tokens": null,
+    "finish_reason": "stop",
+    "visible_output_chars": 1622,
+    "est_cost_usd": 0.0028683,
+    "http_ok": true,
+    "empty_content": false
+  },
+  "request_audit": {
+    "role": "planner",
+    "model": "DeepSeek-V4-Pro-0813",
+    "request_profile": "default",
+    "token_param_configured": "max_tokens",
+    "token_param_sent": "max_tokens",
+    "token_limit_sent": 1200,
+    "temperature_sent": 0.1,
+    "stream_sent": false,
+    "thinking_params_sent": false,
+    "thinking_object_disabled_sent": true,
+    "enable_thinking_sent": null,
+    "thinking_budget_sent": null,
+    "sends_both_token_params": false,
+    "sends_both_thinking_formats": false,
+    "message_count": 2,
+    "video_rsi_compat_note": "Video-RSI PinnedProvider.chat sends temperature, max_tokens, thinking={'type':'disabled'}, stream=false. Official max_tokens=8192 must NOT be copied into this project; local HTTP/token/cost caps still apply.",
+    "paratera_thinking_object_documented": false
+  },
+  "response_audit": {
+    "finish_reason": "stop",
+    "reasoning_tokens": 0,
+    "visible_output_chars": 1622,
+    "usage_keys_present": [
+      "completion_tokens",
+      "completion_tokens_details",
+      "prompt_tokens",
+      "prompt_tokens_details",
+      "total_tokens"
+    ],
+    "has_completion_tokens_details": true,
+    "reasoning_content_present": false,
+    "completion_tokens_reported": 393,
+    "output_token_limit": 1200,
+    "output_budget_exceeded": false
+  },
+  "finish_reason": "stop"
+}

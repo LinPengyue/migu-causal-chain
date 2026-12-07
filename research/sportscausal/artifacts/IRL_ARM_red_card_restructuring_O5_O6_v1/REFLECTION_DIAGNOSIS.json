@@ -1,0 +1,71 @@
+{
+  "schema": "sportscausal_class16_O5_O6_REFLECTION_DIAGNOSIS_v1",
+  "created_at": "2026-12-07T05:42:20.304185+00:00",
+  "run_status": "PARTIAL_ENOSPC_ABORT",
+  "focus_checklist": {
+    "1_autonomous_post_last_valid_goal_plot": {
+      "discovered": false,
+      "evidence": "P1 interval inventories max source_pts_sec=6043.21; last valid goal event_000181 ends 6055.92; no interval searched after last EDL anchor. V1 inserts only 5962–6045 (pre-goal). Outer trial (not accepted) inserts 5309–5480 (between red-card responses), still before last goal."
+    },
+    "2_cancelled_goal_000222_in_pipeline": {
+      "in_P1_hypotheses": false,
+      "in_planner_selection": false,
+      "in_observe_or_p2": false,
+      "in_critic_or_revision_actions": false,
+      "present_in_frozen_story_plan_template_context": true,
+      "note": "event_000222 appears only inside prepared frozen_story_plan.a_story_template_context.cancelled_attempts / story_diagnosis mirror (seed template context from prepared-dir), not as an agent-chosen hypothesis, observation target, planner selection, or EDL insert. No O5-time human ST-166 hint injection.",
+      "atom_window": [
+        7186.97,
+        7197.2
+      ]
+    },
+    "3_full_time_000235_independent_visual_localization": {
+      "localized": false,
+      "present_in_template_terminal_context": true,
+      "note": "event_000235 listed in frozen_story_plan.terminal_context.markers with localized=false; no independent VLM localization or EDL segment. Coarse annotation window 7309.72–7630.11 (320.39s)."
+    },
+    "4_pending_observation_tasks_entered_executable_flow": {
+      "main_round_story_first_source_review_ran": true,
+      "main_round_p3_caption_ran": true,
+      "outer_round_p2_review_ran": true,
+      "note": "Observation/review calls executed for selected windows. Post-goal cancelled/FT tasks were never promoted into executable observe targets."
+    },
+    "5_narrative_value_of_new_clips_for_post_red_restructure": {
+      "v1_added_roles": [
+        "buildup_bridge_action",
+        "buildup_bridge_action"
+      ],
+      "v1_added_events": [
+        "event_000176",
+        "event_000177",
+        "event_000178",
+        "event_000180"
+      ],
+      "assessment": "V1 bridges sit immediately before the sole valid goal (aerial duel/foul/card/corner), potentially useful pre-goal tension; human review required for post-red restructure value. Outer trial proposed mid-block pressure (144/153/155/157) but was not accepted."
+    },
+    "6_redundancy_repeat_saves_set_pieces_ordinary_bg": {
+      "risk": "possible",
+      "note": "Baseline already stacks multiple red_card_post_keeper saves; V1 adds foul/card/set-piece bridge rather than another save. Outer planner explicitly rejected generic throw-ins/dead-ball waiting, but trial still expanded mid-block duel/foul/card cluster (not accepted)."
+    },
+    "7_core_red_card_and_sole_valid_goal_retained": {
+      "retained_in_v0": true,
+      "retained_in_v1": true,
+      "red_card_event": "event_000128",
+      "sole_valid_goal_event": "event_000181"
+    }
+  },
+  "search_horizon_diagnosis": {
+    "mechanism_searched_past_last_anchor": false,
+    "max_prepared_inventory_pts_sec": 6043.21,
+    "last_valid_goal_end_sec": 6055.92,
+    "cancelled_goal_start_sec": 7186.97,
+    "full_time_window": [
+      7309.72,
+      7630.11
+    ],
+    "fix_in_this_experiment": false,
+    "note": "Original Story-First interval construction did not open a post-last-goal search window; diagnosis only — no mechanism repair in O5–O6."
+  },
+  "benchmark_not_used_to_select_formal_final": true,
+  "formal_final_equals_native_decision": null
+}

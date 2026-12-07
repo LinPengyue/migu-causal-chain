@@ -1,0 +1,82 @@
+{
+  "edl_modified": false,
+  "first_live_certified": false,
+  "hypotheses": [
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若136至139间无球权转换或攻防延续则假设不成立"
+      ],
+      "hypothesis_id": "H1",
+      "mechanism_key": "throwin_restart_sequence",
+      "narrative_summary": "红牌后亚美尼亚门将救险，随后界外球重启，可能形成短暂攻防交替节奏。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "掷球方与落点方向",
+          "question": "界外球由哪队掷出并指向何处？",
+          "target_id": "event:event_000137"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "救险后至界外球再至后续事件或为同一攻防段落",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "narrative_association",
+          "source_event_id": "event_000136",
+          "target_event_id": "event_000139"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000136",
+        "event_000137",
+        "event_000138",
+        "event_000139"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    },
+    {
+      "causal_claim_validated": false,
+      "eligible_for_edl": false,
+      "expected_story_contribution": "",
+      "falsification_conditions": [
+        "若136后立即恢复开放进攻且无死球则假设不成立"
+      ],
+      "hypothesis_id": "H2",
+      "mechanism_key": "post_rescue_dead_ball_phase",
+      "narrative_summary": "门将救险后比赛进入死球与重启阶段，可能打断此前连续攻势。",
+      "observation_queries": [
+        {
+          "discriminating_signal": "比赛是否停顿重启",
+          "question": "该时刻是否处于死球或重启状态？",
+          "target_id": "event:event_000138"
+        }
+      ],
+      "possible_intermediate_states": [],
+      "proposed_long_range_relations": [
+        {
+          "claim": "救险后或转入死球重启状态，非持续压迫",
+          "evidence_status": "UNVERIFIED_MODEL_HYPOTHESIS",
+          "relation_type": "state_transition",
+          "source_event_id": "event_000136",
+          "target_event_id": "event_000138"
+        }
+      ],
+      "supporting_event_ids": [
+        "event_000136",
+        "event_000137",
+        "event_000138"
+      ],
+      "uncertain_claims": [],
+      "video_observed": false
+    }
+  ],
+  "insufficient_evidence_reason": "",
+  "rejected": [],
+  "schema": "story_first_hypotheses_poc_v1",
+  "status": "UNVERIFIED_HYPOTHESES",
+  "truth_claim": false
+}
