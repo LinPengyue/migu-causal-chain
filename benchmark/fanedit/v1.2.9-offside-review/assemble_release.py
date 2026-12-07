@@ -71,10 +71,24 @@ def audit(root):
 
 def revise(root):
     inv=audit(root)
-    # Fail closed on a dependent reference; a semantic repair must be reviewed
-    # against its actual source, not silently inferred from a label or score.
-    e.require(not inv["linked_causal_rows"] and not inv["linked_story_rows"],
-              "DEPENDENT_REFERENCE_REVIEW_REQUIRED: use --audit-out before release")
+    # Exact reviewed reference disposition only; all unexpected dependencies block.
+    ref=e.load(ROOT/"ST166_dependent_reference_repair.json")
+    old_story,new_story=ref["before_story"],ref["after_story"]
+    e.require(ref["parent_zip_sha256"]==PARENT and not inv["linked_causal_rows"]
+              and inv["linked_story_rows"]==[old_story]
+              and old_story["story_id"]==new_story["story_id"]=="ST-166-13B2AD5B"
+              and old_story["match_id"]==new_story["match_id"]==TARGET,
+              "unexpected dependent references")
+    expected=deepcopy(old_story)
+    for k in ("story_title","story_summary","story_outcome"):expected[k]=new_story[k]
+    segs=[s for s in expected["segments"] if s["segment_id"]=="seg_006"]
+    e.require(len(segs)==1 and EID in segs[0]["event_ids"]
+              and segs[0]["score_observed"]=="1:0","reference binding mismatch")
+    changed=next(s for s in new_story["segments"] if s["segment_id"]=="seg_006")
+    for k in ("description","narrative_function"):segs[0][k]=changed[k]
+    e.require(expected==new_story and len(expected["segments"])==7
+              and not new_story["first_live_verified"] and not new_story["is_benchmark_gold"],
+              "reference scope drift")
     patch=e.load(ROOT/PATCH);old,new=patch["before_atom"],patch["after_atom"]
     hashes={p.relative_to(root).as_posix():sha(p) for p in root.rglob("*") if p.is_file()}
     public=e.readl(root/"event_inputs.jsonl")
@@ -89,6 +103,7 @@ def revise(root):
         e.TARGET=TARGET
         e.require(e.replace_rows(root/"atomic_events.jsonl","event_id",[old],[new])==1,"atom replacement")
         e.require(e.replace_rows(root/"event_inputs.jsonl","video_id",[old_public],[new_public])==1,"public replacement")
+        e.require(e.replace_rows(root/"story_chains.jsonl","story_id",[old_story],[new_story])==1,"reference replacement")
         if new_match!=old_match:
             e.require(e.replace_rows(root/"matches.jsonl","match_id",[old_match],[new_match])==1,"match exposure replacement")
     finally:e.TARGET=saved
@@ -103,14 +118,15 @@ def revise(root):
     report={"schema":"fanedit_v129_offside_acceptance_v1","parent_zip_sha256":PARENT,
         "changed_atom_ids":[EID],"changed_public_event_ids":[EID],"changed_public_video_ids":[VIDEO],
         "changed_match_ids":[TARGET] if old_match!=new_match else [],
-        "changed_story_ids":[],"changed_causal_ids":[],"counts":counts,
+        "changed_story_ids":[old_story["story_id"]],"changed_causal_ids":[],"counts":counts,
+        "reference_membership_unchanged":True,"terminal_window_limitation":ref["known_terminal_window_limitation"],
         "human_goal_validity_confirmed":True,"first_live_verified":False,"full_video_verified":False,
         "annotation_gold_verified":False,"eval_v2_status":"PASS","eval_v2_regression_cases":12,
         "http_calls":0,"all_pass":True}
     m.update(version=VERSION,status="V1_2_9_OFFSIDE_REVIEW_CANDIDATE",counts=counts,
              input_change_scope=scope,offside_review=report,formal_eval_eligible=False,full_video_verified=False,
              annotation_gold_verified=False,
-             formal_eval_scope="One public input description correction relative to v1.2.8; affected match is known development. Do not relabel stale predictions as new-input runs.",
+             formal_eval_scope="One public input correction and one dependent reference semantic repair relative to v1.2.8; affected match is known development. Do not relabel stale predictions as new-input runs.",
              notes=list(m.get("notes",[]))+["IRL ARM 000222: human confirmed offside cancellation; source identity, timing, score observations and type preserved."])
     e.dump(root/"manifest.json",m);e.dump(root/"summary.json",m)
     val=e.load(root/"validation.json");val.update(version=VERSION,counts={**val["counts"],**counts},
@@ -120,10 +136,11 @@ def revise(root):
     readme=root/"README.md"
     readme.write_text("# FanEdit v1.2.9 offside review candidate\n\nHuman-confirmed disallowed goal in IRL ARM; one corrected description, no new atoms or clip windows. Not full visual certification.\n\n"+readme.read_text(encoding="utf-8"),encoding="utf-8")
     with (root/"TEST_LOG.txt").open("a",encoding="utf-8") as f:f.write("\nV1.2.9: one goal-validity correction; frozen evaluator 12 checks PASS; HTTP=0.\n")
-    allowed={"atomic_events.jsonl","event_inputs.jsonl","matches.jsonl","manifest.json","summary.json","validation.json","README.md","TEST_LOG.txt","SHA256SUMS"}
+    allowed={"atomic_events.jsonl","event_inputs.jsonl","story_chains.jsonl","matches.jsonl","manifest.json","summary.json","validation.json","README.md","TEST_LOG.txt","SHA256SUMS"}
     for k,h in hashes.items():
         if k not in allowed:e.require(sha(root/k)==h,"immutable drift "+k)
     e.dump(root/"review"/PATCH,patch)
+    e.dump(root/"review"/"ST166_dependent_reference_repair.json",ref)
     e.dump(root/"review"/"offside_dependency_audit.json",inv)
     e.dump(root/"review"/"offside_validation.json",report)
     e.dump(root/"review"/"eval_v2_v129_regression.json",reg)
