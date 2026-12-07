@@ -1,0 +1,61 @@
+{
+  "schema": "fanedit_v129_offside_ACCEPTANCE_v1",
+  "created_at": "2026-12-07T02:57:33.238331+00:00",
+  "version": "1.2.9-offside-review",
+  "status": "DEPENDENT_REFERENCE_REVIEW_REQUIRED",
+  "publish_zip": false,
+  "zip_path": null,
+  "zip_sha256": null,
+  "parent_zip_sha256": "39eb8df7869ea9902b77e8e82f1b35b97e9008f2b05df33dee2b2ac4a6eb3d22",
+  "gate": "assemble_release fail-closed: linked_story_rows non-empty",
+  "human_goal_validity_confirmed": true,
+  "event_000222": "offside_cancellation_confirmed",
+  "affected_reference_archive": "benchmark/fanedit/v1.2.9-offside-review/_affected_reference_archive",
+  "linked_story_ids": [
+    "ST-166-13B2AD5B"
+  ],
+  "erroneous_valid_goal_descriptions": [
+    {
+      "story_id": "ST-166-13B2AD5B",
+      "segment_id": "seg_006",
+      "description": "爱尔兰球员进球",
+      "source_id": "event_000222",
+      "source_type": "source_event",
+      "start_sec": 7186.97,
+      "end_sec": 7197.2,
+      "score_observed": "1:0",
+      "issue": "describes valid goal / score progress while human confirmed offside cancellation for event_000222"
+    }
+  ],
+  "story_level_claims": {
+    "story_id": "ST-166-13B2AD5B",
+    "story_title": "亚美尼亚少打一人后门将屡次化险，爱尔兰两次破门",
+    "story_summary": "0:0时亚美尼亚球员吃红牌。其门将随后连续三次扑救，爱尔兰在0:0时得分，又在1:0时取得第二球，比赛结束。",
+    "story_outcome": "红牌后长期防守并两次失球",
+    "n_segments": 7,
+    "likely_stale_two_goal_narrative": true
+  },
+  "n_linked_causal": 0,
+  "n_linked_story": 1,
+  "parent_cardinality": {
+    "matches": 84,
+    "videos": 105,
+    "atomic_events": 24626,
+    "known_development_matches_parent": 10,
+    "FH-13B2AD5B_development_exposure_parent": "unverified"
+  },
+  "unchanged_until_disposition": [
+    "story_chains.jsonl",
+    "causal_chains.jsonl",
+    "official ZIP"
+  ],
+  "notes": [
+    "Human confirmed event_000222 offside cancellation; atom description patch ready.",
+    "ST-166-13B2AD5B seg_006 still labels event_000222 as valid 爱尔兰球员进球 with score_observed 1:0; title/summary claim two goals.",
+    "Per release gate: archive linked reference content; do not publish ZIP until explicit reviewed disposition of ST-166.",
+    "Prediction/O1.2 must not read ST-166 or this dependency audit as model input."
+  ],
+  "http_calls": 0,
+  "all_pass": false,
+  "eval_v2_status": "NOT_RUN_ZIP_HELD"
+}
