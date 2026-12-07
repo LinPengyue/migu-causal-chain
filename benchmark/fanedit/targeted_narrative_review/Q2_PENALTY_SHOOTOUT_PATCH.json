@@ -1,0 +1,140 @@
+{
+  "schema": "fanedit.targeted_narrative_patch.v1",
+  "base": {
+    "commit": "5938a7da96ddd806a712975fcd6d21a136fb19c0",
+    "zip_sha256": "64b1d532c6ca69d0e4d5f068372ab86bdf48502ae06850260ed19d47c7c576a6",
+    "stories": 173,
+    "segments": 1539
+  },
+  "status": "SEMANTIC_REVIEW_COMPLETE_PATCH_PENDING_SOURCE_CONSISTENCY_AND_REPACK",
+  "scope": "Prior development case ST-194: penalty shootout semantics and decisive narrative closure only. No broad cleanup.",
+  "invariants": {
+    "preserve_all_segments": true,
+    "preserve_segment_order": true,
+    "preserve_windows": true,
+    "preserve_event_ids": true,
+    "preserve_category_and_subtype": true,
+    "no_model_api": true,
+    "no_claim_of_first_live_visual_verification": true
+  },
+  "reviewed": [
+    {
+      "story_id": "ST-194-C3E25598",
+      "segments": 15,
+      "decision": "retain previously repaired reference"
+    },
+    {
+      "story_id": "ST-027-DECD9562",
+      "segments": 32,
+      "decision": "retain all 32; 6 setup/development segments and 26 alternating kicks, including decisive crossbar miss",
+      "evidence": [
+        "https://gtfc.co.uk/grimsby-town-stun-manchester-united-in-carabao-cup-thriller-at-blundell-park/"
+      ]
+    }
+  ],
+  "patches": [
+    {
+      "story_id": "ST-195-877C3E55",
+      "expected_segments": 11,
+      "reason": "Spain scored no shootout penalties. First Spanish attempt struck post; Bono saved two, not three. Existing 7 kick clips correspond to the complete shootout.",
+      "evidence": [
+        "https://www.fifa.com/fr/tournaments/mens/worldcup/qatar2022/articles/parcours-maroc-coupe-du-monde-fifa-qatar-2022-un-an-jour-pour-jour",
+        "https://www.fifa.com/es/articles/marruecos-dio-el-golpe-y-elimino-a-espana-por-penales-copa-mundial-qatar-2022"
+      ],
+      "story_fields": {
+        "story_title": "双方120分钟僵持后点球决胜：摩洛哥两次扑救与末罚命中",
+        "story_summary": "双方在0:0时多次化解射门和门线威胁，常规及加时均未破门。点球大战中摩洛哥率先命中，西班牙首罚击中门柱；摩洛哥再进一球，布努扑出西班牙第二罚。摩洛哥第三罚被扑，布努随后再度化险，阿什拉夫·哈基米末罚命中，摩洛哥获胜。",
+        "story_outcome": "比赛比分0:0，独立点球比分摩洛哥3:0西班牙，摩洛哥获胜"
+      },
+      "segment_fields": {
+        "seg_004": {
+          "description": "摩洛哥首罚命中"
+        },
+        "seg_005": {
+          "description": "西班牙首罚击中门柱，未能命中",
+          "narrative_function": "对手首罚失误，形成早期优势差"
+        },
+        "seg_006": {
+          "description": "摩洛哥第二罚命中"
+        },
+        "seg_007": {
+          "description": "摩洛哥门将布努扑出西班牙第二罚"
+        },
+        "seg_008": {
+          "description": "摩洛哥第三罚被西班牙门将扑出"
+        },
+        "seg_009": {
+          "description": "布努扑出西班牙第三罚",
+          "narrative_function": "布努第二次扑救，使摩洛哥接近决胜"
+        },
+        "seg_010": {
+          "description": "摩洛哥2号哈基米点球命中，西班牙门将未能扑出"
+        }
+      },
+      "source_consistency_required": [
+        "seg_005 events 000273/000274: outcome post rather than save",
+        "seg_006 events 000279/000280 and ann_0044: scoring team Morocco",
+        "seg_010 events 000295/000296/000297 and ann_0055: scoring team Morocco, goalkeeper Spain",
+        "Inspect linked atomic/causal records before applying to official package; do not infer exact footage boundaries from match reports."
+      ]
+    },
+    {
+      "story_id": "ST-139-7B07BEA5",
+      "expected_segments": 11,
+      "reason": "The existing final penalty attempt is the actual decisive miss, not merely development; preserve all extra-time buildup and all eight shootout attempts.",
+      "evidence": [
+        "https://inside.fifa.com/blogs//fwc-2022-live-blog-vi-en",
+        "https://www.fifa.com/en/member-associations/france/articles/which-team-has-best-penalty-record-argentina-croatia-morocco-france"
+      ],
+      "story_fields": {
+        "story_title": "克罗地亚加时扳平后进入点球大战，扑救与对手末罚击柱决胜",
+        "story_summary": "巴西在加时赛取得领先，克罗地亚扳平并化解门前威胁；点球大战中克罗地亚连续命中，利瓦科维奇扑出巴西首罚，巴西随后两次回应。克罗地亚第四罚命中，巴西马尔基尼奥斯末罚击中门柱，克罗地亚获胜。",
+        "story_outcome": "比赛比分1:1，独立点球比分克罗地亚4:2巴西，克罗地亚获胜"
+      },
+      "segment_fields": {
+        "seg_004": {
+          "description": "克罗地亚首罚点球命中"
+        },
+        "seg_011": {
+          "description": "巴西马尔基尼奥斯主罚点球击中门柱，克罗地亚赢得点球大战",
+          "narrative_role": "resolution",
+          "narrative_function": "巴西末罚未进，结束点球大战并确认胜负",
+          "importance": "core"
+        }
+      },
+      "source_consistency_required": [
+        "seg_004 event 000439 and ann_0079: check corner vs penalty action label",
+        "seg_011 event 000453: check source outcome and whether complete decisive action lies inside original window; if not, obtain source-grounded extension, never fabricate time."
+      ]
+    },
+    {
+      "story_id": "ST-198-7A6BEAE7",
+      "expected_segments": 16,
+      "reason": "Existing 10 penalty clips include Argentina's fourth-attempt miss, which restores tension before final victory. Do not remove regulation/extra-time setup.",
+      "evidence": [
+        "https://www.fifa.com/en/articles/netherlands-argentina-nahuel-molina-lionel-messi-lionel-scaloni-louis-van-gaal-fifa-world-cup-qatar-2022",
+        "https://www.11v11.com/matches/netherlands-v-argentina-09-december-2022-377803/"
+      ],
+      "story_fields": {
+        "story_summary": "阿根廷建立两球领先，荷兰连追两球；平局下仍有攻防威胁。点球大战中阿根廷门将两次扑救，阿根廷前三罚命中，荷兰随后连续命中。阿根廷第四罚未进，荷兰第四、第五罚连续命中将点球比分追至3:3，阿根廷末罚命中决胜。",
+        "story_outcome": "比赛比分2:2，独立点球比分荷兰3:4阿根廷，阿根廷取胜"
+      },
+      "segment_fields": {
+        "seg_013": {
+          "description": "阿根廷恩佐·费尔南德斯第四罚未命中",
+          "narrative_function": "阿根廷未能提前锁定胜局，荷兰保有追平希望",
+          "narrative_role": "turning_point"
+        }
+      },
+      "source_consistency_required": [
+        "seg_013 event 000568: check recorded miss outcome; retain original event id and timing unless source verification proves missing action."
+      ]
+    }
+  ],
+  "release_gate": [
+    "Apply field-only patches to exact frozen base and check source consistency before rebuilding ZIP.",
+    "No changes to remaining stories, atomic or causal data except separately evidenced targeted facts.",
+    "Assert unchanged 173 stories, 1539 segments, segment IDs/order/windows/events; if a verified missing action requires extension/addition, record separately and rerun validation.",
+    "Run official eval_v2 regression and regenerate checksums; no paid inference."
+  ]
+}
