@@ -1,0 +1,92 @@
+{
+  "schema": "fanedit_q2_semantic_review_batch01_v1",
+  "status": "PARTIAL_REVIEW_NOT_RELEASE",
+  "benchmark_ref": "5938a7da",
+  "q1_ref": "b6c48e07",
+  "review_basis": [
+    "v1.2.9 story_chains.jsonl decoded from release ZIP",
+    "Q1_READONLY_SCAN.json",
+    "official competition match reports"
+  ],
+  "scope": {
+    "story_records_loaded": 173,
+    "stories_inspected_in_detail": [
+      "ST-090-263137F8",
+      "ST-091-263137F8",
+      "ST-116-F3477843",
+      "ST-118-F3477843",
+      "ST-137-2CEA1F51",
+      "ST-143-7799FF5D",
+      "ST-206-62898B12"
+    ],
+    "full_semantic_review_complete": false
+  },
+  "decisions": [
+    {
+      "match_id": "FH-263137F8",
+      "story_ids": [
+        "ST-090-263137F8",
+        "ST-091-263137F8"
+      ],
+      "status": "CONFIRMED_ERROR",
+      "event_id": "FH-263137F8-V91e387a3f4f4:E:event_000169",
+      "window": [
+        2490.18,
+        2537.65
+      ],
+      "finding": "Liverpool number 4 headed apparent equalizer disallowed for offside; score remained 1:0 and final 3:0. Reference describes a scored goal. ST-091 seg_004 repeats event already present in seg_003 at identical window.",
+      "evidence": [
+        "https://www.premierleague.com/en/news/4455018/manchester-city-3-0-liverpool-match-report",
+        "https://www.liverpoolfc.com/news/manchester-city-3-0-liverpool-watch-match-action"
+      ],
+      "decision": "Correct goal validity semantics in public atom after checking full atom and dependent records; review ann_0011 eligibility and ST-091 subtype against frozen definition; do not remove the actual disallowed attempt from ST-090 if narratively relevant. Deduplicate ST-091 physical window while preserving all unique evidence. ST-090 seg_006/007 share window but distinct event IDs; combine only after validating physical episode and intended span."
+    },
+    {
+      "match_id": "FH-F3477843",
+      "story_ids": [
+        "ST-116-F3477843",
+        "ST-118-F3477843"
+      ],
+      "status": "CONFIRMED_ERROR",
+      "event_id": "FH-F3477843-Vee707be57727:E:event_000167",
+      "window": [
+        3523.1,
+        3583.24
+      ],
+      "finding": "ST-116 assigns apparent 1:1 equalizer to Cameroon even though FIFA confirms Serbia scored the equalizer. ST-118 ann_0006 includes Serbian free kick and shot but attributes goal to Cameroon. ST-118 seg_003 duplicates event_000128 already in seg_002 with identical window.",
+      "evidence": [
+        "https://www.fifa.com/en/articles/world-cup-qatar-2022-cameroon-v-serbia-match-review-report-highlights-press-conference-reaction-analysis-stats"
+      ],
+      "decision": "Verify event identity using full independent atomic sequence before patching; correct team semantics; review ST-116 protagonist and intended arc, search all match references for existing Cameroon comeback story before proposing a new one. Reassess ST-118 set-piece scope. Deduplicate ST-118 seg_003 without losing unique events."
+    },
+    {
+      "story_id": "ST-137-2CEA1F51",
+      "status": "SUSPECTED_ERROR",
+      "finding": "seg_008/009 share window but reference distinct events. Korea's goal is assigned climax within Brazil big-win story; assess role and coverage before changing."
+    },
+    {
+      "story_id": "ST-143-7799FF5D",
+      "status": "SUSPECTED_ERROR",
+      "finding": "Goalkeeper narrative title focuses on goals, includes opponent goalkeeper and failed saves. seg_010/011 same physical window but different events. Need full match event evidence; do not remove legitimate context automatically."
+    },
+    {
+      "story_id": "ST-206-62898B12",
+      "status": "SUSPECTED_ERROR",
+      "finding": "One-sided Chelsea threat story includes defensive actions of Chelsea, seg_008/009 same window different events. Assess relevance and source chain before editing."
+    }
+  ],
+  "constraints": {
+    "paid_model_http_calls": 0,
+    "agent_predictions_used": false,
+    "benchmark_modified": false,
+    "core_algorithm_modified": false,
+    "video_verified": false,
+    "full_atom_and_causal_review_complete": false,
+    "release_authorized": false
+  },
+  "roles": {
+    "semantic_adjudication": "ChatGPT",
+    "engineering_execution": "Cursor",
+    "unresolved_visual_facts": "targeted human review"
+  }
+}
